@@ -1,0 +1,27 @@
+/*
+   @<COPYRIGHT>@
+   ==================================================
+   Copyright 2024.
+   Siemens Product Lifecycle Management Software Inc.
+   All Rights Reserved.
+   ==================================================
+   @<COPYRIGHT>@
+*/
+
+.aw-mbm-showOpenWorkpackagePanel {
+    padding: $padding_large;
+}
+
+.aw-mbm-showOpenWorkpackagePanelHeader{
+    margin-bottom: $margin_large;
+}
+
+.aw-mbm-showOpenWorkpackagePaneOption{
+    margin-left: $margin_x_large;
+    margin-right: $margin_x_large;
+    margin-bottom: $margin_normal;
+}
+
+.sw-button-group.aw-mbm-showOpenWorkpackageControlPanel{
+    margin-top: $margin_normal;
+}

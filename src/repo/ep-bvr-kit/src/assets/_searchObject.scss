@@ -1,0 +1,20 @@
+/*
+   @<COPYRIGHT>@
+   ==================================================
+   Copyright 2020.
+   Siemens Product Lifecycle Management Software Inc.
+   All Rights Reserved.
+   ==================================================
+   @<COPYRIGHT>@
+*/
+.aw-epSearchObject-listBoxWidth {
+    width: 100%;
+}
+
+.aw-layout-popup .aw-epSearchObject-listBoxWidth .aw-widgets-cellListWidget .aw-widgets-cellListItem {
+    cursor: default;
+}
+
+.aw-mfe-epSearchObjectScrollPanel {
+    margin-top : $margin_large;
+}

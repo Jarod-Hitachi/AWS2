@@ -1,0 +1,21 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "data":{
+        "readOnlyChip": {
+            "chipType": "STATIC",
+            "iconId":"indicatorReadOnly",
+            "labelDisplayName": "{{i18n.mbmReadOnly}}",
+            "labelInternalName": "mbmReadOnly",
+            "showIcon":"true"
+        }
+    },
+
+    "i18n": {
+        "mbmReadOnly":["mbmMessages"]
+    }
+}

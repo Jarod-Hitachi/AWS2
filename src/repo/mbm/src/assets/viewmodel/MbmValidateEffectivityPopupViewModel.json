@@ -1,0 +1,52 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "data": {
+        "effectivityData": {
+            "initialValues": {
+                "endItem": null,
+                "validateEffectivityData": {}
+            },
+            "meta": {}
+        },
+        "mbmValidateEffectivityPopupConfig": {
+            "viewName": "EpValidateEffectivity",
+            "header": {
+                "title": "{{i18n.mbmValidateEffectivityTitle}}",
+                "subtitle": "{{i18n.mbmValidateEffectivityPopupSubHeader}}",
+                "iconName": "cmdValidateEffectivityCoverage"
+            },
+            "configData": {
+                "rowObjectNameProp": "awb0ArchetypeRevName",
+                "isShowParentName": true,
+                "rowName": "{{i18n.mbmEbomRangeRowTitle}}",
+                "unitWithGap": "aw-mbm-unitWithGap",
+                "unitWithOverlap": "aw-mbm-unitWithOverlap",
+                "unitWithEffectivity": "aw-mbm-unitWithEffectivity",
+                "unitWithMissingGap": "aw-mbm-unitWithMissingGap",
+                "unitWithMissing": "aw-mbm-unitWithMissing",
+                "defaultUnit": "aw-mbm-defaultUnit"
+            },
+            "message": [
+                {
+                    "text": "{{i18n.mbmPartYetNotAssigned}}"
+                }
+            ]
+        }
+    },
+    "i18n": {
+        "mbmValidateEffectivityTitle": [
+            "mbmMessages"
+        ],
+        "mbmValidateEffectivityPopupSubHeader": [
+            "mbmMessages"
+        ],
+        "mbmEbomRangeRowTitle":[
+            "mbmMessages"
+        ]
+    }
+}

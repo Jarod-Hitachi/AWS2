@@ -1,0 +1,11 @@
+<div class="sw-column" exist-when="conditions.isReadOnlyCn === false">
+    <div  class="h-12" aw-click="actions.cnIndicatorClickAction">
+        <div class="sw-row justify-left h-12 align-center"  extended-tooltip="MbmActiveCNTooltip" extended-tooltip-context="subPanelContext" extended-tooltip-options="{placement : ['bottom']}">
+            <aw-icon class="aw-mbm-cnIndicationToolbar" icon-id="indicatorChipTrackingChanges"></aw-icon>
+            <span class="aw-widgets-checkSelectPanel">{{subPanelContext.cnName}}</span>
+        </div>
+    </div>
+</div>
+
+
+

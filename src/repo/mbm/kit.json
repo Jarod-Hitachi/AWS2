@@ -1,0 +1,13 @@
+{
+  "name": "mbm",
+  "description": "",
+  "modules": [
+    "mbm"
+  ],
+  "version": "7.1.7",
+  "OOTB": true,
+  "soaDeps": [
+    "Mbm0.Soa.MultiBomManager",
+    "Teamcenter.Soa.Manufacturing"
+  ]
+}

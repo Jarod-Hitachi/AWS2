@@ -1,0 +1,20 @@
+{
+    "openValidationsPanelCommandTitle": "顯示驗證檢查",
+    "closeValidationsPanelCommandTitle": "隱藏驗證檢查",
+    "runValidationsCommandTitle": "執行驗證檢查",
+    "runValidationsMessage": "選取範圍並使用以下圖示執行驗證檢查：",
+    "resultTableTitle": "驗證結果",
+    "detailTableTitle": "詳細資訊",
+    "messageTitle": "驗證檢查",
+    "validationDetailNameColumn": "驗證名稱",
+    "validationDetailResultColumn": "結果",
+    "validationDetailMessageColumn": "驗證訊息",
+    "validationResultBomlineColumn": "BOM 列",
+    "validationResultSummaryColumn": "總體結果",
+    "filterPanelMessage": "篩選結果",
+    "clear": "清除",
+    "noFilteredDataMessage": "根據套用的篩選器找不到結果。",
+    "error": "錯誤",
+    "warning": "警告",
+    "pass": "通過"
+}

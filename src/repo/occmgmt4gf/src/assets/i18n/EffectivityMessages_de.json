@@ -1,0 +1,10 @@
+{
+    "INVALID_SYNTAX" : "Ungültige Syntax",
+    "dateOption": "Datum",
+    "up":"UP - Alle zukünftigen Daten",
+    "so":"SO - Stock Out",
+    "startDateName": "Start",
+    "endDateName": "Ende",
+    "configure": "Konfigurieren",
+    "dateEffectivitySubPanelTitle": "Gültigkeitsdaten"
+}

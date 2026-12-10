@@ -1,0 +1,30 @@
+{
+    "schemaVersion": "1.0.0",
+    "data":{
+        "title":"{{i18n.mbmCnNotAssocitedTooltipTitle}}"
+    },
+    "actions":{
+        "initializeTooltipData":{
+            "actionType": "JSFunction",
+            "method": "getMessage",
+            "inputData": {
+                "resource":"mbmMessages",
+                "key": "mbmCnNotAssocitedTooltipDescription",
+                "params":["{{subPanelContext.contextObject.ecnInfo.props.object_string.uiValues[0]}}"]
+            },
+            "outputData":{
+                "desc":""
+            },
+            "deps": "js/mbmUtils"
+        }
+    },
+
+    "lifecycleHooks": {
+        "onMount": "initializeTooltipData"
+    },
+
+    "i18n": {
+        "mbmCnNotAssocitedTooltipDescription": ["mbmMessages"],
+        "mbmCnNotAssocitedTooltipTitle": ["mbmMessages"]
+    }
+}

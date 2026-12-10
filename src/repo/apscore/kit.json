@@ -1,0 +1,12 @@
+{
+  "name": "apscore",
+  "description": "",
+  "modules": [
+    "apscore"
+  ],
+  "version": "7.1.7",
+  "OOTB": true,
+  "soaDeps": [
+    "Fnd0.Soa.ConfigFilterCriteria"
+  ]
+}

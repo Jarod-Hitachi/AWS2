@@ -1,0 +1,10 @@
+{
+    "createReportCommandTitle": "Relatórios",
+    "cancelReportBtn": "Cancelar",
+    "createReportBtn": "Criar",
+    "selectReportTypeLabel": "Selecionar o tipo de relatório",
+    "createReportPopupTitle": "Criar Relatório",
+    "reportCommandSelectionBasedDesc": "Gere um relatório para o nó selecionado.",
+    "reportCommandDesc": "Gere um relatório para o escopo.",
+    "runInBackGroundActionBox": "Criar em segundo plano"
+}

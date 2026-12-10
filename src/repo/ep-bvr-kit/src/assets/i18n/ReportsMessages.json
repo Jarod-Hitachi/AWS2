@@ -1,0 +1,10 @@
+{
+    "createReportCommandTitle": "Reports",
+    "cancelReportBtn": "Cancel",
+    "createReportBtn": "Create",
+    "selectReportTypeLabel": "Select report type",
+    "createReportPopupTitle": "Create Report",
+    "reportCommandSelectionBasedDesc": "Generate report for the selected node.",
+    "reportCommandDesc": "Generate report for the scope.",
+    "runInBackGroundActionBox": "Create in background"
+}

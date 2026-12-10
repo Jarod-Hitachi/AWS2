@@ -1,0 +1,7 @@
+{
+    "occMgmtDuplicateActionValidationMessage" : "Ačkoli je akce duplikace u některých objektů prázdná, jejich potomci mohou způsobit, že kvůli předdefinované podmínce budou mít jinou akci. Chcete-li vidět strukturu tak, jak bude uložena, rozbalte před duplikací úrovně, které chcete ověřit.",
+    "occMgmtDuplicateConfirmation": "Struktura nebude duplikována a akce duplikace nastavené na struktuře budou zrušeny.",
+    "occMgmtDuplicateSyncSuccessMessage": "Položka \"{0}\" byla vytvořena ze změn uložených do \"{1}\".",
+    "occMgmtDuplicateTitleAsyncSuccessMessage": "Duplicitní struktura je vytvářena. Dostanete upozornění, až bude připravena.",
+    "occMgmtDuplicateOccLevelReusedAssmInfo":"\"{0}\" bude aktualizována podle nejnovější akce. Všechny ostatní instance této sestavy s předchozími změnami ve sloupci Akce budou předefinovány nejnovější akcí."
+}

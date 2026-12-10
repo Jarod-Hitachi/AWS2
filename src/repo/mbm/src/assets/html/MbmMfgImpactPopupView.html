@@ -1,0 +1,18 @@
+<aw-panel>
+    <aw-panel-body>
+       <div class="sw-column aw-mbm-mfgImpactPopup h-12">
+           <div class="sw-row aw-mbm-mfgImpactPopupHeader">
+                <large-header-title sub-panel-context="{iconName: 'miscPageImpactOfChange', scopeName: subPanelContext.contextObject.props.object_name.uiValues[0], showReadOnlyChip:subPanelContext.contextObject.props.is_modifiable.dbValues[0] === '0', headerTitle:i18n.mbmCnPopupHeaderTitle, subHeaderTitle:i18n.mbmCnPopupSubHeaderTitle}" ></large-header-title>
+                <aw-command-bar anchor="mfgImpactPopupCloseCmdAnchor" alignment="HORIZONTAL"></aw-command-bar>
+           </div>
+           <aw-advance-bar type="TOOLBAR">
+            <div class="sw-row afx-alt-content-background aw-advanced-bar-horizontal align-center justify-justified ">
+                  <!--Title-->
+                <aw-i18n class="aw-mbm-toolbarTitle">i18n.mbmCnPopupToolbarTitle</aw-i18n>
+                <aw-command-bar anchor="mbmAssociateCNCmdAnchor" context="{impactedWpTableDataProvider:{selectedObjects:props.grids.impactedWpTable.dataProviderInstance.getSelectedObjects()}, contextObject: props.subPanelContext.contextObject}" show-command-labels="true" alignment="HORIZONTAL"></aw-command-bar>
+            </div>
+           </aw-advance-bar>
+           <aw-splm-table gridid="impactedWpTable"></aw-splm-table>
+       </div>
+    </aw-panel-body>
+</aw-panel>

@@ -1,0 +1,236 @@
+{
+    "schemaVersion": "1.0.0",
+    "dataProviders": {
+
+        "plantLOV": {
+
+            "dataProviderType": "TcLOV",
+            "action": "updateLOVEntries",
+            "response": "{{data.listofPlants}}",
+            "totalFound": "{{data.listofPlants.length}}"
+        }
+    },
+
+    "actions": {
+
+        "updateLOVEntries": {
+
+            "actionType": "JSFunctionAsync",
+            "method": "generatePlantsList",
+            "inputData": {},
+
+
+            "outputData": {
+                "listofPlants": ""
+            },
+            "actionMessages": {
+                "failure": [
+                    {
+                        "message": "SetPlantFailureMsg"
+                    }
+                ]
+            },
+            "deps": "js/plantMgmtUtils"
+        },
+        "setPlant": {
+
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2010-09-DataManagement",
+            "method": "setProperties",
+            "inputData": {
+                "info": [
+                    {
+
+
+
+                        "object": "{{ctx.userSession}}",
+                        "timestamp": "",
+                        "vecNameVal": [
+
+                            {
+                                "name": "mbc0Plant",
+                                "values": [
+
+                                    "{{parameters.eventData.property.dbValue.propInternalValue ? parameters.eventData.property.dbValue.propInternalValue : null}}"
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            "events": {
+
+                "success": [
+
+                    {
+                        "name": "cm.plantChangedInUserSession"
+                    }
+                ]
+            }
+        },
+
+        "updateSessionProperties": {
+
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2006-03-DataManagement",
+            "method": "getProperties",
+            "inputData": {
+
+                "attributes": [
+
+                    "awp0RevRule",
+                    "user",
+                    "project",
+                    "group",
+                    "role",
+                    "cm0GlobalChangeContext",
+                    "mbc0Plant"
+                ],
+                "objects": [
+                    {
+                        "uid": "{{ctx.userSession.uid}}",
+                        "type": "UserSession"
+                    }
+                ]
+            },
+            "events": {
+
+                "success": [
+
+
+                    {
+                        "name": "awsidenav.openClose"
+                    }
+                ]
+            }
+        },
+        "setPlantBatchAction": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "selectedPlant"
+                },
+                {
+                    "action": "setPlant",
+                    "condition": "(ctx.sublocation.nameToken  !== 'plantBomManager') || (ctx.sublocation.nameToken  === 'plantBomManager' && data.plantSelected !=='')"
+                },
+                {
+                    "action": "plantBomNoPlantSelectedBatchAction",
+                    "condition": "data.plantSelected ==='' && ctx.sublocation.nameToken  === 'plantBomManager'"
+                }
+            ]
+        },
+        "selectedPlant": {
+            "actionType": "JSFunctionAsync",
+            "method": "selectedPlant",
+            "inputData": {
+                "eventData": "{{data.eventData}}"
+            },
+            "outputData": {
+                "plantSelected": ""
+            },
+            "deps": "js/plantMgmtUtils"
+        },
+        "integratedBomNoPlant": {
+            "actionType": "JSFunction",
+            "method": "showIntegratedBomMessage",
+            "outputData": {
+                "isConfirm": ""
+            },
+            "deps": "js/plantMgmtUtils"
+        },
+        "openManageWorkPackagePage": {
+            "actionType": "JSFunction",
+            "method": "navigateToManagePage",
+            "inputData": {
+                "objectToNavigate": "{{ctx.epPageContext.collaborationContext}}"
+            },
+            "deps": "js/epNavigationService"
+        },
+        "plantBomNoPlantSelectedBatchAction": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "integratedBomNoPlant"
+                },
+
+                {
+                    "action": "openManageWorkPackagePage",
+                    "condition": "data.isConfirm"
+                },
+                {
+                    "action": "setPlant",
+                    "condition": "data.isConfirm"
+                }
+            ]
+        }
+    },
+
+    "messages": {
+        "SetPlantFailureMsg": {
+            "messageType": "ERROR",
+            "messageText": "{{errorcode}}"
+        }
+    },
+
+    "conditions": {
+        "plantVisibility": {
+            "expression": "ctx.preferences.EP_EnablePlantContext[0] === 'true'"
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "awlinkPopup.selected",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            },
+            "cacheEventData": true,
+            "action": "setPlantBatchAction",
+            "condition": "property.propertyName =='plant'"
+        },
+        {
+            "eventId": "cm.plantChangedInUserSession",
+            "action": "updateSessionProperties"
+        }
+    ],
+
+
+
+
+
+
+
+
+    "data": {
+
+        "plant": {
+            "displayName": "{{i18n.emptyPlant}}",
+            "type": "STRING",
+            "isRequired": "true",
+            "dbValue": "",
+            "uiValue": "{{ctx.userSession.props.mbc0Plant.uiValue}}"
+        },
+        "plantLabel": {
+            "displayName": "{{i18n.plant}}",
+            "type": "STRING",
+            "dbValue": ""
+        }
+    },
+    "i18n": {
+        "plant": [
+            "plantMessages"
+        ],
+        "emptyPlant": [
+            "plantMessages"
+        ],
+        "navigateManageWP":[
+            "plantMessages"
+        ],
+        "mbmCancel": [
+            "mbmMessages"
+        ],
+        "plantBomNoPlantSelectedMessage": [
+            "plantMessages"
+        ]
+    }
+}

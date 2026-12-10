@@ -1,0 +1,12 @@
+{
+    "epPack" : "Compatta",
+    "epUnpack" : "Scompatta",
+    "epPackAll" : "Compattamento sottostante",
+    "epUnpackAll" : "Scompattamento sottostante",
+    "epUnpackAllDesc":"Scompattare il nodo selezionato e i livelli sottostanti.",
+    "epPackAllDesc":"Compattare il nodo selezionato e i livelli sottostanti.",
+    "epPackAllPartsTable":"Compattamento parti utilizzate",
+    "epUnpackAllPartsTable":"Scompattamento parti utilizzate",
+    "epPackAllPartsTableDesc":"Compattare le parti utilizzate nel nodo selezionato.",
+    "epUnpackAllPartsTableDesc":"Scompattare le parti utilizzate nel nodo selezionato."
+}

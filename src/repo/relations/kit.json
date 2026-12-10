@@ -1,0 +1,9 @@
+{
+  "name": "relations",
+  "description": "",
+  "modules": [
+    "relations"
+  ],
+  "version": "7.1.7",
+  "OOTB": true
+}

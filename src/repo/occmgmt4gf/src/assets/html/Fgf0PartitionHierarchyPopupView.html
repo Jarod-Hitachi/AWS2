@@ -1,0 +1,39 @@
+<aw-popup2>
+    <aw-panel-header>
+        <aw-flex-row>
+            <aw-flex-column width="30f">
+                <aw-label class="aw-subset-subsetRecipeLabel" prop="data.subsetLabel"></aw-label>
+            </aw-flex-column>
+        </aw-flex-row>
+        <aw-flex-row>
+            <aw-flex-column width="30f">
+                <aw-command-bar anchor="aw_PartitionFilterOpsCommandAnchor" exist-when="conditions.isRecipeAvailable" class="aw-commands-commandBarHorizontalLeft" alignment="HORIZONTAL" ></aw-command-bar>
+            </aw-flex-column>
+            <aw-flex-column width="fill"></aw-flex-column>
+            <aw-flex-column width="25f" justify="right">
+                <aw-search-box class="aw-search-searchBox" prop="data.searchBox" action="doSearch"></aw-search-box>
+            </aw-flex-column>
+        </aw-flex-row>
+
+    </aw-panel-header>
+    <aw-panel-body scrollable="false">
+        <aw-flex-row height="35f" justify="top">
+            <aw-splm-table gridid="partitionHierarchyTreeTable" show-decorators="true" use-tree="true" show-check-box=true></aw-splm-table>
+        </aw-flex-row>
+    </aw-panel-body>
+    <aw-panel-footer>
+        <aw-flex-row>
+            <aw-flex-column width="20f"></aw-flex-column>
+            <aw-flex-column width="fill">
+                <aw-button button-type="base" action="showConfirmationMessageForUnsavedChanges"><aw-i18n>i18n.cancelButtonTitle</aw-i18n></aw-button>
+            </aw-flex-column>
+            <aw-flex-column width="3f"></aw-flex-column>
+            <aw-flex-column width="fill" visible-when="conditions.isSubset">
+                <aw-button  action="saveUpdatedPartitionRecipeWithoutPWARefresh" enable-when="data.newlySelectedPartitions.length || data.unSelectedPartitions.length"><aw-i18n>i18n.updateRecipeButtonTitle</aw-i18n></aw-button>
+            </aw-flex-column>
+            <aw-flex-column width="fill" visible-when="!conditions.isSubset">
+                <aw-button  action="saveUpdatedPartitionRecipeWithPWARefresh" enable-when="data.newlySelectedPartitions.length || data.unSelectedPartitions.length"><aw-i18n>i18n.filterButtonTitle</aw-i18n></aw-button>
+            </aw-flex-column>
+            <aw-flex-column width="20f"></aw-flex-column>
+    </aw-panel-footer>
+</aw-popup2>

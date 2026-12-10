@@ -1,0 +1,68 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "data-set-list" : {
+            "type": "object"
+        },
+        "selected-dataset" : {
+            "type": "object"
+        }
+    },
+    "data": {
+        "dataSet": {
+            "displayName": "{{props.selectedDataset.propertyDisplayName}}",
+            "type": "STRING"
+        }
+    },
+    "dataProviders": {
+        "dataSetDataProvider": {
+            "dataProviderType": "Static",
+            "response": "{{props.dataSetList}}",
+            "totalFound": "{{props.dataSetList.length}}",
+            "selectionModelMode": "single"
+        }
+    },
+    "actions": {
+        "getValueInViewModelCompareDropdown": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "value": "{{props.selectedDataset.propertyDisplayName}}"
+            },
+            "outputData": {
+                "dataSet.propertyDisplayName": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "setPreviousSelectionAfterCancel": {
+            "actionType": "JSFunction",
+            "method": "updateField",
+            "inputData": {
+                "value": "{{parameters.eventData}}",
+                "field": "{{fields.dataSet}}"
+            },
+            "deps": "js/mfeViewModelUtils"
+        }
+    },
+    "i18n": {
+        "compareLabel": [
+            "epAccountabilityCheckInputMessages"
+        ]
+    },
+    "lifecycleHooks": {
+        "onUpdate": [
+        {
+            "action": "getValueInViewModelCompareDropdown",
+            "observers": [ "props.selectedDataset.propertyDisplayName" ]
+        }]
+ },
+ "onEvent": [
+    {
+        "eventId": "ep.clickOnCancelButtonOnRefreshPopup",
+        "inputArgs": {
+            "eventData": "{{eventData}}"
+        },
+        "action": "setPreviousSelectionAfterCancel"
+    }
+]
+}

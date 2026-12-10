@@ -1,0 +1,20 @@
+{
+    "productBOPTitle": "製品BOP",
+    "backToBalancingTitle": "バランシングに戻る",
+    "epHostedClassificationCommandTitle": "機能を定義",
+    "epHostedClassificationCommandDescription": "選択したオペレーションに対する機能を定義します。",
+    "capabilitiesTitle": "機能をオペレーションに割当て",
+    "capabilitiesSubTitle": "分類されたスキルから機能を検索、追加および編集",
+    "structureTitle": "構成",
+    "operationsTableTitle": "オペレーション",
+    "searchProcessorOperation": "プロセスまたはオペレーションの検索",
+    "noOperations": "オペレーションがありません",
+    "selectProcess": "オペレーションを表示するプロセスを選択",
+    "search": "検索",
+    "productBOPAuthoringTaskTitle": "製品BOPオーサリング",
+    "productBOPAuthoringTileDescription": "製品BOP構成を定義し、ファンクショナルグループを作成してオペレーションを追加します。",
+    "productBOPAuthoringTileCriteria": "この機能は、製品BOPを指定している作業パッケージに対して使用可能です。",
+    "mbomTitle": "MBOM",
+    "ShareIndicationColumnName": "共有",
+    "shareIndicationTitle": "共有"
+}

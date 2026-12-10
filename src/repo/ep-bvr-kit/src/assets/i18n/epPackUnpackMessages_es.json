@@ -1,0 +1,12 @@
+{
+    "epPack" : "Empaquetar",
+    "epUnpack" : "Desempaquetar",
+    "epPackAll" : "Empaquetar abajo",
+    "epUnpackAll" : "Desempaquetar abajo",
+    "epUnpackAllDesc":"Desempaqueta abajo el nodo y los niveles seleccionados.",
+    "epPackAllDesc":"Empaqueta abajo el nodo y los niveles seleccionados",
+    "epPackAllPartsTable":"Empaquetar las piezas consumidas",
+    "epUnpackAllPartsTable":"Desempaquetar las piezas consumidas",
+    "epPackAllPartsTableDesc":"Empaqueta las piezas consumidas en el nodo seleccionado.",
+    "epUnpackAllPartsTableDesc":"Desempaqueta las piezas consumidas en el nodo seleccionado."
+}

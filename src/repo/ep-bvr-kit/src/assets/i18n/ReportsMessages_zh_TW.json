@@ -1,0 +1,10 @@
+{
+    "createReportCommandTitle": "報告",
+    "cancelReportBtn": "取消",
+    "createReportBtn": "建立",
+    "selectReportTypeLabel": "選取報告類型",
+    "createReportPopupTitle": "建立報告",
+    "reportCommandSelectionBasedDesc": "為選定節點產生報告。",
+    "reportCommandDesc": "為範圍產生報告。",
+    "runInBackGroundActionBox": "在背景建立"
+}

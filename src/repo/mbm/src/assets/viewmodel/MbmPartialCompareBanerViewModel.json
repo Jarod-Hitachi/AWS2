@@ -1,0 +1,138 @@
+{
+    "schemaVersion": "1.0.0",
+    "ports": {
+        "mbmPartialCompareBaner_partialCompareBanerFlags": {
+            "syncObject": {}
+        }
+    },
+    "props": {
+        "selected-nodes": {
+            "type": "array"
+        },
+        "context-key": {
+            "type": "string"
+        },
+        "refresh": {
+            "type": "boolean"
+        },
+        "refresh-lable": {
+            "type": "string"
+        },
+        "dismiss": {
+            "type": "boolean"
+        },
+        "dismiss-lable": {
+            "type": "string"
+        }
+    },
+    "actions": {
+        "initializedBatchAction": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "setMessageParam"
+                },
+                {
+                    "action": "setMessage"
+                }
+            ]
+        },
+        "refreshAction": {
+            "actionType": "Sync",
+            "inputData": {
+                "port": "mbmPartialCompareBaner_partialCompareBanerFlags",
+                "syncObject": {
+                    "flagKey": "{{props.refreshLable}}",
+                    "flagValue": "{{props.refresh}}"
+                }
+            }
+        },
+        "handleDismissAction": {
+            "actionType": "Sync",
+            "inputData": {
+                "port": "mbmPartialCompareBaner_partialCompareBanerFlags",
+                "syncObject": {
+                    "flagKey": "{{props.dismissLable}}",
+                    "flagValue": "{{props.dismiss}}"
+                }
+            }
+        },
+        "setMessage": {
+            "actionType": "JSFunction",
+            "method": "setMessage",
+            "inputData": {
+                "messages": "{{messages}}",
+                "selectedNodes": "{{props.selectedNodes}}"
+            },
+            "outputData": {
+                "mbmpartialCompareMessage": ""
+            },
+            "deps": "js/mbmPartialCompareService"
+        },
+        "setMessageParam": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "value": {
+                    "name": "{{props.selectedNodes[0].displayName}}",
+                    "length": "{{props.selectedNodes.length}}"
+                }
+            },
+            "outputData": {
+                "partialMessageParams": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        }
+    },
+    "data": {
+        "refresh": {
+            "displayName": "{{i18n.partialCompareRefresh}}",
+            "type": "STRING"
+        }
+    },
+    "messages": {
+        "singleMbmPartialCompareMsg": {
+            "messageType": "INFO",
+            "messageText": "{{i18n.singleMbmPartialCompareMsg}}",
+            "messageTextParams": [
+                "{{data.partialMessageParams.name}}"
+            ],
+            "messageTextLinks": [
+                {
+                    "prop": "data.refresh",
+                    "action": "refreshAction"
+                }
+            ]
+        },
+        "multiMbmPartialCompareMsg": {
+            "messageType": "INFO",
+            "messageText": "{{i18n.multiMbmPartialCompareMsg}}",
+            "messageTextParams": [
+                "{{data.partialMessageParams.length}}"
+            ],
+            "messageTextLinks": [
+                {
+                    "prop": "data.refresh",
+                    "action": "refreshAction"
+                }
+            ]
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initializedBatchAction"
+    },
+    "i18n": {
+        "dismissTitle": [
+            "mbmMessages"
+        ],
+        "partialCompareRefresh": [
+            "mbmMessages"
+        ],
+        "singleMbmPartialCompareMsg": [
+            "mbmMessages"
+        ],
+        "multiMbmPartialCompareMsg": [
+            "mbmMessages"
+        ]
+    }
+}

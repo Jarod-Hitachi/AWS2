@@ -1,0 +1,11 @@
+<div visible-when="conditions.affectedColsNotEmpty" style="width: 100%;">
+    <aw-flex-row justify="space-between">
+        <div class="aw-affected-items-table-label">
+            <aw-label prop="data.affectedItemsTableLabel"></aw-label>
+        </div>
+        <div>
+            <aw-command-bar anchor="cm1_affectedItemsTableRightSlot" context="{gridId: 'affectedItemsTable', dataProvider: data.dataProviders.affectedItemsDataProvider}" alignment="HORIZONTAL"></aw-command-bar>
+        </div>
+    </aw-flex-row>
+    <aw-splm-table gridid="affectedItemsTable" show-context-menu="true" show-check-box="data.dataProviders.probableImpactedDataProvider.selectionModel.multiSelectEnabled"></aw-splm-table>
+</div>

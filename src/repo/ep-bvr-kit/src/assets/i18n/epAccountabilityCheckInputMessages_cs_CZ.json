@@ -1,0 +1,8 @@
+{
+    "compareLabel": "Porovnat",
+    "refreshButton": "Obnovit",
+    "cancelButton": "Storno",
+    "refreshNotificationMsg": "Chcete-li zobrazit provedené změny, obnovte spotřebu a stav dopadu. Poznámka: Aktualizace spotřeby a stavu dopadu může trvat velmi dlouho. Spotřebu a stav dopadu je možné obnovit později vypnutím a zapnutím indikátorů.",
+    "defaultPreferenceDescription" : "Výchozí nastavení Easy Plan",
+    "defaultPreferenceDisplayName" : "Výchozí Easy Plan"
+}

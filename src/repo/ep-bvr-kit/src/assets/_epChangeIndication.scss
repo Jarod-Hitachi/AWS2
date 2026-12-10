@@ -1,0 +1,98 @@
+// @<COPYRIGHT>@
+// ==================================================
+// Copyright 2021.
+// Siemens Product Lifecycle Management Software Inc.
+// All Rights Reserved.
+// ==================================================
+// @<COPYRIGHT>@
+
+
+/*=========================================================================*/
+/*============================ EP Change Indications ===========================*/
+/*=========================================================================*/
+
+.aw-ep-changeTooltip {
+    width: 300px;
+}
+
+.aw-ep-ecnInfoIcon {
+    width: 2rem;
+    margin-right: 0.67rem;
+}
+
+.aw-ep-calculatePvTaskbarContainer {
+    margin-left: 1rem;
+}
+
+.aw-ep-filterScope{
+    padding-left: $padding_small;
+    padding-top:$padding_normal;
+    padding-bottom:$padding_normal;
+    .sw-property.sw-row {
+        .sw-property-name{
+            min-width:12%;
+            width: auto;
+            font-weight: normal;
+        }
+    }
+    .sw-property.sw-row,
+    .sw-lov-container
+    {
+        margin-right: $margin_normal;
+        margin-bottom: 0;
+        width:100%
+    }
+    .base-button{
+        height: rem-calc(32);
+        margin-right: $margin_large;
+    }
+    .sw-array-val {
+        margin-right: $margin_large;
+    }
+
+}
+
+.aw-ep-changeSummaryHeader{
+    .sw-chipShop-container{
+        display: none;
+    }
+}
+
+.ep-change-summary-panel{
+    .aw-ep-changeIndicationHandled,
+    .aw-ep-changeIndicationHandled .aw-ep-changeSummaryHandled,
+    .aw-ep-changeIndicationAdd,
+    .aw-ep-changeIndicationMismatch,
+    .aw-ep-changeDisableIndicationMismatch,
+    .aw-ep-changeIndicationMissing {
+        width: rem-calc(2);
+        height: 101%;
+        position: absolute;
+        top:0;
+    }
+
+    .aw-ep-changeTriangleIndicationAdd,
+    .aw-ep-changeTriangleIndicationMismatch,
+    .aw-ep-changeTriangleDisableIndicationMismatch,
+    .aw-ep-changeTriangleIndicationMissing {
+        position: absolute;
+        top: 0;
+        width: rem-calc(52);
+        height: rem-calc(26);
+        transform: rotate(315deg);
+        transform-origin: 24% 111%;
+    }
+
+    .aw-ep-changeIndication {
+        position: absolute;
+        top: rem-calc(4);
+        left: rem-calc(3);
+    }
+    .aw-ep-changeIndication,
+    .aw-ep-changeSummarySubTileIndication {
+        width: rem-calc(15);
+        height: rem-calc(15);
+    }
+}
+
+

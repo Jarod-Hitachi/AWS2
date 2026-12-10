@@ -1,0 +1,7 @@
+{
+    "epGlobalSearchCommandTitle": "Localizar",
+    "epGlobalSearchCommandDesc": "Localize objetos sob a linha selecionada.",
+    "epSearchResultsOutOfScopeInfo": "Alguns dos resultados da busca podem estar fora do escopo para esta página.",
+    "epSearchNotSupportedInfo": "Uma busca em um recurso de processo não é suportada.",
+    "epOutOfScope": "Fora do escopo"
+}

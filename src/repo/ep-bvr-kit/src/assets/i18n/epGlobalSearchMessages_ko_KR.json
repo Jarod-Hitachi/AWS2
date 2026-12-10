@@ -1,0 +1,7 @@
+{
+    "epGlobalSearchCommandTitle": "찾기",
+    "epGlobalSearchCommandDesc": "선택된 행에서 개체를 찾습니다.",
+    "epSearchResultsOutOfScopeInfo": "일부 검색 결과가 이 페이지의 범위를 벗어날 수 있습니다.",
+    "epSearchNotSupportedInfo": "프로세스 리소스 아래에 있는 검색은 지원되지 않습니다.",
+    "epOutOfScope": "범위 밖"
+}

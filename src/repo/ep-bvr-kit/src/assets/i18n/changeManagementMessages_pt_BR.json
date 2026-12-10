@@ -1,0 +1,14 @@
+{
+    "showChangeSummaryCommandTitle": "Mostrar Resumo de Alterações",
+    "hideChangeSummaryCommandTitle": "Ocultar Resumo de Alterações",
+    "epShowAssociateCnWpPopupTitle": "Rastreie seu trabalho",
+    "epShowAssociateCnWpPopupDesc": "Selecione um aviso de alteração para rastrear as alterações que você faz em \"{0}\".",
+    "epWpTrackOptionText": "Rastreie com este aviso de alteração:",
+    "epWpWithoutTrackOptionText": "Trabalhe sem rastrear alterações",
+    "epCMImplementsMissingInfoMessage": "Este MCN é um aviso de alteração de fabricação autônomo, pois não está vinculado a um aviso de alteração de engenharia.",
+    "epContinue": "Continuar",
+    "epCancel": "Cancelar",
+    "epReadOnlyChangeNotice": "O aviso de alteração selecionado é somente leitura. As alterações feitas na MBOM não serão rastreadas.",
+    "epContinueWithoutTrackingButtonTitle": "Continuar sem monitorar",
+    "activeMcnNotExist": "O aviso de alteração \"{0}\" não pode ser usado para rastrear alterações, uma vez que sua relação de 'Implementos' não está especificada."
+}

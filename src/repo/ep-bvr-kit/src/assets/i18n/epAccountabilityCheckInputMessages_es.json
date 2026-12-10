@@ -1,0 +1,8 @@
+{
+    "compareLabel": "Comparar",
+    "refreshButton": "Actualizar",
+    "cancelButton": "Cancelar",
+    "refreshNotificationMsg": "Para ver los cambios realizados, actualice el consumo y el estado de impacto. <br\/><b>Nota:<\/b> Actualizar el consumo y el estado de impacto puede llevar mucho tiempo. Puede actualizar el consumo y el estado de impacto más adelante, si activa y desactiva las indicaciones.",
+    "defaultPreferenceDescription" : "Ajuste predeterminado de Easy Plan",
+    "defaultPreferenceDisplayName" : "Valor predeterminado de Easy Plan"
+}

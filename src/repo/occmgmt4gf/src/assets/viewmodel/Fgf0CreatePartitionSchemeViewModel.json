@@ -1,0 +1,190 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "addPanelState": {
+            "initialValues": {
+                "creationType": "",
+                "selectedTab": ""
+            },
+            "meta": {}
+        },
+        "xrtState": {
+            "initialValues": {},
+            "meta": {
+                "xrtVMO": {
+                    "field": "true",
+                    "type": "viewModelObject"
+                }
+            }
+        }
+    },
+    "editHandlers": {
+        "addPanelEditHandler": {
+            "context": "CREATE_PANEL_CONTEXT",
+            "dataSource": {
+                "xrtVMO": "{{data.xrtState}}"
+            }
+        }
+    },
+    "actions": {
+        "createPartitionScheme": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "createPartitionSchemeInput"
+                },
+                {
+                    "action": "createPartitionSchemeAfterInputUpdate"
+                },
+                {
+                    "action":"cacheExpandedNodesOnSchemeSwitch",
+                    "condition": "!conditions.is4GD"
+                },
+                {
+                    "action": "setOrganizationScheme"
+                },
+                {
+                    "action": "setSchemeChangeUserGesture",
+                    "condition": "!conditions.is4GD"
+                },
+                {
+                    "action": "registerEventForGetOccSOACompletion"
+                },
+                {
+                    "action": "closeCreateSchemePanel"
+                }
+            ]
+        },
+        "createPartitionSchemeInput": {
+            "actionType": "JSFunction",
+            "method": "getPartitionSchemeCreateInput",
+            "deps": "js/fgf0CreateSchemeService",
+            "inputData": {
+                "data": "{{data}}",
+                "creationType": "{{addPanelState.creationType}}",
+                "editHandler": "{{editHandlers.addPanelEditHandler}}",
+                "productContextInfo" : "{{subPanelContext.occContext.productContextInfo}}"
+            }
+        },
+        "createPartitionSchemeAfterInputUpdate": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-Core-2012-10-DataManagement",
+            "method": "createRelateAndSubmitObjects",
+            "deps": "js/addObjectUtils",
+            "inputData": {
+                "inputs": "{{data.createInputs}}"
+            },
+            "outputData": {
+                "createdPartitionScheme": "output[0].objects[0]",
+                "message": "message"
+            },
+            "actionMessages": {
+                "failure": [ {
+                        "condition": "errorCode.code !== 278035",
+                        "message": "createPartitionSchemeAfterInputUpdateFailure"
+                    },
+                    {
+                        "condition": "errorCode.code === 278035",
+                        "message": "createPartitionSchemeAlreadyExistErrorMessage"
+                    }
+                ]
+            }
+        },
+
+        "setOrganizationScheme": {
+            "actionType": "JSFunction",
+            "method": "updateValueOnCtxOrState",
+            "inputData": {
+                "path": null,
+                "value": {
+                    "configContext": {
+                        "org_uid": "{{data.createdPartitionScheme.uid}}"
+                    }
+
+                },
+                "target": "{{subPanelContext.occContext}}"
+            },
+            "deps": "js/occmgmtUtils"
+        },
+
+        "setSchemeChangeUserGesture": {
+            "actionType": "JSFunction",
+            "method": "updateValueOnCtxOrState",
+            "inputData": {
+                "path": null,
+                "value": {
+                    "transientRequestPref": {
+                        "userGesture": "PARTITION_SCHEME_CHANGE",
+                        "startFreshNavigation": true
+                    }
+                },
+                "target": "{{subPanelContext.occContext}}"
+            },
+            "deps": "js/occmgmtUtils"
+        },
+
+        "cacheExpandedNodesOnSchemeSwitch": {
+            "actionType": "JSFunction",
+            "method": "cacheExpandedNodesOnSchemeSwitch",
+            "deps": "js/jitterfreeSchemeSwitchCache",
+            "inputData": {
+                "topNodeSruid": "{{subPanelContext.occContext.topElement.uid}}",
+                "orgSchemeBeforeSwitch": "{{subPanelContext.occContext.productContextInfo.props.fgf0PartitionScheme}}",
+                "vmc": "{{subPanelContext.occContext.vmc}}",
+                "selectedObjUid": "{{subPanelContext.occContext.pwaSelection[0].uid}}",
+                "viewKey": "{{subPanelContext.occContext.viewKey}}",
+                "openedObjectType": "{{subPanelContext.occContext.openedObjectType}}"
+            }
+        },
+
+        "registerEventForGetOccSOACompletion": {
+            "actionType": "JSFunction",
+            "method": "registerEventForGetOccSOACompletion",
+            "deps": "js/fgf0CreateSchemeService",
+            "inputData": {
+                "occContext" : "{{subPanelContext.occContext}}"
+            }
+        },
+        "closeCreateSchemePanel": {
+            "actionType": "JSFunction",
+            "method": "closeDialog",
+            "inputData": {
+                "editContext": "CREATE_PANEL_CONTEXT",
+                "popupId": "{{subPanelContext.popupOptions.popupId}}"
+            },
+            "deps": "js/dialogService"
+        }
+    },
+    "conditions": {
+        "isNewTabAddButtonVisible": {
+            "expression": "addPanelState.selectedTab.view==='NewTabPageSub' && addPanelState.creationType"
+        },
+        "is4GD": {
+            "expression": "subPanelContext.occContext.supportedFeatures['4GStructureFeature'] === true"
+        }
+    },
+    "i18n": {
+        "addButtonTitle": [
+            "TCUICommandPanelsMessages"
+        ],
+        "OrganizationSchemeSectionName": [
+            "Occmgmt4GFMessages"
+        ],
+        "createPartitionSchemeAlreadyExistErrorMessage": [
+            "Occmgmt4GFMessages"
+        ]
+    },
+    "messages": {
+        "createPartitionSchemeAfterInputUpdateFailure": {
+            "messageType": "ERROR",
+            "messageText": "{{errorCode}}"
+        },
+        "createPartitionSchemeAlreadyExistErrorMessage": {
+            "messageType": "ERROR",
+            "messageText": "{{i18n.createPartitionSchemeAlreadyExistErrorMessage}}",
+            "messageTextParams": [
+                "{{addPanelState.creationType.props.object_string.uiValues[0]}}",
+                "{{subPanelContext.occContext.topElement.props.object_string.uiValues[0]}}"
+            ]
+        }
+    }
+}

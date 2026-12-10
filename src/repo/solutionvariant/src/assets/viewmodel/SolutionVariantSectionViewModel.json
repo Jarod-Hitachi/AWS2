@@ -1,0 +1,345 @@
+{
+    "schemaVersion": "1.0.0",
+    "imports": [],
+    "actions": {
+        "saveColumnConfigLoadData": {
+            "actionType": "JSFunctionAsync",
+            "method": "saveColumnConfig",
+            "deps": "js/solutionVariantTableService",
+            "inputData": {
+                "clientColumns": "{{data.clientColumns}}",
+                "columns": "{{data.dataProviders.SVDataProvider.newColumns}}",
+                "clientScopeURI": "{{data.clientScopeURI}}",
+                "columnConfigId": "{{data.dataProviders.SVDataProvider.columnConfig.columnConfigId}}",
+                "scope": "LoginUser",
+                "scopeName": ""
+            },
+            "outputData": {},
+            "events": {
+                "success": [
+                    {
+                        "name": "solutionVariant.getSVRsAndSolVar"
+                    }
+                ]
+            }
+        },
+        "saveColumnConfig": {
+            "actionType": "JSFunctionAsync",
+            "method": "saveColumnConfig",
+            "deps": "js/solutionVariantTableService",
+            "inputData": {
+                "clientColumns": "{{data.clientColumns}}",
+                "columns": "{{data.dataProviders.SVDataProvider.newColumns}}",
+                "clientScopeURI": "{{data.clientScopeURI}}",
+                "columnConfigId": "{{data.dataProviders.SVDataProvider.columnConfig.columnConfigId}}",
+                "scope": "LoginUser",
+                "scopeName": ""
+            },
+            "outputData": {}
+        },
+        "doArrangeEvent": {
+            "actionType": "JSFunctionAsync",
+            "method": "arrangeColumns",
+            "inputData": {
+                "declViewModel": "{{data}}",
+                "eventData": "{{parameters.eventData}}"
+            },
+            "deps": "js/columnArrangeService"
+        },
+        "loadDataForSavedColumnConfig": {
+            "actionType": "JSFunctionAsync",
+            "method": "getTableViewModelProperties",
+            "deps": "js/tcViewModelObjectService",
+            "inputData": {
+                "vmNodes": "{{data.searchResults.uid}}",
+                "context": {
+                    "clientScopeURI": "{{data.clientScopeURI}}",
+                    "clientName": "AWClient"
+                }
+            },
+            "outputData": {
+                "newColumnConfig": "result"
+            }
+        },
+        "resetColumnConfig": {
+            "actionType": "JSFunction",
+            "method": "resetColumnConfig",
+            "deps": "js/solutionVariantTableService",
+            "inputData": {
+                "data": "{{data}}",
+                "getOrResetUiConfigsIn": [
+                    {
+                        "scope": "LoginUser",
+                        "scopeName": "",
+                        "clientName": "AWClient",
+                        "resetColumnConfig": true,
+                        "columnConfigQueryInfos": [
+                            {
+                                "clientScopeURI": "{{data.clientScopeURI}}",
+                                "operationType": "configured",
+                                "columnsToExclude": []
+                            }
+                        ],
+                        "businessObjects": [
+                            {}
+                        ]
+                    }
+                ]
+            },
+            "outputData": {
+                "dataProviders.SVDataProvider.columnConfig": "columnConfig"
+            },
+            "events": {
+                "success":
+                [
+                    {
+                        "name": "solutionVariantTable.plTable.reload"
+                    }
+                ]
+            }
+        },
+        "getSVRsAndSolVar": {
+            "actionType": "JSFunction",
+            "method": "getVariantRulesAndSolVariants",
+            "inputData":{
+                "sortCriteria": "{{data.columnProviders.SVColumnProvider.sortCriteria}}",
+                "filterInfo": "{{data.columnProviders.SVColumnProvider.columnFilters}}",
+                "rootElement": "{{subPanelContext.context.occContext.rootElement}}",
+                "selection": "{{subPanelContext.context.occContext.pwaSelection[0]}}",
+                "spageID": "{{subPanelContext.context.occContext.currentState.spageId}}"
+            },
+            "outputData": {
+                "searchResults": ""
+            },
+            "events": {
+                "success": [ {
+                        "name": "solutionVariant.postProcessGetSVRandSolVarSOA"
+                    }
+                ]
+            },
+            "deps": "js/solutionVariantTableService"
+        },
+        "postProcessGetSVRandSolVarSOA": {
+            "actionType": "JSFunction",
+            "method": "postProcessGetSVRandSolVarSOA",
+            "inputData":{
+                "svrResponse": "{{data.searchResults}}"
+            },
+            "outputData": {
+                "loadColumnInput": ""
+            },
+            "events": {
+                "success": [ {
+                        "name": "solutionVariant.loadProps"
+                    }
+                ]
+            },
+            "deps": "js/solutionVariantTableService"
+        },
+        "registerSVCtx":{
+            "actionType": "JSFunction",
+            "method": "registerSVCtx",
+            "deps": "js/solutionVariantTableService"
+        },
+        "cleanupSVContext":{
+            "actionType": "JSFunction",
+            "method": "cleanupSVContext",
+            "deps": "js/solutionVariantTableService"
+        },
+        "loadSVProperties": {
+            "actionType": "JSFunctionAsync",
+            "method": "getTableViewModelProperties",
+            "deps": "js/solutionVariantTableService",
+            "inputData": {
+                "vmNodes": "{{data.loadColumnInput}}",
+                "context": {
+                    "clientScopeURI": "{{props.clientscopeuri}}",
+                    "clientName": "AWClient"
+                }
+            },
+            "outputData": {
+                "tableViewModelProperties": ""
+            },
+            "events": {
+                "success": [ {
+                        "name": "solutionVariant.processColumns"
+                    }
+                ]
+            }
+        },
+        "setSVVisibility": {
+            "actionType": "JSFunction",
+            "method": "setOccVisibility",
+            "inputData": {
+                "loadedVMObjects": "{{data.dataProviders.SVDataProvider.viewModelCollection.loadedVMObjects}}",
+                "contextKey": "{{props.subPanelContext.provider.contextKey}}",
+                "gridId": "solutionVariantTable"
+            },
+            "deps": "js/aceTreeTableDataService"
+        },
+        "updateActiveContext": {
+            "actionType": "JSFunction",
+            "method": "updateActiveContext",
+            "inputData": {
+                "contextKey": "{{props.subPanelContext.provider.contextKey}}"
+            },
+            "deps": "js/aceContextStateMgmtService"
+        },
+        "processColumns": {
+            "actionType": "JSFunction",
+            "method": "processColumns",
+            "inputData":{
+                "data":"{{data}}",
+                "clientColumns": "{{data.clientColumns}}",
+                "columnConfig": "{{data.tableViewModelProperties}}"
+            },
+            "outputData": {
+                "dataProviders.SVDataProvider": ""
+            },
+            "deps": "js/solutionVariantTableService"
+        },
+        "updateSVTableSelection":{
+            "actionType": "JSFunction",
+            "method": "updateSVTableSelection",
+            "inputData":{
+                "dataProvider": "{{data.dataProviders.SVDataProvider}}",
+                "eventData": "{{parameters.eventData}}"
+            },
+            "deps": "js/solutionVariantTableService"
+        },
+        "updateSelectionEvent":{
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [ {
+                    "name": "pcaGrid.updateSelection"
+                } ]
+            }
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "registerSVCtx",
+        "onUnmount": "cleanupSVContext",
+        "onUpdate": {
+            "action": "updateSelectionEvent",
+            "observers": [ "props.subPanelContext.selectionData" ]
+        }
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "messages": {
+    },
+    "data": {
+        "SVCommandAnchor": "SVCommandAnchor",
+        "showCheckBox": {
+            "initialValues": {
+                "value": false
+            },
+            "meta": {}
+        },
+        "selectionData": {
+            "initialValues": {},
+            "meta": {}
+        },
+        "clientScopeURI": "{{props.clientscopeuri}}",
+        "clientColumns": "{{props.clientcolumns}}",
+        "i18n": "{{props.i18n}}"
+        },
+    "grids": {
+        "solutionVariantTable": {
+            "dataProvider": "SVDataProvider",
+            "propertyProvider": "SVPropertyProvider",
+            "columnProvider": "SVColumnProvider",
+            "enableArrangeMenu": true,
+            "addIconColumn": false,
+            "gridOptions": {
+                "maxRowsToShow": 10,
+                "enableSorting": true,
+                "isFilteringEnabled": true
+            }
+        }
+    },
+    "dataProviders": {
+        "SVDataProvider": {
+            "initializeAction": "getSVRsAndSolVar",
+
+            "response": "{{data.mergedData}}",
+            "cols": "{{data.mergedColumns}}",
+            "selectionModelMode": "multiple",
+            "inputData": {
+                "selectionData": "{{props.subPanelContext.selectionData}}",
+                "selectionModel": "{{subPanelContext.selectionModel}}"
+            },
+            "commandsAnchor": "svSplmTableAnchor"
+        },
+        "SVPropertyProvider": {
+            "action": "loadSVProperties",
+            "propertyLoadResult": "action.result.propertyLoadResult"
+        }
+    },
+    "columnProviders": {
+        "SVColumnProvider": {
+            "columns": "{{data.mergedColumns}}",
+            "saveColumnAndLoadAction": "saveColumnConfigLoadData",
+            "saveColumnAction": "saveColumnConfig",
+            "resetColumnAction": "resetColumnConfig",
+            "sortCriteria": [],
+            "frozenColumnIndex": -1
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "columnArrange",
+            "cacheEventData": true,
+            "action": "doArrangeEvent",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "solutionVariantTable.saved",
+            "cacheEventData": true,
+            "action": "loadDataForSavedColumnConfig"
+        },
+        {
+            "eventId": "updateActiveContextEvent",
+            "condition": "contextKey === props.subPanelContext.provider.contextKey",
+            "action": "updateActiveContext"
+        },
+        {
+            "eventId": "occMgmt.visibilityStateChanged",
+            "action": "setEbomVisibility",
+            "condition": "viewToReact ? viewToReact === 'ebomContext' : true"
+        },
+        {
+            "eventId": "solutionVariant.postProcessGetSVRandSolVarSOA",
+            "action": "postProcessGetSVRandSolVarSOA"
+        },
+        {
+            "eventId": "solutionVariant.loadProps",
+            "action": "loadSVProperties"
+        },
+        {
+            "eventId": "solutionVariant.processColumns",
+            "action": "processColumns"
+        },
+        {
+            "eventId": "solutionVariant.getSVRsAndSolVar",
+            "action": "getSVRsAndSolVar"
+        },
+        {
+            "eventId": "Pca0VariantConditionAuthoringGrid.postProcessSetVariantExpressionData",
+            "action": "getSVRsAndSolVar"
+        },
+        {
+            "eventId": "solutionVariantTable.updateSVTableSelection",
+            "action": "updateSVTableSelection",
+            "inputArgs": {
+                "eventData": "{{eventData.svrUID}}"
+            }
+        }
+    ]
+}

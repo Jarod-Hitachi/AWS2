@@ -1,0 +1,49 @@
+{
+    "schemaVersion" : "1.0.0",
+    "i18n": {
+        "addRevisionTitle": [
+            "OccmgmtRevOccConstants"
+        ]
+    },
+    "data" : {
+        "addElementState":{
+            "initialValues":{
+                "AddOccurrencePropertiesOnCreate" : false,
+                "parentElement" : null,
+                "parentToLoadAllowedTypes" : null,
+                "siblingElement" : null,
+                "elementCreateInput" : null,
+                "fetchPagedOccurrences" : null,
+                "previousSelectionUid" : "",
+                "Awb0ElementCreateSubView" : false,
+                "numberOfElements" : 1
+            },
+            "meta": {              
+            }
+        }
+    },
+    "actions" : {
+        "initialize": 
+        {
+            "actionType": "JSFunction",
+            "method": "updateStateForAceAddSiblingPanel",
+            "inputData":
+            {
+                "subPanelContext" : "{{subPanelContext}}",
+                "data" : "{{data}}"
+            },
+            "outputData": {
+                "addElementState" : ""
+            },
+            "deps": "js/aceAddElementService"
+        }
+    },
+    "conditions" :{
+        "isParentValid" : {
+            "expression" : "addElementState.parentElement"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initialize"
+    }
+}

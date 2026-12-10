@@ -1,0 +1,7 @@
+{
+    "plant":"Fabrik",
+    "emptyPlant":"Keine Fabrik ausgewählt",
+    "navigateManageWP":"Zu \"Arbeitspaket verwalten\" wechseln",
+    "plantBomNoPlantSelectedMessage": "\"Fabrikstücklistenaufgabe verwalten\" ist nur verfügbar, wenn eine Fabrik ausgewählt ist.\nWenn der Standort zu \"Keine Fabrik ausgewählt\" geändert wird, ist die Aufgabe \"Fabrikstückliste verwalten\" nicht verfügbar.\n\nMöchten Sie die Seite \"Arbeitspaket verwalten\" öffnen?",
+    "cancel": "Abbrechen"
+}

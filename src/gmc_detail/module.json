@@ -1,0 +1,13 @@
+{
+    "name": "gmc_detail",
+    "description": "gmc_detail module contain General Model Code Details",
+	"copyAssets":[
+		{
+			"baseDir": "src/assets",
+			"fileRegex": "**/*",
+			"destPath": "assets",
+			"copyDirectory": true
+		}
+	]
+
+}

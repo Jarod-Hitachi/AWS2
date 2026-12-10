@@ -1,0 +1,1356 @@
+{
+    "schemaVersion": "1.0.0",
+    "ports": {
+        "selectionToFindPort": {
+            "syncObject": {}
+        },
+        "findPort": {
+            "onChangeAction": "mbmFindObjectOnPortUpdate",
+            "syncObject": {}
+        },
+        "singleSelectionPort": {
+            "syncObject": {}
+        },
+        "singleSelectionAttachmentPort": {
+            "syncObject": {}
+        },
+        "ebomTree_updatePartialCompareFlag": {
+            "onChangeAction": "updatePartialCompareFlags",
+            "syncObject": {}
+        }
+    },
+    "data": {
+        "columns": [
+            {
+                "name": "assignmentIndication",
+                "displayName": "{{i18n.assignmentColumnTitle}}",
+                "clientColumn": true,
+                "columnOrder": 10,
+                "maxWidth": 30,
+                "minWidth": 30,
+                "width": 30,
+                "enableColumnMenu": false,
+                "enableSorting": false,
+                "enableColumnMoving": false,
+                "enableColumnHiding": false
+            },
+            {
+                "name": "mismatchIndication",
+                "displayName": "{{i18n.mismatchColumnTitle}}",
+                "clientColumn": true,
+                "columnOrder": 20,
+                "maxWidth": 30,
+                "minWidth": 30,
+                "width": 30,
+                "enableColumnMenu": false,
+                "enableSorting": false,
+                "enableColumnMoving": false,
+                "enableColumnHiding": false
+            },
+            {
+                "name": "mfgRepresentation",
+                "displayName": "{{i18n.mbmMfgRepresentationTitle}}",
+                "clientColumn": true,
+                "columnOrder": 110,
+                "showColumn": "{{ctx.preferences.MBMEnableModularMBOM[0]}}",
+                "maxWidth": 30,
+                "minWidth": 30,
+                "width": 30,
+                "enableColumnMenu": false,
+                "enableSorting": false,
+                "enableColumnMoving": false,
+                "enableColumnHiding": false
+            }
+        ]
+    },
+    "actions": {
+        "loadCompareInfo": {
+            "actionType": "JSFunctionAsync",
+            "method": "performCompare",
+            "inputData": {
+                "mbmContext": "{{subPanelContext.provider.mbmContext}}",
+                "isOpenWithCsp": "{{subPanelContext.provider.mbmContext.isOpenWithCsp}}",
+                "changeNoticeInfo": "{{subPanelContext.provider.cspContext.changeNoticeInfo}}",
+                "mode": null,
+                "contextKey": "ebomContext",
+                "taskBarContext": "{{data.subPanelContext.provider.mbmTaskBarContext}}"
+            },
+            "deps": "js/mbmCompareService"
+        },
+        "performPartialCompareBatchAction": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "performEbomPartialCompare",
+                    "condition": "data.subPanelContext.provider.mbmTaskBarContext.getValue().partialComapareInfo.contextKey === 'ebomContext' && data.subPanelContext.provider.mbmTaskBarContext.getValue().partialComapareInfo.refresh"
+                },
+                {
+                    "action": "updatePartialCompareFlag",
+                    "condition": "data.subPanelContext.provider.mbmTaskBarContext.getValue().partialComapareInfo.contextKey === 'ebomContext' && data.subPanelContext.provider.mbmTaskBarContext.getValue().partialComapareInfo.refresh"
+                }
+            ]
+        },
+        "performPartialCompareDismissBatchAction": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "clearPartialCompare",
+                    "condition": "data.subPanelContext.provider.mbmTaskBarContext.getValue().partialComapareInfo.contextKey === 'ebomContext' && data.subPanelContext.provider.mbmTaskBarContext.getValue().partialComapareInfo.dismiss"
+                }
+            ]
+        },
+        "performEbomPartialCompare": {
+            "actionType": "JSFunctionAsync",
+            "method": "performCompare",
+            "inputData": {
+                "mbmContext": "{{subPanelContext.provider.mbmContext}}",
+                "isOpenWithCsp": "{{subPanelContext.provider.mbmContext.isOpenWithCsp}}",
+                "changeNoticeInfo": "{{subPanelContext.provider.cspContext.changeNoticeInfo}}",
+                "mode": "DoFreshCompare",
+                "contextKey": "ebomContext",
+                "taskBarContext": "{{data.subPanelContext.provider.mbmTaskBarContext}}"
+            },
+            "deps": "js/mbmCompareService"
+        },
+        "clearPartialCompare": {
+            "actionType": "JSFunction",
+            "method": "clearPartialCompare",
+            "inputData": {
+                "mbmContext": "{{subPanelContext.provider.mbmContext}}",
+                "taskBarContext": "{{data.subPanelContext.provider.mbmTaskBarContext}}",
+                "contextKeys": [
+                    "ebomContext"
+                ]
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "ebomTreeTable.plTable.clientRefresh"
+                    }
+                ]
+            },
+            "deps": "js/mbmPartialCompareService"
+        },
+        "ebomTableClientRefresh": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "ebomTreeTable.plTable.clientRefresh"
+                    }
+                ]
+            }
+        },
+        "doArrangeEvent": {
+            "actionType": "JSFunctionAsync",
+            "method": "arrangeColumns",
+            "inputData": {
+                "declViewModel": "{{data}}",
+                "eventData": "{{parameters.eventData}}"
+            },
+            "deps": "js/mbmColumnArrangeService"
+        },
+        "saveColumns": {
+            "actionType": "JSFunctionAsync",
+            "method": "saveColumns",
+            "inputData": {
+                "columnProvider": "{{data.dataProviders.ebomDataProvider}}",
+                "provider":"{{props.subPanelContext.provider}}"
+            },
+            "deps": "js/mbmColumnArrangeService"
+        },
+        "loadInitialEbomData": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadTreeTableData",
+            "inputData": {
+                "methodArgument": {
+                    "treeLoadInput": "request.treeLoadInput",
+                    "dataProviderActionType": "initializeAction",
+                    "loadIDs": "request.loadIDs",
+                    "gridOptions": "{{data.grids.ebomTreeTable.gridOptions}}",
+                    "uwDataProvider": "{{data.dataProviders.ebomDataProvider}}",
+                    "declViewModel": "{{data}}",
+                    "sortCriteria": "{{data.columnProviders.ebomColumnProvider.sortCriteria}}",
+                    "subPanelContext": "{{props.subPanelContext}}",
+                    "occContext": "{{props.subPanelContext.occContext}}"
+                }
+            },
+            "outputData": {
+                "treeLoadResult": "result.treeLoadResult",
+                "ctx.ebomContext.showTopNode": "result.treeLoadResult.showTopNode",
+                "ctx.ebomContext.modelObject": "result.treeLoadResult.baseModelObject",
+                "ctx.ebomContext.openedElement": "result.treeLoadResult.openedModelObject",
+                "ctx.ebomContext.sublocationAttributes": "result.treeLoadResult.sublocationAttributes",
+                "ctx.ebomContext.productContextInfo": "result.treeLoadResult.productContextInfo",
+                "ctx.ebomContext.configContext": "result.treeLoadResult.configContext",
+                "ctx.ebomContext.topElement": "result.treeLoadResult.topModelObject",
+                "ctx.ebomContext.requestPref": "result.treeLoadResult.requestPref",
+                "ctx.ebomContext.startFreshNavigation": "result.treeLoadResult.startFreshNavigation",
+                "ctx.ebomContext.vmc": "result.treeLoadResult.vmc",
+                "ctx.ebomContext.scopeUids": "result.treeLoadResult.filter.recipe[0].criteriaValues",
+                "ctx.ebomContext.treeDataProvider": "result.treeLoadResult.treeDataProvider",
+                "ctx.ebomContext.recipe[0].criteriaDisplayValue": "result.treeLoadResult.filter.recipe[0].criteriaDisplayValue",
+                "ctx.ebomContext.showInEffectiveOcc": "result.treeLoadResult.showInEffectiveOcc",
+                "ctx.ebomContext.showVariantsInOcc": "result.treeLoadResult.showVariantsInOcc",
+                "dataProviders.ebomDataProvider.columnConfig": "result.treeLoadResult.columnConfig",
+                "newOccContext": "result.treeLoadResult.newOccContext"
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "occDataLoadedEvent",
+                        "eventData": {
+                            "contextKey": "{{props.subPanelContext.provider.contextKey}}",
+                            "dataProviderActionType": "initializeAction",
+                            "occContext": "{{props.subPanelContext.provider.occContext}}"
+                        }
+                    },
+                    {
+                        "name": "updateActiveContextEvent",
+                        "eventData": {
+                            "contextKey": "{{props.subPanelContext.provider.contextKey}}"
+                        }
+                    },
+                    {
+                        "name": "occMgmt.visibilityStateChanged",
+                        "eventData": {
+                            "viewToReact": "{{props.subPanelContext.provider.contextKey}}"
+                        }
+                    }
+                ]
+            },
+            "deps": "js/aceTreeTableDataService"
+        },
+        "loadNextEbomData": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadNextOccurrencesInTreeTable",
+            "inputData": {
+                "methodArgument": {
+                    "treeLoadInput": "request.treeLoadInput",
+                    "dataProviderActionType": "nextAction",
+                    "loadIDs": "request.loadIDs",
+                    "gridOptions": "{{data.grids.ebomTreeTable.gridOptions}}",
+                    "uwDataProvider": "{{data.dataProviders.ebomDataProvider}}",
+                    "declViewModel": "{{data}}",
+                    "sortCriteria": "{{data.columnProviders.ebomColumnProvider.sortCriteria}}",
+                    "subPanelContext": "{{props.subPanelContext}}",
+                    "occContext": "{{props.subPanelContext.occContext}}"
+                }
+            },
+            "outputData": {
+                "dataProviders.ebomDataProvider.columnConfig": "result.treeLoadResult.columnConfig"
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "occDataLoadedEvent",
+                        "eventData": {
+                            "contextKey": "{{props.subPanelContext.provider.contextKey}}",
+                            "dataProviderActionType": "nextAction",
+                            "occContext": "{{props.subPanelContext.provider.occContext}}"
+                        }
+                    }
+                ]
+            },
+            "deps": "js/aceTreeTableDataService"
+        },
+        "loadPreviousEbomData": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadPreviousOccurrencesInTreeTable",
+            "inputData": {
+                "methodArgument": {
+                    "treeLoadInput": "request.treeLoadInput",
+                    "dataProviderActionType": "previousAction",
+                    "loadIDs": "request.loadIDs",
+                    "gridOptions": "{{data.grids.ebomTreeTable.gridOptions}}",
+                    "uwDataProvider": "{{data.dataProviders.ebomDataProvider}}",
+                    "declViewModel": "{{data}}",
+                    "sortCriteria": "{{data.columnProviders.ebomColumnProvider.sortCriteria}}",
+                    "subPanelContext": "{{props.subPanelContext}}",
+                    "occContext": "{{props.subPanelContext.occContext}}"
+                }
+            },
+            "outputData": {
+                "dataProviders.ebomDataProvider.columnConfig": "result.treeLoadResult.columnConfig"
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "occDataLoadedEvent",
+                        "eventData": {
+                            "contextKey": "{{props.subPanelContext.provider.contextKey}}",
+                            "dataProviderActionType": "previousAction",
+                            "occContext": "{{props.subPanelContext.provider.occContext}}"
+                        }
+                    }
+                ]
+            },
+            "deps": "js/aceTreeTableDataService"
+        },
+        "loadEbomDataWithFocus": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadOccurrencesWithFocusInTreeTable",
+            "inputData": {
+                "methodArgument": {
+                    "treeLoadInput": "request.treeLoadInput",
+                    "dataProviderActionType": "focusAction",
+                    "loadIDs": "request.loadIDs",
+                    "gridOptions": "{{data.grids.ebomTreeTable.gridOptions}}",
+                    "uwDataProvider": "{{data.dataProviders.ebomDataProvider}}",
+                    "declViewModel": "{{data}}",
+                    "sortCriteria": "{{data.columnProviders.ebomColumnProvider.sortCriteria}}",
+                    "subPanelContext": "{{props.subPanelContext}}",
+                    "occContext": "{{props.subPanelContext.occContext}}"
+                }
+            },
+            "outputData": {
+                "dataProviders.ebomDataProvider.columnConfig": "result.treeLoadResult.columnConfig"
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "occDataLoadedEvent",
+                        "eventData": {
+                            "contextKey": "{{props.subPanelContext.provider.contextKey}}",
+                            "dataProviderActionType": "focusAction",
+                            "occContext": "{{props.subPanelContext.provider.occContext}}"
+                        }
+                    }
+                ]
+            },
+            "deps": "js/aceTreeTableDataService"
+        },
+        "loadEbomProperties": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadTreeTableProperties",
+            "inputData": {
+                "methodArgument": {
+                    "propertyLoadInput": "request.propertyLoadInput",
+                    "propertyLoadContext": {
+                        "clientName": "AWClient",
+                        "clientScopeURI": "{{subPanelContext.provider.clientScopeURI}}",
+                        "typesForArrange": "{{data.dataProviders.ebomDataProvider.columnConfig.typesForArrange}}"
+                    },
+                    "contextKey": "{{props.subPanelContext.provider.contextKey}}",
+                    "declViewModel": "{{data}}",
+                    "uwDataProvider": "{{data.dataProviders.ebomDataProvider}}",
+                    "subPanelContext": "{{props.subPanelContext.provider}}"
+                }
+            },
+            "outputData": {
+                "dataProviders.ebomDataProvider.columnConfig": "result.propertyLoadResult.columnConfig",
+                "ctx.searchResponseInfo.columnConfig": "result.propertyLoadResult.columnConfig"
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "ebom.loadPropertiesSuccess"
+                    },
+                    {
+                        "name": "occMgmt.visibilityStateChanged",
+                        "eventData": {
+                            "viewToReact": "{{props.subPanelContext.provider.contextKey}}"
+                        }
+                    }
+                ]
+            },
+            "deps": "js/aceTreeTableDataService"
+        },
+        "loadEbomColumns": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadTreeTableColumns",
+            "inputData": {
+                "dataProvider": "{{data.dataProviders.ebomDataProvider}}",
+                "columnProvider": "{{data.columnProviders.ebomColumnProvider}}"
+            },
+            "outputData": {
+                "dataProviders.ebomDataProvider.columnConfig": "columnConfig"
+            },
+            "deps": "js/mbmTreeService"
+        },
+        "handleSelection": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "validateSelection"
+                },
+                {
+                    "action":"setEditInProgress"
+                },
+                {
+                    "action":"getItemRevision",
+                    "condition": "data.dataProviders.ebomDataProvider.selectedObjects.length===1"
+                },
+                {
+                    "action":"mbmUpdateAttachmentPortOnSelection",
+                    "condition": "data.dataProviders.ebomDataProvider.selectedObjects.length===1"
+                },
+                {
+                    "action":"mbmResetAttachmentPortOnSelection",
+                    "condition": "data.dataProviders.ebomDataProvider.selectedObjects.length!==1"
+                },
+                {
+                    "action": "mbmUpdatePortOnSelection",
+                    "condition": "data.dataProviders.ebomDataProvider.selectedObjects.length===1"
+                },
+                {
+                    "action": "mbmResetPortOnSelection",
+                    "condition": "data.dataProviders.ebomDataProvider.selectedObjects.length !==1"
+                },
+                {
+                    "action": "closeFindPanel",
+                    "condition": "conditions.shouldCloseFindPanel"
+                }
+            ]
+        },
+        "setEditInProgress": {
+            "actionType": "JSFunction",
+            "method": "updateValueInContext",
+            "inputData": {
+                "occContext": "{{props.subPanelContext.provider.occContext}}"
+            },
+            "deps": "js/mbmSubstituteService"
+        },
+        "updatePartialCompareFlags": {
+            "actionType": "JSFunction",
+            "method": "updatePartialCompareBannerFlags",
+            "inputData": {
+                "taskBarContext": "{{data.subPanelContext.provider.mbmTaskBarContext}}",
+                "flag": "{{ports.ebomTree_updatePartialCompareFlag.syncObject}}"
+            },
+            "deps": "js/mbmPartialCompareService"
+        },
+        "updatePartialCompareFlag": {
+            "actionType": "JSFunction",
+            "method": "updatePartialCompareBannerFlags",
+            "inputData": {
+                "taskBarContext": "{{data.subPanelContext.provider.mbmTaskBarContext}}",
+                "flag": {
+                    "flagKey": "{{data.subPanelContext.provider.mbmTaskBarContext.getValue().partialComapareInfo.refreshLable}}",
+                    "flagValue": true
+                }
+            },
+            "deps": "js/mbmPartialCompareService"
+        },
+        "mbmFindInTargetContext": {
+            "actionType": "Sync",
+            "inputData": {
+                "port": "selectionToFindPort",
+                "syncObject": "{{data.targetInfoTofind.objectToFind.uid}}"
+            }
+        },
+        "mbmFindObjectOnPortUpdate": {
+            "actionType": "JSFunction",
+            "method": "findObject",
+            "inputData": {
+                "objToFindUid": "{{ports.findPort.syncObject}}",
+                "occContext": "{{props.subPanelContext.provider.occContext}}"
+            },
+            "deps": "js/mbmTreeService"
+        },
+        "mbmUpdateAttachmentPortOnSelection": {
+            "actionType": "Sync",
+            "inputData": {
+                "port": "singleSelectionAttachmentPort",
+                "syncObject": "{{data.dataProviders.ebomDataProvider.selectedObjects[0]}}"
+            }
+        },
+        "mbmResetAttachmentPortOnSelection": {
+            "actionType": "Sync",
+            "inputData": {
+                "port": "singleSelectionAttachmentPort",
+                "syncObject": "{{data.dataProviders.ebomDataProvider.selectedObjects}}"
+            }
+        },
+        "getItemRevision":{
+            "actionType": "JSFunction",
+            "method":"getObject",
+            "inputData": {
+                "obj": "{{data.dataProviders.ebomDataProvider.selectedObjects[0].props.awb0UnderlyingObject.dbValues[0]}}"
+            },
+            "outputData":{
+                "itemRev":""
+            },
+            "deps":"soa/kernel/clientDataModel"
+        },
+        "mbmUpdatePortOnSelection": {
+            "actionType": "Sync",
+            "inputData": {
+                "port": "singleSelectionPort",
+                "syncObject": "{{data.dataProviders.ebomDataProvider.selectedObjects[0]}}"
+            }
+        },
+        "mbmResetPortOnSelection": {
+            "actionType": "Sync",
+            "inputData": {
+                "port": "singleSelectionPort",
+                "syncObject": "{{data.dataProviders.ebomDataProvider.selectedObjects}}"
+            }
+        },
+        "validateSelection": {
+            "actionType": "JSFunction",
+            "method": "validateSelection",
+            "inputData": {
+                "mbmContext": "{{props.subPanelContext.provider.mbmContext}}",
+                "selectedObjects": "{{data.dataProviders.ebomDataProvider.selectedObjects}}",
+                "contextKey": "{{props.subPanelContext.provider.contextKey}}",
+                "eventData": "{{parameters.eventData}}"
+            },
+            "deps": "js/mbmTreeService"
+        },
+        "closeFindPanel" : {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [ {
+                    "name": "navigate.closeFindPanel"
+                } ]
+            }
+        },
+        "resetColumnConfig": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2023-06-UiConfig",
+            "method": "getOrResetUIColumnConfigs4",
+            "inputData": {
+                "getOrResetUiConfigsIn": [
+                    {
+                        "scope": "LoginUser",
+                        "scopeName": "",
+                        "clientName": "AWClient",
+                        "resetColumnConfig": true,
+                        "columnConfigQueryInfos": [
+                            {
+                                "clientScopeURI": "{{subPanelContext.provider.clientScopeURI}}",
+                                "operationType": "union",
+                                "typeNames": "{{data.dataProviders.ebomDataProvider.columnConfig.typesForArrange}}",
+                                "columnsToExclude": "{{ctx.ebomContext.columnsToExclude}}"
+                            }
+                        ],
+                        "businessObjects": [
+                            {}
+                        ]
+                    }
+                ]
+            },
+            "outputData": {
+                "newColumnConfig": "{{function:postResetFunction}}",
+                "dataProviders.ebomDataProvider.resetColumnConfigs": "columnConfigurations"
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "ebomTreeTable.updateEbomTreeColumns"
+                    }
+                ]
+            },
+            "deps": "js/tcarrange.service"
+        },
+        "saveColumnConfigLoadData": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2023-06-UiConfig",
+            "method": "saveUIColumnConfigs2",
+            "inputData": {
+                "columnConfigurations": [
+                    {
+                        "clientScopeURI": "{{subPanelContext.provider.clientScopeURI}}",
+                        "columnConfigId": "{{data.dataProviders.ebomDataProvider.columnConfig.columnConfigId}}",
+                        "columns": "{{data.dataProviders.ebomDataProvider.newColumns}}",
+                        "scope": "LoginUser",
+                        "scopeName": ""
+                    }
+                ]
+            },
+            "outputData": {},
+            "events": {
+                "success": [
+                    {
+                        "name": "mbm.ebomColumnConfig.saved"
+                    }
+                ]
+            }
+        },
+        "updateDisplayNames": {
+            "actionType": "JSFunction",
+            "method": "updateDisplayNames",
+            "inputData": {
+                "loadedVMObjects": "{{data.dataProviders.ebomDataProvider.viewModelCollection.loadedVMObjects}}",
+                "eventData": "{{parameters.eventData}}"
+            },
+            "deps": "js/aceTreeTableDataService"
+        },
+        "processVMC": {
+            "actionType": "JSFunction",
+            "method": "processViewModelCollectionEvent",
+            "inputData": {
+                "dataProvider": "{{data.dataProviders.ebomDataProvider}}",
+                "eventInfo": "{{data}}"
+            },
+            "deps": "js/aceTreeTableDataService"
+        },
+        "toggleEbomTreeNodeHierarchy": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "toggleTreeNodeHierarchy",
+                        "eventData": {
+                            "data": "{{data}}",
+                            "row": "{{parameters.eventData}}"
+                        }
+                    }
+                ]
+            }
+        },
+        "setEbomVisibility": {
+            "actionType": "JSFunction",
+            "method": "setOccVisibility",
+            "inputData": {
+                "loadedVMObjects": "{{data.dataProviders.ebomDataProvider.viewModelCollection.loadedVMObjects}}",
+                "contextKey": "{{props.subPanelContext.provider.contextKey}}",
+                "gridId": "ebomTreeTable"
+            },
+            "deps": "js/aceTreeTableDataService"
+        },
+        "onAssignmentClickBatchAction": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "mbmGetTargetObjectsForSource",
+                    "condition": "data.eventData.vmo.props.awb0IsPacked.dbValues[0] ==='0'"
+                },
+                {
+                    "action": "mbmGetTargetObjectsForPackedNode",
+                    "condition": "data.eventData.vmo.props.awb0IsPacked.dbValues[0] ==='1'"
+                },
+                {
+                    "action": "mbmFindInTargetContext",
+                    "condition": "data.targetInfoTofind.objectsTofind.length === 1  && data.eventMap['mbm.assignmentClickEvent'].contextName==='ebomContext' && data.targetInfoTofind.outOfScope.length === 0"
+                },
+                {
+                    "action": "mbmShowFindinContextMenu",
+                    "condition": "(data.eventMap['mbm.assignmentClickEvent'].contextName==='ebomContext' && data.targetInfoTofind.objectsTofind.length>1) || data.targetInfoTofind.outOfScope.length === 1"
+                }
+            ]
+        },
+        "mbmGetTargetObjectsForSource": {
+            "actionType": "JSFunctionAsync",
+            "method": "findEquivalentTargetInfo",
+            "inputData": {
+                "mbmContext": "{{subPanelContext.provider.mbmContext}}",
+                "vmo": "{{data.eventData.vmo}}",
+                "contextKey": "{{props.subPanelContext.provider.contextKey}}",
+                "displayPropName": "awb0Parent",
+                "additionalPropName": [
+                    "awb0Quantity"
+                ],
+                "parentLevelIndex": 3
+            },
+            "outputData": {
+                "targetInfoTofind": ""
+            },
+            "deps": "js/mbmFindInService"
+        },
+        "mbmGetTargetObjectsForPackedNode": {
+            "actionType": "JSFunctionAsync",
+            "method": "getTarget",
+            "inputData": {
+                "mbmContext": "{{subPanelContext.provider.mbmContext}}",
+                "displayPropName": "awb0Parent",
+                "additionalPropNames": [
+                    "awb0Quantity"
+                ],
+                "parentLevelIndex": 3,
+                "contextObjectKey": "mbomContext",
+                "vmo": "{{data.eventData.vmo}}"
+            },
+            "outputData": {
+                "targetInfoTofind": ""
+            },
+            "deps": "js/mbmFindInService"
+        },
+        "mbmShowFindinContextMenu": {
+            "actionType": "JSFunction",
+            "method": "show",
+            "inputData": {
+                "options": {
+                    "view": "MbmFindMultipleAssignedPopup",
+                    "targetEvent": "{{data.eventMap['mbm.assignmentClickEvent'].event}}",
+                    "clickOutsideToClose": true,
+                    "whenParentScrolls": true,
+                    "subPanelContext": {
+                        "objectsToShow": "{{data.targetInfoTofind.objectsTofind}}",
+                        "isPacked": "{{data.targetInfoTofind.isPacked}}",
+                        "viewToReact": "mbomContext",
+                        "inScope": "{{data.targetInfoTofind.inScope}}",
+                        "outOfScope": "{{data.targetInfoTofind.outOfScope}}",
+                        "disableAssignedToOutOfScopeList": true
+                    }
+                }
+            },
+            "outputData": {
+                "popupId": "id"
+            },
+            "deps": "js/popupService"
+        },
+        "updateEbomTreeColumns": {
+            "actionType": "JSFunction",
+            "method": "updateOccMgmtTreeTableColumns",
+            "inputData": {
+                "data": "{{data}}",
+                "dataProvider": "{{data.dataProviders.ebomDataProvider}}",
+                "subPanelContext": "{{props.subPanelContext.provider}}"
+            },
+            "outputData": {
+                "newColumnConfig": "result.newColumnConfig",
+                "dataProviders.ebomDataProvider.columnConfig": "result.columnConfig"
+            },
+            "deps": "js/aceTreeTableDataService"
+        },
+        "loadDataForSavedColumnConfig": {
+            "actionType": "JSFunctionAsync",
+            "method": "getTableViewModelProperties",
+            "deps": "js/tcViewModelObjectService",
+            "inputData": {
+                "vmNodes": "{{data.dataProviders.ebomDataProvider.viewModelCollection.loadedVMObjects}}",
+                "context": {
+                    "clientScopeURI": "{{subPanelContext.provider.clientScopeURI}}",
+                    "clientName": "AWClient",
+                    "columnsToExclude": "{{ctx.ebomContext.columnsToExclude}}",
+                    "operationType": "{{parameters.eventData.operationType}}",
+                    "addedColumnNames": "{{data.dataProviders.ebomDataProvider.addedColumnNames}}"
+                }
+            },
+            "outputData": {
+                "newColumnConfig": "result.output.columnConfig",
+                "dataProviders.ebomDataProvider.addedColumnNames": []
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "ebomTreeTable.updateEbomTreeColumns"
+                    },
+                    {
+                        "name": "ebom.loadPropertiesSuccess"
+                    }
+                ]
+            }
+        },
+        "updateDifferencesForSave": {
+            "actionType": "JSFunction",
+            "method": "updateStatusOnSave",
+            "inputData": {
+                "mbmContext": "{{props.subPanelContext.provider.mbmContext}}",
+                "contextKey": "{{props.subPanelContext.provider.contextKey}}",
+                "actionType": "{{parameters.eventData.contextData.actionType}}",
+                "sourceData": "{{parameters.eventData.contextData.source}}",
+                "removedObjectUids": null,
+                "activePartialCompareView": "{{data.subPanelContext.provider.mbmTaskBarContext.getValue().partialComapareInfo.contextKey}}"
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "ebomTreeTable.plTable.clientRefresh"
+                    }
+                ]
+            },
+            "deps": "js/mbmTreeService"
+        },
+        "setSingleSelectMode": {
+            "actionType": "JSFunction",
+            "method": "setSingleSelectMode",
+            "inputData": {
+                "pwaSelectionModel": "{{props.subPanelContext.pwaSelectionModel}}",
+                "multiSelectionEnable": false
+            },
+            "deps": "js/mbmTreeService"
+        },
+        "updatePackElementsInProgress": {
+            "actionType": "JSFunction",
+            "method": "updatePackUnpacElementProgress",
+            "inputData": {
+                "target": "{{props.subPanelContext.provider.mbmContext}}",
+                "context": "{{props.subPanelContext.provider.contextKey}}",
+                "progress": false
+            },
+            "deps": "js/mbmTreeService"
+        },
+        "batchActionOnDataLoad": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "updateContextData"
+                },
+                {
+                    "action": "loadSubContexChangeDetails"
+                },
+                {
+                    "action": "updateScopeLineInContext"
+                },
+                {
+                    "action": "updateGreyoutLineInContext",
+                    "condition": "conditions.mbmNoBOMFilteringOrFocusModeOn"
+                }
+            ]
+        },
+        "batchActionOnLoadPropSuccess": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "updateGreyoutLineInContext"
+                },
+                {
+                    "action": "updateFocusStatusInVmos"
+                },
+                {
+                    "action": "setEbomScopeUidsInContext"
+                },
+                {
+                    "action": "loadCompareInfo",
+                    "condition": "(conditions.isCompareEnable && conditions.isCompareSkip) ||conditions.isPartialCompareEnable"
+                },
+                {
+                    "action": "performPartialCompareForEBOM",
+                    "condition": "conditions.isPartialCompareEnable && props.subPanelContext.provider.mbmContext.isConfigurationChanged.ebomContext === true"
+                },
+                {
+                    "action": "clearIsConfigurationChangedFlagEbomContext",
+                    "condition": "props.subPanelContext.provider.mbmContext.isConfigurationChanged.ebomContext"
+                },
+                {
+                    "action": "clearSkipCompareFlag",
+                    "condition": "props.subPanelContext.provider.mbmContext.skipCompareFlag"
+                },
+                {
+                    "action": "clearCriteriaValueAfterFocusAction"
+                }
+            ]
+        },
+        "clearCriteriaValueAfterFocusAction": {
+            "actionType": "JSFunction",
+            "method": "clearCriteriaValueAfterFocusAction",
+            "inputData": {
+                "occContext": "{{props.subPanelContext.provider.occContext}}"
+            },
+            "deps": "js/mbmTreeService"
+        },
+        "performPartialCompareForEBOM": {
+            "actionType": "JSFunctionAsync",
+            "method": "performCompare",
+            "inputData": {
+                "mbmContext": "{{subPanelContext.provider.mbmContext}}",
+                "isOpenWithCsp": "{{subPanelContext.provider.mbmContext.isOpenWithCsp}}",
+                "changeNoticeInfo": "{{subPanelContext.provider.cspContext.changeNoticeInfo}}",
+                "mode": null,
+                "contextKey": "ebomContext",
+                "taskBarContext": "{{data.subPanelContext.provider.mbmTaskBarContext}}",
+                "partialCompareObjects": "{{subPanelContext.provider.mbmContext.selectedObjects.ebomContext}}"
+            },
+            "deps": "js/mbmCompareService"
+        },
+        "clearIsConfigurationChangedFlagEbomContext": {
+            "actionType": "JSFunction",
+            "method": "clearFromContext",
+            "inputData": {
+                "mbmContext": "{{props.subPanelContext.provider.mbmContext}}",
+                "propNames": [
+                    "isConfigurationChanged"
+                ],
+                "contextKey": "ebomContext"
+            },
+            "deps": "js/mbmUtils"
+        },
+        "clearSkipCompareFlag": {
+            "actionType": "JSFunction",
+            "method": "clearFromContext",
+            "inputData": {
+                "mbmContext": "{{props.subPanelContext.provider.mbmContext}}",
+                "propNames": [
+                    "skipCompareFlag"
+                ],
+                "contextKey": "ebomContext"
+            },
+            "deps": "js/mbmUtils"
+        },
+        "updateActiveContext": {
+            "actionType": "JSFunction",
+            "method": "updateActiveContext",
+            "inputData": {
+                "contextKey": "{{props.subPanelContext.provider.contextKey}}"
+            },
+            "deps": "js/aceContextStateMgmtService"
+        },
+        "loadSubContexChangeDetails": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadSubContexChangeDetails",
+            "inputData": {
+                "data": {
+                    "mbmContext": "{{props.subPanelContext.provider.mbmContext}}",
+                    "cspContext": "{{props.subPanelContext.provider.cspContext}}",
+                    "contextKey": "{{props.subPanelContext.provider.contextKey}}"
+                }
+            },
+            "deps": "js/mbmSubContextChangeService"
+        },
+        "updateScopeLineInContext": {
+            "actionType": "JSFunctionAsync",
+            "method": "updateScopeLineInContext",
+            "inputData": {
+                "mbmContext": "{{props.subPanelContext.provider.mbmContext}}",
+                "context": "{{props.subPanelContext.provider.contextKey}}",
+                "scopeLine": "{{ctx.ebomContext.scopeUids}}"
+            },
+            "deps": "js/mbmTreeService"
+        },
+        "updateGreyoutLineInContext": {
+            "actionType": "JSFunction",
+            "method": "updateGreyOutLineInContext",
+            "inputData": {
+                "mbmContext": "{{props.subPanelContext.provider.mbmContext}}",
+                "contextKey": "{{props.subPanelContext.provider.contextKey}}",
+                "gridName": "ebomTreeTable"
+            },
+            "deps": "js/mbmTreeService"
+        },
+        "updateFocusStatusInVmos": {
+            "actionType": "JSFunction",
+            "method": "updateFocusStatusInVmos",
+            "inputData": {
+                "mbmContext": "{{props.subPanelContext.provider.mbmContext}}",
+                "contextKey": "ebomContext"
+            },
+            "deps": "js/mbmTreeService"
+        },
+        "updateCtxForLocalCN": {
+            "actionType": "JSFunction",
+            "method": "registerPartialCtx",
+            "inputData": {
+                "path": "pselected.changeContextProvider",
+                "value": "{{ctx.state.params.tracking_cn}}"
+            },
+            "deps": "js/appCtxService"
+        },
+        "setEbomScopeUidsInContext": {
+            "actionType": "JSFunction",
+            "method": "setEbomScopeUidsInContext",
+            "inputData": {
+                "mbmContext": "{{props.subPanelContext.provider.mbmContext}}",
+                "scopeUids": "{{ctx.ebomContext.scopeUids}}"
+            },
+            "deps": "js/mbmTreeService"
+        },
+        "updateContextData": {
+            "actionType": "JSFunction",
+            "method": "updateContextData",
+            "inputData": {
+                "targetContext": "{{props.subPanelContext.provider.mbmContext}}",
+                "value": "{{data.treeLoadResult}}",
+                "contextKey": "ebomContext",
+                "selectionModel": "{{props.subPanelContext.selectionModel}}"
+            },
+            "deps": "js/mbmTreeService"
+        },
+        "updateOnFocusModeAction": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "updateUnifiedInContextSearchConfig"
+                },
+                {
+                    "action": "updateRecipe"
+                },
+                {
+                    "action": "updateFocusModeStatus"
+                }
+            ]
+        },
+        "updateUnifiedInContextSearchConfig": {
+            "actionType": "JSFunction",
+            "method": "updateUnifiedInContextSearchConfig",
+            "inputData": {
+                "mbmContext": "{{props.subPanelContext.provider.mbmContext}}",
+                "occContext": "{{props.subPanelContext.provider.occContext}}"
+            },
+            "deps": "js/mbmTreeService"
+        },
+        "updateFocusModeStatus": {
+            "actionType": "JSFunction",
+            "method": "updateFocusModeStatus",
+            "inputData": {
+                "mbmContext": "{{props.subPanelContext.provider.mbmContext}}",
+                "occContext": "{{props.subPanelContext.provider.occContext}}"
+            },
+            "deps": "js/mbmTreeService"
+        },
+        "updateRecipe": {
+            "actionType": "JSFunction",
+            "method": "updateRecipe",
+            "inputData": {
+                "mbmContext": "{{props.subPanelContext.provider.mbmContext}}",
+                "occContext": "{{props.subPanelContext.provider.occContext}}"
+            },
+            "deps": "js/mbmTreeService"
+        },
+        "batchActionOnPackSucess": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "loadCompareInfo",
+                    "condition": "conditions.ebomCompareAfterPack"
+                },
+                {
+                    "action": "updatePackElementsInProgress"
+                }
+            ]
+        },
+        "updateSelectionToFindPort": {
+            "actionType": "Sync",
+            "inputData": {
+                "port": "selectionToFindPort",
+                "syncObject": "{{parameters.eventData.elementToFindUid}}"
+            }
+        },
+        "updateTreeNodeStates": {
+            "actionType": "JSFunction",
+            "method": "updateTreeNodeStates",
+            "inputData": {
+                "vmNodes": "{{data.dataProviders.ebomDataProvider.viewModelCollection.loadedVMObjects}}",
+                "data": "{{data}}",
+                "subPanelContext": "{{props.subPanelContext}}"
+            },
+            "deps": "js/aceTreeTableStateService"
+        },
+        "initializeObjectUri": {
+            "actionType": "JSFunction",
+            "method": "setObjectSetUriInProvider",
+            "inputData": {
+                "clientScopeUri": "{{props.subPanelContext.provider.clientScopeURI}}"
+            },
+            "outputData": {
+                "dataProviders.ebomDataProvider.objectSetUri": "objectSetUri"
+            },
+            "deps": "js/mbmTreeService"
+        },
+        "updateDeletedNodesAfterPackAction": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2007-09-DataManagement",
+            "method": "loadObjects",
+            "inputData": {
+                "uids": "{{parameters.eventData.deletedElements}}"
+            }
+        },
+        "clear3D": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "clear3DViewerRoot",
+                    "condition": "props.subPanelContext.provider.mbmContext.isClear3DViewer.ebomContext"
+                }
+            ]
+        },
+        "clear3DViewerRoot": {
+            "actionType": "JSFunction",
+            "method": "hideViewerRootNode",
+            "inputData": {
+                "contextKey": "ebomContext",
+                "isClear3D": "{{props.subPanelContext.provider.mbmContext.isClear3DViewer.ebomContext}}",
+                "mbmContext": "{{props.subPanelContext.provider.mbmContext}}"
+            },
+            "deps": "js/mbm3DViewerService"
+        }
+    },
+    "dataProviders": {
+        "ebomDataProvider": {
+            "initializeAction": "loadInitialEbomData",
+            "nextAction": "loadNextEbomData",
+            "previousAction": "loadPreviousEbomData",
+            "focusAction": "loadEbomDataWithFocus",
+            "treeLoadResult": "action.result.treeLoadResult",
+            "selectionModelMode": "multiple",
+            "treePageSize": 250,
+            "cacheCollapse": false,
+            "inputData": {
+                "selectionModel": "{{subPanelContext.selectionModel}}",
+                "accessMode": "tree",
+                "topNodeUid": "{{ subPanelContext.occContex.currentState.uid}}"
+            },
+            "contextMenuCommandsAnchor": "mbmEbom_contextMenu"
+        },
+        "ebomPropertyProvider": {
+            "action": "loadEbomProperties",
+            "propertyLoadResult": "action.result.propertyLoadResult"
+        }
+    },
+    "columnProviders": {
+        "ebomColumnProvider": {
+            "loadColumnAction": "loadEbomColumns",
+            "clientColumns": "{{data.columns}}",
+            "saveColumnAndLoadAction": "saveColumnConfigLoadData",
+            "resetColumnAction": "resetColumnConfig",
+            "sortCriteria": [],
+            "frozenColumnIndex": 2
+        }
+    },
+    "grids": {
+        "ebomTreeTable": {
+            "dataProvider": "ebomDataProvider",
+            "propertyProvider": "ebomPropertyProvider",
+            "columnProvider": "ebomColumnProvider",
+            "enableArrangeMenu": true,
+            "addIconColumn": false,
+            "gridOptions": {
+                "useStaticFirstCol": false,
+                "enableDragAndDrop": false,
+                "enableSaveSortCriteria": false
+            }
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "columnArrange",
+            "action": "doArrangeEvent",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "appCtx.update",
+            "action": "saveColumns",
+            "condition": "name ==='sublocation' && target==='sortCriteria' "
+        },
+        {
+            "eventId": "ebomDataProvider.modelObjectsUpdated",
+            "action": "updateDisplayNames",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "vmc.modified.ebomDataProvider",
+            "action": "updateDisplayNames",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "vmc.modified.ebomDataProvider",
+            "action": "processVMC",
+            "cacheEventData": true
+        },
+        {
+            "eventId": "ebom.loadPropertiesSuccess",
+            "action": "batchActionOnLoadPropSuccess",
+            "condition": "conditions.mbmNoBOMFilteringOrFocusModeOn"
+        },
+        {
+            "eventId": "mbm.compareComplete",
+            "condition": "sourceIdsToUpdate",
+            "action": "ebomTableClientRefresh"
+        },
+        {
+            "eventId": "ebomDataProvider.toggleTreeNodeHierarchy",
+            "action": "toggleEbomTreeNodeHierarchy",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "occMgmt.visibilityStateChanged",
+            "action": "setEbomVisibility",
+            "condition": "viewToReact ? viewToReact === 'ebomContext' : true"
+        },
+        {
+            "eventId": "mbm.assignmentClickEvent",
+            "cacheEventData": true,
+            "action": "onAssignmentClickBatchAction"
+        },
+        {
+            "eventId": "mbm.findInTargetContextEvent",
+            "action": "mbmFindInTargetContext"
+        },
+        {
+            "eventId": "ebomTreeTable.updateEbomTreeColumns",
+            "action": "updateEbomTreeColumns"
+        },
+        {
+            "eventId": "mbm.ebomColumnConfig.saved",
+            "action": "loadDataForSavedColumnConfig",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            },
+            "condition": "!ctx.editInProgress"
+        },
+        {
+            "eventId": "mbm.saveSuccessEvent",
+            "action": "updateDifferencesForSave",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "mbm.differenceUpdatedInContextSuccessEvent",
+            "condition": "contextKey === 'ebomContext'",
+            "action": "ebomTableClientRefresh"
+        },
+        {
+            "eventId": "reRenderTableOnClient",
+            "condition": "ctx.aceActiveContext.key === props.subPanelContext.provider.contextKey",
+            "action": "ebomTableClientRefresh"
+        },
+        {
+            "eventId": "aceElementsSelectionUpdatedEvent",
+            "condition": "viewToReact === 'ebomContext'",
+            "action": "setSingleSelectMode"
+        },
+        {
+            "eventId": "tree.packUnpackSuccessful",
+            "action": "batchActionOnPackSucess"
+        },
+        {
+            "eventId": "mbm.compareComplete",
+            "action": "updatePackElementsInProgress"
+        },
+        {
+            "eventId": "ebomDataProvider.selectionChangeEvent",
+            "action": "handleSelection"
+        },
+        {
+            "eventId": "aceElementsSelectionUpdatedEvent",
+            "action": "handleSelection",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            },
+            "condition": "objectsToHighlight && objectsToHighlight.length>0 && viewToReact==='ebomContext'"
+        },
+        {
+            "eventId": "reRenderTableOnClient",
+            "condition": "ctx.aceActiveContext.key === props.subPanelContext.provider.contextKey",
+            "action": "ebomTableClientRefresh"
+        },
+        {
+            "eventId": "occDataLoadedEvent",
+            "action": "batchActionOnDataLoad",
+            "condition": "contextKey==='ebomContext' && dataProviderActionType !=='activateWindow'"
+        },
+        {
+            "eventId": "productContextChangedEvent",
+            "action": "updateCtxForLocalCN"
+        },
+        {
+            "eventId": "updateActiveContextEvent",
+            "condition": "contextKey === props.subPanelContext.provider.contextKey",
+            "action": "updateActiveContext"
+        },
+        {
+            "eventId": "mbm.updateSelectionToFindPortInMbom",
+            "action": "updateSelectionToFindPort",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "postProcessPackUnpackAction",
+            "action": "updateDeletedNodesAfterPackAction",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            },
+            "condition": "deletedElements !== undefined"
+        }
+
+    ],
+    "messages": {},
+    "lifecycleHooks": {
+        "onMount": "initializeObjectUri",
+        "onUpdate": [
+            {
+                "action": "updateOnFocusModeAction",
+                "observers": [
+                    "props.subPanelContext.provider.mbmContext.mbmFocusModeSelected"
+                ]
+            },
+            {
+                "action": "clear3D",
+                "observers": [
+                    "props.subPanelContext.provider.mbmContext.isClear3DViewer.ebomContext"
+                ]
+            },
+            {
+                "action": "updateRecipe",
+                "observers": [
+                    "props.subPanelContext.provider.mbmContext.selectedScope.ebomContext",
+                    "props.subPanelContext.provider.mbmContext.selectedScope.mbomContext"
+                ]
+            },
+            {
+                "action": "performPartialCompareBatchAction",
+                "observers": [
+                    "props.subPanelContext.provider.mbmTaskBarContext.partialComapareInfo.refresh"
+                ]
+            },
+            {
+                "action": "performPartialCompareDismissBatchAction",
+                "observers": [
+                    "props.subPanelContext.provider.mbmTaskBarContext.partialComapareInfo.dismiss"
+                ]
+            },
+            {
+                "action": "updateTreeNodeStates",
+                "observers": [
+                    "viewModel.dataProviders.ebomDataProvider.viewModelCollection.loadedVMObjects"
+                ]
+            }
+        ]
+    },
+    "conditions": {
+        "mbmNoBOMFilteringOrFocusModeOn": {
+            "expression": "!ctx.preferences.MBMEnableBOMFiltering || ctx.preferences.MBMEnableBOMFiltering[0] === 'false' || data.subPanelContext.provider.mbmContext.mbmFocusModeSelected === true"
+        },
+        "isPartialCompareEnable": {
+            "expression": "(data.subPanelContext.provider.mbmTaskBarContext && data.subPanelContext.provider.mbmTaskBarContext.getValue().partialComapareInfo && data.subPanelContext.provider.mbmTaskBarContext.getValue().partialComapareInfo.showPartialCompareBaner && data.subPanelContext.provider.mbmTaskBarContext.getValue().partialComapareInfo.contextKey === props.subPanelContext.provider.contextKey )"
+        },
+        "isCompareEnable": {
+            "expression": " (!ctx.preferences.MBMEnableBOMFiltering || ctx.preferences.MBMEnableBOMFiltering[0] === 'false' || data.subPanelContext.provider.mbmContext.mbmFocusModeSelected === true) && (data.subPanelContext.provider.mbmTaskBarContext.mbmOnDemandCompareInfo.OnDemandCompareSelected === true)"
+        },
+        "ebomCompareAfterPack": {
+            "expression": "(conditions.isPartialCompareEnable || conditions.isCompareEnable) && data.subPanelContext.provider.mbmContext.packUnpackInProgress.ebomContext"
+        },
+        "isCompareSkip": {
+            "expression": "props.subPanelContext.provider.mbmContext.skipCompareFlag && !props.subPanelContext.provider.mbmContext.skipCompareFlag.ebomContext"
+        },
+        "isNotValidSelectionForFindPanel": {
+            "expression": "(conditions.mbmNoBOMFilteringOrFocusModeOn && data.dataProviders.ebomDataProvider.selectedObjects.length === 0) || props.subPanelContext.provider.mbmContext.greyoutElementSelected.ebomContext === true"
+        },
+        "shouldCloseFindPanel": {
+            "expression": "conditions.isNotValidSelectionForFindPanel && ctx.activeNavigationCommand.commandId === 'Awb0AceUnifiedInContextSearch'"
+        }
+    },
+    "functions": {
+        "postResetFunction": {
+            "functionName": "postResetFunction",
+            "parameters": [
+                "{{data.dataProviders.ebomDataProvider.columnConfig}}"
+            ]
+        }
+    },
+    "i18n": {
+        "assignmentColumnTitle": [
+            "mbmMessages"
+        ],
+        "mismatchColumnTitle": [
+            "mbmMessages"
+        ],
+        "mbmFindInMbomPackedIssuePart": [
+            "mbmMessages"
+        ],
+        "mbmCancel": [
+            "mbmMessages"
+        ],
+        "mbmFindOccurrence": [
+            "mbmMessages"
+        ],
+        "mbmMfgRepresentationTitle": [
+            "mbmMessages"
+        ]
+    }
+}

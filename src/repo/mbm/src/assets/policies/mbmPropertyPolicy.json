@@ -1,0 +1,208 @@
+{
+    "types": [
+        {
+            "name": "Awb0Element",
+            "properties": [
+                {
+                    "name": "mbm0ManufacturingRepresentations"
+                },
+                {
+                    "name": "mbm0AssignmentDomain"
+                },
+                {
+                    "name": "awb0NumberOfChildren",
+                    "modifiers": [
+                        {
+                            "name": "excludeUiValues",
+                            "Value": "true"
+                        }
+                    ]
+                },
+                {
+                    "name": "awb0CopyStableId",
+                    "modifiers": [
+                        {
+                            "name": "excludeUiValues",
+                            "Value": "true"
+                        }
+                    ]
+                },
+                {
+                    "name": "awb0UnderlyingObject"
+                },
+                {
+                    "name": "awb0Quantity"
+                },
+                {
+                    "name": "awb0UnderlyingObjectType"
+                },
+                {
+                    "name": "awb0HasElementEffectivity"
+                },
+                {
+                    "name": "awb0ArchetypeRevLastModDate"
+                },
+                {
+                    "name": "awb0Parent",
+                    "modifiers": [
+                        {
+                            "name": "withProperties",
+                            "Value": "true"
+                        }
+                    ]
+                },
+                {
+                    "name": "awb0BreadcrumbAncestor",
+                    "modifiers": [
+                        {
+                            "name": "withProperties",
+                            "Value": "true"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Awb0ProductContextInfo",
+            "properties": [
+                {
+                    "name": "awb0Product",
+                    "modifiers": [
+                        {
+                            "name": "withProperties",
+                            "Value": "true"
+                        }
+                    ]
+                },
+                {
+                    "name": "awb0CurrentRevRule",
+                    "modifiers": [
+                        {
+                            "name": "withProperties",
+                            "Value": "true"
+                        }
+                    ]
+                },
+                {
+                    "name": "awb0SupportedFeatures",
+                    "modifiers": [
+                        {
+                            "name": "withProperties",
+                            "Value": "true"
+                        }
+                    ]
+                },
+                {
+                    "name": "awb0EffDate"
+                },
+                {
+                    "name": "awb0EffUnitNo"
+                },
+                {
+                    "name": "awb0EffEndItem",
+                    "modifiers": [
+                        {
+                            "name": "withProperties",
+                            "Value": "true"
+                        }
+                    ]
+                },
+                {
+                    "name": "awb0StartEffDates"
+                },
+                {
+                    "name": "awb0EndEffDates"
+                },
+                {
+                    "name": "awb0StartEffUnits"
+                },
+                {
+                    "name": "awb0EndEffUnits"
+                },
+                {
+                    "name": "awb0EffectivityGroups",
+                    "modifiers": [
+                        {
+                            "name": "withProperties",
+                            "Value": "true"
+                        }
+                    ]
+                },
+                {
+                    "name": "awb0VariantRules",
+                    "modifiers": [
+                        {
+                            "name": "withProperties",
+                            "Value": "true"
+                        }
+                    ]
+                },
+                {
+                    "name": "awb0VariantRuleOwningRev",
+                    "modifiers": [
+                        {
+                            "name": "withProperties",
+                            "Value": "true"
+                        }
+                    ]
+                },
+                {
+                    "name": "awb0ClosureRule",
+                    "modifiers": [
+                        {
+                            "name": "withProperties",
+                            "Value": "true"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Awb0ConditionalElement",
+            "properties": [
+                {
+                    "name": "awb0ArchetypeRevRelStatus",
+                    "modifiers": [
+                        {
+                            "name": "withProperties",
+                            "Value": "true"
+                        }
+                    ]
+                },
+                {
+                    "name":"awb0PackCount"
+                }
+            ]
+        },
+        {
+            "name": "Awb0FeatureList",
+            "properties": [
+                {
+                    "name": "awb0AvailableFeatures"
+                },
+                {
+                    "name": "awb0NonModifiableFeatures"
+                }
+            ]
+        },
+        {
+            "name": "RevisionRule",
+            "properties": [
+                {
+                    "name": "object_desc"
+                },
+                {
+                    "name": "suppressed"
+                }
+            ]
+        },
+        {
+            "name": "BOMLine",
+            "properties": [
+                {
+                    "name": "bl_occ_type"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,616 @@
+{
+    "schemaVersion": "1.0.0",
+    "actions": {
+        "doSelectionSummaryDataProvider": {
+            "actionType": "dataProvider",
+            "method": "selectionSummaryDataProvider"
+        },
+        "doSelectionSummaryOrIncompleteDataProvider": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "doSelectionSummaryDataProvider",
+                    "condition": "!conditions.isInSelectionTypeIncomplete"
+                },
+                {
+                    "action": "doIncompleteFamiliesDataProvider",
+                    "condition": "conditions.isInSelectionTypeIncomplete"
+
+                }
+            ]
+        },
+        "refreshSelectionsDialog": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "loadGuidedModeSelections",
+                    "condition": "ctx.fscContext.guidedMode"
+                },
+                {
+                    "action": "getTableViewModelProperties"
+                },
+                {
+                    "action": "doSelectionSummaryOrIncompleteDataProvider"
+                }
+            ]
+        },
+        "getTableViewModelPropertiesBatch": {
+            "actionType": "batchJob",
+            "steps": [ {
+                "action": "getTableViewModelProperties",
+                "condition": "conditions.needToGetTableViewModelProperties"
+            } ]
+        },
+        "getTableViewModelProperties": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2023-06-DataManagement",
+            "method": "getTableViewModelProperties2",
+            "policy": {
+                "types": "{{function:getPolicyForTableViewModelProperties}}",
+                "override":true
+            },
+            "inputData": {
+                "input": {
+                    "objectUids": "{{function:getSelectionUids}}",
+                    "columnConfigInput": {
+                        "clientName": "AWClient",
+                        "hostingClientName": "",
+                        "clientScopeURI": "Pca0SelectionSummaryProperties",
+                        "operationType": "union",
+                        "columnsToExclude": []
+                    }
+                }
+            },
+            "outputData": {
+                "tableProperties": ""
+            },
+            "deps": "js/pca0SelectionSummaryDialogService"
+        },
+        "afterExpandInManualModeBatch": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "resetStalenessFlag"
+                },
+                {
+                    "action": "doSelectionSummaryOrIncompleteDataProvider"
+                }
+            ]
+        },
+        "getSelectionSummaryListDataBatch": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "getTableViewModelPropertiesBatch"
+                },
+                {
+                    "action": "getTableData"
+                },
+                {
+                    "action": "getSelectionSummaryListData"
+                }
+            ]
+        },
+        "getTableData": {
+            "actionType": "JSFunction",
+            "method": "getTableData",
+            "inputData": {
+                "tableData": "{{data.tableData}}"
+            },
+            "outputData": {
+                "localSelections": ""
+            },
+            "deps": "js/pca0SelectionSummaryDialogService"
+        },
+
+        "getSelectionSummaryListData": {
+            "actionType": "JSFunction",
+            "method": "getSelectionSummaryListData",
+            "inputData": {
+                "tableProperties": "{{data.tableProperties}}",
+                "localSelections": "{{data.localSelections}}",
+                "rootNodeName": "{{props.subPanelContext.variantRuleData.value.configPerspective.props.cfg0ProductItems.uiValues.0}}",
+                "subPanelContext": "{{props.subPanelContext}}"
+            },
+            "outputData": {
+                "allFeaturesList": "",
+                "selectedFeatureList": "{{function:applySortAndFilterRowsOnSelections}}"
+            },
+            "deps": "js/pca0SelectionSummaryDialogService"
+        },
+        "loadTreeColumns": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadTreeColumns",
+            "inputData": {
+                "ctx": "{{data.ctx}}"
+            },
+            "outputData": {
+                "dataProviders.selectionSummaryDataProvider.columnConfig": "columnConfig"
+            },
+            "deps": "js/pca0SelectionSummaryDialogService"
+        },
+        "loadColumnsForIncompleteFamilies": {
+            "actionType": "JSFunction",
+            "method": "loadColumnsForIncompleteFamilies",
+            "outputData": {
+                "dataProviders.incompleteFamiliesDataProvider.columnConfig": ""
+            },
+            "deps": "js/pca0SelectionSummaryDialogService"
+        },
+        "getIncompleteFamilies": {
+            "actionType": "JSFunction",
+            "method": "getIncompleteFamilies",
+            "inputData": {
+                "tableData": "{{data.tableData}}",
+                "responseInfo": "{{data.responseInfo}}"
+            },
+            "outputData": {
+                "familyList": "{{function:applySortAndFilterRowsOnIncompleteFamily}}"
+            },
+            "deps": "js/pca0SelectionSummaryDialogService"
+        },
+        "doIncompleteFamiliesDataProvider": {
+            "actionType": "dataProvider",
+            "method": "incompleteFamiliesDataProvider"
+        },
+        "loadGuidedModeSelections": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-ProductConfiguratorAw-2022-12-ConfiguratorManagement",
+            "method": "variantConfigurationView3",
+            "policy": {
+                "types": "{{function:getPropertyPolicy}}",
+                "override":true
+            },
+            "inputData": {
+                "input": {
+                    "configPerspective": "{{function:getFscConfigPerspective}}",
+                    "scopes": [ "{{ctx.fscContext.currentScope ? ctx.fscContext.currentScope : ''}}" ],
+                    "selectedExpressions": "{{function:convertSelectedExpressionJsonObjectToString}}",
+                    "selectedContext": "{{function:getSelectionForVariantContext}}",
+                    "payloadStrings": "{{ctx.variantConfigContext.payloadStrings}}",
+                    "requestInfo": {
+                        "requestType": [ "expand" ],
+                        "configurationControlMode": [ "manual" ],
+                        "profileSettings": [ "{{function:getProfileSettingsForFsc}}" ],
+                        "moduleHierarchy": [ "{{ctx.fscContext.configurationModuleHierarchy}}" ]
+                    }
+                }
+            },
+            "outputData": {
+                "selectedExpressions": "selectedExpressions",
+                "responseInfo": "responseInfo",
+                "tableData": "{{function:getConfigExpressionsForExpandInGuidedMode}}",
+                "isStale": false
+            },
+
+            "deps": "js/configuratorUtils"
+        },
+        "clearInvalidFamiliesFromContext": {
+            "actionType": "JSFunction",
+            "method": "clearInvalidFamiliesFromContext",
+            "deps": "js/pca0SelectionSummaryDialogService"
+        },
+        "flagContentAsStale": {
+            "actionType": "JSFunction",
+            "method": "toggleBooleanProperty",
+            "inputData": {
+                "shouldReset": false
+            },
+            "outputData": {
+                "isStale": ""
+            },
+            "deps": "js/pca0CommonUtils"
+        },
+        "resetStalenessFlag": {
+            "actionType": "JSFunction",
+            "method": "toggleBooleanProperty",
+            "inputData": {
+                "shouldReset": true
+            },
+            "outputData": {
+                "isStale": ""
+            },
+            "deps": "js/pca0CommonUtils"
+        },
+        "toggleIsInit": {
+            "actionType": "JSFunction",
+            "method": "toggleBooleanProperty",
+            "inputData": {
+                "isInit": true
+            },
+            "outputData": {
+                "isInit": ""
+            },
+            "deps": "js/pca0CommonUtils"
+        },
+        "initDirtyFlagInManualMode": {
+            "actionType": "JSFunction",
+            "method": "initDirtyFlag",
+            "inputData": {
+                "fscState": "{{props.subPanelContext.fscState}}"
+            },
+            "outputData": {
+                "isStale": ""
+            },
+            "deps": "js/pca0SelectionSummaryDialogService"
+        },
+        "batchForUserSelection": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "flagContentAsStale"
+                },
+                {
+                    "action": "clearSystemSelectionsFromSummaryPanel"
+                },
+                {
+                    "action": "doSelectionSummaryOrIncompleteDataProvider"
+                }
+            ]
+        },
+        "batchForInitialUserSelectionUpdate": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "doSelectionSummaryOrIncompleteDataProvider",
+                    "condition": "!data.isInit"
+                },
+                {
+                    "action": "toggleIsInit"
+                },
+                {
+                    "action": "initDirtyFlagInManualMode",
+                    "condition": "!conditions.isInGuidedMode"
+                }
+            ]
+        },
+        "batchAfterSystemSelectionsInManualModeCleared": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "clearInvalidFamiliesFromContext"
+                },
+                {
+                    "action": "batchForUserSelection"
+                }
+            ]
+        },
+       "updateIfLoadedBeforeConfigExpressions": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "batchForInitialUserSelectionUpdate",
+                    "condition": "conditions.needsUpdateAfterLoad"
+                }
+            ]
+        },
+        "clearSystemSelectionsFromSummaryPanel": {
+            "actionType": "JSFunction",
+            "method": "clearTableData",
+            "outputData": {
+                "tableData": "result.tableData",
+                "responseInfo": "result.responseInfo",
+                "localSelections": "result.localSelections"
+            },
+            "deps": "js/pca0SelectionSummaryDialogService"
+        },
+        "handleTypeOfSelectionChangeBatch": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "resetStalenessFlag",
+                    "condition": "conditions.isInGuidedModeAndSelectionChangedToTypeAll"
+                },
+                {
+                    "action": "loadGuidedModeSelections",
+                    "condition": "conditions.isInGuidedModeAndSelectionChangedToTypeAll"
+                },
+                {
+                    "action": "getTableViewModelProperties",
+                    "condition": "conditions.isInSelectionTypeAll"
+                },
+                {
+                    "action": "doSelectionSummaryOrIncompleteDataProvider"
+                }
+            ]
+        },
+        "switchToUserSelectionsBatch": {
+            "actionType": "batchJob",
+            "steps": [ {
+                "action": "clearSystemSelectionsFromSummaryPanel"
+            }, {
+                "action": "switchToUserSelections",
+                "condition": "conditions.isInSelectionTypeAll || conditions.isInSelectionTypeIncomplete"
+            } ]
+        },
+        "switchToUserSelections": {
+            "actionType": "JSFunction",
+            "method": "switchToUserSelections",
+            "inputData": {
+                "typeOfSelectionListValues": "{{data.typeOfSelectionListValues}}",
+                "typeOfSelectionList": "{{data.typeOfSelectionList}}"
+
+            },
+            "outputData": {
+                "typeOfSelectionList": ""
+            },
+            "events": {
+                "success": [ {
+                    "name": "Pca0SelectionSummaryDialog.handleTypeOfSelectionChange"
+                } ]
+            },
+            "deps": "js/pca0SelectionSummaryDialogService"
+        },
+        "closeDialog": {
+            "actionType": "JSFunction",
+            "method": "closeDialog",
+            "inputData": {
+                "editContext": "INFO_PANEL_CONTEXT",
+                "popupId": "{{subPanelContext.popupOptions.popupId}}"
+            },
+            "deps": "js/dialogService"
+        }
+    },
+    "data": {
+        "typeOfSelectionListValues": {
+            "type": "STRING",
+            "dbValue": [ {
+                    "propDisplayValue": "{{i18n.user}}",
+                    "propDisplayDescription": "{{i18n.showUserSelection}}",
+                    "dispValue": "{{i18n.user}}",
+                    "propInternalValue": "User"
+                },
+                {
+                    "propDisplayValue": "{{i18n.all}}",
+                    "propDisplayDescription": "{{i18n.showAllSelection}}",
+                    "dispValue": "{{i18n.all}}",
+                    "propInternalValue": "All"
+                },
+                {
+                    "propDisplayValue": "{{i18n.incompleteFamilies}}",
+                    "propDisplayDescription": "{{i18n.showIncompleteFamiliesToggle}}",
+                    "dispValue": "{{i18n.incompleteFamilies}}",
+                    "propInternalValue": "Incomplete Families"
+                }
+            ]
+        },
+        "typeOfSelectionList": {
+            "displayName": "{{i18n.typeOfSelection}}",
+            "name": "typeOfSelectionList",
+            "type": "STRING",
+            "isRequired": true,
+            "hasLov": true,
+            "dbValue": "User",
+            "dispValue": "{{i18n.user}}"
+        },
+        "refreshSelectionList": {
+            "action": "refreshSelectionsDialog",
+            "iconName": "cmdRefresh",
+            "tooltip": "{{i18n.refreshSelections}}"
+        },
+        "tooltipIncompleteFamilies": {
+            "extendedTooltipContent": "{{i18n.showIncompleteFamiliesToggle}}"
+        },
+        "isStale": false,
+        "isInit": true
+    },
+    "dataProviders": {
+        "selectionSummaryDataProvider": {
+            "action": "getSelectionSummaryListDataBatch",
+            "response": "{{data.selectedFeatureList}}"
+        },
+        "incompleteFamiliesDataProvider": {
+            "action": "getIncompleteFamilies",
+            "response": "{{data.familyList}}"
+        }
+    },
+    "columnProviders": {
+        "selectionSummaryColumnProvider": {
+            "loadColumnAction": "loadTreeColumns",
+            "columns": "{{data.columns}}"
+        },
+        "incompleteFamiliesColumnProvider": {
+            "loadColumnAction": "loadColumnsForIncompleteFamilies",
+            "columns": "{{data.columns}}"
+        }
+    },
+    "grids": {
+        "selectionSummaryTable": {
+            "dataProvider": "selectionSummaryDataProvider",
+            "columnProvider": "selectionSummaryColumnProvider",
+            "addIconColumn": false,
+            "gridOptions": {
+                "enablePinning": false,
+                "enableSorting": true,
+                "isFilteringEnabled": true
+            }
+        },
+        "incompleteFamiliesTable": {
+            "dataProvider": "incompleteFamiliesDataProvider",
+            "columnProvider": "incompleteFamiliesColumnProvider",
+            "addIconColumn": false,
+            "gridOptions": {
+                "enablePinning": false,
+                "enableSorting": true,
+                "isFilteringEnabled": true
+            }
+        }
+    },
+    "functions": {
+        "getSelectionUids": {
+            "functionName": "getSelectionUids",
+            "parameters": [
+                "{{data.selectedExpressions}}",
+                "{{data.typeOfSelectionList.dbValue}}",
+                "{{data.isStale}}"
+            ],
+            "deps": "js/pca0SelectionSummaryDialogService"
+        },
+        "applySortAndFilterRowsOnSelections": {
+            "functionName": "applySortAndFilterRows",
+            "parameters": [
+                "{{data.columnProviders.selectionSummaryColumnProvider.columnFilters}}",
+                "{{data.columnProviders.selectionSummaryColumnProvider.sortCriteria}}",
+                "{{data.typeOfSelectionList.dbValue}}",
+                "{{data.isStale}}"
+            ]
+        },
+        "applySortAndFilterRowsOnIncompleteFamily": {
+            "functionName": "applySortAndFilterRows",
+            "parameters": [
+                "{{data.columnProviders.incompleteFamiliesColumnProvider.columnFilters}}",
+                "{{data.columnProviders.incompleteFamiliesColumnProvider.sortCriteria}}"
+            ]
+        },
+        "getFscConfigPerspective": {
+            "functionName": "getFscConfigPerspective",
+            "parameters": [ "{{props.subPanelContext.variantRuleData}}" ]
+        },
+        "convertSelectedExpressionJsonObjectToString": {
+            "functionName": "convertSelectedExpressionJsonObjectToString",
+            "parameters": [ "{{ctx.fscContext.selectedExpressions}}" ]
+        },
+        "getProfileSettingsForFsc": {
+            "functionName": "getProfileSettingsForFsc"
+        },
+        "getSelectionForVariantContext": {
+            "functionName": "getSelectionForVariantContext",
+            "parameters": [ "fscContext", "{{props.configCtx}}" ]
+        },
+        "getConfigExpressionsForExpandInGuidedMode": {
+            "functionName": "getConfigExpressionsForExpandInGuidedMode",
+            "parameters": []
+        },
+        "getPropertyPolicy": {
+            "functionName": "getPropertyPolicy",
+            "parameters": [ "variantConfigurationView" ]
+        },
+        "getPolicyForTableViewModelProperties": {
+            "functionName": "getPolicyForTableViewModelProperties"
+        }
+    },
+    "ctx": {
+        "fscContext": {
+            "type": "object"
+        },
+        "fscContext.selectedExpressions": null
+    },
+    "lifecycleHooks": {
+        "onUpdate": [ {
+            "action": "switchToUserSelectionsBatch",
+            "observers": [ "viewModel.ctx.fscContext.guidedMode"]
+        },
+        {
+            "action": "updateIfLoadedBeforeConfigExpressions",
+            "observers": ["viewModel.ctx.fscContext.selectedExpressions"]
+        } ]
+    },
+    "i18n": {
+        "feature": [ "FullScreenConfigurationMessages" ],
+        "typeOfSelection": [ "FullScreenConfigurationMessages" ],
+        "name": [ "FullScreenConfigurationMessages" ],
+        "showSystemSelection": [ "FullScreenConfigurationMessages" ],
+        "showAllSelection": [ "FullScreenConfigurationMessages" ],
+        "showUserSelection": [ "FullScreenConfigurationMessages" ],
+        "showDefaultSelection": [ "FullScreenConfigurationMessages" ],
+        "refreshSelections": [ "FullScreenConfigurationMessages" ],
+        "module": [ "FullScreenConfigurationMessages" ],
+        "familyUpperCase": [ "ConfiguratorCommonMessages" ],
+        "all": [ "ConfiguratorCommonMessages" ],
+        "user": [ "ConfiguratorCommonMessages" ],
+        "system": [ "ConfiguratorCommonMessages" ],
+        "default": [ "ConfiguratorCommonMessages" ],
+        "incompleteFamilies": [ "FullScreenConfigurationMessages" ],
+        "showIncompleteFamiliesToggle": [ "FullScreenConfigurationMessages" ],
+        "refreshToUpdateSelections": [ "FullScreenConfigurationMessages" ],
+        "refreshToViewSystemSelections": [ "FullScreenConfigurationMessages" ],
+        "expandToViewSystemSelections": [ "FullScreenConfigurationMessages" ],
+        "refreshToViewIncompleteFamilies": [ "FullScreenConfigurationMessages" ],
+        "expandToViewIncompleteFamilies": [ "FullScreenConfigurationMessages" ],
+        "selectionSummaryTitle": ["FullScreenConfigurationMessages"]
+
+    },
+    "conditions": {
+        "isInSelectionTypeIncomplete": {
+            "expression": "data.typeOfSelectionList.dbValues[0] === 'Incomplete Families'"
+        },
+        "showIncompleteFamilyToggle": {
+            "expression": "props.subPanelContext.fscState.completenessStatus === 'ValidAndInComplete'"
+        },
+        "showSelectionSummaryTable": {
+            "expression": "!conditions.isInSelectionTypeIncomplete"
+        },
+        "isInSelectionTypeAll": {
+            "expression": "data.typeOfSelectionList.dbValues[0] === 'All'"
+        },
+        "isInSelectionTypeUser": {
+            "expression": "data.typeOfSelectionList.dbValue === 'User'"
+        },
+        "isInGuidedMode": {
+            "expression": "ctx.fscContext.guidedMode === true"
+        },
+        "isInGuidedModeAndSelectionChangedToTypeAll": {
+            "expression": "parameters.eventData.lovValue.propInternalValue !== 'User' && conditions.isInGuidedMode && data.tableData === undefined"
+        },
+        "isInGuidedModeAndSelectionTypeAll": {
+            "expression": "conditions.isInSelectionTypeAll && conditions.isInGuidedMode"
+        },
+        "isInManualModeAndSelectionTypeAll": {
+            "expression": "conditions.isInSelectionTypeAll && !conditions.isInGuidedMode"
+        },
+        "needToGetTableViewModelProperties": {
+            "expression": "!data.tableProperties || data.tableData === undefined"
+        },
+        "needsUpdateAfterLoad": {
+            "expression": "data.isInit === true && data.tableData === undefined && ctx.fscContext.selectedExpressions !== undefined"
+        }
+    },
+    "onEvent": [ {
+            "eventId": "customVariantRule.userSelectionChanged",
+            "action": "batchForUserSelection"
+        },
+        {
+            "eventId": "Pca0Features.SystemSelectionsInManualModeCleared",
+            "action": "batchAfterSystemSelectionsInManualModeCleared"
+        },
+        {
+            "eventId": "Pca0Features.allSelectionsCleared",
+            "action": "batchForUserSelection"
+        },
+        {
+            "eventId": "Pca0Features.Pca0Expanded",
+            "action": "afterExpandInManualModeBatch"
+        },
+        {
+            "eventId": "Pca0SelectionSummaryDialog.handleTypeOfSelectionChange",
+            "action": "doSelectionSummaryDataProvider"
+        },
+        {
+            "eventId": "typeOfSelectionList.lovValueChanged",
+            "action": "handleTypeOfSelectionChangeBatch",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "Pca0SelectionSummaryDialog.refreshTableWithSelections",
+            "action": "doSelectionSummaryDataProvider"
+        },
+        {
+            "eventId": "Pca0SelectionSummaryDialog.closeDialog",
+            "action": "closeDialog"
+        }
+    ],
+    "messages": {
+        "refreshToViewSystemSelections": {
+            "messageType": "INFO",
+            "messageText": "{{i18n.refreshToViewSystemSelections}}"
+        },
+        "expandToViewSystemSelections": {
+            "messageType": "INFO",
+            "messageText": "{{i18n.expandToViewSystemSelections}}"
+        },
+        "refreshToViewIncompleteFamilies": {
+            "messageType": "INFO",
+            "messageText": "{{i18n.refreshToViewIncompleteFamilies}}"
+        },
+        "expandToViewIncompleteFamilies": {
+            "messageType": "INFO",
+            "messageText": "{{i18n.expandToViewIncompleteFamilies}}"
+        }
+    }
+}

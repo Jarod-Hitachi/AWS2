@@ -1,0 +1,10 @@
+{
+    "createReportCommandTitle": "Report",
+    "cancelReportBtn": "Annulla",
+    "createReportBtn": "Crea",
+    "selectReportTypeLabel": "Seleziona tipo di report",
+    "createReportPopupTitle": "Crea report",
+    "reportCommandSelectionBasedDesc": "Generare un report per il nodo selezionato.",
+    "reportCommandDesc": "Generare un report per l'ambito.",
+    "runInBackGroundActionBox": "Creare in background"
+}

@@ -1,0 +1,10 @@
+{
+    "createMappingPanelTitle": "Hinzufügen",
+    "unMappingCommandTitle": "Entfernen",
+    "createMappingCommandTitle": "Hinzufügen",
+    "createMappingButtonTitle": "Hinzufügen",
+    "noTargetPartitionSelected": "\"{0}\" wurde nicht zugeordnet, da kein Ziel ausgewählt wurde",
+    "noSourcePartitionSelected": "\"{0}\" wurde nicht zugeordnet, da keine Ausgangspartition ausgewählt wurde",
+    "createMappingFailed": "Eine zugeordnete Zielpartition wurde aus folgendem Grund nicht hinzugefügt: \"{0}\"",
+    "addButtonTitle" : "Hinzufügen"
+}

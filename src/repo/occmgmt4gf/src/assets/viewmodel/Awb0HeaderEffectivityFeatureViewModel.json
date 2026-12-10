@@ -1,0 +1,53 @@
+{
+    "schemaVersion": "1.0.0",
+    "imports": [],
+    "data": {
+        "currentEffectivity": {
+            "uiValue": "{{data.currentEffectivity}}",
+            "type": "STRING"
+        }
+    },
+    "actions": {
+        "initializeEffSectionInfo": {
+            "actionType": "JSFunction",
+            "method": "getHeaderEffectivityDisplayInfo",
+            "inputData": {
+                "displayName": "EffectivityHeaderDisplay",
+                "occContext": "{{props.subPanelContext.occContext}}"
+            },
+            "outputData": {
+                "currentEffectivity": "currentEffectivity"
+            },
+            "deps": "js/fgfConfigurationService"
+        },
+        "fgfConfigurationFilterCommandAction": {
+            "actionType": "JSFunction",
+            "method": "activateCommandPanel",
+            "deps": "js/commandPanel.service",
+            "inputData": {
+                "commandId": "Fgf0ConfigurationFilter",
+                "location": "aw_navigation"
+            }
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initializeEffSectionInfo",
+        "onUpdate": [
+            {
+                "action": "initializeEffSectionInfo",
+                "observers": [
+                    "props.subPanelContext.occContext.productContextInfo"
+                ]
+            }
+        ]
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "onEvent": [],
+    "conditions": {},
+    "messages": {},
+    "functions": {}
+}

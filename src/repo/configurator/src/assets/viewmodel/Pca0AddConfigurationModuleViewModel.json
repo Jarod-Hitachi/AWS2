@@ -1,0 +1,148 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "xrtState": {
+            "initialValues": {},
+            "meta": {
+                "xrtVMO": {
+                    "field": "true",
+                    "type": "viewModelObject"
+                }
+            }
+        },
+        "activeState": {
+            "initialValues": {
+                "activeView": "AddObjectPrimarySub"
+            },
+            "meta": {}
+        },
+        "ruleTypes": "Cfg0ConfigurationModule",
+        "isInit": true
+    },
+    "editHandlers": {
+        "addPanelEditHandler": {
+            "context": "CREATE_PANEL_CONTEXT",
+            "dataSource": {
+                "xrtVMO": "{{data.xrtState}}"
+            }
+        }
+    },
+    "actions":{
+        "createModule": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-Core-2012-10-DataManagement",
+            "method": "createRelateAndSubmitObjects",
+            "inputData": {
+                "inputs": "{{function:getModuleCreateInput}}"
+            },
+            "outputData": {
+                "createModuleResponse": ""
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "Pca0AddConfigurationModuleView.closeDialog"
+                    },
+                    {
+                        "name": "Pca0ConfigurationModuleTree.addNewModuleToGrid",
+                        "eventData": {
+                            "soaResponse": "{{data.createModuleResponse}}"
+                        }
+                    }
+                ],
+                "failure": [
+                    {
+                        "name": "Pca0ConfigurationModuleTree.processPartialErrors",
+                        "eventData": {
+                            "ServiceData": "{{data.createModuleResponse.ServiceData}}"
+                        }
+                    }
+                ]
+            },
+            "deps": "js/pca0ConfigurationModulesService"
+        },
+        "initializeXrtWithParentContext": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "populateParentContext",
+                    "condition": "data.isInit"
+                }
+            ]
+        },
+        "populateParentContext": {
+            "actionType": "JSFunction",
+            "method": "populateParentContext",
+            "inputData": {
+                "fields": "{{fields.xrtState}}",
+                "toolbarSelection": "{{subPanelContext.selection}}",
+                "contextMenuSelection": "{{subPanelContext.selected}}"
+            },
+            "outputData": {
+                "isInit": ""
+            },
+            "deps": "js/pca0ConfigurationModulesService"
+        },
+        "closeDialog": {
+            "actionType": "JSFunction",
+            "method": "closeDialog",
+            "inputData": {
+                "editContext": "INFO_PANEL_CONTEXT",
+                "popupId": "{{subPanelContext.popupOptions.popupId}}"
+            },
+            "deps": "js/dialogService"
+        },
+        "setActiveView": {
+            "actionType": "JSFunction",
+            "method": "resetActiveView",
+            "inputData": {
+                "stateName": "{{data.activeState}}",
+                "destPanelId": "AddObjectPrimarySub"
+            },
+            "outputData": {
+                "activeState": ""
+            },
+            "deps": "js/addObjectUtils"
+        }
+    },
+    "functions": {
+        "getModuleCreateInput": {
+            "functionName": "getModuleCreateInput",
+            "parameters": [
+                "{{data.data}}",
+                "{{editHandlers.addPanelEditHandler}}",
+                "{{atomicData.xrtState.xrtTypeLoaded.type}}"
+            ]
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "Pca0AddConfigurationModuleView.closeDialog",
+            "action": "closeDialog",
+            "condition": "!props.subPanelContext.panelPinned === true"
+        },
+        {
+            "eventId": "treeDataProvider.selectionChangeEvent",
+            "action": "closeDialog"
+        }
+    ],
+    "lifecycleHooks": {
+        "onUpdate": [
+            {
+                "action": "initializeXrtWithParentContext",
+                "observers": [
+                    "viewModel.atomicData.xrtState"
+                ]
+            }
+        ]
+    },
+
+    "i18n": {
+        "Pca0AddModuleTitle": [
+            "ConfiguratorExplorerMessages"
+        ],
+        "addCmd": [
+            "ConfiguratorExplorerMessages"
+        ]
+    }
+}

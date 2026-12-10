@@ -1,0 +1,14 @@
+{
+    "name": "conf_module_del",
+    "level": 7,
+    "kitDeps": [
+        "cost_weight",
+        "erp_prop_edit",
+        "gmc_detail",
+        "tc-aw-solution",
+        "variantMatrix"
+    ],
+    "modules": [
+        "conf_module_del"
+    ]
+}

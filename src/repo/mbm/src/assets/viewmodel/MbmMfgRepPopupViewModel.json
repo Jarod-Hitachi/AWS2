@@ -1,0 +1,231 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "mbmMfgRepMbomWithOption": {
+            "type": "STRING",
+            "isRequired": "false",
+            "isEditable": "true",
+            "dbValue": "mbmMfgRepMbomWithOption",
+            "vertical": true
+        },
+        "mbmMfgRepEbomOption": {
+            "type": "STRING",
+            "isRequired": "false",
+            "isEditable": "true",
+            "dbValue": null,
+            "vertical": true
+        },
+        "mbmMfgRepMbomWithOptionValues": {
+            "type": "STRING",
+            "dbValue": [ {
+                "propDisplayValue": "{{i18n.mbmMfgRepText}}",
+                "propInternalValue": "mbmMfgRepMbomWithOption"
+            } ]
+        },
+        "mbmMfgRepEbomOptionValues": {
+            "type": "STRING",
+            "dbValue": [ {
+                "propDisplayValue": "{{i18n.mbmWithoutMfgRepText}}",
+                "propInternalValue": "mbmMfgRepEbomOption"
+            } ]
+        },
+        "mbmMfgRepMbomList": {
+            "type": "STRING",
+            "isRequired": "true",
+            "dataProvider": "mfeRepProvider",
+            "propertyLabelDisplay": "NO_PROPERTY_LABEL"
+        }
+    },
+    "dataProviders": {
+        "mfeRepProvider": {
+            "action": "getCurrentObjMfeRepData",
+            "response": "{{data.currentMfeRepInfo}}",
+            "totalFound": "{{data.currentMfeRepInfo.length}}"
+        }
+    },
+    "actions": {
+        "mbmMfgRepMbomOptionSelection": {
+            "actionType": "JSFunction",
+            "method": "mbmUpdateSelectedOption",
+            "inputData": {
+                "viewModel": "{{data}}",
+                "selectedOption": "mbmMfgRepMbomWithOption",
+                "unSelectedOption": "mbmMfgRepEbomOption"
+            },
+            "outputData": {
+                "mbmSelectedOption": ""
+            },
+            "deps": "js/openWPService"
+        },
+        "mbmMfgRepEbomOptionSelection": {
+            "actionType": "JSFunction",
+            "method": "mbmUpdateSelectedOption",
+            "inputData": {
+                "viewModel": "{{data}}",
+                "selectedOption": "mbmMfgRepEbomOption",
+                "unSelectedOption": "mbmMfgRepMbomWithOption"
+            },
+            "outputData": {
+                "mbmSelectedOption": ""
+            },
+            "deps": "js/openWPService"
+        },
+        "mfeRepProvider": {
+            "actionType": "dataProvider",
+            "method": "mfeRepProvider"
+        },
+        "closeAction": {
+            "actionType": "JSFunction",
+            "method": "getPrevSelectedMfgRep",
+            "inputData": {
+                "assignmentInfo": "{{subPanelContext.assignmentInfo}}",
+                "selectedMfgFeatures": "{{data.selectedMfgFeatures}}"
+            },
+            "outputData": {
+                "updatedAssignmentInfo": ""
+            },
+            "events": {
+                "success": [ {
+                    "name": "mbm.closeMfeRepPopup",
+                    "eventData": {
+                        "assignmentInfo": "{{data.updatedAssignmentInfo}}"
+                    }
+                } ]
+
+            },
+            "deps": "js/mbmMfgRepPopupService"
+        },
+        "assignMfgRep": {
+            "actionType": "JSFunction",
+            "method": "getSelectedMfgRep",
+            "inputData": {
+                "mfeRepInfo": "{{data.mfeRepInfo}}",
+                "selectedMfgFeatures": "{{data.selectedMfgFeatures}}",
+                "selectedObjects": "{{data.dataProviders.mfeRepProvider.selectedObjects}}",
+                "loadedVMObjects": "{{data.dataProviders.mfeRepProvider.viewModelCollection.loadedVMObjects}}",
+                "selectedOption": "{{data.mbmSelectedOption}}",
+                "mfgRepMbomWithOptionValues": "{{data.mbmMfgRepMbomWithOptionValues.dbValues[0].propInternalValue}}",
+                "assignmentInfo": "{{subPanelContext.assignmentInfo}}"
+            },
+            "outputData": {
+                "updatedAssignmentInfo": ""
+            },
+            "events": {
+                "success": [ {
+                    "name": "mbm.closeMfeRepPopup",
+                    "eventData": {
+                        "assignmentInfo": "{{data.updatedAssignmentInfo}}"
+                    }
+                } ]
+
+            },
+            "deps": "js/mbmMfgRepPopupService"
+        },
+        "getCurrentObjMfeRepData": {
+            "actionType": "JSFunction",
+            "method": "getCurrentMfeRepInfo",
+            "inputData": {
+                "repInfos": {
+                    "mfeRepInfo": "{{data.mfeRepInfo}}",
+                    "selectedMfgFeatures": "{{data.selectedMfgFeatures}}",
+                    "isAnimationNeeded" : "{{data.isAnimationNeeded}}",
+                    "currentMfeRepInfo": "{{data.currentMfeRepInfo}}",
+                    "isNextMfgRepPresent": "{{data.isNextMfgRepPresent}}"
+                },
+                "assignmentInfo": "{{subPanelContext.assignmentInfo}}",
+                "eventdata": "{{data.eventData}}"
+            },
+            "outputData": {
+                "mfeRepInfo": "result.mfeRepInfo",
+                "currentMfeRepInfo": "result.currentMfeRepInfo",
+                "isNextMfgRepPresent": "result.isNextMfgRepPresent",
+                "selectedMfgFeatures": "result.selectedMfgFeatures"
+            },
+            "deps": "js/mbmMfgRepPopupService"
+        },
+        "nextAction": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "getNextMfgReps"
+                },
+                {
+                    "action": "mfeRepProvider"
+                },
+                {
+                    "action": "mbmMfgRepMbomOptionSelection",
+                    "condition": "conditions.isEbomOptionSelected"
+                }
+            ]
+        },
+        "getNextMfgReps": {
+            "actionType": "JSFunction",
+            "method": "getNextMfgReps",
+            "inputData": {
+                "eventdata": "{{data.eventData}}",
+                "repInfos": {
+                    "mfeRepInfo": "{{data.mfeRepInfo}}"
+                },
+                "selectedMfgFeatures": "{{data.selectedMfgFeatures}}",
+                "mbmSelectedOption": "{{data.mbmSelectedOption}}",
+                "selectedObjects": "{{data.dataProviders.mfeRepProvider.selectedObjects}}",
+                "loadedVMObjects": "{{data.dataProviders.mfeRepProvider.viewModelCollection.loadedVMObjects}}"
+            },
+            "outputData": {
+                "mfeRepInfo": "result.mfeRepInfo",
+                "currentMfeRepInfo": "result.currentMfeRepInfo",
+                "isNextMfgRepPresent": "result.isNextMfgRepPresent",
+                "isAnimationNeeded": "result.isAnimationNeeded",
+                "selectedMfgFeatures": "result.selectedMfgFeatures"
+            },
+            "deps": "js/mbmMfgRepPopupService"
+        },
+        "checkMfgRepAndSetSelection": {
+            "actionType": "JSFunction",
+            "method": "checkMfgRepAndSetSelection",
+            "inputData": {
+                "eventdata": "{{parameters.eventData}}",
+                "data": "{{data}}"
+            },
+            "deps": "js/mbmMfgRepPopupService"
+        }
+    },
+    "onEvent": [ {
+            "eventId": "mbm.reloadMfgRep",
+            "action": "mfeRepProvider"
+        },
+        {
+            "eventId": "mfeRepProvider.modelObjectsUpdated",
+            "action": "checkMfgRepAndSetSelection",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        }
+    ],
+    "i18n": {
+        "mbmMfgRepDialogSelectionDesc": [ "mbmMessages" ],
+        "mbmCancel": [ "mbmMessages" ],
+        "nextButtonLabel": [ "mbmMessages" ],
+        "mbmMfgRepPopupTitle": [ "mbmMessages" ],
+        "mbmMfgRepText": [ "mbmMessages" ],
+        "mbmWithoutMfgRepText": [ "mbmMessages" ],
+        "assignButtonLabel": [ "mbmMessages" ]
+    },
+    "lifecycleHooks": {
+        "onMount": "mfeRepProvider"
+    },
+    "conditions": {
+        "isEbomOptionSelected": {
+            "expression": "data.mbmSelectedOption==='mbmMfgRepEbomOption'"
+        },
+        "isMbmMfgRepMbomOptionSelected": {
+            "expression": "data.mbmSelectedOption==='mbmMfgRepMbomWithOption'"
+        },
+        "isMbmMfgRepMbomSelected": {
+            "expression": "!conditions.isEbomOptionSelected && data.dataProviders.mfeRepProvider.getSelectedIndexes()[0] !== undefined"
+        },
+        "IsMbmUseEBOMAsIsEnable": {
+            "expression": "ctx.preferences.MBMUseEBOMAsIs[0] === 'true' && ctx.preferences.MBMEnableModularMBOM[0] === 'true'"
+        }
+    }
+
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "declarativeTypeIconsRegistrySchema-1.0.0",
+  "typeIconsRegistry": {
+    "Ctm1Topic": {
+      "type": {
+        "names": [
+          "Ctm1Topic"
+        ],
+        "prop": {
+          "names": [
+            "awb0UnderlyingObject"
+          ],
+          "type": {
+            "names": [
+              "BusinessObject"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

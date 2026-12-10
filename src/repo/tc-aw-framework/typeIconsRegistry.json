@@ -1,0 +1,40 @@
+{
+  "$schema": "declarativeTypeIconsRegistrySchema-1.0.0",
+  "typeIconsRegistry": {
+    "Awp0Workspace_typeWorkspace48": {
+      "type": {
+        "names": [
+          "Awp0Workspace"
+        ]
+      },
+      "iconId": "typeWorkspace48",
+      "isClientViewModelObject": true
+    },
+    "pages_typeForm48": {
+      "type": {
+        "names": [
+          "pages"
+        ]
+      },
+      "iconId": "typeForm48",
+      "isClientViewModelObject": true
+    },
+    "Awp0XRTObjectSetRow": {
+      "type": {
+        "names": [
+          "Awp0XRTObjectSetRow"
+        ],
+        "prop": {
+          "names": [
+            "awp0Target"
+          ],
+          "type": {
+            "names": [
+              "BusinessObject"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

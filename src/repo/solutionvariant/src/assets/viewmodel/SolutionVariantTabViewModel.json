@@ -1,0 +1,111 @@
+{
+    "schemaVersion": "1.0.0",
+    "imports": [],
+    "actions": {
+    },
+    "lifecycleHooks": {
+    },
+    "onEvent": [
+
+    ],
+    "messages": {
+
+    },
+    "i18n": {
+        "solutionVariants": [
+            "SolutionVariantConstants"
+        ],
+        "variantRule": [
+            "SolutionVariantConstants"
+        ],
+        "variantRules": [
+            "SolutionVariantConstants"
+        ],
+        "ValidAndComplete": [
+            "SolutionVariantConstants"
+        ],
+        "ReleaseStatus": [
+            "SolutionVariantConstants"
+        ],
+        "SourceModified": [
+            "SolutionVariantConstants"
+        ],
+        "variants": [
+            "SolutionVariantConstants"
+        ],
+        "solutionVariant":[
+            "SolutionVariantConstants"
+        ]
+    },
+    "data": {
+        "clientColumns": [
+            {
+                "columnOrder": 10,
+                "dataType": "String",
+                "displayName": "{{i18n.solutionVariant}}",
+                "isFilteringEnabled": false,
+                "enableSorting": false,
+                "isFrozen": false,
+                "enableColumnMoving": false,
+                "pixelWidth": 200,
+                "propertyName": "object_string",
+                "pinnedLeft": true,
+                "clientColumn": true,
+                "enableColumnHiding": false,
+                "isTableCommand" : true
+            },
+            {
+                "columnOrder": 20,
+                "dataType": "String",
+                "displayName": "{{i18n.variantRule}}",
+                "isFilteringEnabled": false,
+                "enableColumnMoving": false,
+                "isFrozen": false,
+                "pixelWidth": 125,
+                "propertyName": "variantRule",
+                "pinnedLeft": false,
+                "enableColumnMenu": true,
+                "enableSorting": false,
+                "clientColumn": true,
+                "enableColumnHiding": false
+            },
+            {
+                "columnOrder": 30,
+                "dataType": "String",
+                "displayName": "{{i18n.ValidAndComplete}}",
+                "isFilteringEnabled": true,
+                "enableSorting": false,
+                "isFrozen": false,
+                "enableColumnMoving": false,
+                "pixelWidth": 60,
+                "propertyName": "isVRValidAndComplete",
+                "pinnedLeft": false,
+                "clientColumn": true,
+                "enableColumnHiding": false
+            },
+            {
+                "columnOrder": 40,
+                "dataType": "String",
+                "displayName": "{{i18n.SourceModified}}",
+                "isFilteringEnabled": false,
+                "enableSorting": false,
+                "isFrozen": false,
+                "enableColumnMoving": false,
+                "pixelWidth": 60,
+                "propertyName": "isSourceModified",
+                "pinnedLeft": false,
+                "clientColumn": true,
+                "enableColumnHiding": false
+            }
+        ],
+        "saveColumnAndLoadAction": "saveColumnConfigLoadData",
+        "resetColumnAction": "resetColumnConfig",
+        "sortCriteria": [],
+        "clientScopeURI": "SolutionVariants"
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    }
+}

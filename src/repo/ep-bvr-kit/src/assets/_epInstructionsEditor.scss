@@ -1,0 +1,168 @@
+// Copyright 2020 Siemens Product Lifecycle Management Software Inc.
+
+.aw-epInstructionsEditor-wiEditorContainer {
+    .aw-epInstructionsEditor-standardTextPlaceholder{
+        border: rem-calc(0.5) solid;
+        padding: 0 $fullscreen_header_padding;//10px;
+        display: block;
+        border-left: $aw_common_frame_header_breakcrumb_padding_top solid;//3px solid;
+        min-height: $aw_common_frame_medium_header_height;//45px;
+    }
+    .aw-epInstructionsEditor-standardTextPlaceholder:hover::before{
+        border: rem-calc(0.5) solid;
+        font-weight: bold; 
+        font-size: $fontsize_small;
+        height: $chip_height; //14px;
+        line-height: rem-calc(15);
+        top: rem-calc(-14);
+        padding: 0 $margin_normal 0 $margin_normal; //8px    
+        position: absolute;
+        right: $input_border_width; //1px
+        display: block;
+    }
+    .ck .ck-widget:hover{
+        outline:none
+    }
+    .aw-widgets-cellListItem.sw-aria-border {
+        border-width: 0;
+        padding: 0;
+    }
+    .aw-ep-wiStepEditorHeaderContainer{
+        height: 3.4rem;
+    }
+    .aw-widgets-emptyCell {
+        height: 0;
+    }
+    .ck-editor__editable_inline {
+        overflow: hidden;
+        min-height: rem-calc(100);
+    }
+    .aw-widgets-cellListItem {
+        padding: 0;
+        width: 100%;
+
+        .wi-step-editor {
+            width: 100%;
+            border-width: 0 0 rem-calc(1) 0;
+            border-style: solid;
+
+            .wi-editor-textarea {
+                padding: 0 rem-calc(5) rem-calc(5) rem-calc(5);
+            }
+
+            &:hover {
+                .wi-editor-textarea {
+                    border-width: 0 rem-calc(5) rem-calc(5) rem-calc(5);
+                    border-style: solid;
+                    padding: 0;
+                }
+            }
+
+            ul{
+                padding-inline-start: rem-calc(30);
+                list-style-type: disc;
+            }
+
+            ol{
+                padding-inline-start: rem-calc(30);
+                list-style-type: decimal;
+            }
+
+            i {
+                font-style: italic;
+            }
+
+            .ck.ck-editor__editable .ck.ck-clipboard-drop-target-position{
+                display: none;
+            }
+        }
+        .aw-widgets-cellListCellCommands {
+            width: 0;
+            position: relative;
+            top: rem-calc(10);
+            left: rem-calc(-35);
+            .aw-commands-commandIconButton{
+                height: rem-calc(30);
+            }
+
+        }
+    }
+
+    .aw-widgets-cellListItemSelected {
+        border: 0;
+    }
+
+    .wi-stepHeader-changeContent {
+        width: rem-calc(5);
+    }
+
+    .wi-stepHeader-content {
+        padding-left: rem-calc(16);
+        padding-top: rem-calc(14);
+    }
+}
+.WIEditorHeaderContent {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+button[button-id="stepGroupCommands"] .aw-widgets-groupCommandStack aw-icon {
+    display: none;
+}
+
+.aw-epInstructionsEditor-autoPredictPopupContainer {
+    width: rem-calc(350);
+    .sw-popup-contentContainer .sw-listAfterFilter{
+        max-height: rem-calc(136);
+        width: rem-calc(350);
+    }
+    .aw-widgets-emptyCell {
+        height: 0;
+    }
+    .aw-epInstructionsEditor-autoPredictFilterListItem {
+        width: rem-calc(315);
+        text-overflow: ellipsis;
+        overflow-x: hidden;
+        overflow-y: hidden;
+        height: rem-calc(16);
+    }
+    .aw-epInstructionsEditor-autoPredictFilterList .aw-base-scrollPanel {
+        overflow-y: auto;
+        width: 100%;
+        flex: auto;
+    }
+}
+
+.aw-epInstructionsEditor-wiEditorToolbarContainer{
+    --ck-icon-size: 16px;
+    overflow: unset;
+    .ck.ck-toolbar{
+        border: none;
+    }
+}
+
+.aw-epInstructionsEditor-ShowTipsContainer {
+    padding: $padding_normal;
+}
+
+div[anchor='dcdSearchListView_command_anchor'] {
+    div.aw-command{
+        width: 100%;
+    }
+    button.aw-commands-commandIconButton.aw-commands-command.aw-commandId-epCreateDCDCommand.aw-commands-commandWrapperHorizontal {
+        padding: 1px 15px 1px;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        .aw-commandIcon{
+            display: none;
+        }
+        .aw-commands-showIconLabel.aw-commands-commandIconButtonText {
+            max-width: max-content;
+            width: auto;
+            font-size: $fontsize_normal;
+            display: flex;
+        }
+    }
+}

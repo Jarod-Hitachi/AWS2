@@ -1,0 +1,10 @@
+{
+    "createMappingPanelTitle": "Přidat",
+    "unMappingCommandTitle": "Odebrat",
+    "createMappingCommandTitle": "Přidat",
+    "createMappingButtonTitle": "Přidat",
+    "noTargetPartitionSelected": "Položka {0} nebyla mapována, protože není vybrán žádný cíl.",
+    "noSourcePartitionSelected": "Položka {0} nebyla mapována, protože není vybrán žádný zdrojový oddíl.",
+    "createMappingFailed": "Mapovaný cílový oddíl nebyl přidán: {0}",
+    "addButtonTitle" : "Přidat"
+}

@@ -1,0 +1,286 @@
+{
+    "schemaVersion": "1.0.0",
+    "imports": [],
+    "actions": {
+        "initializeSubViewContent": {
+            "actionType": "JSFunction",
+            "method": "getEffectivityInfoAndPopulateDates",
+            "inputData": {
+                "occContext": "{{props.subPanelContext.occContext}}"
+            },
+            "outputData": {
+                "startDate.dbValue": "startDate.dbValue",
+                "startDate.dateApi.dateObject": "startDate.dateObject",
+                "endDate.dbValue": "endDate.dbValue",
+                "endDate.dateApi.dateObject": "endDate.dateObject",
+                "endDateOptions.dbValue": "endDateOptions.dbValue",
+                "endDateOptions.uiValue": "endDateOptions.uiValue"
+            },
+            "deps": "js/fgfConfigurationService"
+        },
+        "handleConfigureButtonClick": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "getDateRangeEffectivityValues"
+                },
+                {
+                    "action": "applyDateRangeEffectivity",
+                    "condition": "conditions.allEffectivityFeatureNotActive"
+                },
+                {
+                    "action": "applyBothUnitAndDateRangeEffectivity",
+                    "condition": "conditions.isAllEffectivityFeatureActive"
+                },
+                {
+                    "action": "navigateToConfigurationPanel"
+                }
+            ]
+        },
+        "getDateRangeEffectivityValues": {
+            "actionType": "JSFunction",
+            "method": "applyDateRangeEffectivityFromSubPanel",
+            "inputData": {
+                "startDate": "{{data.startDate}}",
+                "endDate": "{{data.endDate}}",
+                "endDateOptions": "{{data.endDateOptions}}"
+            },
+            "outputData": {
+                "newEffDateRange.startDate": "startJSDate",
+                "newEffDateRange.endDate": "endJSDate"
+            },
+            "deps": "js/fgfConfigurationService"
+        },
+        "applyDateRangeEffectivity": {
+            "actionType": "JSFunction",
+            "method": "updateValueOnCtxOrState",
+            "deps": "js/occmgmtUtils",
+            "inputData": {
+                "path": null,
+                "value": {
+                    "configContext": {
+                        "r_uid": "{{props.subPanelContext.occContext.productContextInfo.props.awb0CurrentRevRule.dbValues[0]}}",
+                        "var_uids": "{{props.subPanelContext.occContext.productContextInfo.props.awb0CurrentVariantRules.dbValues}}",
+                        "startDate": "{{data.newEffDateRange.startDate}}",
+                        "endDate": "{{data.newEffDateRange.endDate}}",
+                        "intentFormula": "{{props.subPanelContext.occContext.productContextInfo.props.fgf0IntentFormulaList.dbValues[0]}}",
+                        "startFreshNavigation": true
+                    }
+                },
+                "target": "{{subPanelContext.occContext}}"
+            }
+        },
+        "applyBothUnitAndDateRangeEffectivity": {
+            "actionType": "JSFunction",
+            "method": "updateValueOnCtxOrState",
+            "deps": "js/occmgmtUtils",
+            "inputData": {
+                "path": null,
+                "value": {
+                    "configContext": {
+                        "r_uid": "{{props.subPanelContext.occContext.productContextInfo.props.awb0CurrentRevRule.dbValues[0]}}",
+                        "var_uids": "{{props.subPanelContext.occContext.productContextInfo.props.awb0CurrentVariantRules.dbValues}}",
+                        "fromUnit": "{{props.subPanelContext.occContext.productContextInfo.props.awb0StartEffUnits.dbValues[0]}}",
+                        "toUnit": "{{props.subPanelContext.occContext.productContextInfo.props.awb0EndEffUnits.dbValues[0]}}",
+                        "startDate": "{{data.newEffDateRange.startDate}}",
+                        "endDate": "{{data.newEffDateRange.endDate}}",
+                        "intentFormula": "{{props.subPanelContext.occContext.productContextInfo.props.fgf0IntentFormulaList.dbValues[0]}}",
+                        "startFreshNavigation": true
+                    }
+                },
+                "target": "{{subPanelContext.occContext}}"
+            }
+        },
+        "navigateToConfigurationPanel": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "awPanel.navigate",
+                        "eventData": {
+                            "destPanelId": "Fgf0ConfigurationFiltersSub",
+                            "recreatePanel": false
+                        }
+                    }
+                ]
+            }
+        },
+        "onUpdateIsStartDateValid": {
+            "actionType": "JSFunction",
+            "method": "updateField",
+            "inputData": {
+                "fields": "{{fields}}",
+                "fieldNameToValidate": "startDate"
+            },
+            "deps": "js/occmgmtUtils"
+        },
+        "onUpdateIsEndDateValid": {
+            "actionType": "JSFunction",
+            "method": "updateField",
+            "inputData": {
+                "fields": "{{fields}}",
+                "fieldNameToValidate": "endDate"
+            },
+            "deps": "js/occmgmtUtils"
+        },
+        "validateStartDateCriteria": {
+            "actionType": "JSFunction",
+            "method": "validateDateCriteriaAndConfigure",
+            "inputData": {
+                "startDate": "{{data.startDate}}",
+                "endDate": "{{data.endDate}}"
+            },
+            "outputData": {
+                "startDate.validationCriteria[0].value": "errorMsg",
+                "isInvalidStartDate": "isInvalidDate"
+            },
+            "deps": "js/apsEffectivityAuthoringService"
+        },
+        "validateEndDateCriteria": {
+            "actionType": "JSFunction",
+            "method": "validateDateCriteriaAndConfigure",
+            "inputData": {
+                "startDate": "{{data.startDate}}",
+                "endDate": "{{data.endDate}}"
+            },
+            "outputData": {
+                "endDate.validationCriteria[0].value": "errorMsg",
+                "isInvalidEndDate": "isInvalidDate"
+            },
+            "deps": "js/apsEffectivityAuthoringService"
+        }
+    },
+    "data": {
+        "effectivityInfo": {},
+        "newEffDateRange": {
+            "startDate": {
+                "displayName": "",
+                "type": "STRING"
+            },
+            "endDate": {
+                "displayName": "",
+                "type": "STRING"
+            }
+        },
+        "startDate": {
+            "dbValue": "",
+            "type": "DATE",
+            "displayName": "{{i18n.startDateName}}",
+            "validationCriteria": [
+                {
+                    "condition": "conditions.isStartDateValidationFailed",
+                    "value": ""
+                }
+            ]
+        },
+        "endDate": {
+            "dbValue": "",
+            "type": "DATE",
+            "validationCriteria": [
+                {
+                    "condition": "conditions.isEndDateValidationFailed",
+                    "value": ""
+                }
+            ]
+        },
+        "endDateList": {
+            "type": "STRING",
+            "dbValue": [
+                {
+                    "propDisplayValue": "{{i18n.dateOption}}",
+                    "propInternalValue": "Date"
+                },
+                {
+                    "propDisplayValue": "{{i18n.up}}",
+                    "propInternalValue": "UP"
+                },
+                {
+                    "propDisplayValue": "{{i18n.so}}",
+                    "propInternalValue": "SO"
+                }
+            ]
+        },
+        "endDateOptions": {
+            "type": "STRING",
+            "isRequired": "true",
+            "hasLov": true,
+            "displayName": "{{i18n.endDateName}}",
+            "dbValue": "Date"
+        }
+    },
+    "conditions": {
+        "showConfigureButton": {
+            "expression": " data.isInvalidStartDate == false && data.isInvalidEndDate == false"
+        },
+        "isStartDateValidationFailed": {
+            "expression": "data.isInvalidStartDate"
+        },
+        "isEndDateValidationFailed": {
+            "expression": "data.isInvalidEndDate"
+        },
+        "isAllEffectivityFeatureActive": {
+            "expression": "props.subPanelContext.occContext.supportedFeatures.Fgf0AllEffectivityConfigFeature != undefined && props.subPanelContext.occContext.supportedFeatures.Fgf0AllEffectivityConfigFeature===true"
+        },
+        "allEffectivityFeatureNotActive": {
+            "expression": "!(props.subPanelContext.occContext.supportedFeatures.Fgf0AllEffectivityConfigFeature != undefined && props.subPanelContext.occContext.supportedFeatures.Fgf0AllEffectivityConfigFeature===true)"
+        }
+    },
+    "onEvent": [],
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initializeSubViewContent",
+        "onUpdate": [
+            {
+                "action": "onUpdateIsStartDateValid",
+                "observers": [
+                    "viewModel.data.isInvalidStartDate"
+                ]
+            },
+            {
+                "action": "onUpdateIsEndDateValid",
+                "observers": [
+                    "viewModel.data.isInvalidEndDate"
+                ]
+            },
+            {
+                "action": "validateStartDateCriteria",
+                "observers": [
+                    "viewModel.data.startDate.dbValue",
+                    "viewModel.data.endDate.dbValue"
+                ]
+            },
+            {
+                "action": "validateEndDateCriteria",
+                "observers": [
+                    "viewModel.data.endDate.dbValue",
+                    "viewModel.data.startDate.dbValue"
+                ]
+            }
+        ]
+    },
+    "i18n": {
+        "startDateName": [
+            "EffectivityMessages"
+        ],
+        "endDateName": [
+            "EffectivityMessages"
+        ],
+        "dateOption": [
+            "EffectivityMessages"
+        ],
+        "up": [
+            "EffectivityMessages"
+        ],
+        "so": [
+            "EffectivityMessages"
+        ],
+        "configure": [
+            "EffectivityMessages"
+        ]
+    }
+}

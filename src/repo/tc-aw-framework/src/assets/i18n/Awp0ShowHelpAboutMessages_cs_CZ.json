@@ -1,0 +1,7 @@
+{
+    "clientBuildTime": "Čas sestavení klienta",
+    "clientFramework": "Systém klienta",
+    "clientViewer": "Prohlížeč klienta",
+    "buildId": "Id sestavení",
+    "sessionLog": "Protokol relace"
+}

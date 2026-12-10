@@ -1,0 +1,451 @@
+{
+    "schemaVersion": "1.0.0",
+
+    "ports": {
+        "EpDetailsArea_inputObjects": {
+            "onChangeAction": "handleInputToEpDetailsArea",
+            "syncObject": {}
+        },
+        "EpDetailsArea_updateTabContentCountPort": {
+            "onChangeAction": "saveTabsToDataAndUpdateTabContentCountData",
+            "syncObject": {}
+        }
+
+    },
+    "props":{
+        "occ-context":{
+            "type": "object"
+        },
+        "sub-panel-context": {
+            "type": "object"
+        },
+        "details-tabs-config": {
+            "type": "object"
+        },
+        "csp-context": {
+            "type": "object"
+        }
+     },
+    "data": {
+        "contentPanelData": {
+            "cmdDisplayOption": "menu",
+            "tabSetId": "EpDetailsAreaTabSet"
+        }
+    },
+
+    "actions": {
+        "updateTabContentCountData": {
+            "actionType": "JSFunction",
+            "method": "setLabelOnTab",
+            "inputData": {
+                "contentPanelData": "{{data.contentPanelData}}",
+                "tabKey": "{{ports.EpDetailsArea_updateTabContentCountPort.syncObject.tabKey}}",
+                "name": "{{ports.EpDetailsArea_updateTabContentCountPort.syncObject.tabName}}",
+                "namePrefix": "{{ports.EpDetailsArea_updateTabContentCountPort.syncObject.namePrefix}}"
+            },
+            "outputData": {
+                "contentPanelData": ""
+            },
+            "deps": "js/epTabsService"
+        },
+        "saveTabsToData": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInViewModel",
+            "inputData": {
+                "targetObj": "{{props.detailsTabsConfig}}",
+                "sourceObj" : "{{data.contentPanelData}}"
+            },
+            "outputData": {
+                "contentPanelData": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "initDisplayNameWithQuantityData": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "saveTabsToData"
+                },
+                {
+                    "action": "getPmiTabExists"
+                },
+                {
+                    "action": "getListOfTabsToDisplayNameWithQuantity"
+                },
+                {
+                    "action": "getAllPropertiesToLoad"
+                },
+                {
+                    "action": "setActiveTabFromLocalStorage"
+                }
+            ]
+        },
+        "setActiveTabFromLocalStorage": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "getActiveTabKeyFromLocalStorage",
+                    "outputArg": ["activeTab"]
+                },
+                {
+                    "action": "setActiveTab",
+                    "inputArg": {
+                        "activeTab": "{{actionData.activeTab}}"
+                    },
+                    "condition": "response.actionData.activeTab"
+                },
+                {
+                    "action": "removeFromLocalStorage"
+                }
+            ]
+        },
+        "getActiveTabKeyFromLocalStorage": {
+            "actionType": "JSFunction",
+            "method": "getActiveTabKeyFromLocalStorage",
+            "inputData": {
+                "tabSetId": "EpDetailsAreaTabSet"
+            },
+            "outputData":{
+                "activeTab":""
+            },
+            "deps": "js/mfeContentPanelUtil"
+        },
+        "setActiveTab": {
+            "actionType": "JSFunction",
+            "method": "setActiveTab",
+            "inputData": {
+                "tabModels": "{{data.contentPanelData}}",
+                "tabKey": "{{parameters.activeTab}}"
+            },
+            "outputData":{
+                "contentPanelData":""
+            },
+            "deps": "js/epTabsService"
+        },
+        "removeFromLocalStorage": {
+            "actionType": "JSFunction",
+            "method": "clearActiveTabKeyFromLocalStorage",
+            "inputData": {
+                "tabSetId": "EpDetailsAreaTabSet"
+            },
+            "deps": "js/mfeContentPanelUtil"
+        },
+        "saveTabsToDataAndUpdateTabContentCountData": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "saveTabsToData"
+                },
+                {
+                    "action": "getChangeIndicationDataAndSetResetChangeIndicationIconOnPartsTab"
+                },
+                {
+                    "action": "updateTabContentCountData"
+                }
+            ]
+        },
+        "getPmiTabExists": {
+            "actionType": "JSFunction",
+            "method": "tabExists",
+            "inputData": {
+                "tabsData": "{{data.contentPanelData}}",
+                "tabKey": "WiAssignedPmiTable"
+            },
+            "outputData": {
+                "pmiExists": ""
+            },
+            "deps": "js/epTabsService"
+        },
+        "selectExternalFlowsTab": {
+            "actionType": "JSFunctionAsync",
+            "method": "changeTab",
+            "inputData": {
+                "0": "EpDetailsAreaTabSet",
+                "1": "EpExternalFlows"
+            },
+            "deps": "js/tabRegistry.service"
+        },
+        "getListOfTabsToDisplayNameWithQuantity": {
+            "actionType": "JSFunction",
+            "method": "getListOfTabsToDisplayNameWithQuantity",
+            "inputData": {
+                "tabsData": "{{data.contentPanelData}}"
+            },
+            "deps": "js/epTabsService"
+        },
+        "getAllPropertiesToLoad": {
+            "actionType": "JSFunction",
+            "method": "getAllPropertiesToLoad",
+            "inputData": {
+                "tabsData": "{{data.contentPanelData}}"
+            },
+            "deps": "js/epTabsService"
+        },
+        "handleInputToEpDetailsArea": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "getSingleInputObj"
+                },
+                {
+                    "action": "getListOfTabsToDisplayNameWithQuantity"
+                },
+                {
+                    "action": "getAllPropertiesToLoad"
+                },
+                {
+                    "action": "setPmiTabMissingInSrcIconVisibility",
+                    "condition": "conditions.pmiTabExists"
+                },
+                {
+                    "action": "calculateContentCountForEachTab",
+                    "condition": "conditions.isInputObjectUpdated"
+                },
+                {
+                    "action": "getChangeIndicationDataAndSetResetChangeIndicationIconOnPartsTab",
+                    "condition": "conditions.isInputObjectUpdated && ctx.state.params.tracking_cn !== null && ctx.state.params.tracking_cn !== undefined"
+                }
+            ]
+        },
+        "handleToEpDetailsAreaAfterPropagate": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "clientTableReload",
+                    "condition": "props.cspContext.reloadDetailsArea === true"
+                },
+                {
+                    "action":"resetCspContextReloadDetailsArea"
+                }
+            ]
+        },
+        "clientTableReload": {
+            "actionType": "JSFunction",
+            "method": "reloadTable",
+            "inputData": {
+                "tableId": "EpDetailsTable"
+            },
+            "deps": "js/mfeTableService"
+        },
+        "resetCspContextReloadDetailsArea":{
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetAtomicData": "{{props.cspContext}}",
+                "updatedValues": {
+                    "reloadDetailsArea": false
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "saveInputToData": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "value": "{{ports.EpDetailsArea_inputObjects.syncObject}}"
+            },
+            "outputData": {
+                "inputObject": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "getSingleInputObj": {
+            "actionType": "JSFunction",
+            "method": "handleNewInputForSingleObject",
+            "inputData": {
+                "data": "{{data.inputObject}}",
+                "input": "{{ports.EpDetailsArea_inputObjects.syncObject}}"
+            },
+            "outputData": {
+                "inputObject" : "inputObject",
+                "isInputObjectUpdated" : "isInputObjectUpdated"
+            },
+            "deps": "js/mfeSyncUtils"
+        },
+        "calculateContentCountForEachTab": {
+            "actionType": "JSFunctionAsync",
+            "method": "calculateContentCountForEachTab",
+            "inputData": {
+                "objUid": "{{data.inputObject.uid}}",
+                "tabsData": "{{data.contentPanelData}}"
+            },
+            "outputData": {
+                "contentPanelData": ""
+            },
+            "deps": "js/epTabsService"
+        },
+        "getChangeIndicationDataAndSetResetChangeIndicationIconOnPartsTab": {
+            "actionType": "JSFunction",
+            "method": "getChangeIndicationDataAndSetResetChangeIndicationIconOnPartsTab",
+            "inputData": {
+                "inputObject": "{{ports.EpDetailsArea_inputObjects.syncObject.uid ? ports.EpDetailsArea_inputObjects.syncObject.uid : data.inputObject.uid}}",
+                "contentPanelData": "{{data.contentPanelData}}",
+                "tabKey": "WiPartsTable",
+                "iconName": "indicatorImpacted",
+                "isIndicationToggleOn": "{{subPanelContext.sharedSelectionData.isIndicationToggleOn}}"
+            },
+            "outputData": {
+                "contentPanelData": ""
+            },
+            "deps": "js/epChangeIndicationService"
+        },
+        "handleIndicationToggleChange": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "getChangeIndicationDataAndSetResetChangeIndicationIconOnPartsTab"
+                },
+                {
+                    "action": "setPmiTabMissingInSrcIconVisibility",
+                    "condition": "conditions.pmiTabExists"
+                },
+                {
+                    "action": "calculateContentCountForEachTab"
+                }
+            ]
+        },
+        "handleAddRemoveEvent": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "getSingleInputObj",
+                    "condition": "conditions.isInputObjectSelected"
+                },
+                {
+                    "action": "selectExternalFlowsTab",
+                    "condition": "data.eventData.ExternalSuccessors !== undefined"
+                },
+                {
+                    "action": "calculateContentCountForEachTab"
+                },
+                {
+                    "action": "getChangeIndicationDataAndSetResetChangeIndicationIconOnPartsTab"
+                }
+            ]
+        },
+        "setPmiTabMissingInSrcIconVisibility":{
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "calculatePmiMissingInSrcIconVisibility"
+                },
+                {
+                    "action": "calculateImpactedPmiIconVisibility"
+                },
+                {
+                    "action": "setIconOnPmiTab",
+                    "condition" : "!data.hasMismatchedPmi"
+                },
+                {
+                    "action": "setImpactedIconOnPmiTab",
+                    "condition" : "data.hasMismatchedPmi"
+                }
+            ]
+        },
+        "calculatePmiMissingInSrcIconVisibility":{
+            "actionType": "JSFunction",
+            "method": "hasMissingInSrcPmi",
+            "inputData": {
+                "objUid": "{{data.inputObject.uid}}"
+            },
+            "outputData": {
+                "hasMissingInSrcPmi": ""
+            },
+            "deps": "js/wiPmiAssignmentStatusService"
+        },
+        "setIconOnPmiTab": {
+            "actionType": "JSFunction",
+            "method": "setIconOnTab",
+            "inputData": {
+                "contentPanelData": "{{data.contentPanelData}}",
+                "tabKey": "WiAssignedPmiTable",
+                "shouldBeVisible": "{{data.hasMissingInSrcPmi}}",
+                "iconName": "indicatorPanelContainsMissingInSource"
+            },
+            "outputData": {
+                "contentPanelData": ""
+            },
+            "deps": "js/epTabsService"
+        },
+        "calculateImpactedPmiIconVisibility":{
+            "actionType": "JSFunctionAsync",
+            "method": "hasMismatchedPmi",
+            "inputData": {
+                "objUid": "{{data.inputObject.uid}}"
+            },
+            "outputData": {
+                "hasMismatchedPmi": ""
+            },
+            "deps": "js/wiPmiAssignmentStatusService"
+        },
+        "setImpactedIconOnPmiTab": {
+            "actionType": "JSFunction",
+            "method": "setIconOnTab",
+            "inputData": {
+                "tabData": "{{data.contentPanelData}}",
+                "tabKey": "WiAssignedPmiTable",
+                "shouldBeVisible": "{{data.hasMismatchedPmi}}",
+                "iconName": "indicatorImpacted"
+            },
+            "deps": "js/epTabsService"
+        }
+    },
+    "conditions":{
+        "isTrackingCN": {
+            "expression": "ctx.state.params.tracking_cn !== null && subPanelContext.sharedSelectionData.isIndicationToggleOn === true"
+        },
+        "isInputObjectUpdated": {
+            "expression": "data.isInputObjectUpdated"
+        },
+        "isInputObjectSelected": {
+            "expression": "ports.EpDetailsArea_inputObjects.syncObject && ports.EpDetailsArea_inputObjects.syncObject.uid"
+        },
+        "pmiTabExists": {
+            "expression": "data.pmiExists === true"
+        },
+        "isInputObjectSelectedAndIsTrackingCN": {
+            "expression": "conditions.isInputObjectSelected && conditions.isTrackingCN"
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "ep.deleteEvents",
+            "action": "saveInputToData",
+            "condition": "data.inputObject.uid && deleteSaveEvents.includes(data.inputObject.uid)"
+        },
+        {
+            "eventId": "ep.addRemoveEvents",
+            "cacheEventData": true,
+            "action": "handleAddRemoveEvent"
+        },
+        {
+            "eventId": "EpAssignmentIndicationToggle.changeIndicationLoaded",
+            "action": "setPmiTabMissingInSrcIconVisibility",
+            "condition": "conditions.pmiTabExists"
+        },
+        {
+            "eventId": "epPostPackOrUnpackEvent",
+            "action": "calculateContentCountForEachTab"
+        },
+        {
+            "eventId": "epObjectPropertyCache.ImpactedChangePartUpdated",
+            "action": "getChangeIndicationDataAndSetResetChangeIndicationIconOnPartsTab"
+        }
+    ],
+    "lifecycleHooks": {
+        "onMount": "initDisplayNameWithQuantityData",
+        "onUpdate":
+        [
+            {
+                "action": "handleIndicationToggleChange",
+                "observers": [
+                    "props.subPanelContext.sharedSelectionData.isIndicationToggleOn"
+                ]
+            },
+            {
+                "action":"handleToEpDetailsAreaAfterPropagate",
+                "observers":[
+                    "props.cspContext.reloadDetailsArea"
+                ]
+            }
+        ]
+    }
+}

@@ -1,0 +1,12 @@
+{
+    "showActions": "显示菜单",
+    "switchToToolbar":"固定菜单作为工具条",
+    "switchToMenu": "取消固定工具条",
+    "mfeMaximizeVerticallyCmdTitle" : "在竖直方向最大化",
+    "mfeRestoreVerticallyCmdTitle" : "在竖直方向恢复",
+    "remove": "移除",
+    "add": "添加",
+    "hideContentPanel": "隐藏",
+    "showHiddenContentPanels": "显示所有隐藏面板",
+    "restoreLayout": "恢复布局"
+}

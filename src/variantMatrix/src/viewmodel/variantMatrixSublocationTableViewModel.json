@@ -1,0 +1,432 @@
+{
+  "schemaVersion": "1.0.0",
+  "imports": [],
+  "actions": {
+    "doArrangeEvent": {
+      "actionType": "JSFunctionAsync",
+      "method": "arrangeColumns",
+      "inputData": {
+        "declViewModel": "{{data}}",
+        "eventData": "{{data.eventData}}"
+      },
+      "deps": "js/columnArrangeService"
+    },
+    "registerEventListerForFilter": {
+      "actionType": "JSFunction",
+      "method": "eventListerForResetSearchFilter",
+      "deps": "js/variantMatrixPrepareDataService"
+    },
+    "registerEventListeners": {
+      "actionType": "batchJob",
+      "steps": [
+          {
+              "action": "registerEventListerForFilter",
+              "condition": "conditions.isFilterTextEntered"
+          }
+      ]
+  },
+    "loadData": {
+      "actionType": "JSFunction",
+      "method": "getPLTableData",
+      "inputData": {
+        "data": "{{data}}"
+      },
+      "outputData": {
+        "table1output": "",
+        "ctx.searchResponseInfo.columnConfig": "result.tableLoadResult.columnConfig",
+        "dataProviders.table1DataProvider.openedObject": "result.tableLoadResult.openedObject",
+        "dataProviders.table1DataProvider.cursorObject": "result.tableLoadResult.cursorObject",
+        "dataProviders.table1DataProvider.columnConfig": "result.tableLoadResult.columnConfig",
+        "dataProviders.table1DataProvider.isFocusedLoad": "result.tableLoadResult.isFocusedLoad"
+      },
+      "events": {
+        "success": [
+          {
+            "name": "occDataLoadedEvent"
+          },
+          {
+            "name": "hideVariantRule"
+          },
+          {
+            "name": "scrollRule"
+          },
+          {
+            "name": "ace.initiateCreateSWCActionInNative"
+          }
+        ]
+      },
+      "deps": "js/variantMatrixPrepareDataService"
+    },
+    "updateValueOnCtxWithProvidedValue": {
+      "actionType": "JSFunction",
+      "method": "updatePartialCtx",
+      "inputData": {
+        "path": "aceActiveContext.context.selectedModelObjects[0]",
+        "value": "{{ctx.selected}}"
+      },
+      "deps": "js/appCtxService"
+    },
+    "loadOccProperties": {
+      "actionType": "JSFunctionAsync",
+      "method": "loadTreeTableProperties",
+      "inputData": {
+        "methodArgument": {
+          "propertyLoadInput": "request.propertyLoadInput",
+          "propertyLoadContext": {
+            "clientName": "AWClient",
+            "clientScopeURI": "Awb0OccurrenceManagement",
+            "typesForArrange": "{{data.dataProviders.table1DataProvider.columnConfig.typesForArrange}}"
+          },
+          "contextKey": "occmgmtContext",
+          "declViewModel": "{{data}}",
+          "uwDataProvider": "{{data.dataProviders.table1DataProvider}}"
+        }
+      },
+      "outputData": {
+        "dataProviders.table1DataProvider.columnConfig": "result.propertyLoadResult.columnConfig",
+        "ctx.searchResponseInfo.columnConfig": "result.propertyLoadResult.columnConfig"
+      },
+      "deps": "js/aceTreeTableDataService",
+      "events": {
+        "success": [
+          {
+            "name": "occMgmt.visibilityStateChanged"
+          }
+        ]
+      }
+    },
+    "updateOccMgmtTableVisibility": {
+      "actionType": "Event",
+      "method": "Event",
+      "inputData": {
+        "events": [
+          {
+            "name": "table1DataProvider.plTable.visibilityStateChanged"
+          }
+        ]
+      }
+    },
+    "loadColumns": {
+      "actionType": "JSFunction",
+      "method": "loadColumns",
+      "inputData": {
+        "dataProvider": "{{data.dataProviders.table1DataProvider}}"
+      },
+      "deps": "js/variantMatrixTableDataService"
+    },
+    "hideVariantRuleFromContext": {
+      "actionType": "JSFunction",
+      "method": "hideVariantFeature",
+      "inputData": {},
+      "deps": "js/variantMatrixPrepareDataService"
+    },
+    "scrollruleFromContext": {
+      "actionType": "JSFunction",
+      "method": "scrollPositionFunction",
+      "inputData": {},
+      "deps": "js/variantMatrixPrepareDataService"
+    },
+    "doSearch": {
+      "actionType": "JSFunction",
+      "method": "FilterTableData",
+      "inputData": {
+        "searchValue": "{{data.searchBox.dbValue}}",
+        "updatedNodes": "{{data.table1output.tableLoadResult.updatedNodes}}"
+      },
+      "deps": "js/variantMatrixPrepareDataService"
+    },
+    "clearSearchText": {
+      "actionType": "JSFunction",
+      "method": "clearSearchText",
+      "inputData": {
+        "data": "{{data}}"
+      },
+      "deps": "js/variantMatrixPrepareDataService"
+    },
+    "doUpdateOccDataPLDataSingle": {
+      "actionType": "JSFunction",
+      "method": "doUpdateOccDataPLDataSingle",
+      "deps": "js/variantMatrixPrepareDataService"
+    },
+    "resetColumnConfig": {
+      "actionType": "TcSoaService",
+      "serviceName": "Internal-AWS2-2023-06-UiConfig",
+      "method": "getOrResetUIColumnConfigs4",
+      "inputData": {
+        "getOrResetUiConfigsIn": [
+          {
+            "scope": "LoginUser",
+            "scopeName": "",
+            "clientName": "AWClient",
+            "resetColumnConfig": true,
+            "columnConfigQueryInfos": [
+              {
+                "clientScopeURI": "Awb0OccurrenceManagement",
+                "operationType": "union",
+                "typeNames": "{{data.dataProviders.table1DataProvider.columnConfig.typesForArrange}}",
+                "columnsToExclude": "{{ctx.occmgmtContext.columnsToExclude}}"
+              }
+            ],
+            "businessObjects": [{}]
+          }
+        ]
+      },
+      "outputData": {
+        "dataProviders.table1DataProvider.columnConfig": "{{function:postResetFunction}}",
+        "newColumnConfig": "columnConfigurations[0].columnConfigurations[0]"
+      },
+      "events": {
+        "success": [
+          {
+            "name": "occTreeTable.updateOccMgmtTreeColumns"
+          }
+        ]
+      },
+      "deps": "js/tcarrange.service"
+    },
+    "loadOccColumns": {
+      "actionType": "JSFunctionAsync",
+      "method": "loadTreeTableColumns",
+      "inputData": {
+        "dataProvider": "{{data.dataProviders.table1DataProvider}}",
+        "columnProvider": "{{data.columnProviders.occColumnProvider}}",
+        "subPanelContext": "{{props.subPanelContext.provider}}"
+      },
+      "outputData": {
+        "dataProviders.table1DataProvider.columnConfig": "columnConfig"
+      },
+      "deps": "js/aceTreeTableDataService"
+    },
+    "saveColumnConfigData": {
+      "actionType": "TcSoaService",
+      "serviceName": "Internal-AWS2-2023-06-UiConfig",
+      "method": "saveUIColumnConfigs2",
+      "inputData": {
+        "columnConfigurations": [
+          {
+            "clientScopeURI": "Awb0OccurrenceManagement",
+            "columnConfigId": "{{data.dataProviders.table1DataProvider.columnConfig.columnConfigId}}",
+            "columns": "{{data.dataProviders.table1DataProvider.newColumns}}",
+            "scope": "LoginUser",
+            "scopeName": ""
+          }
+        ]
+      },
+      "outputData": {}
+    },
+    "saveColumnConfigLoadData": {
+      "actionType": "TcSoaService",
+      "serviceName": "Internal-AWS2-2023-06-UiConfig",
+      "method": "saveUIColumnConfigs2",
+      "inputData": {
+        "columnConfigurations": [
+          {
+            "clientScopeURI": "Awb0OccurrenceManagement",
+            "columnConfigId": "{{data.dataProviders.table1DataProvider.columnConfig.columnConfigId}}",
+            "columns": "{{data.dataProviders.table1DataProvider.newColumns}}",
+            "scope": "LoginUser",
+            "scopeName": ""
+          }
+        ]
+      },
+      "outputData": {},
+      "events": {
+        "success": [
+          {
+            "name": "occmgmtColumnConfig.saved"
+          }
+        ]
+      }
+    },
+    "publishClientRefreshEventForPlTable": {
+      "actionType": "Event",
+      "method": "Event",
+      "inputData": {
+        "events": [
+          {
+            "name": "occTreeTable.plTable.clientRefresh"
+          }
+        ]
+      }
+    },
+    "loadOccurrencesWithFocus": {
+      "actionType": "JSFunctionAsync",
+      "method": "loadOccurrencesWithFocusInTreeTable",
+      "inputData": {
+        "methodArgument": {
+          "treeLoadInput": "request.treeLoadInput",
+          "dataProviderActionType": "focusAction",
+          "loadIDs": "request.loadIDs",
+          "gridOptions": "{{data.grids.matrixTable1.gridOptions}}",
+          "uwDataProvider": "{{data.dataProviders.table1DataProvider}}",
+          "declViewModel": "{{data}}",
+          "sortCriteria": "{{data.columnProviders.staticColumnProvider.sortCriteria}}",
+          "contextKey": "{{function:getContextKeyFromParentScope}}"
+        }
+      },
+      "outputData": {
+        "ctx.occmgmtContext.isRestoreOptionApplicableForProduct": "result.treeLoadResult.isRestoreOptionApplicableForProduct"
+      },
+      "events": {
+        "success": [
+          {
+            "name": "occDataLoadedEvent",
+            "eventData": {
+              "contextKey": "{{function:getContextKeyFromParentScope}}",
+              "dataProviderActionType": "focusAction"
+            }
+          }
+        ]
+      },
+      "deps": "js/aceTreeTableDataService"
+    },
+    "toggleFullScreenEnablement": {
+      "actionType": "JSFunction",
+      "method": "toggleFullScreenEnablement",
+      "deps": "js/fullScreenService",
+      "inputData": {
+          "commandContext": "{{subPanelContext.fullScreenState}}"
+      }
+    },
+    "adjustHeightOnFullScreenDisablement": {
+      "actionType": "JSFunction",
+      "method": "setPreferenceBasedMatrixTableHeightAdjustments",
+      "deps": "js/variantMatrixService"
+    },
+    "eventWrapperLoadOccsForHideShowRows": {
+      "actionType": "JSFunction",
+      "method": "eventWrapperLoadOccsForHideShowRows",
+      "inputData": {
+        "data": "{{data.eventData}}"
+      },
+      "deps": "js/variantMatrixPrepareDataService"
+    },
+    "umountPLTable": {
+      "actionType": "JSFunction",
+      "method": "umountPLTable",
+      "deps": "js/variantMatrixTableDataService"
+    }
+  },
+  "columnProviders": {
+    "staticColumnProvider": {
+      "loadColumnAction": "loadOccColumns",
+      "columns": "{{data.columns}}",
+      "saveColumnAction": "saveColumnConfigData",
+      "saveColumnAndLoadAction": "saveColumnConfigLoadData",
+      "resetColumnAction": "resetColumnConfig"
+    }
+  },
+  "dataProviders": {
+    "table1DataProvider": {
+      "action": "loadData",
+      "editContext": "table1DataProvider",
+      "response": "{{table1output.tableLoadResult.updatedNodes}}",
+      "selectionModelMode": "multiple",
+      "focusAction": "loadOccurrencesWithFocus",
+      "inputData": {
+        "selectionData": "{{subPanelContext.selectionData}}"
+      },
+      "contextMenuCommandsAnchor": "vm3_context_commands",
+      "commandsAnchor": "vm3_cell_commands"
+    },
+    "occPropertyProvider": {
+      "action": "loadOccProperties",
+      "propertyLoadResult": "action.result.propertyLoadResult"
+    }
+  },
+  "grids": {
+    "matrixTable1": {
+      "dataProvider": "table1DataProvider",
+      "propertyProvider": "occPropertyProvider",
+      "columnProvider": "staticColumnProvider",
+      "enableArrangeMenu": true,
+      "gridOptions": {
+        "enablePinning": true,
+        "enableGridMenu": true,
+        "enableSorting": false,
+        "enableDynamicRowHeight": false
+      }
+    }
+  },
+  "data": {
+    "searchBox": {
+      "type": "STRING",
+      "displayName": "{{i18n.VMFilter}}",
+      "isEditable": "true"
+    }
+  },
+  "i18n": {
+    "VMFilter": ["variantMatrixMessages"]
+  },
+  "conditions": {
+    "isFilterTextEntered": {
+        "expression": "data.searchBox.dbValue != ''"
+    },
+    "isFullScreenDisabled": {
+      "expression": "subPanelContext.fullScreenState.value === false"
+    }
+  },
+  "onEvent": [
+    {
+      "eventId": "columnArrange",
+      "cacheEventData": true,
+      "action": "doArrangeEvent"
+    },
+    {
+      "eventId": "clearSearchText",
+      "action": "clearSearchText"
+    },
+    {
+      "eventId": "addRow.Success",
+      "action": "relaodTable"
+    },
+    {
+      "eventId": "hideVariantRule",
+      "action": "hideVariantRuleFromContext"
+    },
+    {
+      "eventId": "scrollRule",
+      "action": "scrollruleFromContext"
+    },
+    {
+      "eventId": "primaryWorkarea.multiSelectActionForAce",
+      "condition": "ctx.aceActiveContext.key === 'occmgmtContext'",
+      "action": "publishClientRefreshEventForPlTable"
+    },
+    {
+      "eventId": "primaryWorkarea.multiSelectAction",
+      "condition": "ctx.aceActiveContext.key === 'occmgmtContext'",
+      "action": "publishClientRefreshEventForPlTable"
+    },
+    {
+      "eventId": "matrixTable1.gridSelection",
+      "action": "updateValueOnCtxWithProvidedValue",
+      "cacheEventData": true
+    },
+    {
+      "eventId": "addElement.clearCreatedElementField",
+      "action": "doUpdateOccDataPLDataSingle"
+    },
+    {
+      "eventId": "vm3.substituteAdded",
+      "action": "doUpdateOccDataPLDataSingle"
+    },
+    {
+      "eventId": "filterTableData.success",
+      "action": "eventWrapperLoadOccsForHideShowRows",
+      "cacheEventData": true
+    }
+  ],
+  "lifecycleHooks": {
+    "onUnmount": "umountPLTable",
+    "onMount": "toggleFullScreenEnablement",
+    "onUpdate": [ {
+      "action": "registerEventListeners",
+      "observers": [ "viewModel.data.searchBox.dbValue" ]
+    },
+    {
+      "action": "adjustHeightOnFullScreenDisablement",
+      "observers": [ "viewModel.subPanelContext.fullScreenState.value", "viewModel.ctx.launchVMSummaryDialog" ]
+    }]
+  }
+}

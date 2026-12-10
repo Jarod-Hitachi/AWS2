@@ -1,0 +1,12 @@
+{
+    "epPack" : "パック",
+    "epUnpack" : "パック解除",
+    "epPackAll" : "下をパック",
+    "epUnpackAll" : "下をパック解除",
+    "epUnpackAllDesc":"選択したノードとその下方のレベルをパック解除します。",
+    "epPackAllDesc":"選択したノードとその下方のレベルをパックします。",
+    "epPackAllPartsTable":"消費済みパートをパック",
+    "epUnpackAllPartsTable":"消費済みパートをパック解除",
+    "epPackAllPartsTableDesc":"消費されたパートを選択したノードにパックします。",
+    "epUnpackAllPartsTableDesc":"選択したノードで消費されたパートをパック解除します。"
+}

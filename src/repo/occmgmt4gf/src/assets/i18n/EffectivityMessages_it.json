@@ -1,0 +1,10 @@
+{
+    "INVALID_SYNTAX" : "Sintassi non valida",
+    "dateOption": "Data",
+    "up":"UP - Tutte le date future",
+    "so":"SO - Esaurimento scorte",
+    "startDateName": "Inizio",
+    "endDateName": "Fine",
+    "configure": "Configura",
+    "dateEffectivitySubPanelTitle": "Date effettività"
+}

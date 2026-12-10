@@ -1,0 +1,8 @@
+{
+    "awb0_variantCommands": "Comandos de variante",
+    "showExcludedByVariants": "Mostrar excluídos por variantes",
+    "Awb0AddNewVariantRuleCmdDesc": "Adicione outra regra de variante para configurar a estrutura.",
+    "Awb0ShowUnconfiguredByVariantsDesc": "Alterne para exibir ou ocultar ocorrências excluídas pela configuração atualmente aplicada.",
+    "Awb0SaveVariantRuleDesc": "Salve as alterações na regra da variante.",
+    "configure":"Configurar"
+}

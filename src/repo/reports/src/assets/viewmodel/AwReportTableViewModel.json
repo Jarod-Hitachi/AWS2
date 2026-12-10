@@ -1,0 +1,220 @@
+{
+    "schemaVersion": "1.0.0",
+    "lifecycleHooks": {
+        "render": "render",
+        "onUpdate": [ {
+            "action": "getTranslatedSearchString",
+            "observers": ["props.subPanelContext.reportsState.searchTraslatedCriteria"]
+        }, {
+            "action": "reloadTableAction",
+            "observers": ["props.subPanelContext.reportsState.initRepDisp"]
+        }]
+    },
+    "props": {
+        "sub-panel-context":{
+            "type": "object"
+        }
+    },
+    "actions": {
+        "render": {
+            "method": "awReportTableServiceRenderFunction",
+            "deps": "js/AwReportTableService"
+        },
+        "loadColumns": {
+            "actionType": "JSFunction",
+            "method": "loadColumns",
+            "inputData": {
+                "dataProvider": "{{data.dataProviders.gridDataProvider}}",
+                "reportTable": "{{subPanelContext.reportsState.reportParameters.ReportDefProps.ReportTable1}}"
+            },
+            "outputData": {
+                "dataProviders.gridDataProvider.columnConfig.columns": ""
+            },
+            "deps": "js/AwReportTableService"
+        },
+        "loadData": {
+            "actionType": "batchJob",
+            "steps": [ {
+                "action": "getReportData",
+                "condition": "subPanelContext.reportsState.value.initRepDisp"
+            } ]
+        },
+        "getReportData": {
+            "actionType": "JSFunctionAsync",
+            "method": "getReportData",
+            "deps": "js/AwReportTableService",
+            "inputData": {
+                "reportsState": "{{subPanelContext.reportsState}}",
+                "data": "{{data}}"
+            },
+            "outputData":{
+                "totalFound": "totalFound",
+                "searchResults": "searchResults",
+                "dataProviders.gridDataProvider.columnConfig": "columnConfig"
+            }
+        },
+        "getTranslatedSearchString":{
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2020-05-FullTextSearch",
+            "method": "getSearchSettings",
+            "inputData": {
+                "searchSettingInput": {
+                    "inputSettings": {
+                        "getTranslatedSearchCriteriaForCurrentLocale": "{{subPanelContext.reportsState.searchTraslatedCriteria}}"
+                    }
+                }
+            },
+            "outputData": {
+                "output": "{{function:processAndUpdateSearchCriteria}}"
+            },
+            "deps": "js/AwReportTableService"
+        },
+        "reloadTableAction":{
+            "actionType": "batchJob",
+            "steps": [ {
+                "action": "resetGridDataProvider",
+                "condition": "subPanelContext.reportsState.value.initRepDisp"
+            } ]
+        },
+        "resetGridDataProvider": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [ {
+                    "name": "rb0ActiveReportTable.plTable.reload"
+                } ]
+            }
+        },
+        "saveColumnAndDoArrange": {
+            "actionType": "batchJob",
+            "steps": [ {
+                "action": "saveDisplayColumns",
+                "condition": "conditions.isEditModeOn"
+            },{
+                "action": "doArrangeEvent",
+                "condition": "!conditions.isEditModeOn"
+            }, {
+                "action": "updateInitRepDispTrue"
+            } ]
+        },
+        "saveDisplayColumns": {
+            "actionType": "JSFunction",
+            "method": "saveDisplayColumns",
+            "inputData": {
+                "eventData": "{{data.eventData}}",
+                "reportsState": "{{subPanelContext.reportsState}}"
+            },
+            "outputData":{
+                "displayColumns": ""
+            },
+            "deps": "js/AwReportTableService"
+        },
+        "doArrangeEvent": {
+            "actionType": "JSFunctionAsync",
+            "method": "arrangeColumns",
+            "inputData": {
+                "declViewModel": "{{data}}",
+                "eventData": "{{data.eventData}}"
+            },
+            "deps": "js/columnArrangeService"
+        },
+        "updateInitRepDispTrue": {
+            "actionType": "JSFunction",
+            "method": "updateAtomicDataValue",
+            "inputData": {
+                "AtomicObj": "{{subPanelContext.reportsState}}",
+                "value": {
+                    "initRepDisp": true
+                }
+            },
+            "deps": "js/addObjectUtils"
+        },
+        "filterAppliedUpdateInitRepDisp": {
+            "actionType": "batchJob",
+            "steps": [ {
+                "action": "updateInitRepDispTrue",
+                "condition": "data.eventData.gridId==='rb0ActiveReportTable'"
+            }]
+        },
+        "saveColumnConfig": {
+            "actionType": "JSFunction",
+            "method": "saveColumnConfig",
+            "inputData": {
+                "eventData": "{{data.eventData}}"
+            },
+            "outputData":{
+                "dataProviders.gridDataProvider.columnConfig.columns": ""
+            },
+            "deps": "js/AwReportTableService"
+        }
+    },
+    "dataProviders": {
+        "gridDataProvider": {
+            "action": "loadData",
+            "response": "{{data.searchResults}}",
+            "totalFound": "{{data.totalFound}}",
+            "commandsAnchor": "com.siemens.splm.clientfx.tcui.commands.modelObjectCellListActionCommands",
+            "selectionModelMode": "multiple",
+            "inputData": {
+                "selectionData": "{{subPanelContext.selectionData}}"
+            }
+        }
+    },
+    "columnProviders": {
+        "staticColumnProvider": {
+            "saveColumnAndLoadAction": "loadData",
+            "resetColumnAction": "resetColumnConfig",
+            "saveColumnAction": "saveColumnConfig",
+            "columns": "{{data.dataProviders.gridDataProvider.columnConfig.columns}}",
+            "sortCriteria": []
+        }
+    },
+    "grids": {
+        "rb0ActiveReportTable": {
+            "dataProvider": "gridDataProvider",
+            "columnProvider": "staticColumnProvider",
+            "enableArrangeMenu": true,
+            "gridOptions": {
+                "enableGridMenu": true,
+                "isFilteringEnabled": "{{props.subPanelContext.reportsState.isFilterEnabled}}",
+                "enableExpandAndPaginationInEdit": true
+            }
+        }
+    },
+    "functions": {
+        "processAndUpdateSearchCriteria":{
+            "functionName": "processAndUpdateSearchCriteria",
+            "parameters": [
+                "{{props.subPanelContext.reportsState}}"
+            ]
+        },
+        "getTypeNames": {
+            "functionName": "getTypeNames",
+            "parameters": [
+                "{{subPanelContext.searchState.searchFilterMap}}"
+            ]
+        }
+    },
+    "onEvent": [ {
+            "eventId": "columnArrange",
+            "cacheEventData": true,
+            "action": "saveColumnAndDoArrange"
+        }, {
+            "eventId": "pltable.columnFilterApplied",
+            "cacheEventData": true,
+            "action": "filterAppliedUpdateInitRepDisp"
+        }
+    ],
+    "i18n": {
+        "objectStrColumnName": [
+            "ReportChartMessages"
+        ],
+        "parentSource":["ReportChartMessages"],
+        "structure": ["ReportChartMessages"]
+    },
+    "conditions": {
+        "isEditModeOn":{
+            "expression": "ctx.sublocation.historyNameToken==='createReportTemplate' && ctx.state.params.previewMode==='false'"
+        }
+    }
+}

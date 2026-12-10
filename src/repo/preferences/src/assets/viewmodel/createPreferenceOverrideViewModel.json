@@ -1,0 +1,163 @@
+{
+    "schemaVersion": "1.0.0",
+    "imports": [
+        "js/aw-command-panel.directive",
+        "js/aw-panel-body.directive",
+        "js/aw-widget.directive",
+        "js/aw-break.directive",
+        "js/aw-property-label.directive",
+        "js/aw-panel-footer.directive",
+        "js/aw-i18n.directive",
+        "js/aw-button.directive",
+        "js/aw-listbox.directive"
+    ],
+    "actions": {
+        "openUserOverridePanel": {
+            "actionType": "JSFunction",
+            "method": "activateUserOverridePanel",
+            "deps": "js/createPreferencesService",
+            "inputData": {
+                "commandId": "createPreferenceOverride",
+                "location": "aw_toolsAndInfo",
+                "selectedPreference": "{{subPanelContext.selection[0]}}",
+                "overrideLocationList":"{{ctx.overrideLOVList}}"
+            }
+        },
+        "selectionChange":
+        {
+            "actionType": "JSFunction",
+            "method": "createOverrideSelectionChange",
+            "inputData": {
+                "commandId": "createPreferenceOverride",
+                "location": "aw_toolsAndInfo",
+                "data": "{{data}}",
+                "ctx": "{{ctx}}"
+            },
+            "deps": "js/createPreferencesService",
+            "events":
+            {
+                "success":
+                [
+                    {
+                        "name": "reOpenUserOverridePanel"
+                    }
+                ]
+            }
+        },
+        "createUserOverride": {
+            "actionType": "JSFunction",
+            "method": "createUserOverride",
+            "inputData": {
+                "data": "{{data}}"
+            },
+            "events":
+            {
+                "success":
+                [
+                    {
+                        "name": "primaryWorkarea.reset"
+                    },
+                    {
+                        "name": "closeCreateUserOverrideCommandPanel"
+                    },
+                    {
+                        "name": "complete",
+                        "eventData":
+                        {
+                            "source": "toolAndInfoPanel"
+                        }
+                    }
+                ]
+            },
+            "deps": "js/createPreferencesService"
+        },
+        "closePanelDialog": {
+            "actionType": "JSFunction",
+            "method": "closeDialog",
+            "inputData": {
+                "editContext": "INFO_PANEL_CONTEXT",
+                "popupId": "{{subPanelContext.popupOptions.popupId}}"
+            },
+            "deps": "js/dialogService"
+        }
+    },
+    "onEvent":
+    [
+        {
+            "eventId": "reOpenUserOverridePanel",
+            "action": "openUserOverridePanel"
+        },
+        {
+            "eventId": "closeCreateUserOverrideCommandPanel",
+            "action": "closePanelDialog"
+        },
+        {
+            "eventId": "orgTreeTableDataProvider.selectionChangeEvent",
+            "action": "closePanelDialog"
+        },
+        {
+            "eventId": "primaryWorkArea.selectionChangeEvent",
+            "action": "closePanelDialog"
+        }
+    ],
+    "dataParseDefinitions": {},
+    "dataProviders": {},
+    "data":
+    {
+        "overrideLocationList":{
+            "dbValues":"{{props.subPanelContext.sourcePref.overrideLocationList}}"
+        },
+        "fnd0PreferenceName": {
+            "dbValue": "{{props.subPanelContext.sourcePref.name}}"
+        },
+        "fnd0Location": {
+            "displayName": "{{i18n.Location}}",
+            "type": "STRING",
+            "hasLov": "true",
+            "isRequired": "true",
+            "isEditable": "false"
+        },
+        "fnd0LocationLOV": {
+            "displayName": "{{i18n.Location}}",
+            "type": "STRING",
+            "hasLov": "true",
+            "isRequired": "true",
+            "isEditable":"true"
+        },
+        "fnd0PreferenceValues": {
+            "displayName": "{{i18n.Values}}",
+            "type": "{{props.subPanelContext.sourcePref.valuesVMType}}",
+            "dbValue": "{{props.subPanelContext.sourcePref.values}}",
+            "dispValue":"{{props.subPanelContext.sourcePref.valuesDisplay}}",
+            "isArray": "{{props.subPanelContext.sourcePref.isArray}}"
+        },
+        "userLocationTitle": "{{i18n.User}}"
+    },
+    "i18n": {
+        "Values": [ "preferenceMessages" ],
+        "Location": [ "preferenceMessages" ],
+        "createPreferenceOverrideTitle": [ "createPreferenceMessages" ],
+        "addPreferenceButtonText": [ "createPreferenceMessages" ],
+        "User": [ "preferenceMessages" ]
+    },
+    "conditions": {
+        "showCreateButton": {
+            "expression": "data.fnd0PreferenceValues.dbValue !== undefined"
+        },
+        "showLocationLOV":{
+            "expression": "props.subPanelContext.sourcePref.isLocationLOV"
+        }
+    },
+    "functions": {
+    },
+    "lifecycleHooks": {
+        "onUpdate": [
+            {
+                "action": "selectionChange",
+                "observers": [
+                    "props.subPanelContext.selection"
+                ]
+            }
+        ]
+    }
+}

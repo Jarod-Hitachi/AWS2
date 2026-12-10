@@ -1,0 +1,9 @@
+{
+  "name": "usermanagement",
+  "description": "",
+  "modules": [
+    "usermanagement"
+  ],
+  "version": "7.1.7",
+  "OOTB": true
+}

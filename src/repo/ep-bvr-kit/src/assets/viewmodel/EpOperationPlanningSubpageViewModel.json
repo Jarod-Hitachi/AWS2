@@ -1,0 +1,115 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "provider": {
+            "label": "operationPlanning",
+            "priority": 3,
+            "name": "operationPlanning",
+            "clientScopeURI": "operationPlanning",
+            "nameToken": "operationPlanning"
+        },
+        "awSubLocationPref": {
+            "hideNavigationArea": false,
+            "hideRightWall": true,
+            "hideToolsAndInfoArea": false
+        },
+        "tabs": [{
+            "name": "{{i18n.StationOperationsTitle}}",
+            "tabKey": "EpOperationPlanningOperationsTable"
+        }],
+        "configurationChipsData":{
+            "initialValues": {},
+            "meta": {}
+        },
+        "occContext": {
+            "initialValues": {
+                "variantsListInfo":{
+                    "availableList":"",
+                    "selectedList":""
+                }
+            },
+            "meta": {}
+        }
+    },
+    "actions": {
+        "setFullScreen": {
+            "actionType": "JSFunction",
+            "method": "updateCtx",
+            "deps": "js/appCtxService",
+            "inputData": {
+                "name": "taskbarfullscreen",
+                "value": "true"
+            }
+        },
+        "resetFullScreen": {
+            "actionType": "JSFunction",
+            "method": "updateCtx",
+            "deps": "js/appCtxService",
+            "inputData": {
+                "name": "taskbarfullscreen",
+                "value": "false"
+            }
+        },
+        "initialize": {
+            "actionType": "batchJob",
+            "steps": [{
+                    "action": "initializeEPPage"
+                },
+                {
+                    "action": "initialiseConfigurationChips"
+                },
+                {
+                    "action": "setFullScreen"
+                }
+            ]
+        },
+        "initializeEPPage": {
+            "actionType": "JSFunctionAsync",
+            "method": "initializeEPPage",
+            "inputData": {
+                "provider": "{{data.provider}}"
+            },
+            "deps": "js/epInitializationService"
+        },
+        "initialiseConfigurationChips":{
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetContext":"{{fields.configurationChipsData}}",
+                "updatedValues":{
+                    "ebomStructure":"{{ctx.epPageContext.ebomStructure}}",
+                    "ebomPCI":"{{ctx.epTaskPageContext.ebomPCI}}",
+                    "ebomStructureConfigFlags":"{{ctx.epTaskPageContext.ebomStructureConfigFlags}}",
+                    "mbomStructure":"{{ctx.epPageContext.mbomStructure}}",
+                    "mbomPCI":"{{ctx.epTaskPageContext.mbomPCI}}",
+                    "mbomStructureConfigFlags":"{{ctx.epTaskPageContext.mbomStructureConfigFlags}}",
+                    "processStructure":"{{ctx.epPageContext.processStructure}}",
+                    "processPCI":"{{ctx.epTaskPageContext.processPCI}}",
+                    "processStructureConfigFlags":"{{ctx.epTaskPageContext.processStructureConfigFlags}}",
+                    "rootPlant":"{{ctx.epPageContext.rootPlant}}",
+                    "plantPCI":"{{ctx.epTaskPageContext.plantPCI}}",
+                    "rootPlantConfigFlags":"{{ctx.epTaskPageContext.rootPlantConfigFlags}}",
+                    "functionalPlan":"{{ctx.epTaskPageContext.functionalPlan}}",
+                    "functionalPlanPCI":"{{ctx.epTaskPageContext.functionalPlanPCI}}",
+                    "functionalPlanConfigFlags":"{{ctx.epTaskPageContext.functionalPlanConfigFlags}}"
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        }
+    },
+    "onEvent":[
+        {
+            "eventId": "ep.pageContext.changed",
+            "action": "initialiseConfigurationChips"
+        }
+    ],
+    "lifecycleHooks": {
+        "onMount": "initialize",
+        "onUnmount": "resetFullScreen"
+    },
+    "i18n": {
+        "StationOperationsTitle": [
+            "PlanningMessages"
+        ]
+    }
+}

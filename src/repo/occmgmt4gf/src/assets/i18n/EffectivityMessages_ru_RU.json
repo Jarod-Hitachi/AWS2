@@ -1,0 +1,10 @@
+{
+    "INVALID_SYNTAX" : "Недопустимый синтаксис ",
+    "dateOption": "Дата",
+    "up":"UP - Даты всех элементов",
+    "so":"SO - Stock Out",
+    "startDateName": "Начало",
+    "endDateName": "Завершение",
+    "configure": "Сконфигурировать",
+    "dateEffectivitySubPanelTitle": "Даты применяемости"
+}

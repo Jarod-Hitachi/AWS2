@@ -1,0 +1,57 @@
+<div class="vm-layout-workarea">
+  <div id="matrix">
+    <aw-server-visibility-toolbar
+      first-anchor="aw_altPWADisplay,vm3_workArea_left"
+      second-anchor="vm3_workArea_right,aw_fullScreen"
+      orientation="HORIZONTAL"
+      overflow="true"
+      class="sticky-toolbar aw-viewer-viewer3DSubCommandToolbar"
+      context="{...subPanelContext, fullScreenState : subPanelContext.fullScreenState}"
+    ></aw-server-visibility-toolbar>
+    <div class="sw-flex-row">
+      <aw-flex-column width="5">
+        <aw-flex-row height="2f"> </aw-flex-row>
+        <aw-flex-row height="5f">
+          <aw-column offset="2f" width="8">
+            <aw-column width="4">
+              <aw-i18n>i18n.VMFilter</aw-i18n>
+              <aw-search-box prop="data.searchBox" action="doSearch" aw-enter-key="doSearch"></aw-search-box>
+            </aw-column>
+          </aw-column>
+          <aw-column width="4"></aw-column>
+        </aw-flex-row>
+        <div class="sw-flex-row vm-table1-spacing"></div>
+        <aw-flex-row>
+          <aw-splm-table
+            class="matrixTable1"
+            gridid="matrixTable1"
+            show-decorators="true"
+            show-context-menu="true"
+            exist-when="ctx.vmContext.PLDataLoaded && ctx.vmLicenceAvailability"
+          >
+          </aw-splm-table>
+        </aw-flex-row>
+      </aw-flex-column>
+      <aw-splitter direction="VERTICAL" min-size-1="20" min-size-2="40">
+      </aw-splitter>
+      <aw-flex-column>
+        <aw-flex-row>
+          <variant-matrix
+            sub-panel-context="{...props.subPanelContext}"
+            exist-when="ctx.vmLicenceAvailability"
+          >
+          </variant-matrix>
+        </aw-flex-row>
+      </aw-flex-column>
+      <aw-splitter direction="VERTICAL" min-size-1="20" min-size-2="40" exist-when="ctx.launchVMSummaryDialog">
+      </aw-splitter>
+      <aw-flex-column exist-when="ctx.launchVMSummaryDialog">
+        <div class="sw-row vm-summary-dialog-container">
+          <variant-matrix-summary-dialog exist-when="ctx.launchVMSummaryDialog">
+          </variant-matrix-summary-dialog>
+        </div>
+      </aw-flex-column>
+    </div>
+    
+  </div>
+</div>

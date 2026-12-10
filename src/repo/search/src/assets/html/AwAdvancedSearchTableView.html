@@ -1,0 +1,20 @@
+<div class="aw-base-scrollPanel" exist-when="!data.totalFound && !subPanelContext.searchState.totalLoaded">
+    <aw-empty-workarea exist-when="data.totalFound === 0 && subPanelContext.searchState.advancedSearchCriteria"
+        image="graEmptySearch"
+        title="i18n.noResultsFound"
+        hint="i18n.noResultsSearchAreaHint"
+        action="actions.advancedSearchLinkCommand"
+        link-visibility="{{!props.subPanelContext.searchState.advancedSearchPopupId}}"
+        link-text="i18n.advancedSearch">
+    </aw-empty-workarea>
+    <aw-empty-workarea exist-when="subPanelContext.provider.clientScopeURI === 'Awp0AdvancedSearch'
+    && !subPanelContext.searchState.advancedSearchCriteria"
+        image="graEmptySearch"
+        title="i18n.nothingFound"
+        hint="i18n.emptySearchAreaHint"
+        action="actions.advancedSearchLinkCommand"
+        link-visibility="{{!props.subPanelContext.searchState.advancedSearchPopupId}}"
+        link-text="i18n.advancedSearch">
+    </aw-empty-workarea>
+</div>
+<aw-splm-table gridid="gridView" exist-when="subPanelContext.searchState.advancedSearchCriteria !== undefined && subPanelContext.searchState.advancedSearchCriteria !== ''" show-context-menu="true" show-check-box="subPanelContext.showCheckBox"></aw-splm-table>

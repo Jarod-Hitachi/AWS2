@@ -1,0 +1,7 @@
+{
+    "plant":"Podnik",
+    "emptyPlant":"Není vybrán žádný podnik",
+    "navigateManageWP":"Přejít na možnost Spravovat pracovní balík",
+    "plantBomNoPlantSelectedMessage": "Úloha Spravovat rozpisku podniku je dostupná pouze v případě, že je vybrán podnik.\nPokud se umístění změní na \"Není vybrán žádný podnik\", úloha Spravovat rozpisku podniku není dostupná.\n\nChcete otevřít stránku Spravovat pracovní balík?",
+    "cancel": "Storno"
+}

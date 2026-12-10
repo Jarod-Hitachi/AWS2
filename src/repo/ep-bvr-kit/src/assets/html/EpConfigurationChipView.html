@@ -1,0 +1,23 @@
+<span class="aw-epConfigurationChip-label">{{props.chipData.chipLabel.dispValue}}</span>
+<div class="aw-epHeader-separator aw-theme-separator aw-vertical-separator"></div>
+<span extended-tooltip="data.configurationChipTooltipView" extended-tooltip-context="data.revisionTooltip" class="aw-epConfigurationChip-data">{{props.chipData.revision.dispValue}}</span>
+<div  exist-when="props.chipData.date" class="aw-epHeader-separator aw-theme-separator aw-vertical-separator"></div>
+<span exist-when="props.chipData.date" extended-tooltip="data.configurationChipTooltipView" extended-tooltip-context="data.dateEffectivityTooltip" class="aw-epConfigurationChip-data">{{props.chipData.date.dispValue}}</span>
+<div exist-when="props.chipData.units" class="aw-epHeader-separator aw-theme-separator aw-vertical-separator"></div>
+<span exist-when="props.chipData.units" extended-tooltip="data.configurationChipTooltipView" extended-tooltip-context="data.unitEffectivityTooltip" class="aw-epConfigurationChip-data">{{props.chipData.units.dispValue}}</span>
+
+<div class="sw-row" exist-when="props.chipData.groupEffectivity" aw-repeat="grp : props.chipData.groupEffectivity track by $index">
+    <div exist-when="props.chipData.groupEffectivity" class="aw-epHeader-separator aw-theme-separator aw-vertical-separator"></div>
+    <span exist-when="props.chipData.groupEffectivity" extended-tooltip="data.configurationChipTooltipView" extended-tooltip-context="grp.tooltip" class="aw-epConfigurationChip-data">{{grp.dispValue}}</span>
+</div>
+
+<div exist-when="props.chipData.variant" class="aw-epHeader-separator aw-theme-separator aw-vertical-separator"></div>
+<span exist-when="props.chipData.variant" extended-tooltip="data.configurationChipTooltipView" extended-tooltip-context="data.variantRuleTooltip" class="aw-epConfigurationChip-data">{{props.chipData.variant.dispValue}}</span>
+<div exist-when="props.chipData.expansionRule" class="aw-epHeader-separator aw-theme-separator aw-vertical-separator"></div>
+<span exist-when="props.chipData.expansionRule" extended-tooltip="data.configurationChipTooltipView" extended-tooltip-context="data.expansionRuleTooltip" class="aw-epConfigurationChip-data">{{props.chipData.expansionRule.dispValue}}</span>
+<div exist-when="props.chipData.excludedByEffectivityFlag" class="aw-epHeader-separator aw-theme-separator aw-vertical-separator"></div>
+<aw-icon exist-when="props.chipData.excludedByEffectivityFlag" extended-tooltip="data.configurationChipTooltipView" extended-tooltip-context="data.excludedEffectivityTooltip" class="aw-epConfigurationChip-icon" icon-id="indicatorShowExcludedByEffectivity"></aw-icon>
+<div exist-when="props.chipData.excludedByVariantFlag" class="aw-epHeader-separator aw-theme-separator aw-vertical-separator"></div>
+<aw-icon exist-when="props.chipData.excludedByVariantFlag" extended-tooltip="data.configurationChipTooltipView" extended-tooltip-context="data.excludedVariantTooltip" class="aw-epConfigurationChip-icon" icon-id="indicatorShowExcludedByVariant"></aw-icon>
+<div exist-when="props.chipData.excludedByAssignmentFlag" class="aw-epHeader-separator aw-theme-separator aw-vertical-separator"></div>
+<aw-icon exist-when="props.chipData.excludedByAssignmentFlag" extended-tooltip="data.configurationChipTooltipView" extended-tooltip-context="data.excludedAssignmentTooltip"class="aw-epConfigurationChip-icon" icon-id="indicatorShowExcludedAssignments"></aw-icon>

@@ -1,0 +1,16 @@
+{
+    "copyObjectToClipboard": "Skopiowano do schowka: {0}.",
+    "epCopySingleSuccessful": "Skopiowano do schowka: \"{0}\".",
+    "epCopyMultipleSuccessful": "Następująca liczba wybranych elementów została skopiowana do schowka: {0}.",
+    "epCmdPasteIntoTitle": "Wklej w",
+    "epCmdPasteGroupTitle": "Wklej",
+    "epCmdPasteBeforeTitle": "Wklej przed",
+    "epCmdPasteAfterTitle": "Wklej po",
+    "epPasteRefPartsTitle": "Wklej jako odwołanie",
+    "epPasteRefPartsDescription": "Przypisz elementy jako części odniesienia.",
+    "epPasteRefPartsCriteria": "Przed wklejeniem należy skopiować elementy ze struktury MBOM na stronie zadania uzgadniania EBOM-MBOM.",
+    "epPasteInspectionDefinitionPartsTitle": "Wklej jako inspekcję",
+    "epPasteInspectionDefinitionPartsDescription": "Przypisz obiekt definicji inspekcji jako części inspekcji.",
+    "epPasteInspectionDefinitionPartsCriteria": "Przed wklejeniem należy skopiować obiekty ze struktury planu kontroli na odpowiedniej stronie.",
+    "epCutCopyMultipleObjectsMessage": "Obiekty można wycinać lub kopiować tylko wtedy, gdy mają taki sam obiekt nadrzędny."
+}

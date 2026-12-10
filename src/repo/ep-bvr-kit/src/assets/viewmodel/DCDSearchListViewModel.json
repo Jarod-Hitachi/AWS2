@@ -1,0 +1,64 @@
+{
+    "schemaVersion": "1.0.0",
+    "actions": {
+        "addSelectedDCDText": {
+            "actionType": "JSFunction",
+            "method": "addSelectedDCDText",
+            "inputData": {
+                "data": "{{parameters.eventData.selectedObjects}}"
+            },
+            "deps": "js/wiDCD.service"
+        },
+        "filterDCDList": {
+            "actionType": "JSFunction",
+            "method": "filterDCDList",
+            "inputData": {
+                "data": "{{data.dcdTextFilterBox.dbValue}}"
+            },
+            "outputData": {
+                "searchResults": "filteredListOfDcdTools",
+                "selectedEditorNode":"selectedEditorNode",
+                "totalFound": "totalFound"
+            },
+            "deps": "js/wiDCD.service"
+        },
+        "showInitialFilterPartsToolsList": {
+            "actionType": "dataProvider",
+            "method": "performDCDTextSearch"
+        }
+    },
+
+    "data": {
+        "dcdTextFilterBox": {
+            "displayName": "{{i18n.filterDCDListMessage}}",
+            "type": "STRING",
+            "autofocus": true,
+            "requiredText": "{{i18n.filterDCDListMessage}}"
+        }
+    },
+
+    "dataProviders": {
+        "performDCDTextSearch": {
+            "action": "filterDCDList",
+            "response": "{{data.searchResults}}",
+            "totalFound": "{{data.totalFound}}"
+        }
+    },
+    "onEvent": [ {
+            "eventId": "performDCDTextSearch.selectionChangeEvent",
+            "action": "addSelectedDCDText",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        }
+       
+    ],
+    "lifecycleHooks": {
+        "onMount": "showInitialFilterPartsToolsList"
+    },
+    "i18n": {
+        "filterDCDListMessage": [
+            "InstructionsEditorMessages"
+        ]
+    }
+}

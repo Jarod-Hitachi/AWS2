@@ -1,0 +1,56 @@
+{
+  "$schema": "declarativeTypeIconsRegistrySchema-1.0.0",
+  "typeIconsRegistry": {
+    "Fgf0PartitionElement": {
+      "type": {
+        "names": [
+          "Fgf0PartitionElement"
+        ],
+        "prop": {
+          "names": [
+            "awb0UnderlyingObject"
+          ],
+          "type": {
+            "names": [
+              "Ptn0Partition"
+            ]
+          }
+        }
+      }
+    },
+    "Fgf0ApplicationModel_6": {
+      "type": {
+        "names": [
+          "Fgf0ApplicationModel"
+        ],
+        "prop": {
+          "names": [
+            "awb0UnderlyingObject"
+          ],
+          "type": {
+            "names": [
+              "Mdl0ApplicationModel"
+            ]
+          }
+        }
+      }
+    },
+    "Fgf0SubsetElement": {
+      "type": {
+        "names": [
+          "Fgf0SubsetElement"
+        ],
+        "prop": {
+          "names": [
+            "awb0UnderlyingObject"
+          ],
+          "type": {
+            "names": [
+              "Mdl0SubsetDefinition"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

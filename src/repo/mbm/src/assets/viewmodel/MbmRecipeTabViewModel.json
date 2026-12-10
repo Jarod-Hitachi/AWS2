@@ -1,0 +1,289 @@
+{
+    "props": {
+        "view-id":{
+            "type":"string"
+        },
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "ports": {
+        "MbmRecipeTab_inputObject": {
+            "onChangeAction": "updateRecipe",
+            "syncObject": {}
+        }
+    },
+
+    "data":{
+        "isLoading": false,
+        "inputObject":null,
+        "selectionData": {
+            "initialValues": {},
+            "meta": {}
+        },
+        "recipes": {
+            "initialValues": {
+                "recipeNames":[]
+            },
+            "meta": {}
+        }
+    },
+    "actions":{
+        "loadRecipe":{
+            "actionType": "JSFunctionAsync",
+            "method": "loadRecipe",
+            "inputData": {
+                "selection": "{{ports.MbmRecipeTab_inputObject.syncObject}}"
+            },
+            "outputData": {
+                "loadedRecipes": "result.recipes",
+                "isRecipeSupported":"result.recipeSupported"
+            },
+            "deps": "js/mbmRecipeService"
+        },
+
+        "getRecipeSupported": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "value": false
+            },
+            "outputData":{
+                "isRecipeSupported":""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+
+        "getSmartDiscoveryEnable": {
+            "actionType": "JSFunction",
+            "method": "getSmartDiscoveryEnable",
+            "inputData": {
+                "mbmContext": "{{props.subPanelContext.mbmContext}}",
+                "recipeContext": "{{props.subPanelContext.recipeContext}}"
+            },
+            "outputData":{
+                "isSmartDiscoveryEnable":""
+            },
+            "deps": "js/mbmRecipeService"
+        },
+
+        "getLoadingIndicator": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "isLoading": "{{parameters.isLoading}}"
+            },
+            "outputData": {
+                "isLoading": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+
+        "updateRecipeNames":{
+            "actionType": "JSFunction",
+            "method": "updateRecipeNames",
+            "inputData": {
+                "recipes": "{{fields.recipes}}",
+                "loadedRecipes": "{{data.loadedRecipes}}"
+            },
+            "outputData": {
+                "recipeNames": ""
+            },
+            "deps": "js/mbmRecipeService"
+        },
+
+        "updateRecipe": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "getLoadingIndicator",
+                    "inputArg":{
+                        "isLoading": true
+                    }
+                },
+                {
+                    "action":"updateInputObject"
+                },
+                {
+                    "action":"resetSelectionData"
+                },
+                {
+                    "action": "getRecipeSupported"
+                },
+                {
+                    "action": "getSmartDiscoveryEnable"
+                },
+                {
+                    "action": "loadRecipe"
+                },
+                {
+                    "action": "getLoadingIndicator",
+                    "inputArg":{
+                        "isLoading": false
+                    }
+                },
+               {
+                "action":"updateRecipeNames"
+               },
+               {
+                "action":"updateCommandContext"
+               }
+            ]
+        },
+
+        "updateInputObject":{
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "inputObject": "{{ports.MbmRecipeTab_inputObject.syncObject}}"
+            },
+            "outputData": {
+                "inputObject": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+         },
+        "resetSelectionData":{
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "selectionData": "{{fields.selectionData}}",
+                "updatedValue":{
+                    "selected":[]
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "updateCommandContext": {
+            "actionType": "JSFunction",
+            "method": "setCommandContext",
+            "inputData": {
+                "tabModel": "{{props.subPanelContext}}",
+                "commandContext": {
+                    "contextObject": "{{data.inputObject}}",
+                    "selectionData": "{{fields.selectionData}}",
+                    "recipes":"{{fields.recipes}}",
+                    "isRecipeSupported":"{{data.isRecipeSupported}}",
+                    "hasRecipe":"{{data.loadedRecipes && data.loadedRecipes.length>0}}",
+                    "isSmartDiscoveryEnable":"{{data.isSmartDiscoveryEnable}}",
+                    "isRecipeEditable":"{{fields.selectionData.selected.length >0 && fields.selectionData.selected[0].props.mfg0search_criteria.dbValue===''}}"
+                }
+            },
+            "deps": "js/mfeContentPanelUtil"
+        },
+
+        "reloadRecipes":{
+            "actionType": "JSFunctionAsync",
+            "method": "reloadRecipesAndUpdateRecipeName",
+            "inputData": {
+                "contextObjects": "{{parameters.contextObject}}",
+                "recipes":"{{fields.recipes}}"
+            },
+            "outputData": {
+                "loadedRecipes": "result.recipes",
+                "isRecipeSupported":"result.recipeSupported"
+            },
+            "events": {
+                "success":[
+                    {
+                        "name": "mbm.recipesReloadComplete"
+                    }
+                ]
+            },
+            "deps": "js/mbmRecipeService"
+        },
+
+        "refreshRecipeTable":{
+            "actionType": "dataProvider",
+            "method": "recipeTableDataProvider"
+        }
+    },
+
+    "dataProviders": {
+        "recipeTableDataProvider" :{
+             "dataProviderType": "Static",
+             "response":"{{data.loadedRecipes}}",
+             "totalFound":"{{data.loadedRecipes.length}}",
+             "selectionModelMode": "multiple",
+             "inputData": {
+                "selectionData": "{{fields.selectionData}}"
+            }
+        }
+    },
+    "columnProviders": {
+        "recipeTableColumnProvider":{
+            "columns":[
+                {
+                    "name":"mfg0name",
+                    "displayName":"{{i18n.Object}}",
+                    "width":400,
+                    "enableColumnMenu":false,
+                    "enableColumnMoving":false
+                }
+
+            ]
+        }
+    },
+
+    "grids": {
+        "recipeTreeTable": {
+            "dataProvider":"recipeTableDataProvider",
+            "columnProvider":"recipeTableColumnProvider",
+            "addIconColumn":false,
+            "gridOptions":{
+                "enableSorting": false
+            }
+        }
+    },
+
+    "conditions": {
+        "isLoading": {
+            "expression": "data.isLoading === true"
+        },
+        "noInput": {
+            "expression": "!ports.MbmRecipeTab_inputObject.syncObject.uid"
+        },
+        "isRecipeSupported": {
+            "expression": "data.isRecipeSupported==='true'"
+        },
+        "isRecipesEmpty": {
+            "expression": "!data.loadedRecipes || (data.loadedRecipes && data.loadedRecipes.length===0)"
+        }
+    },
+
+    "onEvent": [
+        {
+            "eventId":"mbm.mbmSaveRecipeSuccess",
+            "inputArgs": {
+                "contextObject": "{{eventData.contextObject}}"
+            },
+            "action":"reloadRecipes"
+        },
+        {
+            "eventId":"mbm.recipesReloadComplete",
+            "action":"refreshRecipeTable"
+        },
+        {
+            "eventId":"mbm.recipesReloadComplete",
+            "action":"updateCommandContext"
+        }
+    ],
+    "i18n": {
+        "Object": [
+            "mbmMessages"
+        ],
+        "mbmRecipeNotSupportedMsg": [
+            "mbmMessages"
+        ],
+        "mbmEmptyRecipeMsg":[
+            "mbmMessages"
+        ]
+    },
+    "lifecycleHooks": {
+        "onUpdate":[
+            {
+                "action": "updateCommandContext",
+                "observers": [ "viewModel.atomicData.selectionData.selected" ]
+            }
+        ]
+    }
+}

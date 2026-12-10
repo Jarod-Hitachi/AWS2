@@ -1,0 +1,10 @@
+<aw-panel>
+    <aw-panel-body>
+        <aw-command-panel-section class="aw-layout-tableSection" caption="{{i18n.variantRules}}" collapsed="true">
+            <variant-rule-section sub-panel-context="{selectionData: subPanelContext.selectionData}"></variant-rule-section>
+        </aw-command-panel-section>
+        <aw-command-panel-section class="aw-layout-tableSection" caption="{{i18n.solutionVariants}}">
+            <solution-variant-section sub-panel-context="{...subPanelContext}" clientColumns="{{data.clientColumns}}" clientScopeURI="{{data.clientScopeURI}}"  ></solution-variant-section>
+        </aw-command-panel-section>
+    </aw-panel-body>
+</aw-panel>

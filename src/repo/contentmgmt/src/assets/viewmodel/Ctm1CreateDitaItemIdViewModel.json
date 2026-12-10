@@ -1,0 +1,106 @@
+{
+    "schemaVersion" : "1.0.0",
+    "imports":
+    [
+        "js/aw-panel.directive",
+        "js/aw-textbox.directive"
+    ],
+
+    "actions":
+    {
+        "initializeView": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "reveal"
+                },
+                {
+                    "action": "updatedXRT"
+                }
+            ]
+        },
+        "updateDataSource": {
+            "actionType": "JSFunction",
+            "method": "addHtmlPanelInDataSource",
+            "inputData": {
+                "data": "{{data}}",
+                "type": "{{data.subPanelContext.xrtType}}",
+                "panelID": "Ctm1CreateDitaItemId"
+            },
+            "deps": "js/addObjectUtils"
+        },
+
+        "reveal": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2008-06-DataManagement",
+            "method": "getNextIds",
+            "inputData": {
+                "vInfoForNextId": [ {
+                    "typeName": "DC_DitaItem",
+                    "propName": "item_id"
+                } ]
+            },
+            "outputData": {
+                "tempItem_id": "nextIds"
+            }
+        },
+        "updatedXRT": {
+            "actionType": "JSFunction",
+            "method": "insertItemIDIntoXRT",
+            "inputData": {
+                "xrtState": "{{subPanelContext.xrtState}}",
+                "tempItem_id": "{{data.tempItem_id}}",
+                "translations": "{{i18n.id}}"
+            },
+            "deps": "js/Ctm1ContentMgmtCreateTopicTypeService"
+        }
+    },
+
+    "data":
+    {
+
+    },
+
+    "dataProviders":
+    {
+
+    },
+
+    "functions":
+    {
+    },
+
+    "lifecycleHooks": {
+        "onMount": "updateDataSource",
+        "onUpdate":  [
+            {
+            "action": "updateDataSource",
+            "observers": [ "viewModel.data" ]
+            },
+            {
+                "action": "updatedXRT",
+                "observers": [ "viewModel.subPanelContext.xrtState.xrtTypeLoaded" ]
+            }
+        ],
+        "onInit": "initializeView"
+    },
+
+    "onEvent":
+    [
+
+    ],
+
+    "conditions":
+    {
+
+    },
+
+    "messages":
+    {
+
+    },
+
+    "i18n":
+    {
+        "id": [ "ContentMgmtMessages" ]
+    }
+}

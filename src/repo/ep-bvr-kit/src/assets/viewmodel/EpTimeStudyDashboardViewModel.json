@@ -1,0 +1,98 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "productVariants": {
+            "displayName": "{{i18n.productVariant}}",
+            "type": "STRING",
+            "hasLov": true
+        },
+        "staticProductVariantsList": [
+            {
+                "propDisplayValue": "{{i18n.all}}",
+                "propInternalValue": "ALL"
+            },
+            {
+                "propDisplayValue": "{{i18n.weighted}}",
+                "propInternalValue": "WEIGHTED"
+            }
+        ]
+    },
+    "actions": {
+        "getProductVariantsFromCache": {
+            "actionType": "JSFunction",
+            "method": "getProductVariantsFromCache",
+            "outputData": {
+                "productVariantsFromCache": ""
+            },
+            "deps": "js/epProductionProgramService"
+        },
+        "getProductVariants": {
+            "actionType": "JSFunction",
+            "method": "getProductVariantsList",
+            "inputData": {
+                "staticProductVariantsList": "{{data.staticProductVariantsList}}",
+                "productVariantsFromCache": "{{data.productVariantsFromCache}}"
+            },
+            "outputData": {
+                "productVariantsList": ""
+            },
+            "deps": "js/epBalancingProductVariantsService"
+        },
+        "initPvsValues": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "getProductVariantsFromCache",
+                    "condition": "!data.productVariantsFromCache"
+                },
+                {
+                    "action": "getProductVariants",
+                    "condition": "conditions.hasProductVariants"
+                }
+            ]
+        },
+        "pvSelectionChanged": {
+            "actionType": "JSFunction",
+            "method": "setSelectedProductVariant",
+            "inputData": {
+                "productVariant": "{{data.productVariants.dbValue}}"
+            },
+            "deps": "js/epBalancingProductVariantsService"
+        },
+        "clearPV":{
+            "actionType": "JSFunctionAsync",
+            "method": "setSelectedProductVariant",
+            "inputData": {
+                "productVariant": "ALL",
+                "excludeFeatures": null,
+                "isShouldReloadAfterPVChange": false
+            },
+            "deps": "js/epBalancingProductVariantsService"
+        }
+    },
+    "conditions": {
+        "hasProductVariants": {
+            "expression": "data.productVariantsFromCache.length > 0"
+        }
+    },
+    "i18n": {
+        "productVariant": [
+            "BalancingMessages"
+        ],
+        "all": [
+            "BalancingMessages"
+        ],
+        "weighted": [
+            "BalancingMessages"
+        ]
+    },
+    "onEvent": [
+        {
+            "eventId": "ep.timeStudyPage.loadPVs",
+            "action": "initPvsValues"
+        }
+    ],
+    "lifecycleHooks":{
+        "onUnmount": "clearPV"
+    }
+}

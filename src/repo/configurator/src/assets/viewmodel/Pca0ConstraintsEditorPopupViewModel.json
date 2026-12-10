@@ -1,0 +1,147 @@
+{
+    "schemaVersion": "1.0.0",
+    "actions": {
+        "initialize": {
+            "actionType": "JSFunction",
+            "method": "initializeEditorProps",
+            "inputData": {
+                "popupOptions": "{{props.subPanelContext.popupOptions.popUpContext}}",
+                "constraintEditor": "{{data.constraintEditor}}",
+                "formula": "{{data.atomicDataRef.formula}}",
+                "editorObject":"{{data.atomicDataRef.editorObject}}"
+            },
+            "outputData": {
+                "constraintEditor": ""
+            },
+            "deps": "js/pca0ConstraintsEditorPopupService"
+        },
+        "saveConstraint": {
+            "actionType": "JSFunction",
+            "method": "handleSaveAction",
+            "inputData": {
+                "editorObject":"{{data.atomicDataRef.editorObject}}"
+            },
+            "deps": "js/pca0VariantFormulaEditorService"
+        },
+        "saveConstraintExpression": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "setVariantExpressionData",
+                    "condition": "data.editorObject.editContext === 'saveInProgress'"
+                }
+            ]
+        },
+        "setVariantExpressionData": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-ProductConfiguratorAw-2022-12-ConfiguratorManagement",
+            "method": "setVariantExpressionData3",
+            "inputData": {
+                "input": {
+                    "configPerspective": "",
+                    "selectedExpressions": "{{function:convertGridFromFormulaToJsonString}}",
+                    "requestInfo": {
+                        "requestType": []
+                    }
+                }
+            },
+            "outputData": {
+                "saveConstraintResponse": ""
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "pca0ConstraintsTable.reloadContent"
+                    },
+                    {
+                        "name": "pca0ConstraintsEditorPopup.closeConstraintsEditorPopup"
+                    }
+                ],
+                "failure": [
+                    {
+                        "name": "pca0ConstraintsEditorPopup.handleSaveActionFailure"
+                    }
+                ]
+            },
+            "actionMessages": {
+                "failure": [
+                    {
+                        "message": "displayErrorCode"
+                    }
+                ]
+            },
+            "deps": "js/pca0ConstraintsEditorPopupService"
+        },
+        "handleSaveActionFailure": {
+            "actionType": "JSFunction",
+            "method": "handleSaveActionFailure",
+            "inputData": {
+                "ServiceData":"{{data.saveConstraintResponse.ServiceData}}",
+                "editorObject":"{{data.atomicDataRef.editorObject}}"
+            },
+            "deps": "js/pca0VariantFormulaEditorService"
+        },
+        "closeConstraintsEditorPopup": {
+            "actionType": "JSFunction",
+            "method": "closeConstraintsEditorPopup",
+            "inputData": {
+                "subPanelContext": "{{props.subPanelContext.popupApi}}"
+            },
+            "deps": "js/pca0ConstraintsEditorPopupService"
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "pca0ConstraintsEditorPopup.closeConstraintsEditorPopup",
+            "action": "closeConstraintsEditorPopup"
+        },
+        {
+            "eventId": "pca0ConstraintsEditorPopup.handleSaveActionFailure",
+            "action": "handleSaveActionFailure"
+        }
+    ],
+    "functions": {
+        "convertGridFromFormulaToJsonString": {
+            "functionName": "convertGridFromFormulaToJsonString",
+            "parameters": [ "{{data.constraintEditor}}", "{{data.formula.internal}}" ]
+        }
+    },
+    "data": {
+        "formula":{
+            "initialValues":{},
+            "meta":{}
+        },
+        "editorObject":{
+            "initialValues":{
+                "syntaxValidationInProgress":false,
+                "clearFormulaInProgress":false
+            },
+            "meta":{}
+        },
+        "constraintEditor": {}
+    },
+    "messages": {
+        "displayErrorCode": {
+            "messageType": "ERROR",
+            "messageText": "{{errorCode}}"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initialize",
+        "onUpdate": [
+            {
+                "action": "saveConstraintExpression",
+                "observers": [
+                    "fields.formula"
+                ]
+            }
+        ]
+    },
+    "i18n": {
+        "saveButtonText": [
+            "ConfiguratorExplorerMessages"
+        ],
+        "close": [
+            "ConfiguratorCommonMessages"
+        ]
+    }
+}

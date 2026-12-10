@@ -1,0 +1,124 @@
+{
+  "commands": {
+    "Bmx0Export": {
+      "iconId": "cmdImportExportExcel",
+      "isRibbon": true,
+      "title": "{{i18n.bmx0ExportTitle}}",
+      "description": "{{i18n.bmx0ExportDescription}}"
+    },
+    "Bmx0ExportToExcel": {
+      "iconId": "cmdExport",
+      "isGroup": false,
+      "title": "{{i18n.bmx0ExportToExcelTitle}}",
+      "description": "{{i18n.bmx0ExportToExcelDescription}}"
+    },
+    "Bmx0ImportFromExcel": {
+      "iconId": "cmdImport",
+      "isGroup": false,
+      "title": "{{i18n.bmx0ImportFromExcelTitle}}",
+      "description": "{{i18n.bmx0ImportFromExcelDescription}}"
+    }
+  },
+  "commandHandlers": {
+    "Bmx0ExportHandler": {
+      "id": "Bmx0Export",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.bmx0CanUseCostingCommands"
+      },
+      "enableWhen": {
+        "condition": "conditions.bmx0CanUseCostingCommands"
+      }
+    },
+    "Bmx0ExportToExcelHandler": {
+      "id": "Bmx0ExportToExcel",
+      "action": "bmx0ExportBom",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.bmx0CanUseCostingCommands"
+      },
+      "enableWhen": {
+        "condition": "conditions.bmx0CanUseCostingCommands"
+      }
+    },
+    "Bmx0ImportFromExcelHandler": {
+      "id": "Bmx0ImportFromExcel",
+      "action": "bmx0ImportBom",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.bmx0CanUseCostingCommands"
+      },
+      "enableWhen": {
+        "condition": "conditions.bmx0CanUseCostingCommands"
+      }
+    }
+  },
+  "commandPlacements": {
+    "Bmx0ExportPrimaryWorkAreaPlacement": {
+      "id": "Bmx0Export",
+      "uiAnchor": "aw_primaryWorkArea",
+      "priority": 105
+    },
+    "Bmx0ExportToExcelPlacement": {
+      "id": "Bmx0ExportToExcel",
+      "uiAnchor": "aw_primaryWorkArea",
+      "parentGroupId": "Bmx0Export",
+      "priority": 1
+    },
+    "Bmx0ImportFromExcelPlacement": {
+      "id": "Bmx0ImportFromExcel",
+      "uiAnchor": "aw_primaryWorkArea",
+      "parentGroupId": "Bmx0Export",
+      "priority": 2
+    }
+  },
+  "actions": {
+    "bmx0ExportBom": {
+      "actionType": "JSFunctionAsync",
+      "method": "exportBom",
+      "deps": "js/bmx0ExportService",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      }
+    },
+    "bmx0ImportBom": {
+      "actionType": "JSFunctionAsync",
+      "method": "importBom",
+      "deps": "js/bmx0ImportService",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      }
+    }
+  },
+  "conditions": {
+    "bmx0IsTopBomRowSelected": {
+      "expression": "commandContext && (commandContext.occContext || (commandContext.context && commandContext.context.occContext)) && (commandContext.occContext || (commandContext.context && commandContext.context.occContext)).topElement && !((commandContext.selectionData && commandContext.selectionData.source === 'secondary') || (commandContext.context && commandContext.context.selectionData && commandContext.context.selectionData.source === 'secondary')) && (((commandContext.occContext || (commandContext.context && commandContext.context.occContext)).pwaSelection && (commandContext.occContext || (commandContext.context && commandContext.context.occContext)).pwaSelection.length === 1 && (commandContext.occContext || (commandContext.context && commandContext.context.occContext)).pwaSelection[0].uid === (commandContext.occContext || (commandContext.context && commandContext.context.occContext)).topElement.uid && (!(commandContext.selectionData || (commandContext.context && commandContext.context.selectionData)) || (commandContext.selectionData || (commandContext.context && commandContext.context.selectionData)).source !== 'primary' || !(commandContext.selectionData || (commandContext.context && commandContext.context.selectionData)).selected || ((commandContext.selectionData || (commandContext.context && commandContext.context.selectionData)).selected.length === 1 && (commandContext.selectionData || (commandContext.context && commandContext.context.selectionData)).selected[0].uid === (commandContext.occContext || (commandContext.context && commandContext.context.occContext)).topElement.uid))) || ((!(commandContext.occContext || (commandContext.context && commandContext.context.occContext)).pwaSelection || (commandContext.occContext || (commandContext.context && commandContext.context.occContext)).pwaSelection.length === 0) && (commandContext.selectionData || (commandContext.context && commandContext.context.selectionData)) && (commandContext.selectionData || (commandContext.context && commandContext.context.selectionData)).source === 'primary' && (commandContext.selectionData || (commandContext.context && commandContext.context.selectionData)).selected && (commandContext.selectionData || (commandContext.context && commandContext.context.selectionData)).selected.length === 1 && (commandContext.selectionData || (commandContext.context && commandContext.context.selectionData)).selected[0].uid === (commandContext.occContext || (commandContext.context && commandContext.context.occContext)).topElement.uid))"
+    },
+    "bmx0AllowedCostingGroup": {
+      "expression": "ctx.userSession && ctx.userSession.props && ctx.userSession.props.group && ctx.userSession.props.group.uiValues && (ctx.userSession.props.group.uiValues[0] === 'CP.RND.PERODUA' || ctx.userSession.props.group.uiValues[0] === 'TA.RND.PERODUA' || ctx.userSession.props.group.uiValues[0] === 'dba')"
+    },
+    "bmx0CanUseCostingCommands": {
+      "expression": "(commandContext && (commandContext.occContext || (commandContext.context && commandContext.context.occContext)) && (commandContext.occContext || (commandContext.context && commandContext.context.occContext)).topElement && !((commandContext.selectionData && commandContext.selectionData.source === 'secondary') || (commandContext.context && commandContext.context.selectionData && commandContext.context.selectionData.source === 'secondary')) && (((commandContext.occContext || (commandContext.context && commandContext.context.occContext)).pwaSelection && (commandContext.occContext || (commandContext.context && commandContext.context.occContext)).pwaSelection.length === 1 && (commandContext.occContext || (commandContext.context && commandContext.context.occContext)).pwaSelection[0].uid === (commandContext.occContext || (commandContext.context && commandContext.context.occContext)).topElement.uid && (!(commandContext.selectionData || (commandContext.context && commandContext.context.selectionData)) || (commandContext.selectionData || (commandContext.context && commandContext.context.selectionData)).source !== 'primary' || !(commandContext.selectionData || (commandContext.context && commandContext.context.selectionData)).selected || ((commandContext.selectionData || (commandContext.context && commandContext.context.selectionData)).selected.length === 1 && (commandContext.selectionData || (commandContext.context && commandContext.context.selectionData)).selected[0].uid === (commandContext.occContext || (commandContext.context && commandContext.context.occContext)).topElement.uid))) || ((!(commandContext.occContext || (commandContext.context && commandContext.context.occContext)).pwaSelection || (commandContext.occContext || (commandContext.context && commandContext.context.occContext)).pwaSelection.length === 0) && (commandContext.selectionData || (commandContext.context && commandContext.context.selectionData)) && (commandContext.selectionData || (commandContext.context && commandContext.context.selectionData)).source === 'primary' && (commandContext.selectionData || (commandContext.context && commandContext.context.selectionData)).selected && (commandContext.selectionData || (commandContext.context && commandContext.context.selectionData)).selected.length === 1 && (commandContext.selectionData || (commandContext.context && commandContext.context.selectionData)).selected[0].uid === (commandContext.occContext || (commandContext.context && commandContext.context.occContext)).topElement.uid))) && (ctx.userSession && ctx.userSession.props && ctx.userSession.props.group && ctx.userSession.props.group.uiValues && (ctx.userSession.props.group.uiValues[0] === 'CP.RND.PERODUA' || ctx.userSession.props.group.uiValues[0] === 'TA.RND.PERODUA' || ctx.userSession.props.group.uiValues[0] === 'dba'))"
+    }
+  },
+  "i18n": {
+    "bmx0ExportTitle": [
+      "bomexportMessages"
+    ],
+    "bmx0ExportDescription": [
+      "bomexportMessages"
+    ],
+    "bmx0ExportToExcelTitle": [
+      "bomexportMessages"
+    ],
+    "bmx0ExportToExcelDescription": [
+      "bomexportMessages"
+    ],
+    "bmx0ImportFromExcelTitle": [
+      "bomexportMessages"
+    ],
+    "bmx0ImportFromExcelDescription": [
+      "bomexportMessages"
+    ]
+  }
+}

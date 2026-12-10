@@ -1,0 +1,40 @@
+<aw-panel>
+	<aw-panel-section caption="Forex Exchange Rate From Project" collapsed="false">
+		<!-- Update ERP properties -->
+		<div class='sw-button-group sw-column'>
+			<aw-button size='stretched' action='updateCostCurrency' enable-when="conditions.isEditing">Confirm Update</aw-button>
+		</div>
+			<aw-widget prop="data.awc_Base_Cost_Timing_Proj" enable-when="conditions.isEditing" aw-enter="actions.remindUpdate"></aw-widget>
+			<aw-separator></aw-separator>
+			<aw-widget prop="data.awc_cer_MYR" enable-when="conditions.isEditing" aw-enter="actions.remindUpdate"></aw-widget>
+			<aw-widget prop="data.awc_cer_USD" enable-when="conditions.isEditing" aw-enter="actions.remindUpdate"></aw-widget>
+			<aw-widget prop="data.awc_cer_JPY" enable-when="conditions.isEditing" aw-enter="actions.remindUpdate"></aw-widget>
+			<aw-widget prop="data.awc_cer_THB" enable-when="conditions.isEditing" aw-enter="actions.remindUpdate"></aw-widget>
+			<aw-widget prop="data.awc_cer_IDR" enable-when="conditions.isEditing" aw-enter="actions.remindUpdate"></aw-widget>
+			<aw-widget prop="data.awc_cer_SGD" enable-when="conditions.isEditing" aw-enter="actions.remindUpdate"></aw-widget>		
+			<aw-widget prop="data.awc_cer_CNY" enable-when="conditions.isEditing" aw-enter="actions.remindUpdate"></aw-widget>
+			<aw-widget prop="data.awc_cer_EUR" enable-when="conditions.isEditing" aw-enter="actions.remindUpdate"></aw-widget>
+			<aw-widget prop="data.awc_cer_KRW" enable-when="conditions.isEditing" aw-enter="actions.remindUpdate"></aw-widget>
+			<aw-widget prop="data.awc_cer_PHP" enable-when="conditions.isEditing" aw-enter="actions.remindUpdate"></aw-widget>
+			<aw-widget prop="data.awc_cer_INR" enable-when="conditions.isEditing" aw-enter="actions.remindUpdate"></aw-widget>
+			<aw-widget prop="data.awc_cer_VND" enable-when="conditions.isEditing" aw-enter="actions.remindUpdate"></aw-widget>
+			<aw-widget prop="data.awc_cer_TWD" enable-when="conditions.isEditing" aw-enter="actions.remindUpdate"></aw-widget>
+		<aw-panel-section caption="Reference Value" collapsed="true">
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_Base_Cost_Timing_Proj" enable-when="conditions.disableNull"></aw-widget>
+			<aw-separator></aw-separator>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_cer_MYR" enable-when="conditions.disableNull"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_cer_USD" enable-when="conditions.disableNull"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_cer_JPY" enable-when="conditions.disableNull"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_cer_THB" enable-when="conditions.disableNull"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_cer_IDR" enable-when="conditions.disableNull"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_cer_SGD" enable-when="conditions.disableNull"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_cer_CNY" enable-when="conditions.disableNull"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_cer_EUR" enable-when="conditions.disableNull"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_cer_KRW" enable-when="conditions.disableNull"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_cer_PHP" enable-when="conditions.disableNull"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_cer_INR" enable-when="conditions.disableNull"></aw-widget>	
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_cer_VND" enable-when="conditions.disableNull"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_cer_TWD" enable-when="conditions.disableNull"></aw-widget>
+		</aw-panel-section>
+	</aw-panel-section>
+</aw-panel>

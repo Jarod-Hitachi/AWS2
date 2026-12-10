@@ -1,0 +1,374 @@
+{
+    "schemaVersion": "1.0.0",
+    "ports": {
+        "EpBalancingManager_getBalancingData": {
+            "syncObject": {}
+        }
+    },
+    "props": {
+        "balancing-data": {
+            "type": "object"
+        }
+    },
+    "data": {},
+    "actions": {
+        "calculateInformation": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "calculateBalancingInformation"
+                },
+                {
+                    "action": "updateBalancingData"
+                }
+            ]
+        },
+        "loadStationsAfterSetConfig": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "loadBalancingStations"
+                },
+                {
+                    "action": "updateBalancingData"
+                },
+                {
+                    "action": "unRegisterCtx"
+                }
+            ]
+        },
+        "checkSaveEvents": {
+            "actionType": "JSFunction",
+            "method": "checkSaveEvents",
+            "inputData": {
+                "saveEventsData": "{{parameters.eventData}}"
+            },
+            "outputData": {
+                "reloadStations": ""
+            },
+            "deps": "js/epBalancingService"
+        },
+        "loadStations": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "loadLineStations",
+                    "condition": "conditions.isEpScopeTypeOfProcessLine"
+                },
+                {
+                    "action": "registerReloadTiles"
+
+                }
+            ]
+        },
+        "loadLineStations": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "loadBalancingStations"
+
+                },
+                {
+                    "action": "calculateInformation"
+                },
+                {
+                    "action": "publishBalancingDataToPort"
+                }
+            ]
+        },
+        "loadBalancingStations": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadBalancingStations",
+            "inputData": {
+                "objectUid": "{{ctx.ep.scopeObject.uid}}"
+            },
+            "outputData": {
+                "balancingScope": "balancingScope",
+                "balancingStations": "balancingStations",
+                "scopeTaktTime": "scopeTaktTime"
+            },
+            "deps": "js/epBalancingService"
+        },
+        "updateBalancingStations": {
+            "actionType": "JSFunction",
+            "method": "updateBalancingStations",
+            "inputData": {
+                "balancingStations": "{{data.balancingStations}}",
+                "updatedStations": "{{parameters.eventData}}"
+            },
+            "outputData": {
+                "balancingStations": ""
+            },
+            "deps": "js/epBalancingService"
+        },
+        "calculateBalancingInformation": {
+            "actionType": "JSFunction",
+            "method": "calculateBalancingInformation",
+            "inputData": {
+                "balancingStations": "{{data.balancingStations}}",
+                "scopeTaktTime": "{{data.scopeTaktTime}}"
+            },
+            "outputData": {
+                "maxStationsCycleTime": "maxStationsCycleTime",
+                "numberOfStations": "numberOfStations",
+                "allProcessResources": "allProcessResources",
+                "numberOfUniqueProcessResources": "numberOfUniqueProcessResources",
+                "totalWaitTime": "totalWaitTime",
+                "unassignedTime": "unassignedTime",
+                "lineHasOverridingTaktTime": "lineHasOverridingTaktTime",
+                "problematicStations": "problematicStations",
+                "maxTimeInLine": "maxTimeInLine"
+            },
+            "deps": "js/epBalancingService"
+        },
+        "publishBalancingDataToPort": {
+            "actionType": "Sync",
+            "inputData": {
+                "port": "EpBalancingManager_getBalancingData",
+                "syncObject": {
+                    "balancingData": "{{props.balancingData}}"
+                }
+            }
+        },
+        "updateBalancingData": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetAtomicData": "{{props.balancingData}}",
+                "updatedValues": {
+                    "loadedData": {
+                        "balancingScope": "{{data.balancingScope}}",
+                        "balancingStations": "{{data.balancingStations}}",
+                        "scopeTaktTime": "{{data.scopeTaktTime}}",
+                        "maxStationsCycleTime": "{{data.maxStationsCycleTime}}",
+                        "numberOfStations": "{{data.numberOfStations}}",
+                        "allProcessResources": "{{data.allProcessResources}}",
+                        "numberOfUniqueProcessResources": "{{data.numberOfUniqueProcessResources}}",
+                        "totalWaitTime": "{{data.totalWaitTime}}",
+                        "unassignedTime": "{{data.unassignedTime}}",
+                        "lineHasOverridingTaktTime": "{{data.lineHasOverridingTaktTime}}",
+                        "problematicStations": "{{data.problematicStations}}",
+                        "maxTimeInLine": "{{data.maxTimeInLine}}",
+                        "loading": false
+                    }
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "loadStationTiles": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "getLoadTypeInputForStationTiles"
+                },
+                {
+                    "action": "callLoadStationTiles"
+                },
+                {
+                    "action": "calculateInformation"
+                },
+                {
+                    "action": "refreshPRI",
+                    "condition": "props.balancingData.selectionData.station"
+                }
+            ]
+        },
+        "getLoadTypeInputForStationTiles": {
+            "actionType": "JSFunction",
+            "method": "getLoadTypeInputs",
+            "inputData": {
+                "loadType": ["StationTile"],
+                "objectUid": "{{data.balancingStations}}"
+            },
+            "outputData": {
+                "loadTypeInputs": ""
+            },
+            "deps": "js/epLoadInputHelper"
+        },
+        "callLoadStationTiles": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadObject",
+            "inputData": {
+                "loadTypeInputs": "{{data.loadTypeInputs}}"
+            },
+            "deps": "js/epLoadService"
+        },
+        "registerReloadTiles": {
+            "actionType": "JSFunction",
+            "method": "registerReloadInput",
+            "inputData": {
+                "name": "StationTile",
+                "type": {
+                    "reloadTypeName": "StationTile",
+                    "object": "{{data.balancingStations}}"
+                }
+            },
+            "deps": "js/epReloadService"
+        },
+        "unload": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "unregisterReloadTiles"
+                },
+                {
+                    "action": "unloadData"
+                },
+                {
+                    "action": "unsetShouldReloadAfterPVChange"
+                }
+            ]
+        },
+        "loadBalancingStationsWhenPVChanged": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "loadBalancingStations"
+                },
+                {
+                    "action": "calculateInformation"
+                },
+                {
+                    "action": "refreshOperationsTable",
+                    "condition": "props.balancingData.selectionData.station"
+                }
+            ]
+        },
+        "updateStations": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "updateBalancingStations"
+                },
+                {
+                    "action": "calculateInformation"
+                },
+                {
+                    "action": "refreshOperationsTable",
+                    "condition": "props.balancingData.selectionData.station"
+                }
+            ]
+        },
+        "unregisterReloadTiles": {
+            "actionType": "JSFunction",
+            "method": "unregisterReloadInput",
+            "inputData": {
+                "name": "StationTile"
+            },
+            "deps": "js/epReloadService"
+        },
+        "unsetShouldReloadAfterPVChange": {
+            "actionType": "JSFunction",
+            "method": "setShouldReloadAfterPVChange",
+            "inputData": {
+                "isShouldReloadAfterPVChange": false
+            },
+            "deps": "js/epBalancingProductVariantsService"
+        },
+        "unRegisterCtx": {
+            "actionType": "JSFunction",
+            "method": "unRegisterCtx",
+            "inputData": {
+                "isNotAfterSetConfigBalancing": "ep.isNotAfterSetConfigBalancing"
+            },
+            "deps": "js/appCtxService"
+        },
+        "refreshOperationsTable": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "ep.postProductVariantChanged"
+                    }
+                ]
+            }
+        },
+        "refreshPRI": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "ep.postVariantFormulaUpdate"
+                    }
+                ]
+            }
+        },
+        "unloadData": {
+            "actionType": "JSFunction",
+            "method": "unloadData",
+            "deps": "js/epBalancingService",
+            "inputData": {
+                "balancingScope": "{{data.balancingScope}}",
+                "balancingStations": "{{data.balancingStations}}"
+            }
+        }
+    },
+    "conditions": {
+        "isNotAfterSetConfigBalancing": {
+            "expression": "ctx.ep.isNotAfterSetConfigBalancing === undefined"
+        },
+        "isEpScopeTypeOfProcessLine": {
+            "expression": {
+                "$and": [
+                    {
+                        "$source": "ctx.ep.scopeObject.modelType.typeHierarchyArray",
+                        "$query": {
+                            "$in": [
+                                "Mfg0BvrProcessArea"
+                            ]
+                        }
+                    },
+                    {
+                        "$source": "ctx.ep.scopeObject.modelType.typeHierarchyArray",
+                        "$query": {
+                            "$notin": [
+                                "Mfg0BvrPlantBOP",
+                                "Mfg0BvrProcessStation",
+                                "Mfg0BvrProcessResource"
+                            ]
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "ep.calculateInformation",
+            "action": "calculateInformation"
+        },
+        {
+            "eventId": "ep.updateStationsAndCalculateInformation",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            },
+            "action": "updateStations"
+        },
+        {
+            "eventId": "ep.productVariant.changed",
+            "action": "loadBalancingStationsWhenPVChanged"
+        },
+        {
+            "eventId": "Pca0VariantConditionAuthoringGrid.postProcessSetVariantExpressionData",
+            "action": "loadStationTiles"
+        },
+        {
+            "eventId": "ep.saveEvents",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            },
+            "action": "checkSaveEvents"
+        },
+        {
+            "eventId": "mfe.scopeObjectChanged",
+            "action": "loadStationsAfterSetConfig",
+            "condition": "!conditions.isNotAfterSetConfigBalancing"
+        }
+    ],
+    "lifecycleHooks": {
+        "onMount": "loadStations",
+        "onUnmount": "unload"
+    }
+}

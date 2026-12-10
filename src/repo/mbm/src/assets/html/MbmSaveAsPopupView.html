@@ -1,0 +1,43 @@
+<aw-panel-body>
+    <div class="sw-column" show-when="!ctx.showAddProjectSection && ctx.showAddProjectSection !== true" width="fill">
+        <aw-panel-body>
+            <div class="aw-mbm-italicText aw-mbm-changeSummaryTileInfoContent">{{data.saveAsPopupDescription}}
+            </div>
+            <aw-panel-section caption="i18n.mbmProperties">
+                <div class="sw-row">
+                    <aw-panel>
+                        <aw-xrt type="SAVEAS" exist-when="data.saveAsContext.SelectedObjects[0]"
+                            vmo="data.saveAsContext.SelectedObjects[0]" xrt-state="data.xrtState"></aw-xrt>
+                    </aw-panel>
+                </div>
+            </aw-panel-section>
+            <aw-command-panel-section caption="i18n.projectsPanelCaption">
+                <aw-command-bar anchor="ep_projectSectionCommands" alignment="HORIZONTAL" context="data.activeState">
+                </aw-command-bar>
+                <aw-list dataprovider="data.dataProviders.getAssignedProjectsProvider"
+                    command-context="data.projectState" has-floating-cell-commands="false">
+                    <aw-default-cell vmo="item"></aw-default-cell>
+                </aw-list>
+            </aw-command-panel-section>
+        </aw-panel-body>
+    </div>
+    <!-- Section For assigning projects(reused from AW)-->
+    <div class="sw-column" exist-when="ctx.showAddProjectSection && ctx.showAddProjectSection === true" width="fill">
+        <div class="sw-row">
+            <aw-panel>
+                <aw-navigate-panel title="i18n.addProjectHeaderTitle" pre-panel-id="AddObjectPrimarySub"
+                    panel-id="AssignProjectSub" action="gotoPreviousPageAction"
+                    sub-panel-context="{ projectState: data.projectState }" active-state="data.activeState">
+                </aw-navigate-panel>
+            </aw-panel>
+        </div>
+    </div>
+    <!--End-->
+</aw-panel-body>
+<aw-panel-footer>
+    <aw-button exist-when=" !ctx.showAddProjectSection" button-type="base" action="closeSaveAsPopup" size="auto">
+        {{i18n.mbmCancel}}</aw-button>
+    <aw-button exist-when="!ctx.showAddProjectSection" enable-when="!conditions.isCreateBasedOnInProgress"
+        action="createBasedOnObject" size="auto">
+        {{i18n.mbmCreate}}</aw-button>
+</aw-panel-footer>

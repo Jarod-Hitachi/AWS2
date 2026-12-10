@@ -1,0 +1,7 @@
+{
+    "conditions": {
+        "isAwb0DuplicateVisible": {
+            "expression": "!ctx.splitView.mode && !conditions.isUpdateSWCCommandVisible && ctx.mselected.length === 1 && commandContext.occContext.supportedFeatures.Awb0InteractiveDuplicateFeature && !ctx.occmgmtContext.isMarkupEnabled && !conditions.isOverrideContextApplied"
+        }
+    }
+}

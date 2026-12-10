@@ -1,0 +1,18 @@
+<aw-panel>
+    <aw-panel-body>
+        <h3>{{i18n.preferencesHelpTitle}}</h3>
+        <aw-break></aw-break>
+        <div exist-when="conditions.isUserAdmin">{{data.adminMsg1}}
+            <aw-break></aw-break>
+        </div>
+        <div aw-repeat="message : data.allUserMsg1 ">
+            <div> {{message}} </div>
+            <aw-break></aw-break>
+        </div>
+        <h4>{{i18n.columns}}</h4>
+        <aw-break></aw-break>
+        <aw-label prop="data.allUserMsg2"></aw-label>
+        <aw-label prop="data.allUserMsg3"></aw-label>
+        <aw-label prop="data.allUserMsg4"></aw-label>
+    </aw-panel-body>
+</aw-panel>

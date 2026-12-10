@@ -1,0 +1,17 @@
+{
+  "occmgmt4gf_release_status_template": {
+    "grids": [],
+    "columns": [
+      "awb0ElementReleaseStatus"
+    ],
+    "tooltip": [
+      "object_name",
+      "date_released"
+    ],
+    "template": "",
+    "templateUrl": "",
+    "deps": "propRenderTemplates/releaseStatusRendererService",
+    "renderFunction": "releaseStatusRenderer",
+    "dependentServices": []
+  }
+}

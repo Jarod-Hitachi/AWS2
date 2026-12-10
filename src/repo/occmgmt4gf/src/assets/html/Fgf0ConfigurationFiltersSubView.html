@@ -1,0 +1,45 @@
+<aw-panel-body>
+    <!--aw-include name="AceContextFeature"></aw-include>-->
+    <fgf0-configure-based-on-selections-feature sub-panel-context="props.subPanelContext">
+    </fgf0-configure-based-on-selections-feature>
+    <ace-revision-rule-feature sub-panel-context="props.subPanelContext"></ace-revision-rule-feature>
+
+    <awb0-date-effectivity class="aw-occmgmt4gfjs-ruleDate"
+        exist-when="props.subPanelContext.occContext.supportedFeatures.Awb0DateEffectivityConfigFeature == true && props.subPanelContext.occContext.supportedFeatures.Awb0DateEffectivityConfigFeature != undefined && props.subPanelContext.occContext.productContextInfo.props.awb0EffDate.dbValues[0] != null">
+    </awb0-date-effectivity>
+
+    <aw-panel-section caption="i18n.UnitEffectivitySectionName"
+        exist-when="props.subPanelContext.occContext.supportedFeatures.Awb0UnitRangeEffectivityFeature != undefined && props.subPanelContext.occContext.supportedFeatures.Awb0UnitRangeEffectivityFeature===true">
+        <awb0-unit-range-effectivity-feature sub-panel-context="{...props.subPanelContext,'panelFlag': data.panelFlag.dbValue}">
+        </awb0-unit-range-effectivity-feature>
+    </aw-panel-section>
+    <aw-panel-section caption="i18n.DateEffectivitySectionName"
+        exist-when="props.subPanelContext.occContext.supportedFeatures.Awb0DateRangeEffectivityFeature != undefined && props.subPanelContext.occContext.supportedFeatures.Awb0DateRangeEffectivityFeature===true">
+        <awb0-date-range-effectivity-feature sub-panel-context="{...props.subPanelContext,'panelFlag': data.panelFlag.dbValue}">
+        </awb0-date-range-effectivity-feature>
+    </aw-panel-section>
+    <fgf0-all-effectivity-config-feature sub-panel-context="{...props.subPanelContext,'panelFlag': data.panelFlag.dbValue}"
+        exist-when="props.subPanelContext.occContext.supportedFeatures.Fgf0AllEffectivityConfigFeature != undefined && props.subPanelContext.occContext.supportedFeatures.Fgf0AllEffectivityConfigFeature===true">
+    </fgf0-all-effectivity-config-feature>
+    <awb0-variant-feature sub-panel-context="props.subPanelContext"></awb0-variant-feature>
+    <aw-panel-section caption="i18n.OrganizationSchemeSectionName"
+        visible-when="props.subPanelContext.occContext.supportedFeatures.Fgf0OrganizationSchemeFeature != undefined && props.subPanelContext.occContext.supportedFeatures.Fgf0OrganizationSchemeFeature===true">
+        <fgf0-organization-scheme-feature sub-panel-context="props.subPanelContext"></fgf0-organization-scheme-feature>
+    </aw-panel-section>
+    <aw-panel-section caption="i18n.SourceContextSectionName"
+        exist-when="props.subPanelContext.occContext.supportedFeatures.Fgf0SourceContextFeature != undefined && props.subPanelContext.occContext.supportedFeatures.Fgf0SourceContextFeature===true">
+        <fgf0-source-context-feature sub-panel-context="props.subPanelContext"></fgf0-source-context-feature>
+        <!--Source Context configuration information -->
+        <aw-widget prop="data.currentSourceContextRevisionRule" modifiable="false" hint="" labeldisplay=""
+            exist-when="data.currentSourceContextRevisionRule"></aw-widget>
+        <aw-widget prop="data.currentSourceContextEffectivity" modifiable="false" hint="" labeldisplay=""
+            exist-when="data.currentSourceContextEffectivity"></aw-widget>
+        <aw-widget prop="data.currentSourceContextVariantRule" modifiable="false" hint="" labeldisplay=""
+            exist-when="data.currentSourceContextVariantRule"></aw-widget>
+    </aw-panel-section>
+    <aw-panel-section caption="i18n.ViewSectionName"
+        exist-when="props.subPanelContext.occContext.supportedFeatures.Fgf0ViewFeature != undefined && props.subPanelContext.occContext.supportedFeatures.Fgf0ViewFeature===true">
+        <fgf0-view-feature sub-panel-context="props.subPanelContext"></fgf0-view-feature>
+    </aw-panel-section>
+    <awb0-pack-similar-elements-feature sub-panel-context="props.subPanelContext"></awb0-pack-similar-elements-feature>
+</aw-panel-body>

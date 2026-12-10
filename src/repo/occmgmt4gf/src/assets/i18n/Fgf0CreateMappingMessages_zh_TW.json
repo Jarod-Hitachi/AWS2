@@ -1,0 +1,10 @@
+{
+    "createMappingPanelTitle": "新增",
+    "unMappingCommandTitle": "移除",
+    "createMappingCommandTitle": "新增",
+    "createMappingButtonTitle": "新增",
+    "noTargetPartitionSelected": "由於未選取目標，因此未映射「{0}」",
+    "noSourcePartitionSelected": "由於未選取來源分割，因此未映射「{0}」",
+    "createMappingFailed": "由於「{0}」的原因，未新增已映射的目標分割",
+    "addButtonTitle" : "新增"
+}

@@ -1,0 +1,93 @@
+{
+    "schemaVersion" : "1.0.0",           
+    "actions":
+    {
+        "initializePackSimilarElements":
+        {
+            "actionType": "dataProvider",
+            "method": "initializePackSimilarElementsInfo"
+        },
+        "initializePackSimilarElementsInfo":
+        {
+            "actionType": "JSFunction",
+            "method": "getInitialPackSimilarElementsConfigurationData",
+            "inputData": 
+            {
+                "productContextInfo": "{{props.subPanelContext.occContext.productContextInfo}}"
+            },
+            "outputData":
+            {
+                "data.packSimilarElements.dbValue":""
+            },
+            "deps": "js/acePackSimilarElementsService"
+        },
+        
+        "togglePackSimilarElements":
+        {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "performTogglePackSimilarElements",
+                    "condition": "conditions.shouldTogglePackSimilarElements"
+                }     
+            ]
+        },
+        "performTogglePackSimilarElements": {
+            "actionType": "JSFunction",
+            "method": "updateValueOnCtxOrState",
+            "inputData": {
+                "path": null,
+                "value": {
+                    "configContext": {
+                        "packSimilarElements": "{{data.packSimilarElements.dbValue}}",
+                        "startFreshNavigation": true
+                    }
+                },
+                "target": "{{subPanelContext.occContext}}"
+            },
+            "deps": "js/occmgmtUtils"
+        }
+    },
+    "data" :
+    {
+        "packSimilarElements" :
+        {
+            "displayName": "{{i18n.packSimilarElementsText}}",
+            "type": "BOOLEAN",
+            "isRequired": "false",
+            "isEditable": "true",
+            "labelPosition": "PROPERTY_LABEL_AT_RIGHT"
+        }
+    },
+    "dataProviders": 
+    {
+        "initializePackSimilarElementsInfo": 
+        {
+            "action": "initializePackSimilarElementsInfo"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initializePackSimilarElements",
+        "onUpdate":
+        {
+            "action": "initializePackSimilarElementsInfo",
+            "observers": [ "props.subPanelContext.occContext.productContextInfo.props.awb0PackSimilarElements" ]
+        }
+
+    },
+    "i18n": 
+    {
+        "packSimilarElementsText": ["OccurrenceManagementConstants"]
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "conditions":
+    {
+        "shouldTogglePackSimilarElements": {
+            "expression":"props.subPanelContext.occContext.productContextInfo.props.awb0PackSimilarElements.dbValues[0] != data.packSimilarElements.dbValue"
+        }
+    }
+} 

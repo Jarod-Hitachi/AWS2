@@ -1,0 +1,56 @@
+{
+    "schemaVersion": "1.0.0",
+    "imports": [],
+    "data": {
+        "featureName": {
+            "dbValue": "Fgf0AllEffectivityConfigFeature",
+            "type": "STRING"
+        },
+        "effectivityInfo": {},
+        "currentEffectivity": {
+            "uiValue": "{{data.currentEffectivity}}",
+            "type": "STRING"
+        },
+        "isEffectivityReadOnly": {
+            "dbValue": true,
+            "type": "BOOLEAN"
+        }
+    },
+    "actions": {
+        "initializeAllModeEffSection": {
+            "actionType": "JSFunction",
+            "method": "getEffectivityDisplayInfo",
+            "inputData": {
+                "featureName": "Fgf0AllEffectivityConfigFeature",
+                "occContext": "{{props.subPanelContext.occContext}}"
+            },
+            "outputData": {
+                "effectivityInfo": "effectivityInfo",
+                "currentEffectivity": "currentEffectivity",
+                "isEffectivityReadOnly.dbValue": "featureReadOnly"
+            },
+            "deps": "js/fgfConfigurationService"
+        }
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initializeAllModeEffSection",
+        "onUpdate": [
+            {
+                "action": "initializeAllModeEffSection",
+                "observers": [
+                    "props.subPanelContext.occContext.productContextInfo"
+                ]
+            }
+        ]
+    },
+    "i18n": {
+        "AllEffectivitySectionName": [
+            "Occmgmt4GFMessages"
+        ]
+    }
+}

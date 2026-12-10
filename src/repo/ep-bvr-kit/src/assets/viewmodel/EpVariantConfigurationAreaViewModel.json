@@ -1,0 +1,29 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "contentPanelData": {
+            "tabs": [ {
+                "name": "{{i18n.variantConfigurationTitle}}",
+                "tabKey": "EpVariantConfiguration"
+                }
+            ]
+        }
+    },
+    "actions": {
+        "closePanel": {
+            "actionType": "JSFunction",
+            "method": "updatePartialCtx",
+            "inputData": {
+                "path": "epPageContext.showVariantConfigurationPanel",
+                "value": ""
+            },
+            "deps": "js/appCtxService"
+        }
+    },
+    "i18n": {
+        "variantConfigurationTitle": [ "ConfiguratorMessages" ]
+    },
+    "lifecycleHooks": {
+        "onUnmount": "closePanel"
+    }
+}

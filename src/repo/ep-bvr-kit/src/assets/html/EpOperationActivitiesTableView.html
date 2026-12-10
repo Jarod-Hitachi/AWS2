@@ -1,0 +1,4 @@
+<div class="sw-column h-12 w-12 justify-center" exist-when="!conditions.isOperationSelected">
+     <mfe-message sub-panel-context="data.messages.noOperationSelected"></mfe-message>
+</div>
+<ep-activities-table view-path="viewPath" sub-panel-context="{...data, cspContext: props.subPanelContext.cspContext}" activities-model="props.activitiesModel"></ep-activities-table>

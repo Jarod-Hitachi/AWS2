@@ -1,0 +1,8 @@
+<aw-popup-panel2>
+    <aw-list-filter prop="data.dcdTextFilterBox" dataprovider="data.dataProviders.performDCDTextSearch" class="aw-epInstructionsEditor-autoPredictFilterList">
+        <div vmo="item" title="{{item.props.object_string.uiValues[ 0 ]}}">
+            <div class="aw-epInstructionsEditor-autoPredictFilterListItem"> {{item.props.object_string.uiValues[ 0 ]}} </div>
+        </div>
+    </aw-list-filter>
+    <aw-command-bar context="{selection:data.selectedEditorNode, showInEditor:true}" overflow="false" anchor="dcdSearchListView_command_anchor" alignment="HORIZONTAL"></aw-command-bar>
+</aw-popup-panel2>

@@ -1,0 +1,604 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "columns": [],
+        "searchResults": [],
+        "totalFound": 0,
+        "columnsToDisableSort": [ "cfg0SubjectCondition", "cfg0ApplicabilityCondition", "cfg0Effectivity", "cfg0ExpScript", "cfg0AsText", "cfg0DefaultCondition" ],
+        "columnsToDisableFilter": [ "cfg0SubjectCondition", "cfg0ApplicabilityCondition", "cfg0Effectivity", "cfg0ExpScript", "cfg0AsText", "cfg0DefaultCondition" ],
+        "lastLoadedConstraintUid": "",
+        "searchState": {
+            "initialValues": {},
+            "meta": {}
+        },
+        "isReviseAction" : false
+    },
+    "actions": {
+        "initComponentAndUpdateXrtContext": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "initComponent"
+                },
+                {
+                    "action": "updateXrtContext"
+                }
+            ]
+        },
+        "initComponent": {
+            "actionType": "JSFunctionAsync",
+            "method": "initComponent",
+            "deps": "js/pca0ConfiguratorExplorerCommonUtils"
+        },
+        "updateXrtContext": {
+            "actionType": "JSFunction",
+            "method": "updateXrtContext",
+            "inputData": {
+                "subPanelContext": "{{subPanelContext}}"
+            },
+            "deps": "js/pca0ConfiguratorExplorerCommonUtils"
+        },
+        "storageSyncAndFirePWAReset": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "syncSessionStorage"
+                },
+                {
+                    "action": "resetPrimaryWorkArea"
+                }
+            ]
+        },
+        "syncSessionStorage": {
+            "actionType": "JSFunction",
+            "method": "syncSessionStorage",
+            "deps": "js/pca0ContextManagementService"
+        },
+        "resetPrimaryWorkArea": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [ {
+                    "name": "pca0ConstraintsGrid.plTable.reload"
+                } ]
+            },
+            "outputData": {
+                "uidOfLastRule": "",
+                "data.dataProviders.pca0ConstraintsDataProvider.startIndex": 0
+            }
+        },
+        "refreshPrimaryWorkArea": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [ {
+                    "name": "pca0ConstraintsGrid.plTable.clientRefresh"
+                } ]
+            }
+        },
+        "loadConstraintsDataFromServer": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2023-06-Finder",
+            "method": "performSearchViewModel5",
+            "policy": {
+                "types": "{{function:getPropertyPolicyForPerformSearch}}",
+                "override":true
+            },
+            "inputData": {
+                "columnConfigInput": {
+                    "clientName": "AWClient",
+                    "clientScopeURI": "Pca0Constraints"
+                },
+                "searchInput": {
+                    "attributesToInflate": "{{ctx.search.tableViewProperties}}",
+                    "maxToLoad": 99,
+                    "maxToReturn": 50,
+                    "providerName": "Pca0ConstraintsProvider",
+                    "searchCriteria": "{{function:getInputCriteria}}",
+                    "columnFilters": "{{data.columnProviders.pca0ConstraintsColumnProvider.columnFilters}}",
+                    "searchFilterFieldSortType": "Priority",
+                    "searchSortCriteria": "{{data.columnProviders.pca0ConstraintsColumnProvider.sortCriteria}}",
+                    "cursor": {
+                        "startIndex": "{{data.dataProviders.pca0ConstraintsDataProvider.startIndex}}"
+                    },
+                    "searchFilterMap6": "{{function:getInputSearchFilterMap}}"
+                },
+                "inflateProperties": true
+            },
+            "outputData": {
+                "searchResults": "{{json:searchResultsJSON}}",
+                "totalFound": "totalFound",
+                "lastLoadedConstraintUid": "{{function:getLastUid}}",
+                "dataProviders.pca0ConstraintsDataProvider._enableAccScroll": false,
+                "dataProviders.pca0ConstraintsDataProvider.columnConfig": "{{function:getColumnConfig}}",
+                "ctx.searchResponseInfo.columnConfig": "{{function:getColumnConfig}}",
+                "ctx.searchResponseInfo.totalFound": "totalFound"
+            },
+            "deps": "js/pca0ConfiguratorExplorerCommonUtils"
+        },
+        "saveColumnConfigAndReloadData": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2023-06-Finder",
+            "method": "performSearchViewModel5",
+            "policy": {
+                "types": "{{function:getPropertyPolicyForPerformSearch}}",
+                "override":true
+            },
+            "inputData": {
+                "columnConfigInput": {
+                    "clientName": "AWClient",
+                    "clientScopeURI": "Pca0Constraints"
+                },
+                "saveColumnConfigData": {
+                    "clientScopeURI": "Pca0Constraints",
+                    "columnConfigId": "{{data.dataProviders.pca0ConstraintsDataProvider.columnConfig.columnConfigId}}",
+                    "columns": "{{data.dataProviders.pca0ConstraintsDataProvider.newColumns}}",
+                    "scope": "LoginUser",
+                    "scopeName": ""
+                },
+                "searchInput": {
+                    "attributesToInflate": "{{ctx.search.tableViewProperties}}",
+                    "maxToLoad": 99,
+                    "maxToReturn": 50,
+                    "providerName": "Pca0ConstraintsProvider",
+                    "searchCriteria": "{{function:getInputCriteriaForColumnProvider}}",
+                    "columnFilters": "{{data.columnProviders.pca0ConstraintsColumnProvider.columnFilters}}",
+                    "searchSortCriteria": "{{data.columnProviders.pca0ConstraintsColumnProvider.sortCriteria}}",
+                    "cursor": {
+                        "startIndex": "{{data.dataProviders.pca0ConstraintsDataProvider.startIndex}}"
+                    },
+                    "searchFilterMap6": "{{function:getInputSearchFilterMapForColumnProvider}}"
+                },
+                "inflateProperties": true
+            },
+            "outputData": {
+                "searchResults": "{{json:searchResultsJSON}}",
+                "totalFound": "totalFound",
+                "dataProviders.pca0ConstraintsDataProvider.columnConfig": "{{function:getColumnConfig}}",
+                "lastLoadedConstraintUid": "{{function:getLastUid}}",
+                "dataProviders.pca0ConstraintsDataProvider._enableAccScroll": false,
+                "serviceData": "ServiceData",
+                "ctx.searchResponseInfo.totalFound": "totalFound"
+            },
+            "deps": "js/pca0ConfiguratorExplorerCommonUtils"
+        },
+        "resetColumnConfig": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2023-06-UiConfig",
+            "method": "getOrResetUIColumnConfigs4",
+            "inputData": {
+                "getOrResetUiConfigsIn": [ {
+                    "scope": "LoginUser",
+                    "scopeName": "",
+                    "clientName": "AWClient",
+                    "resetColumnConfig": true,
+                    "columnConfigQueryInfos": [ {
+                        "clientScopeURI": "Pca0Constraints",
+                        "operationType": "union",
+                        "typeNames": "{{data.dataProviders.pca0ConstraintsDataProvider.columnConfig.typesForArrange}}",
+                        "columnsToExclude": []
+                    } ],
+                    "businessObjects": [ {} ]
+                } ]
+            },
+            "outputData": {
+                "dataProviders.pca0ConstraintsDataProvider.columnConfig": "{{function:postResetFunction}}"
+            },
+            "events": {
+                "success": [ {
+                    "name": "pca0ConstraintsGrid.plTable.reload"
+                } ]
+            },
+            "deps": "js/tcarrange.service"
+        },
+        "doArrangeEvent": {
+            "actionType": "JSFunctionAsync",
+            "method": "arrangeColumns",
+            "inputData": {
+                "declViewModel": "{{data}}",
+                "eventData": "{{data.eventData}}"
+            },
+            "deps": "js/columnArrangeService"
+        },
+        "deleteConstraints": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2019-06-DataManagement",
+            "method": "unlinkAndDeleteObjects",
+            "inputData": {
+                "deleteInput": "{{function:unlinkAndDeleteFunction}}"
+            },
+            "outputData": {
+                "unlinkAndDeleteObjectsResponse": ""
+            },
+            "events": {
+                "failure": [ {
+                    "name": "Pca0ConstraintsTableViewModel.processPartialErrors",
+                    "eventData": {
+                        "ServiceData": "{{data.unlinkAndDeleteObjectsResponse}}"
+                    }
+                } ],
+                "success": [ {
+                "name": "pca0ConstraintsGrid.plTable.reload"
+                } ]}
+            ,
+            "deps": "js/pca0ConfiguratorExplorerCommonUtils"
+        },
+        "processPartialErrors": {
+            "actionType": "JSFunction",
+            "method": "processPartialErrors",
+            "inputData": {
+                "eventData": "{{data.eventData.ServiceData}}"
+            },
+            "deps": "js/pca0CommonUtils"
+        },
+        "validateRevisedObject": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2023-06-Finder",
+            "method": "performSearchViewModel5",
+            "policy": {
+                "types": "{{function:getPropertyPolicyForPerformSearch}}",
+                "override":true
+            },
+            "inputData": {
+                "columnConfigInput": {
+                    "clientName": "AWClient",
+                    "clientScopeURI": "Pca0Constraints"
+                },
+                "saveColumnConfigData": {
+                    "clientScopeURI": "Pca0Constraints",
+                    "columnConfigId": "{{data.dataProviders.pca0ConstraintsDataProvider.columnConfig.columnConfigId}}",
+                    "columns": "{{data.dataProviders.pca0ConstraintsDataProvider.newColumns}}",
+                    "scope": "LoginUser",
+                    "scopeName": ""
+                },
+                "searchInput": {
+                    "attributesToInflate": "{{ctx.search.tableViewProperties}}",
+                    "maxToLoad": 99,
+                    "maxToReturn": 50,
+                    "providerName": "Pca0ApplyPrecFilterProvider",
+                    "searchCriteria": "{{function:getReviseCriteria}}",
+                    "columnFilters": "{{data.columnProviders.pca0ConstraintsColumnProvider.columnFilters}}",
+                    "searchSortCriteria": "{{data.columnProviders.pca0ConstraintsColumnProvider.sortCriteria}}",
+                    "cursor": {
+                        "startIndex": "{{data.dataProviders.pca0ConstraintsDataProvider.startIndex}}"
+                    }
+                },
+                "inflateProperties": true
+            },
+            "outputData": {
+                "searchResults": "{{json:searchResultsJSON}}"
+            },
+            "events": {
+                "success": [ {
+                    "name": "Pca0Constraints.showReviseObjects",
+                    "eventData": {
+                        "searchResults": "{{data.searchResults}}"
+                    }
+                } ],
+                "failure": [ {
+                    "name": "Pca0ConstraintsTableViewModel.processPartialErrors",
+                    "eventData": {
+                        "searchResults": "{{data.searchResults}}"
+                    }
+                } ]
+            },
+            "deps": "js/pca0ConfiguratorExplorerCommonUtils"
+        },
+        "updateObjectAfterRevise": {
+            "actionType": "JSFunction",
+            "method": "updateObjectAfterRevise",
+            "inputData": {
+                "selectedObject": "{{data.ctx.selected}}",
+                "dataProvider": "{{data.dataProviders.pca0ConstraintsDataProvider}}",
+                "response": "{{parameters.eventData.searchResults}}"
+            },
+            "outputData": {
+                "searchResults": "{{json:searchResultsJSON}}"
+            },
+            "deps": "js/pca0ConfiguratorExplorerCommonUtils"
+        },
+        "validateIsReviseAction": {
+            "actionType": "JSFunction",
+            "method": "validateIsReviseAction",
+            "inputData": {
+                "tag" : "{{parameters.tag}}"
+            },
+            "outputData": {
+                "isReviseAction" : ""
+            },
+            "deps": "js/pca0ConfiguratorExplorerCommonUtils"
+        },
+        "displayConstraintEditorPopup": {
+            "actionType": "popup",
+            "inputData": {
+                "options": {
+                    "view": "Pca0ConstraintsEditorPopup",
+                    "height": "fill",
+                    "width": 500,
+                    "hasPadding": 5,
+                    "clickOutsideToClose": true,
+                    "draggable": true,
+                    "resizable": true,
+                    "autoFocus": true,
+                    "hasArrow": true,
+                    "openInPopup": true,
+                    "configPerspective":"{{props.subPanelContext.searchState.xrtContext.configPerspective}}",
+                    "popUpContext": "{{parameters.eventData.context}}",
+                    "placement": "bottom-start"
+                }
+            }
+        },
+        "fetchConstraintFilterCategoriesAndFacets": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2023-06-Finder",
+            "method": "performSearchViewModel5",
+            "inputData": {
+                "columnConfigInput": {
+                    "clientName": "AWClient",
+                    "clientScopeURI": "Pca0Constraints"
+                },
+                "searchInput": {
+                    "providerName": "Pca0ConstraintsProvider",
+                    "searchCriteria": "{{function:getFilterCategoryAndFacetsInput}}"
+                },
+                "inflateProperties": false
+            },
+            "outputData": {
+                "output": "{{function:cacheFilterCategoriesAndOpenDialog}}"
+            },
+            "deps": "js/pca0ConstraintsFilterService"
+        },
+        "applyConstraintsFilter": {
+            "actionType": "JSFunction",
+            "method": "updateInputFiltersSearchMapAndFilterConstraints",
+            "inputData": {
+                "searchState": "{{props.subPanelContext.searchState}}"
+            },
+            "outputData": {
+                "updatedFilterState": ""
+            },
+            "events": {
+                "success": [ {
+                    "name": "pca0ConstraintsGrid.plTable.reload"
+                } ]
+            },
+            "deps": "js/pca0ConstraintsFilterService"
+        }
+    },
+    "dataProviders": {
+        "pca0ConstraintsDataProvider": {
+            "action": "loadConstraintsDataFromServer",
+            "editContext": "TABLE_CONTEXT",
+            "nextAction": "loadConstraintsDataFromServer",
+            "response": "{{data.searchResults}}",
+            "totalFound": "{{data.totalFound}}",
+            "_enableAccScroll":false,
+            "commandsAnchor": "aw_splmTableCommandsAnchor",
+            "inputData": {
+                "accessMode": "table",
+                "selectionModel": "{{subPanelContext.selectionModel}}",
+                "editSupportParamKeys": [ "s_uid", "d_uids" ]
+            }
+        }
+    },
+    "columnProviders": {
+        "pca0ConstraintsColumnProvider": {
+            "saveColumnAndLoadAction": "saveColumnConfigAndReloadData",
+            "resetColumnAction": "resetColumnConfig"
+        }
+    },
+    "grids": {
+        "pca0ConstraintsGrid": {
+            "dataProvider": "pca0ConstraintsDataProvider",
+            "columnProvider": "pca0ConstraintsColumnProvider",
+            "enableArrangeMenu": true,
+            "gridOptions": {
+                "enableSorting": true,
+                "enableGridMenu": true,
+                "isFilteringEnabled": true,
+                "enableExpandAndPaginationInEdit": false
+            }
+        }
+    },
+    "messages": {
+        "deleteMultipleConstraintsConfirmationMessage": {
+            "messageType": "WARNING",
+            "messageText": "{{i18n.deleteMultipleConstraintsConfirmationMsg}}",
+            "messageTextParams": [
+                "{{commandContext.selectionData.selected.length}}"
+            ],
+            "navigationOptions": [ {
+                    "option": "Cancel",
+                    "text": "{{i18n.cancel}}"
+                },
+                {
+                    "option": "Delete",
+                    "text": "{{i18n.deleteText}}",
+                    "action": "deleteConstraints"
+                }
+            ]
+        },
+        "deleteSingleConstraintConfirmationMessage": {
+            "messageType": "WARNING",
+            "messageText": "{{i18n.deleteSingleConstraintsConfirmationMsg}}",
+            "messageTextParams": [
+                "{{commandContext.selectionData.selected[0].props.object_name.uiValues[0]}}"
+            ],
+            "navigationOptions": [ {
+                    "option": "Cancel",
+                    "text": "{{i18n.cancel}}"
+                },
+                {
+                    "option": "Delete",
+                    "text": "{{i18n.deleteText}}",
+                    "action": "deleteConstraints"
+                }
+            ]
+        }
+    },
+    "onEvent":
+    [
+        {
+            "eventId": "reviseObject.assignProjects",
+            "action": "validateIsReviseAction",
+            "inputArgs": {
+                "tag": "revise"
+            }
+        },
+        {
+            "eventId": "saveAsObject.assignProjects",
+            "action": "validateIsReviseAction",
+            "inputArgs": {
+                "tag": "saveAs"
+            }
+        },
+        {
+            "eventId": "Pca0ReviseObjectPostHandler",
+            "condition": "data.isReviseAction === true",
+            "action": "validateRevisedObject",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "Pca0Constraints.showReviseObjects",
+            "action": "updateObjectAfterRevise",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "columnArrange",
+            "cacheEventData": true,
+            "action": "doArrangeEvent"
+        },
+        {
+            "eventId": "Pca0FilterCriteriaSettings.filterCriteriaUpdated",
+            "action": "storageSyncAndFirePWAReset"
+        },
+        {
+            "eventId": "primaryWorkarea.multiSelectAction",
+            "action": "refreshPrimaryWorkArea"
+        },
+        {
+            "eventId": "Pca0ConstraintsTable.deleteMultipleConstraints",
+            "message": "deleteMultipleConstraintsConfirmationMessage"
+        },
+        {
+            "eventId": "Pca0ConstraintsTable.deleteSingleConstraint",
+            "message": "deleteSingleConstraintConfirmationMessage"
+        },
+        {
+            "eventId": "Pca0ConstraintsTableViewModel.processPartialErrors",
+            "action": "processPartialErrors",
+            "cacheEventData": true
+        },
+        {
+            "eventId": "pca0ConstraintsTable.reloadContent",
+            "action": "resetPrimaryWorkArea"
+        },
+        {
+            "eventId": "Pca0ConstraintsTable.displayConstraintEditorPopup",
+            "action": "displayConstraintEditorPopup",
+            "condition": "conditions.isFormulaSuggesterEnabled",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "Pca0ConstraintsFilter.fetchConstraintFilterCategoriesAndFacets",
+            "action": "fetchConstraintFilterCategoriesAndFacets",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "Pca0ConstraintsGrid.applyConstraintsFilter",
+            "action": "applyConstraintsFilter",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        }
+    ],
+    "conditions": {
+        "isFormulaSuggesterEnabled": {
+            "expression": "ctx.state.urlAttributes.formulaSuggester !== undefined"
+        }
+    },
+    "functions": {
+        "getReviseCriteria": {
+            "functionName": "getInputAndReviseCriteria",
+            "parameters": [ "{{parameters.eventData.uid}}", "revise" ]
+        },
+        "getInputCriteria": {
+            "functionName": "getInputAndReviseCriteria",
+            "parameters": [ "{{data.lastLoadedConstraintUid}}", "", "{{props.subPanelContext.searchState}}"]
+        },
+        "getInputCriteriaForColumnProvider": {
+            "functionName": "getInputAndReviseCriteria",
+            "parameters": [ "{{data.lastLoadedConstraintUid}}", "", "{{data.updatedFilterState}}"]
+        },
+        "getLastUid": {
+            "functionName": "getLastUid"
+        },
+        "getColumnConfig": {
+            "functionName": "getColumnConfig",
+            "parameters": [
+                "{{data.columnsToDisableSort}}",
+                "{{data.columnsToDisableFilter}}",
+                "{{data.dataProviders.pca0ConstraintsDataProvider.columnConfig.typesForArrange}}",
+                "{{data.conditions.isFormulaSuggesterEnabled}}"
+            ]
+        },
+        "unlinkAndDeleteFunction": {
+            "functionName": "unlinkAndDelete",
+            "parameters": [
+                "{{commandContext.selectionData.selected}}"
+            ]
+        },
+        "getFilterCategoryAndFacetsInput" : {
+            "functionName": "getFilterCategoryAndFacetsInput"
+        },
+        "cacheFilterCategoriesAndOpenDialog": {
+            "functionName": "cacheFilterCategoriesAndOpenDialog",
+            "parameters": [
+                "{{parameters.eventData}}"
+            ]
+        },
+        "getInputSearchFilterMap" : {
+            "functionName": "getInputSearchFilterMap",
+            "parameters": [
+                "{{props.subPanelContext.searchState}}"
+            ]
+        },
+        "getInputSearchFilterMapForColumnProvider" : {
+            "functionName": "getInputSearchFilterMap",
+            "parameters": [
+                "{{data.updatedFilterState}}"
+            ]
+        },
+        "postResetFunction": {
+            "functionName": "postResetFunction",
+            "parameters": [
+                "{{data.dataProviders.pca0ConstraintsDataProvider.columnConfig}}"
+            ]
+        },
+        "getPropertyPolicyForPerformSearch": {
+            "functionName": "getPropertyPolicyForPerformSearch"
+        }
+    },
+    "ctx": {
+        "ConfiguratorCtx": null
+    },
+    "lifecycleHooks": {
+        "onMount": "initComponentAndUpdateXrtContext",
+        "onUpdate": [ {
+            "action": "updateXrtContext",
+            "observers": [ "props.subPanelContext.selectionData" ]
+        } ]
+    },
+    "i18n": {
+        "deleteSingleConstraintsConfirmationMsg": [ "ConfiguratorExplorerMessages" ],
+        "deleteMultipleConstraintsConfirmationMsg": [ "ConfiguratorExplorerMessages" ],
+        "cancel": [ "ConfiguratorExplorerMessages" ],
+        "deleteText": [ "ConfiguratorExplorerMessages" ]
+    }
+}

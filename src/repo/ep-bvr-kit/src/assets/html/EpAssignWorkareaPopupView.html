@@ -1,0 +1,19 @@
+<aw-panel>
+    <aw-panel-body>
+        <div class="sw-column w-12">
+            <div class="sw-row aw-ep-searchBoxStyle">
+                <ep-structure-search view-id="EpAssignWorkAreaPopup_EpStructureSearch"
+                    sub-panel-context="fields.epAssignWorkAreaSearchContext"></ep-structure-search>
+            </div>
+            <div class="sw-row aw-ep-assignWorkAreaTree h-12">
+                <ep-tree-table view-id="EpAssignWorkareaPopup_EpTreeTable"
+                    sub-panel-context="{...data.loadTreeTableData, sharedSelectionData: data.sharedSelectionData}"
+                    selection-data="data.selectionData"></ep-tree-table>
+            </div>
+        </div>
+    </aw-panel-body>
+    <aw-panel-footer>
+        <aw-button button-type="base" action="closePopupWindow" size="auto">{{i18n.cancel}}</aw-button>
+        <aw-button enable-when="conditions.hasSelection" action="epAssignWorkarea" size="auto">{{i18n.add}}</aw-button>
+    </aw-panel-footer>
+</aw-panel>

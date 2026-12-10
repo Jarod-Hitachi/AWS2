@@ -1,0 +1,7 @@
+{
+    "epGlobalSearchCommandTitle": "Rechercher",
+    "epGlobalSearchCommandDesc": "Rechercher des objets sous la ligne sélectionnée.",
+    "epSearchResultsOutOfScopeInfo": "Certains des résultats de recherche peuvent être hors du domaine pour cette page.",
+    "epSearchNotSupportedInfo": "Une recherche sous une ressource de processus n'est pas prise en charge.",
+    "epOutOfScope": "Hors domaine"
+}

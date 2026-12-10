@@ -1,0 +1,363 @@
+{
+    "schemaVersion": "1.0.0",
+    "actions": {
+        "getValueInViewModel": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "tabData": "{{subPanelContext}}"
+            },
+            "outputData": {
+                "backgroundPartsTreeContext.tabContext": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "registerBackroundPartsContext": {
+            "actionType": "JSFunction",
+            "method": "registerPartialCtx",
+            "deps": "js/appCtxService",
+            "inputData": {
+                "path": "isBackgroundPartsPanel",
+                "value": "true"
+            }
+        },
+        "UnRegisterBackroundPartsContext": {
+            "actionType": "JSFunction",
+            "method": "unRegisterCtx",
+            "deps": "js/appCtxService",
+            "inputData": {
+                "path": "isBackgroundPartsPanel"
+            }
+        },
+        "init": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "updateProductContextInfoToTabContext"
+                },
+                {
+                    "action": "registerBackroundPartsContext"
+                },
+                {
+                    "action": "getValueInViewModel"
+                }
+            ]
+        },
+        "updateProductContextInfoToTabContext": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetContext": "{{props.subPanelContext}}",
+                "updatedValues": {
+                    "productContextInfo": "{{ctx.epTaskPageContext.ebomPCI}}",
+                    "viewKey": "EpBackgroundPartsTree"
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "updateTopElementInCommandContext":{
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetContext": "{{props.subPanelContext}}",
+                "updatedValues": {
+                    "topElement": "{{ctx.epTaskPageContext.ebomStructure}}"
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "getBomlineOfSelectedObjectsAndSyncToTreeTable":{
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "getBomlineOfSelectedObjects",
+                    "condition": "conditions.isSearchPanelOpenInBackgroundPartsTreeView"
+                },
+                {
+                    "action": "setSelectionFromSearchList",
+                    "condition": "conditions.isSearchPanelOpenInBackgroundPartsTreeView"
+                },
+                {
+                    "action": "getAwbElementsFromBOMLineForTopElement",
+                    "outputArg": [
+                        "topElementAceObject"
+                    ],
+                    "condition": "conditions.isNodeSelectedInSearchPanel"
+                },
+                {
+                    "action": "updateSelectedModelObjectsForDeselection",
+                    "inputArg": {
+                        "topElementAceObject": "{{actionData.topElementAceObject}}"
+                    },
+                    "condition": "conditions.isNodeSelectedInSearchPanel"
+                },
+                {
+                    "action": "IsNodeToBeSelectedNotInTree",
+                    "condition": "conditions.isSearchPanelOpenInBackgroundPartsTreeView"
+                }
+            ]
+        },
+        "updateSelectedModelObjectsForDeselection": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetContext": "{{props.subPanelContext.occContext}}",
+                "updatedValues": {
+                    "pwaSelection": "{{parameters.topElementAceObject}}"
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "getBomlineOfSelectedObjects": {
+            "actionType": "JSFunctionAsync",
+            "method": "getBackingObjects",
+            "inputData": {
+                "selectedObjects": "{{subPanelContext.occContext.selectionsToModify.elementsToSelect}}"
+            },
+            "outputData": {
+                "objectsToSelectInTreeTable": ""
+            },
+            "deps": "js/aceBackingObjectProviderService"
+        },
+        "setSelectionFromSearchList": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetContext": "{{props.subPanelContext}}",
+                "updatedValues": {
+                    "findIn": {
+                        "selectedFindIn":"{{data.objectsToSelectInTreeTable}}"
+                    }
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "IsNodeToBeSelectedNotInTree": {
+            "actionType": "JSFunctionAsync",
+            "method": "checkIfNodePresentInTree",
+            "inputData": {
+                "objectsToSelect": "{{fields.selectionData.selected}}",
+                "selectedObjectFromSearchResult": "{{props.subPanelContext.occContext.selectionsToModify.elementsToSelect}}",
+                "bomLineObjOfSearchResult": "{{data.objectsToSelectInTreeTable}}"
+            },
+            "deps": "js/epTableService"
+        },
+        "updateSelectedModelObjectInOccContextBatchAction": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "getAwbElementsFromBOMLine",
+                    "outputArg": [
+                        "aceObjects"
+                    ],
+                    "condition":"conditions.isSearchPanelOpenInBackgroundPartsTreeViewWithSelection"
+                },      
+                {
+                    "action": "updateSelectedModelObjectsInOccContext",
+                    "inputArg": {
+                        "aceObjects": "{{actionData.aceObjects}}"
+                    },
+                    "condition":"conditions.isSearchPanelOpenInBackgroundPartsTreeViewWithSelection"
+                },
+                {
+                    "action": "getAwbElementsFromBOMLineForTopElement",
+                    "outputArg": [
+                        "topElementAceObject"
+                    ],
+                    "condition": "conditions.isSearchPanelOpenInBackgroundPartsTreeViewWithNoSelection"
+                },
+                {
+                    "action": "updateSelectedModelObjectsInOccContext",
+                    "inputArg": {
+                        "aceObjects": "{{actionData.topElementAceObject}}"
+                    },
+                    "condition":"conditions.isSearchPanelOpenInBackgroundPartsTreeViewWithNoSelection"
+                },
+                {
+                    "action": "updateDisableSearchScope",
+                    "condition": "conditions.isSearchPanelOpenInBackgroundPartsTreeViewWithTopOrLeafNodeSelected"
+                },
+                {
+                    "action": "IsNodeToBeSelectedNotInTree",
+                    "condition": "conditions.isSearchPanelOpenInBackgroundPartsTreeViewWithSearchListSelection"
+                }
+            ]
+        },
+        "getAwbElementsFromBOMLine": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadAceObjects",
+            "inputData": {
+                "selectedObject": "{{fields.selectionData.selected}}"
+            },
+            "outputData": {
+                "aceObjects": ""
+            },
+            "deps": "js/epLoadService"
+        },
+        "getAwbElementsFromBOMLineForTopElement": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadAceObjects",
+            "inputData": {
+                "selectedObject": "{{ctx.epTaskPageContext.ebomStructure}}"
+            },
+            "outputData": {
+                "topElementAceObject": ""
+            },
+            "deps": "js/epLoadService"
+        },
+        "updateSelectedModelObjectsInOccContext": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetContext": "{{props.subPanelContext.occContext}}",
+                "updatedValues": {
+                    "unifiedInContextSearchConfig": {
+                        "disableSearchScope": false,
+                        "selectSearchScopeCheckbox": true
+                    },
+                    "pwaSelection": "{{parameters.aceObjects}}"
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "updateDisableSearchScope": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetContext": "{{props.subPanelContext.occContext}}",
+                "updatedValues": {
+                    "unifiedInContextSearchConfig": {
+                        "disableSearchScope": true,
+                        "selectSearchScopeCheckbox": true
+                    }
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        }
+    },
+
+    "data": {
+        "selectionData": {
+            "initialValues": {},
+            "meta": {}
+        },
+        "backgroundPartsTreeContext": {
+            "objectUid": "{{ctx.epPageContext.loadedObject.uid}}",
+            "isTableEditable": false,
+            "isTopNode": false,
+            "preferenceName": "EP_BackgroundPartsTableColumnConfiguration",
+            "loadTypes": "CommonExpand",
+            "relatedObjectMapKey": [ "childAssembly", "backgroundParts" ],
+            "isLeafProperty": "bl_has_children",
+            "relationName": [ "backgroundPart" ],
+            "additionalPolicyObjects": {
+                "name": "EpBackgroundPartsTree",
+                "types": [ {
+                    "name": "BOMLine",
+                    "properties": [ {
+                        "name": "bl_has_children"
+                    } ]
+                } ]
+            },
+            "initializeAction": "loadSortedNodes",
+            "additionalLoadParamsForRootLoadInputData": [ {
+                    "tagName": "expandType",
+                    "attributeName": "type",
+                    "attributeValue": "ExpandBGPartsDetailedPlanning"
+                },
+                {
+                    "tagName": "expandInfo",
+                    "attributeName": "level",
+                    "attributeValue": "TOP_WITH_CHILDREN"
+                },
+                {
+                    "tagName": "expandInfo",
+                    "attributeName": "rootsProperty",
+                    "attributeValue": "backgroundParts"
+                }
+            ],
+            "additionalLoadParamsForChildLoadInputData": [ {
+                    "tagName": "expandType",
+                    "attributeName": "type",
+                    "attributeValue": "ExpandBGPartsDetailedPlanning"
+                },
+                {
+                    "tagName": "expandInfo",
+                    "attributeName": "level",
+                    "attributeValue": "CHILDREN"
+                }
+            ],
+            "messages": {
+                "noAssemblyStructure": [ {
+                    "text": "{{i18n.noBackgroundPartsAssigned}}"
+                } ]
+            },
+            "clientColumns": [ {
+                "clientColumn": true,
+                "name": "graphicVisibility",
+                "propertyDisplayName": "{{i18n.GraphicVisibilityColumnName}}"
+            } ],
+            "treeNavigationColumnIndex": 1,
+            "enableSorting": true,
+            "alwaysVisibleColumns":["object_string"]
+        }
+    },
+    "conditions": {
+        "isSearchPanelOpenInBackgroundPartsTreeViewWithSearchListSelection":{
+            "expression":"conditions.isSearchPanelOpenInBackgroundPartsTreeView && props.subPanelContext.occContext.selectionsToModify.elementsToSelect.length > 0"
+        },
+        "isNodeSelectedInSearchPanel": {
+            "expression": "props.subPanelContext.occContext.pwaSelection.length > 0 && props.subPanelContext.occContext.selectionsToModify.elementsToSelect.length === 0 && conditions.isSearchPanelOpenInBackgroundPartsTreeView"
+        },
+        "isSearchPanelOpenInBackgroundPartsTreeView":{
+            "expression":"conditions.epIsSearchPanelOpenCondition && props.subPanelContext.occContext.viewKey==='EpBackgroundPartsTree'"
+        },
+        "isSearchPanelOpenInBackgroundPartsTreeViewWithSelection":{
+            "expression":"conditions.isSearchPanelOpenInBackgroundPartsTreeView && fields.selectionData.selected.length>0"
+        },
+        "isSearchPanelOpenInBackgroundPartsTreeViewWithNoSelection":{
+            "expression":"conditions.isSearchPanelOpenInBackgroundPartsTreeView && fields.selectionData.selected.length===0"
+        },
+        "isSearchPanelOpenInBackgroundPartsTreeViewWithTopOrLeafNodeSelected":{
+            "expression":"conditions.epIsSearchPanelOpenCondition && conditions.isTopOrLeafNodeSelectedFromSameTree"
+        },
+        "isTopOrLeafNodeSelectedFromSameTree": {
+            "expression": "props.subPanelContext.occContext.viewKey==='EpBackgroundPartsTree' && (fields.selectionData.selected.length === 0 || ( fields.selectionData.selected.length === 1 && (fields.selectionData.selected[0].uid === ctx.epTaskPageContext.ebomStructure.uid || fields.selectionData.selected[0].isLeaf == true)))"
+        },
+        "epIsSearchPanelOpenCondition": {
+            "expression": "ctx.sidenavCommandId === 'Awb0AceUnifiedInContextSearch' && ctx.locationContext['ActiveWorkspace:Location'] === 'easyplan'"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "init",
+        "onUnmount":"UnRegisterBackroundPartsContext",
+        "onUpdate": [
+            {
+                "action":"getBomlineOfSelectedObjectsAndSyncToTreeTable",
+                "observers":[
+                    "props.subPanelContext.occContext.selectionsToModify.elementsToSelect"
+                ]
+            },
+            {
+                "action": "updateSelectedModelObjectInOccContextBatchAction",
+                "observers": [
+                    "viewModel.atomicData.selectionData.selected"
+                ]
+            },
+            {
+                "action": "updateTopElementInCommandContext",
+                "observers": [
+                    "viewModel.ctx.epTaskPageContext.ebomStructure"
+                ]
+            }
+           
+        ]
+    },
+
+    "i18n": {
+        "noBackgroundPartsAssigned": [
+            "BackgroundPartsMessages"
+        ],
+        "GraphicVisibilityColumnName": [ "BvrGraphicsMessages" ]
+    }
+}

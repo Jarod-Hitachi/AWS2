@@ -1,0 +1,313 @@
+{
+    "schemaVersion": "1.0.0",
+    "imports": [
+        "js/aw-button.directive",
+        "js/aw-checkbox.directive",
+        "js/aw-command-panel.directive",
+        "js/aw-i18n.directive",
+        "js/aw-panel-body.directive",
+        "js/aw-panel-footer.directive",
+        "js/aw-panel-section.directive",
+        "js/aw-slider.directive",
+        "js/visible-when.directive"
+    ],
+    "actions": {
+        "initializeView": {
+            "actionType": "JSFunction",
+            "method": "initializeSettingsPanel",
+            "inputData": {
+                "gridEditorMode": "{{props.subPanelContext.gridEditorMode}}",
+                "gridSettings": "{{props.subPanelContext.gridSettings}}"
+            },
+            "outputData": {
+                "isSnOMatrixGridEditor": "isSnOMatrixGridEditor",
+                "showPropsInfoInGrid.dbValue": "showPropsInfoInGrid",
+                "headerHeight.dbValue[0].sliderOption.value": "topTableHeight",
+                "useCompactColumnWidth.dbValue": "useCompactColumnWidth",
+                "useVerticalColumnHeader.dbValue": "useVerticalColumnHeader",
+                "columnWidth.dbValue[0].sliderOption.value": "columnWidth",
+                "showSubjectInTopGrid.dbValue": "showSubjectInTopGrid",
+                "useAllVariabilityInGridEditor.dbValue": "useAllVariabilityInGridEditor",
+                "showLegend.dbValue": "showLegend"
+            },
+            "deps": "js/pca0ConstraintsGridService"
+        },
+        "applySettings": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "Pca0ConstraintsGrid.applySettings",
+                        "eventData": {
+                            "gridSettingsFromPanel": "{{data.data}}",
+                            "popupId": "{{subPanelContext.popupOptions.popupId}}"
+                        }
+                    }
+                ]
+            }
+        },
+        "triggerLiveUpdateTopTableHeight": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "Pca0ConstraintsGrid.liveUpdateTopTableHeight",
+                        "eventData": {
+                            "sliderValue": "{{data.headerHeight.dbValue}}"
+                        }
+                    }
+                ]
+            }
+        },
+        "updateTopTableHeightChangedLocalFlag": {
+            "actionType": "JSFunction",
+            "method": "updateTopTableHeightChangedLocalFlag",
+            "outputData": {
+                "headerHeightUpdated": ""
+            },
+            "deps": "js/pca0ConstraintsGridService"
+        },
+        "updateAllColumnsWidth": {
+            "actionType": "JSFunction",
+            "method": "updateAllColumnsWidth",
+            "inputData": {
+                "sliderValue": "{{data.columnWidth.dbValue}}"
+            },
+            "outputData": {
+                "columnWidthUpdated": ""
+            },
+            "deps": "js/pca0ConstraintsGridService"
+        },
+        "updateCompactModeState": {
+            "actionType": "JSFunction",
+            "method": "echoInput",
+            "inputData": {
+                "verticalHeaderMode": "{{data.useVerticalColumnHeader.dbValue}}"
+            },
+            "outputData": {
+                "useCompactColumnWidth.dbValue": ""
+            },
+            "deps": "js/pca0CommonUtils"
+        }
+    },
+    "data": {
+        "headerHeightUpdated": false,
+        "headerHeight": {
+            "isArray": "true",
+            "dbValue": [
+                {
+                    "sliderOption": {
+                        "disabled": false,
+                        "min": 25,
+                        "max": 80,
+                        "step": 1,
+                        "orientation": "horizontal",
+                        "range": false
+                    },
+                    "showIncrementButtons": true,
+                    "showSliderDisplayValueLabel": false,
+                    "sliderChangeEventAction": "triggerLiveUpdateTopTableHeight"
+                }
+            ]
+        },
+        "columnWidthUpdated": false,
+        "resizeColumnWidthLabel": {
+            "displayName": "{{i18n.resizeColumnWidthLabel}}"
+        },
+        "resizeTopSectionHeightLabel": {
+            "displayName": "{{i18n.resizeTopSectionHeightLabel}}"
+        },
+        "columnWidth": {
+            "isArray": "true",
+            "dbValue": [
+                {
+                    "sliderOption": {
+                        "disabled": false,
+                        "min": 50,
+                        "max": 300,
+                        "step": 1,
+                        "orientation": "horizontal",
+                        "range": false
+                    },
+                    "showIncrementButtons": true,
+                    "showSliderDisplayValueLabel": false,
+                    "sliderChangeEventAction": "updateAllColumnsWidth"
+                }
+            ]
+        },
+        "showPropsInfoInGrid": {
+            "displayName": "{{i18n.showPropsInfoInGrid}}",
+            "type": "BOOLEAN",
+            "isRequired": false,
+            "isEditable": true,
+            "labelPosition": "PROPERTY_LABEL_AT_RIGHT"
+        },
+        "useCompactColumnWidth": {
+            "displayName": "{{i18n.useCompactColumnWidth}}",
+            "type": "BOOLEAN",
+            "isRequired": false,
+            "isEditable": true,
+            "labelPosition": "PROPERTY_LABEL_AT_RIGHT"
+        },
+        "useVerticalColumnHeader": {
+            "displayName": "{{i18n.useVerticalColumnHeader}}",
+            "type": "BOOLEAN",
+            "isRequired": false,
+            "isEditable": true,
+            "labelPosition": "PROPERTY_LABEL_AT_RIGHT"
+        },
+        "showSubjectInTopGrid": {
+            "displayName": "{{i18n.showSubjectInTopGrid}}",
+            "type": "BOOLEAN",
+            "isRequired": false,
+            "isEditable": true,
+            "labelPosition": "PROPERTY_LABEL_AT_RIGHT"
+        },
+        "useAllVariabilityInGridEditor": {
+            "displayName": "{{i18n.useAllVariabilityInGridEditor}}",
+            "type": "BOOLEAN",
+            "isRequired": false,
+            "isEditable": true,
+            "labelPosition": "PROPERTY_LABEL_AT_RIGHT"
+        },
+        "showLegend": {
+            "displayName": "{{i18n.showLegend}}",
+            "type": "BOOLEAN",
+            "isRequired": false,
+            "isEditable": true,
+            "labelPosition": "PROPERTY_LABEL_AT_RIGHT"
+        }
+    },
+    "i18n": {
+        "settings": [
+            "ConfiguratorExplorerMessages"
+        ],
+        "properties": [
+            "ConfiguratorExplorerMessages"
+        ],
+        "showPropsInfoInGrid": [
+            "ConfiguratorExplorerMessages"
+        ],
+        "tableColumnHeaderWidthTitle": [
+            "ConfiguratorExplorerMessages"
+        ],
+        "resizeColumnWidthLabel": [
+            "ConfiguratorExplorerMessages"
+        ],
+        "resizeTopSectionHeightLabel": [
+            "ConfiguratorExplorerMessages"
+        ],
+        "useCompactColumnWidth": [
+            "ConfiguratorExplorerMessages"
+        ],
+        "useVerticalColumnHeader": [
+            "ConfiguratorExplorerMessages"
+        ],
+        "sectionTitle": [
+            "ConfiguratorExplorerMessages"
+        ],
+        "showSubjectInTopGrid": [
+            "ConfiguratorExplorerMessages"
+        ],
+        "variabilityContent": [
+            "ConfiguratorExplorerMessages"
+        ],
+        "useAllVariabilityInGridEditor": [
+            "ConfiguratorExplorerMessages"
+        ],
+        "legend":[
+            "ConfiguratorExplorerMessages"
+        ],
+        "showLegend":[
+            "ConfiguratorExplorerMessages"
+        ],
+        "applyCmd": [
+            "ConfiguratorExplorerMessages"
+        ]
+    },
+    "lifecycleHooks": {
+        "onMount": "initializeView"
+    },
+    "onEvent": [
+        {
+            "eventId": "Pca0ConstraintsGrid.liveUpdateTopTableHeight",
+            "action": "updateTopTableHeightChangedLocalFlag"
+        }
+    ],
+    "conditions": {
+        "isShowPropertiesInfoInGridChanged": {
+            "expression": "data.showPropsInfoInGrid.valueUpdated"
+        },
+        "isCompactColumnWidthChanged": {
+            "expression": "data.useCompactColumnWidth.valueUpdated"
+        },
+        "isVerticalColumnHeaderChanged": {
+            "expression": "data.useVerticalColumnHeader.valueUpdated"
+        },
+        "isColumnWidthPxChanged": {
+            "expression": "data.columnWidthUpdated === true"
+        },
+        "isColumnWidthChanged": {
+            "expression": "conditions.isCompactColumnWidthChanged || conditions.isColumnWidthPxChanged"
+        },
+        "isShowSubjectInTopGridChanged": {
+            "expression": "data.showSubjectInTopGrid.valueUpdated"
+        },
+        "isUseAllVariabilityInGridEditorChanged": {
+            "expression": "data.useAllVariabilityInGridEditor.valueUpdated"
+        },
+        "isShowLegendChanged":{
+            "expression": "data.showLegend.valueUpdated"
+        },
+        "settingsChanged": {
+            "expression": {
+                "$or": [
+                    {
+                        "$source": "conditions.isShowPropertiesInfoInGridChanged",
+                        "$query": {
+                            "$eq": true
+                        }
+                    },
+                    {
+                        "$source": "data.headerHeightUpdated",
+                        "$query": {
+                            "$eq": true
+                        }
+                    },
+                    {
+                        "$source": "conditions.isColumnWidthChanged",
+                        "$query": {
+                            "$eq": true
+                        }
+                    },
+                    {
+                        "$source": "conditions.isVerticalColumnHeaderChanged",
+                        "$query": {
+                            "$eq": true
+                        }
+                    },
+                    {
+                        "$source": "conditions.isShowSubjectInTopGridChanged",
+                        "$query": {
+                            "$eq": true
+                        }
+                    },
+                    {
+                        "$source": "conditions.isUseAllVariabilityInGridEditorChanged",
+                        "$query": {
+                            "$eq": true
+                        }
+                    },
+                    {
+                        "$source": "conditions.isShowLegendChanged",
+                        "$query": {
+                            "$eq": true
+                        }
+                    }
+                ]
+            }
+        }
+    }
+}

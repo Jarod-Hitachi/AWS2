@@ -1,0 +1,7 @@
+{
+    "plant":"工厂",
+    "emptyPlant":"未选定工厂",
+    "navigateManageWP":"转至管理工作包",
+    "plantBomNoPlantSelectedMessage": "仅当选择工厂时“管理工厂 BOM”任务才可用。\n如果位置更改为“未选择工厂”，则“管理工厂 BOM”任务不可用。\n\n是否要打开“管理工作包”页？",
+    "cancel": "取消"
+}

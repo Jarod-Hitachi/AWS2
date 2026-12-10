@@ -1,0 +1,100 @@
+{
+	"schemaVersion": "1.0.0",
+
+	"actions": {
+		"loadData": {
+			"actionType": "RESTService",
+			"method": "GET",
+			"inputData": {
+				"request": {
+					"method": "GET",
+					"url": "/assets/test/staticresponses/gmcTableTreeData.json"
+				}
+			},
+			"outputData": {
+				"treeLoadResult": "{{function:loadGMCTreeTableData}}"
+			},
+			"deps": "js/gmcTableTreeDataService"
+		}
+	},
+
+	"dataProviders": {
+		"gmcDataProvider": {
+			"action": "loadData",
+			"initializeAction": "loadData",
+
+			"treeLoadResult": "{{data.treeLoadResult}}",
+
+			"inputData": {
+				"accessMode": "tree",
+				"topNodeUid": "top"
+			},
+
+			"selectionModelMode": "multiple"
+		}
+	},
+
+	"columnProviders": {
+		"gmcColumnProvider": {
+			"frozenColumnIndex": -1,
+			"columns": [
+				{
+					"name": "digit",
+					"displayName": "{{i18n.digit}}",
+					"minWidth": 100,
+					"width": 120,
+					"enableColumnHiding": false,
+					"enableColumnMenu": false,
+					"pinnedLeft": true
+				},
+				{
+					"name": "object_name",
+					"displayName": "{{i18n.name}}",
+					"minWidth": 150,
+					"width": 250,
+					"isTreeNavigation": true,
+					"enableColumnHiding": false,
+					"enableColumnMenu": false,
+					"pinnedLeft": true
+				},
+				{
+					"name": "description",
+					"displayName": "{{i18n.description}}",
+					"minWidth": 150,
+					"width": 350,
+					"enableColumnHiding": false,
+					"enableColumnMenu": false
+				}
+			]
+		}
+	},
+
+	"grids": {
+		"gmcTableGrid": {
+			"dataProvider": "gmcDataProvider",
+			"columnProvider": "gmcColumnProvider",
+			"addIconColumn": false,
+			"gridOptions": {
+				"enableGridMenu": false,
+				"enablePinning": false,
+				"enableSorting": false
+			}
+		}
+	},
+
+	"functions": {
+		"loadGMCTreeTableData": {
+			"functionName": "loadGMCTreeTableData",
+			"parameters": [
+				"{{data.treeLoadInput.parentNode}}"
+			],
+			"deps": "js/gmcTableTreeDataService"
+		}
+	},
+
+	"i18n": {
+		"digit": ["gmc_detailMessages"],
+		"name": ["gmc_detailMessages"],
+		"description": ["gmc_detailMessages"]
+	}
+}

@@ -1,0 +1,8 @@
+{
+    "awb0_variantCommands": "变量命令",
+    "showExcludedByVariants": "显示变量排除的内容",
+    "Awb0AddNewVariantRuleCmdDesc": "添加另一变量规则以配置结构。",
+    "Awb0ShowUnconfiguredByVariantsDesc": "切换以显示或隐藏按当前应用的变量配置所排除的事例。",
+    "Awb0SaveVariantRuleDesc": "将更改保存至变量规则。",
+    "configure":"配置"
+}

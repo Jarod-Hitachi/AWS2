@@ -1,0 +1,19 @@
+{
+    "findInBop": "In Prozessliste suchen",
+    "cancelButtonLabel": "Abbrechen",
+    "openButtonLabel": "Öffnen",
+    "errorMessageForMbomGoTo": "Für diese Baugruppe sind keine Planungsaufgaben verfügbar, da kein Prozess mit \"{0}\" verknüpft ist oder der verknüpfte Prozess herauskonfiguriert wurde.",
+    "errorMessageForProcessGoTo": "Diese Aktion ist nicht verfügbar. Entweder wurde die verknüpfte Baugruppe für \"{0}\" herauskonfiguriert oder es handelt sich um einen Prozessordner.",
+    "closeButton": "Schließen",
+    "OpenHLPPageButton":"Zur Seite \"High-Level-Planung\" wechseln",
+    "processReviseAndRelinkButtonLabel":"Revisionieren und Verknüpfen",
+    "processLinkButtonLabel":"Verknüpfung",
+    "epMoreActionsCommandTitle": "Aktionen",
+    "epMoreActionsCommandDescription": "Klicken Sie, um weitere Aktionen anzuzeigen.",
+    "showAdditionalProcessPopUp":"Zusätzliche Prozesse sind mit \"{0}\" verknüpft {@msgTxtLink0}",
+    "showActionMsg":"Anzeigen",
+    "additionalProcessTitleMessage":"Mit Änderungsstand \"{0}\" verknüpfte Prozesse",
+    "additionalProcessDescriptionMessage":"Verknüpfen sie einen Prozess mit dem aktuellen Änderungsstand ({0}) von \"{1}\". Wenn der Prozess freigegeben wird, wird er vor dem Verknüpfen revisioniert.",
+    "errorMessageForCurrentProcess":"Es sind keine Prozesse mit dem aktuellen Änderungsstand der Baugruppe verbunden.",
+    "associatedProcessesLabel":"Verknüpfte Prozesse"
+}

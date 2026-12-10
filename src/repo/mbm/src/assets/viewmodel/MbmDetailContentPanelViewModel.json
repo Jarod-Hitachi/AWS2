@@ -1,0 +1,57 @@
+{
+    "schemaVersion": "1.0.0",
+    "ports":{
+        "MbmDetailContentPanel_updateContext":{
+        "syncObject": {}
+        }
+    },
+    "actions": {
+        "renderDetailContentPanel":{
+            "method": "detailContentPanelRenderFn",
+            "deps": "js/mbmDetailContentPanelService"
+        },
+        "initializeDataOnMount":{
+            "actionType": "JSFunction",
+                "method": "initializeData",
+                "inputData": {
+                    "tabConfig": "{{props.tabConfig}}",
+                    "mbmContext": "{{props.mbmContext}}"
+                },
+                "outputData":{
+                    "tabConfig":""
+                },
+                "deps": "js/mbmDetailContentPanelService"
+        },
+        "updateContextPort":{
+            "actionType": "Sync",
+            "inputData": {
+                "port": "MbmDetailContentPanel_updateContext",
+                "syncObject": "{{props.occContext}}"
+            }
+        }
+    },
+    "props": {
+        "view-id":{
+            "type": "string"
+        },
+        "tab-config":{
+            "type": "object"
+        },
+        "mbm-context":{
+            "type": "object"
+        },
+        "occ-context":{
+            "type": "object"
+        }
+    },
+    "lifecycleHooks": {
+        "render":"renderDetailContentPanel",
+        "onMount":"initializeDataOnMount",
+        "onUpdate":[
+            {
+               "action":"updateContextPort",
+                "observers":["props.occContext"]
+            }
+        ]
+    }
+}

@@ -1,0 +1,126 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "view-path": {
+            "type": "object"
+        },
+        "view-id": {
+            "type": "string"
+        },
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+
+    "data": {
+        "selectionData": {
+            "initialValues": {},
+            "meta": {}
+        },
+        "reloadTable" : true,
+        "editContext": "{{ctx.mfgReadOnlyMode.readOnlyMode === true ? '': 'EP_DETAILS_TABLE_EDIT_CONTEXT'}}",
+        "preferenceName": "EP_ProcessPageTabProcessAssignedToolsAreaColumnConfiguration",
+        "enableSorting": true,
+        "relationName": [ "Mfg0used_equipment" ],
+        "loadInputObject": {
+            "loadTypes": [ "getProperties" ],
+            "propertiesToLoad": [ "Mfg0used_equipment" ]
+        },
+        "messages": {
+            "noElementSelected": [{
+                "text": "{{i18n.selectProcessOrOperation}}",
+                "textParams": [
+                    "{{i18n.resources}}"
+                ]
+            }],
+            "noAssigned": [
+                {
+                    "text": "{{i18n.noAssigned}}",
+                    "textParams": [
+                        "{{i18n.resources}}"
+                    ]
+                },
+                {
+                    "text": "{{i18n.assignResourcesFromClassification}}",
+                    "iconId": "cmdClassificationSearch"
+                }
+            ],
+            "noFilterResultsMessage":[
+                {
+                    "text": "{{i18n.filterDataMessage}}"
+                }
+            ]
+        },
+        "customColumns": "{{subPanelContext.customColumns}}",
+        "alwaysVisibleColumns":["object_string"],
+        "enableFitering":true
+    },
+
+    "actions": {
+        "getValueInViewModel": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "tabData": "{{subPanelContext.tabContext}}"
+            },
+            "outputData": {
+                "tabContext": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "toggleReloadTableFlag": {
+            "actionType": "JSFunction",
+            "method": "getToggledBoolean",
+            "inputData": {
+                "booleanToToggle": "{{data.reloadTable}}"
+            },
+            "outputData": {
+                "reloadTable": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "resetCspContextReloadDetailsArea":{
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetAtomicData": "{{props.subPanelContext.cspContext}}",
+                "updatedValues": {
+                    "reloadDetailsArea": false
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "handleToEpDetailsAreaAfterPropagate": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "toggleReloadTableFlag"
+                },
+                {
+                    "action":"resetCspContextReloadDetailsArea"
+                }
+            ]
+        }
+    },
+
+    "lifecycleHooks": {
+        "onMount": "getValueInViewModel",
+        "onUpdate": [
+            {
+                "action":"handleToEpDetailsAreaAfterPropagate",
+                "observers":[
+                    "props.subPanelContext.cspContext.reloadDetailsArea"
+                ]
+            }
+        ]
+    },
+
+    "i18n": {
+        "resources": ["DetailsMessages"],
+        "selectProcessOrOperation": [ "DetailsMessages" ],
+        "noAssigned": [ "DetailsMessages" ],
+        "assignResourcesFromClassification": [ "DetailsMessages" ],
+        "filterDataMessage": [ "DetailsMessages" ]
+    }
+}
+

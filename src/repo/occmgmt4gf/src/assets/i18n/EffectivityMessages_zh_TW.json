@@ -1,0 +1,10 @@
+{
+    "INVALID_SYNTAX" : "句法無效",
+    "dateOption": "日期",
+    "up":"UP - 之後所有日期",
+    "so":"SO - 中斷",
+    "startDateName": "起始日期",
+    "endDateName": "終止日期",
+    "configure": "配置",
+    "dateEffectivitySubPanelTitle": "有效日期"
+}

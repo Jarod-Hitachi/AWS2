@@ -1,0 +1,12 @@
+{
+    "epPack" : "Compacter",
+    "epUnpack" : "Décompacter",
+    "epPackAll" : "Compacter en dessous",
+    "epUnpackAll" : "Décompacter en dessous",
+    "epUnpackAllDesc":"Décompacte le nœud sélectionné et les niveaux en dessous.",
+    "epPackAllDesc":"Compacte le nœud sélectionné et les niveaux en dessous.",
+    "epPackAllPartsTable":"Compacter les pièces consommées",
+    "epUnpackAllPartsTable":"Décompacter les pièces consommées",
+    "epPackAllPartsTableDesc":"Compacter les pièces consommées dans le nœud sélectionné.",
+    "epUnpackAllPartsTableDesc":"Décompacter les pièces consommées dans le nœud sélectionné."
+}

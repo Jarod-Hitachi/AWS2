@@ -1,0 +1,14 @@
+{
+    "showChangeSummaryCommandTitle": "Show Change Summary",
+    "hideChangeSummaryCommandTitle": "Hide Change Summary",
+    "epShowAssociateCnWpPopupTitle": "Track Your Work",
+    "epShowAssociateCnWpPopupDesc": "Select a change notice to track the changes you make to \"{0}\".",
+    "epWpTrackOptionText": "Track with this change notice:",
+    "epWpWithoutTrackOptionText": "Work without tracking changes",
+    "epCMImplementsMissingInfoMessage": "This MCN is a stand-alone manufacturing change notice, as it is not linked to an engineering change notice.",
+    "epContinue": "Continue",
+    "epCancel": "Cancel",
+    "epReadOnlyChangeNotice": "The selected change notice is read-only. Changes you make to the MBOM will not be tracked.",
+    "epContinueWithoutTrackingButtonTitle": "Continue Without Tracking",
+    "activeMcnNotExist": "Change notice \"{0}\" cannot be used for tracking changes, since its 'Implements' relation is not specified."
+}

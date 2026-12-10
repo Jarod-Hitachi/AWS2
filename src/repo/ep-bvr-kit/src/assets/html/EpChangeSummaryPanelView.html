@@ -1,0 +1,72 @@
+<div class="sw-column h-12 ep-change-summary-panel">
+    <!--Change Summary Header start-->
+    <div class="aw-ep-changeSummaryHeader aw-ep-changeSummaryHeaderContainer afx-alt-content-background">
+        <aw-i18n class="sw-column aw-ep-changeSummaryHeaderTitle">i18n.epChangeSummaryHeaderTitle</aw-i18n>
+        <div class="sw-column aw-ep-changeSummaryHeaderSubTitle" title="{{data.epChangeSummaryHeaderSubTitle}}">
+            {{data.epChangeSummaryHeaderSubTitle}}
+        </div>
+        <!--Scope Filter start-->
+        <div class="sw-row align-center afx-alt-content-background justify-justified  aw-ep-filterScope"
+            exist-when="props.cspContext.impactedBOPNodes.length !== 0">
+            <div class="w-12">
+                <aw-widget prop="data.filterScopeList" class="sw-row justify-left" options="data.bulkSelect"></aw-widget>
+            </div>
+            <aw-button button-type="base" action="setScopesInCSP" extended-tooltip="data.filterButtonTooltip" size="auto">
+                <aw-i18n>i18n.epCSPFilterScopeButton</aw-i18n>
+            </aw-button>
+        </div>
+        <!--Scope Filter end-->
+    </div>
+    <!--Change Summary Header end-->
+
+    <!--Change Summary contents start-->
+    <div class="aw-ep-changeSummaryContainer afx-alt-content-background">
+
+        <div class="aw-ep-changeSummaryTileContainer">
+            <div class="h-12" visible-when="conditions.isMessageLoading">
+                <mfe-loading-message class="h-12"></mfe-loading-message>
+            </div>
+            <div exist-when="!conditions.isMessageLoading">
+                <!-- New Addition section start-->
+                <aw-i18n class="aw-ep-changeSummaryHeaderTitle">i18n.newAdditionsTitle</aw-i18n>
+                <aw-empty-workarea
+                    exist-when="props.cspContext.newlyAddedParts == undefined || props.cspContext.newlyAddedParts.length === 0"
+                    title="i18n.epNoNewPartsTitle"
+                    hint="i18n.epNoNewParts">
+                </aw-empty-workarea>
+                <div exist-when="props.cspContext.newlyAddedParts.length > 0">
+                    <aw-command-panel-section caption="i18n.addedPartsTitle" collapsed="true">
+                        <div class="w-12" aw-repeat="newTileSummary:props.cspContext.newlyAddedParts">
+                            <ep-change-summary-tile sub-panel-context="{...newTileSummary}" csp-context="props.cspContext"></ep-change-summary-tile>
+                        </div>
+                    </aw-command-panel-section>
+                </div>
+                <!-- New Addition section end-->
+
+                <!-- Changes section start-->
+                <aw-i18n class="aw-ep-changeSummaryHeaderTitle">i18n.changesTitle</aw-i18n>
+                <aw-empty-workarea
+                    exist-when="props.cspContext.impactedBOPNodes.length === 0 || props.cspContext.noImpactForSelectedFilter"
+                    title="i18n.epNoImpactedItemsTitle"
+                    hint="i18n.epNoImpactedItems">
+                </aw-empty-workarea>
+                <div exist-when="props.cspContext.impactedBOPNodes.length > 0">
+                    <aw-panel-section caption="{{changeSummary.parentObject.props.object_string.dbValues[0]}}"
+                        exist-when="changeSummary.isVisible" collapsed="true"
+                        aw-repeat="changeSummary:props.cspContext.impactedBOPNodes"
+                        include-component-name="EpImpactedNodeStatus"
+                        context="{{changeSummary}}"
+                        >
+                        <div class="sw-row justify-right">
+                            <aw-command-bar anchor="EpCSPSection_uiAnchor" alignment="HORIZONTAL" context="{...changeSummary, cspContext:props.cspContext}"></aw-command-bar>
+                        </div>
+                        <div class="w-12" aw-repeat="tileChangeSummary:changeSummary.CSPTileObjects">
+                            <ep-change-summary-tile sub-panel-context="{...tileChangeSummary}" csp-context="props.cspContext"></ep-change-summary-tile>
+                        </div>
+                    </aw-panel-section>
+                </div>
+                <!-- Changes section end-->
+            </div>
+        </div>
+        <!--Change Summary contents end-->
+    </div>

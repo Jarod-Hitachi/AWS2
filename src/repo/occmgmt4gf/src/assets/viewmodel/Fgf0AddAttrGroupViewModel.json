@@ -1,0 +1,149 @@
+{
+    "schemaVersion" : "1.0.0",
+    "data": {
+        "visibleTabs": "new",
+        "addPanelState": {
+            "initialValues": {
+                "creationType": "",
+                "selectedTab": ""
+            },
+            "meta": {}
+        },
+        "xrtState": {
+            "initialValues": {},
+            "meta": {
+                "xrtVMO": {
+                    "field": "true",
+                    "type": "viewModelObject"
+                }
+            }
+        }
+    },
+    "editHandlers": {
+        "addPanelEditHandler": {
+            "context": "CREATE_PANEL_CONTEXT",
+            "dataSource": {
+                "xrtVMO": "{{data.xrtState}}"
+            }
+        }
+    },
+    "actions": {
+        "initialize": {
+            "actionType": "JSFunction",
+            "method": "populateDataForAddPanel",
+            "inputData": {
+                "addPanelState": "{{addPanelState}}"
+            },
+            "outputData":{
+                "addPanelState":""
+            },
+            "deps": "js/fgf0AttrGroupService"
+        },
+        "createAndAddAttrGroup": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-Core-2012-10-DataManagement",
+            "method": "createRelateAndSubmitObjects",
+            "inputData": {
+                "inputs": "{{function:getCreateInput}}"
+            },
+            "outputData": {
+                "createdMainObject": "output[0].objects[0]",
+                "createdObject": "{{function:getCreatedObject}}",
+                "message": "message"
+            },
+            "events": {
+                "success": [{
+                    "name": "addAttrGroup.addAttrGroupToSelectedElement"
+                },
+                {
+                    "name": "addElement.updateRecentUsedTypes"
+                }]
+            },
+            "deps": "js/addObjectUtils"
+        },
+        "associateAttrGroupToSelectedObj": {
+            "actionType": "JSFunction",
+            "method": "AddAttrGroupOperation",
+            "inputData": {
+                "createdObject": "{{data.createdObject}}",
+                "addPanelState": "{{addPanelState}}"
+            },
+            "events": {
+                "success": [
+                {
+                    "name": "addAttrGroup.closePanel"
+                }]
+            },
+            "deps": "js/fgf0AttrGroupService"
+        },
+        "updateRecentUsedTypes": {
+            "actionType": "JSFunction",
+            "method": "updateRecentUsedTypes",
+            "inputData": {
+                "recentTypeName": "{{data.createdObject.type}}"
+            },
+            "outputData": {},
+            "deps": "js/addObjectUtils"
+        },
+        "closePanel":
+        {
+            "actionType": "JSFunction",
+            "method": "closeDialog",
+            "inputData": {
+                "editContext": "CREATE_PANEL_CONTEXT",
+                "popupId": "{{subPanelContext.popupOptions.popupId}}"
+            },
+            "deps": "js/dialogService"
+        }
+    },
+    "conditions": {
+        "isAttrGroupAddButtonVisible": {
+            "expression": "addPanelState.creationType"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initialize"
+    },
+    "functions": {
+        "getCreateInput": {
+            "functionName": "getCreateInput",
+            "parameters": [
+                "{{data}}",
+                "",
+                "{{addPanelState.creationType}}",
+                "{{editHandlers.addPanelEditHandler}}"
+            ]
+        }
+    },
+    "onEvent":
+    [
+        {
+           "eventId": "addAttrGroup.addAttrGroupToSelectedElement",
+           "action": "associateAttrGroupToSelectedObj"
+        },
+        {
+            "eventId": "addElement.updateRecentUsedTypes",
+            "action": "updateRecentUsedTypes"
+        },
+        {
+            "eventId": "gwt.SubLocationContentSelectionChangeEvent",
+            "action": "closePanel",
+            "criteria": {
+                "isPrimaryWorkArea": true
+            }
+        },
+        {
+            "eventId": "addAttrGroup.closePanel",
+            "action": "closePanel"
+        },
+        {
+            "eventId": "primaryWorkArea.selectionChangeEvent",
+            "action": "closePanel"
+        }
+    ],
+    "i18n":
+    {
+       "addButtonTitle": ["TCUICommandPanelsMessages"],
+       "addPanelTitle": ["TCUICommandPanelsMessages"]
+    }
+}

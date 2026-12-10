@@ -1,0 +1,29 @@
+{
+    "schemaVersion": "1.0.0",
+    "actions": {
+        "loadMoreColumnsAction": {
+            "actionType": "JSFunction",
+            "method": "loadMoreAvailableColumns",
+            "inputData": {
+                "arrangeData": "{{subPanelContext.arrangeData}}",
+                "dataProvider": "{{subPanelContext.dataProviderAvailableColumnConfigs}}"
+            },
+            "deps": "js/arrange.service"
+        }
+    },
+    "i18n": {
+        "loadMoreColumnsTitle": [
+            "ArrangeColumnsMessages"
+        ],
+        "availableColumnsTitle": [
+            "ArrangeColumnsMessages"
+        ]
+    },
+    "data": {
+        "loadMoreColumnsTitle": {
+            "dbValue": "",
+            "displayName": "{{i18n.loadMoreColumnsTitle}}",
+            "type": "STRING"
+        }
+    }
+}

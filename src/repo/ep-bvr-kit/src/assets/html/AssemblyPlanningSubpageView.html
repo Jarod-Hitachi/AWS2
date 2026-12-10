@@ -1,0 +1,101 @@
+<ep-configuration-chip-area
+    exist-when="!data.hidePage && ctx.epTaskPageContext.loadedObject.uid && ctx.ep.scopeObject.uid"
+    configuration-chips-data="data.configurationChipsData"></ep-configuration-chip-area>
+<div exist-when="data.cspContext.showReloadCSPBanner === true && (conditions.epShowChangeSummaryPanelForProductBopPlantBop || conditions.epShowChangeSummaryPanel)">
+    <aw-guidance-message message="cspReloadInfo" closable="false" class="w-12" banner-style="true">
+        <aw-button action="reloadAccountabilityCheckMismatchAndHideReloadCSpPopup" exist-when="conditions.epShowChangeSummaryPanelForProductBopPlantBop">
+            {{i18n.refresh}}
+        </aw-button>
+        <aw-button action="reloadCSPForBOMBOPBatchAction" exist-when="conditions.epShowChangeSummaryPanel">{{i18n.refresh}}</aw-button>
+    </aw-guidance-message>
+</div>
+<aw-sublocation sub-location-preference="data.awSubLocationPref"
+    sub-panel-context="{provider:props.provider, occContext:props.occContext, sharedSelectionData:data.sharedSelectionData}">
+    <mfe-loading-message
+        exist-when="!ctx.epPageContext.loadedObject.uid || !ctx.ep.scopeObject.uid"></mfe-loading-message>
+    <mfe-content-container container-direction="HORIZONTAL" container-name="AssemblyPlanningPage" class="h-12"
+        exist-when="!data.hidePage && ctx.epPageContext.loadedObject.uid && ctx.ep.scopeObject.uid">
+        <!--Change Summary Panel start-->
+        <mfe-content-container container-direction="VERTICAL" container-name="AssemblyPlanningCSPArea" class="w-2"
+            exist-when="conditions.epShowChangeSummaryPanelForProductBopPlantBop || conditions.epShowChangeSummaryPanel"
+            show-when="conditions.showChangeSummaryPanel">
+            <ep-product-bop-plant-bop-compare-panel
+                exist-when="conditions.epShowChangeSummaryPanelForProductBopPlantBop" change-notice="data.changeNotice"
+                csp-context="data.cspContext"
+                shared-selection-data="data.sharedSelectionData"></ep-product-bop-plant-bop-compare-panel>
+            <ep-change-summary-panel exist-when="conditions.epShowChangeSummaryPanel" change-notice="data.changeNotice"
+                csp-context="data.cspContext"></ep-change-summary-panel>
+            </mfe-content-container>
+        <!--Change Summary Panel end-->
+        <mfe-content-container container-direction="VERTICAL" container-name="AssemblyPlanningPageLeftArea"
+         aw-class="[conditions.showChangeSummaryPanel ? 'w-2' : 'w-3']">
+            <ep-navigation-area exist-when="conditions.isEPShowProductBOPInProcessPlanningEnabled && !conditions.isProductBOPAuthoringSelected"
+                occ-context="{...props.occContext,  customDialogAction: actions.customDialogAction}"
+                sub-panel-context="{sharedSelectionData:data.sharedSelectionData, treeSelectionData:fields.sourceSelectionData}"
+                assembly-tabs-config="props.assemblyTabsConfig"></ep-navigation-area>
+            <ep-navigation-area exist-when="!conditions.isEPShowProductBOPInProcessPlanningEnabled || conditions.isProductBOPAuthoringSelected"
+                occ-context="{...props.occContext,  customDialogAction: actions.customDialogAction}"
+                sub-panel-context="{sharedSelectionData:data.sharedSelectionData, treeSelectionData:fields.sourceSelectionData}"
+                assembly-tabs-config="props.assemblyTabsConfig"
+                missing-in-source-tabs-config="data.missingInSourceTabsConfig"></ep-navigation-area>
+        </mfe-content-container>
+        <mfe-content-container container-direction="VERTICAL" container-name="AssemblyPlanningPageMiddleArea"
+            aw-class="[conditions.showAssemblyPlanningPageRightArea ? conditions.showChangeSummaryPanel ? 'flex-auto' : 'w-4' : 'flex-auto']">
+            <mfe-content-container container-direction="HORIZONTAL" container-name="AssemblyPlanningPageMiddleTopArea"
+                class="h-7">
+                <mfe-content-panel occ-context="{...props.occContext,  customDialogAction: actions.customDialogAction}"
+                    sub-panel-context="{...data.contentPanelData, sharedSelectionData:data.sharedSelectionData, treeSelectionData:fields.targetSelectionData}"
+                    content-panel-name="AP_MiddleTop"></mfe-content-panel>
+            </mfe-content-container>
+            <mfe-content-container container-direction="HORIZONTAL"
+                container-name="AssemblyPlanningPageMiddleButtomArea" class="h-5">
+                <ep-details-area sub-panel-context="{sharedSelectionData:data.sharedSelectionData}"
+                    csp-context="data.cspContext" occ-context="props.occContext"
+                    details-tabs-config="props.detailsTabsConfig"></ep-details-area>
+            </mfe-content-container>
+        </mfe-content-container>
+        <mfe-content-container container-direction="VERTICAL" container-name="AssemblyPlanningPageRightArea"
+            aw-class="[conditions.showChangeSummaryPanel ? 'w-4' : 'flex-auto']" show-when="conditions.showAssemblyPlanningPageRightArea">
+            <mfe-content-container container-direction="HORIZONTAL"
+                container-name="AssemblyPlanningPageVariantConfigurationArea" class="h-12"
+                exist-when="conditions.isVariantConfigurationMode">
+                <ep-variant-configuration-area></ep-variant-configuration-area>
+            </mfe-content-container>
+            <mfe-content-container container-direction="HORIZONTAL" container-name="AssemblyPlanningPageActivitiesArea"
+                class="h-12" exist-when="conditions.isActivitiesMode">
+                <ep-activities-area csp-context="data.cspContext"></ep-activities-area>
+            </mfe-content-container>
+            <mfe-content-container container-direction="HORIZONTAL"
+                container-name="AssemblyPlanningPagePartActivitiesArea" class="h-12"
+                exist-when="conditions.isPartPlanningActivitiesMode">
+                <ep-part-planning-activities-area></ep-part-planning-activities-area>
+            </mfe-content-container>
+            <mfe-content-container container-direction="HORIZONTAL" container-name="AssemblyPlanningPageTimeStudiesArea"
+                class="h-12" exist-when="conditions.isTimeStudiesMode">
+                <ep-time-studies-table-area></ep-time-studies-table-area>
+            </mfe-content-container>
+            <mfe-content-container container-direction="HORIZONTAL" container-name="AssemblyPlanningPageValidationArea"
+                class="h-12" exist-when="conditions.isValidationMode">
+                <ep-validation></ep-validation>
+            </mfe-content-container>
+            <!-- Below container has show-when condition as when toggled to time-management panel, and back it should preserve its selection -->
+            <mfe-content-container container-direction="HORIZONTAL" container-name="AssemblyPlanningPageGraphicsArea"
+                class="aw-epBvrGraphics-minHeight flex-auto" show-when="!conditions.isPanelActive">
+                <ep-graphics-area content-panel-name="AssemblyPlanningPageGraphicsArea"></ep-graphics-area>
+            </mfe-content-container>
+            <mfe-content-container container-direction="HORIZONTAL" container-name="AssemblyPlanningPageVisualsArea"
+                class="aw-epImageViewer-minHeight" exist-when="!conditions.isPanelActive">
+                <ep-visuals-area sub-panel-context="{sharedSelectionData:data.sharedSelectionData}"
+                    occ-context="props.occContext"></ep-visuals-area>
+            </mfe-content-container>
+        </mfe-content-container>
+    </mfe-content-container>
+
+    <mfe-sync-manager view-id="EpSelectedProcessInAssemblyPlanningPageSyncMgr"></mfe-sync-manager>
+    <mfe-sync-manager view-id="EpSelectedAssemblyInAssemblyPlanningPageSyncMgr"></mfe-sync-manager>
+    <aw-layout-slot exist-when="data.pageIntializeComplete" context="{sharedSelectionData:data.sharedSelectionData}"
+        name="ep_singleVisGraphicsViewer"></aw-layout-slot>
+    <aw-dialog action="actions.customDialogAction"
+        sub-panel-context="{provider : props.provider, occContext:props.occContext, customDialogAction: actions.customDialogAction}">
+    </aw-dialog>
+</aw-sublocation>

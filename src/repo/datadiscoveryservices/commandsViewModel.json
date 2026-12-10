@@ -1,0 +1,44 @@
+{
+  "commands": {},
+  "commandHandlers": {
+    "Awp0PasteDdsHandler": {
+      "id": "Awp0Paste",
+      "activeWhen": {
+        "condition": "conditions.isIndexerAdminLocation"
+      },
+      "visibleWhen": true,
+      "enableWhen": false
+    },
+    "Awp0MoreGroupDdsCommandHandler": {
+      "id": "Awp0MoreGroup",
+      "activeWhen": {
+        "condition": "conditions.isIndexerAdminLocation"
+      },
+      "visibleWhen": true,
+      "enableWhen": false
+    }
+  },
+  "commandPlacements": {
+    "CopyCommandForDdsTables": {
+      "id": "Awp0CopyContextMenu",
+      "uiAnchor": "aw_dataDiscoveryTableContextMenu",
+      "priority": 0
+    },
+    "TraceLinkCommandForDdsTables": {
+      "id": "Arm0CreateTraceLinkCtx",
+      "uiAnchor": "aw_dataDiscoveryTableContextMenu",
+      "priority": 1
+    },
+    "ExistingTraceLinkCommandForDdsTables": {
+      "id": "Arm0ExistingTraceLink",
+      "uiAnchor": "aw_dataDiscoveryTableContextMenu",
+      "priority": 2
+    }
+  },
+  "conditions": {
+    "isIndexerAdminLocation": {
+      "expression": "ctx.sublocation.nameToken === 'com_siemens_splm_indexerAdminLocation:showIndexerAdmin'"
+    }
+  },
+  "i18n": {}
+}

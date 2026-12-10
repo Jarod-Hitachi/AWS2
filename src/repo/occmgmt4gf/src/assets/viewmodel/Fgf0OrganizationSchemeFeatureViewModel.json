@@ -1,0 +1,161 @@
+{
+    "schemaVersion" : "1.0.0",
+    "imports": [
+                "js/aw-link-with-popup.directive",
+                "js/aw-property-non-edit-val.directive"
+               ],
+
+    "actions":
+    {
+        "initializeOrganizationSchemeSection":
+        {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "populateContextKey"
+                },
+                {
+                    "action": "initializeOrganizationSchemeSectionInfo"
+                },
+                {
+                    "action": "updateInActiveViewOrganizationScheme",
+                    "condition": "conditions.isInSplitModeAndNotMbomContext"
+                },
+                {
+                    "action": "registerHandlerForOverriddenProperties"
+                },
+                {
+                    "action": "registerTreeNodeCreationHandler"
+                }
+            ]
+        },
+
+        "updateOrganizationSchemeSection":
+        {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "populateContextKey"
+                },
+                {
+                    "action": "initializeOrganizationSchemeSectionInfo"
+                }
+            ]
+        },
+
+        "initializeOrganizationSchemeSectionInfo":
+        {
+            "actionType": "JSFunction",
+            "method": "getOrganizationSchemeInfo",
+            "inputData":
+            {
+                "data": "{{data}}",
+                "occContext" : "{{props.subPanelContext.occContext}}"
+            },
+            "outputData":
+            {
+                "currentOrganizationScheme": "currentOrganizationScheme",
+                "currentApplicationModel": "currentApplicationModel"
+            },
+            "deps": "js/fgfConfigurationService"
+        },
+
+        "populateContextKey": {
+            "actionType": "JSFunction",
+            "method": "populateContextKey",
+            "inputData": {
+                "data": "{{data}}"
+            },
+            "outputData":{
+                "contextKeyObject":"contextKeyObject",
+                "contextKey":"contextKey",
+                "viewKey":"viewKey"
+            },
+            "deps": "js/aceStructureConfigurationService"
+        },
+
+        "updateInActiveViewOrganizationScheme": {
+            "actionType": "JSFunction",
+            "method": "updateInActiveViewOrganizationScheme",
+            "inputData": {
+                "occContext": "{{subPanelContext.occContext}}"
+            },
+            "deps": "js/fgfConfigurationService"
+        },
+        "registerHandlerForOverriddenProperties": {
+            "actionType": "JSFunction",
+            "method": "registerHandlerForOverriddenProperties",
+            "deps": "js/fgfConfigurationService"
+        },
+        "registerTreeNodeCreationHandler": {
+            "actionType": "JSFunction",
+            "method": "registerTreeNodeCreationHandler",
+            "deps": "js/fgfConfigurationService"
+        },
+        "updatePartitionSchemeName": {
+            "actionType": "JSFunction",
+            "method": "updatePartitionSchemeName",
+            "inputData": {
+                "eventData": "{{data.eventData}}"
+            },
+            "outputData":{
+                "currentOrganizationScheme": "currentOrganizationScheme"
+            },
+            "deps": "js/fgfConfigurationService"
+        }
+    },
+
+    "onEvent": [
+        {
+             "eventId": "awConfigPanel.partitionSchemeChanged",
+             "cacheEventData": true,
+             "action": "updatePartitionSchemeName",
+             "condition":"conditions.isSkipReloadOnConfigParamChange"
+            }
+
+    ],
+
+    "conditions": {
+        "isInSplitMode": {
+            "expression": "ctx.splitView && ctx.splitView.mode"
+        },
+        "isSchemeDisable":{
+            "expression": "props.subPanelContext.occContext.readOnlyFeatures.Fgf0OrganizationSchemeFeature"
+        },
+        "isSkipReloadOnConfigParamChange":{
+            "expression": "subPanelContext.occContext.skipReloadOnConfigParamChange"
+        },
+        "isInSplitModeAndNotMbomContext":{
+            "expression":"conditions.isInSplitMode && !conditions.isSkipReloadOnConfigParamChange"
+        }
+    },
+
+    "messages":
+    {
+    },
+
+    "data":
+    {
+        "currentOrganizationScheme":
+        {
+            "uiValue": "{{data.currentOrganizationScheme}}",
+            "type": "STRING"
+        },
+        "currentApplicationModel":
+        {
+            "uiValue": "{{data.currentApplicationModel}}",
+            "type": "STRING"
+        }
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initializeOrganizationSchemeSection",
+        "onUpdate": [ {
+            "action": "updateOrganizationSchemeSection",
+            "observers": [ "props.subPanelContext.occContext.productContextInfo" ]
+        }]
+    }
+}

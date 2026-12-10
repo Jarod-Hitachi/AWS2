@@ -1,0 +1,538 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "change-notice": {
+            "type": "object"
+        },
+        "csp-context": {
+            "type": "object"
+        }
+    },
+    "ports": {
+        "EpCSPToBOMSyncStrategy_selectedObject":{
+            "syncObject": {}
+        },
+        "EpCSPToBOPSyncStrategy_selectedObject":{
+            "syncObject": {}
+        }
+    },
+    "actions": {
+        "initializeCSP": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "registerCtxForCspPanel"
+                },
+                {
+                    "action": "initializeHeaderMessage"
+                },
+                {
+                    "action": "loadCSPDataAndLoadUpdatedScopeList"
+                }
+            ]
+        },
+        "unregisterCtxForCspPanel": {
+            "actionType": "JSFunction",
+            "method": "unRegisterCtx",
+            "inputData": {
+                "name": "showChangeSummaryPanel"
+            },
+            "deps": "js/appCtxService"
+        },
+        "registerCtxForCspPanel": {
+            "actionType": "JSFunction",
+            "method": "registerPartialCtx",
+            "inputData": {
+                "name": "showChangeSummaryPanel",
+                "value": "true"
+            },
+            "deps": "js/appCtxService"
+        },
+        "confirmReloadCSP": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetContext": "{{props.cspContext}}",
+                "updatedValues": {
+                    "showReloadCSPBanner": true
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "getIsPVImpacted": {
+            "actionType": "JSFunction",
+            "method": "getProperty",
+            "inputData": {
+                "name": "{{ctx.epTaskPageContext.loadedObject.uid}}",
+                "propertyName": "ImpactedChangePV"
+            },
+            "outputData": {
+                "isPVImpacted": ""
+            },
+            "deps": "js/epObjectPropertyCacheService"
+        },
+        "loadCSPDataAndLoadUpdatedScopeList": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "loadChangeSummaryData"
+                },
+                {
+                    "action": "getIsPVImpacted"
+                },
+                {
+                    "action": "loadChangeSummaryDataForPV",
+                    "condition": "data.isPVImpacted === 'Impacted' || data.isPVImpacted === 'ChildImpacted'"
+                },
+                {
+                    "action": "loadUpdatedScopeList"
+                }
+            ]
+        },
+        "initializeHeaderMessage": {
+            "actionType": "JSFunction",
+            "method": "getMessage",
+            "inputData": {
+                "resource": "changeIndicationMessages",
+                "key": "epChangeSummaryHeaderSubTitle",
+                "params": [
+                    "{{props.changeNotice.props.object_string.uiValues[0]}}"
+                ]
+            },
+            "outputData": {
+                "epChangeSummaryHeaderSubTitle": ""
+            },
+            "deps": "js/mfeMessagesService"
+        },
+        "loadChangeSummaryData": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadChangeSummaryData",
+            "inputData": {
+                "cspContext": "{{props.cspContext}}",
+                "configData": "{{data.configData}}"
+            },
+            "deps": "js/epChangeSummaryPanelService"
+        },
+        "loadUpdatedScopeList": {
+            "actionType": "JSFunction",
+            "method": "loadScopeList",
+            "inputData": {
+                "filterScopeList": "{{data.filterScopeList}}",
+                "cspContext": "{{props.cspContext}}"
+            },
+            "outputData": {
+                "scopeList": ""
+            },
+            "deps": "js/epChangeSummaryPanelService"
+        },
+        "setScopesInCSP": {
+            "actionType": "JSFunction",
+            "method": "updateFilterInCSP",
+            "inputData": {
+                "filterScopeList": "{{data.filterScopeList}}",
+                "cspContext":"{{props.cspContext}}",
+                "structTypesToFilterCSPByOwningUsers": "BOM-BOP"
+            },
+            "deps": "js/epChangeSummaryPanelService"
+        },
+        "updateCSPTileSelectionToPortBatchAction":{
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action":"getVMOofUpdatedPart",
+                    "outputArg": [
+                        "updatedPart"
+                    ],
+                    "condition": "!conditions.isChangeTypeRemoved && !conditions.isChangeTypeOfPV"
+                },
+                {
+                    "action": "syncUpdatedPartSelectionToPort",
+                    "inputArg": {
+                        "updatedPart": "{{actionData.updatedPart}}"
+                    },
+                    "condition": "!conditions.isChangeTypeRemoved && !conditions.isChangeTypeOfPV"
+                },
+                {
+                    "action":"getVmoForTarget",
+                    "outputArg": [
+                        "targetVmo"
+                    ]
+                },
+                {
+                    "action": "updateCSPTileSelectionToPort",
+                    "inputArg": {
+                        "targetVmo": ["{{actionData.targetVmo}}"]
+                    }
+                }
+
+            ]
+        },
+        "getVmoForTarget":{
+            "actionType": "JSFunction",
+            "method": "getObject",
+            "inputData": {
+                "cnObjectUid": "{{props.cspContext.objectToSyncFromTile.syncObject.operationNode}}"
+            },
+            "outputData": {
+                "targetVmo": ""
+            },
+            "deps": "soa/kernel/clientDataModel"
+        },
+        "updateCSPTileSelectionToPort": {
+            "actionType": "Sync",
+            "inputData": {
+                "port": "EpCSPToBOPSyncStrategy_selectedObject",
+                "syncObject": "{{parameters.targetVmo}}"
+            }
+        },
+        "getVMOofUpdatedPart":{
+            "actionType": "JSFunction",
+            "method": "getObject",
+            "inputData": {
+                "cnObjectUid": "{{props.cspContext.objectToSyncFromTile.syncObject.uid}}"
+            },
+            "outputData": {
+                "updatedPart": ""
+            },
+            "deps": "soa/kernel/clientDataModel"
+        },
+        "syncUpdatedPartSelectionToPort": {
+            "actionType": "Sync",
+            "inputData": {
+                "port": "EpCSPToBOMSyncStrategy_selectedObject",
+                "syncObject": "{{parameters.updatedPart}}"
+            }
+        },
+        "reloadCSPWithOrWithoutConfirmation": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "confirmReloadCSP",
+                    "condition": "conditions.showConfirmationCSPRefresh"
+                },
+                {
+                    "action": "loadCSPDataAndLoadUpdatedScopeList",
+                    "condition": "!conditions.showConfirmationCSPRefresh"
+                },
+                {
+                    "action": "resetShowConfirmationCSPRefresh"
+                }
+            ]
+        },
+        "resetShowConfirmationCSPRefresh": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetContext": "{{props.cspContext}}",
+                "updatedValues": {
+                    "showConfirmationCSPRefresh": true
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "clearCSPContext": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "cspContext": "{{props.cspContext}}",
+                "updatedValues": {
+                    "isLoadingComplete": false,
+                    "isLoadingInProgress": false,
+                    "isSubContextChangeLoaded": false,
+                    "changeSummaries": null,
+                    "changeNoticeInfo": null,
+                    "scopeList": null,
+                    "objectToSyncFromTile": {},
+                    "showConfirmationCSPRefresh": true,
+                    "impactUpdatedFor": null,
+                    "misMatchCountDetails" : {
+                        "partialMismatchCount":0,
+                        "newAdditionsCount":0
+                    },
+                    "reloadDetailsArea":false,
+                    "reloadActivitiesArea":false,
+                    "noImpactForSelectedFilter": false
+                }
+            },
+            "outputData": {
+                "cspContext": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "resetImpactUpdatedFor": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetContext": "{{props.cspContext}}",
+                "updatedValues": {
+                    "impactUpdatedFor": null
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "loadCSPDataForPVAndLoadUpdatedScopeList": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "loadChangeSummaryDataForPV"
+                },
+                {
+                    "action": "loadUpdatedScopeList"
+                }
+            ]
+        },
+        "loadChangeSummaryDataForPV": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadChangeSummaryDataForPV",
+            "inputData": {
+                "cspContext": "{{props.cspContext}}",
+                "configData": "{{data.configData}}"
+            },
+            "deps": "js/epChangeSummaryPanelService"
+        },
+        "unregisterCtxAndClearCspContextBatchAction": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "unregisterCtxForCspPanel"
+                },
+                {
+                    "action": "clearCSPContext"
+                }
+            ]
+        },
+        "loadCSPForPartOrPV": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "loadChangeSummaryData",
+                    "condition":"props.cspContext.impactUpdatedFor.includes('part')"
+                },
+                {
+                    "action": "loadCSPDataForPVAndLoadUpdatedScopeList",
+                    "condition":"props.cspContext.impactUpdatedFor.includes('PV')"
+                },
+                {
+                    "action": "resetImpactUpdatedFor",
+                    "condition":"props.cspContext.impactUpdatedFor !== null"
+                },
+                {
+                    "action": "resetShowConfirmationCSPRefresh",
+                    "condition":"props.cspContext.showConfirmationCSPRefresh !== null"
+                }
+            ]
+        }
+    },
+    "dataProviders": {
+        "filterScopeListProvider": {
+            "response": "{{data.scopeList}}",
+            "moreValuesExist": false
+        }
+    },
+    "data": {
+        "bulkSelect": {
+            "showBulkSelection": true
+        },
+        "filterButtonTooltip": {
+            "extendedTooltipContent": "{{i18n.tooltipForFilterButtonInCSP}}"
+        },
+        "filterScopeList": {
+            "displayName": "{{i18n.epCSPFilterListTitle}}",
+            "type": "STRINGARRAY",
+            "isArray": true,
+            "renderingHint": "checkboxoptionlov",
+            "dataProvider": "filterScopeListProvider"
+        },
+        "configData": {
+            "changeTypeTitle": {
+                "EP_CHANGE_TYPE_ADDED": "{{i18n.changeTypeAdded}}",
+                "EP_CHANGE_TYPE_REMOVED": "{{i18n.changeTypeRemoved}}",
+                "EP_CHANGE_TYPE_UPDATED": "{{i18n.changeTypeUpdated}}",
+                "EP_CHANGE_TYPE_OCCURENCE_UPDATED": "{{i18n.changeTypeUpdated}}",
+                "EP_CHANGE_TYPE_REPLACED": "{{i18n.changeTypeReplaced}}",
+                "EP_CHANGE_TYPE_IMPACT_HANDLED": "{{i18n.changeTypeImpactHandled}}",
+                "EP_CHANGE_TYPE_ADDED_AND_ASSIGNED": "{{i18n.changeTypeAddedAndAssigned}}",
+                "EP_CHANGE_TYPE_ADDED_AND_IMPACT_HANDLED": "{{i18n.changeTypeAddedAndImpactHandled}}",
+                "EP_CHANGE_TYPE_ASSIGNED_AND_IMPACT_HANDLED": "{{i18n.changeTypeAssignedAndImpactHandled}}",
+                "EP_CHANGE_TYPE_PV_IMPACTED": "{{i18n.changeTypeUpdated}}"
+            },
+            "indication": {
+                "icon": {
+                    "EP_CHANGE_TYPE_ADDED": "indicatorNonAssignedSummaryWhite16.svg",
+                    "EP_CHANGE_TYPE_UPDATED": "indicatorMismatchWhite16.svg",
+                    "EP_CHANGE_TYPE_REMOVED": "indicatorMissingInSourceWhite16.svg",
+                    "EP_CHANGE_TYPE_REPLACED": "indicatorMismatchWhite16.svg",
+                    "EP_CHANGE_TYPE_OCCURENCE_UPDATED": "indicatorMismatchWhite16.svg",
+                    "EP_CHANGE_TYPE_ADDED_AND_ASSIGNED": "indicatorNonAssignedSummaryWhite16.svg",
+                    "EP_CHANGE_TYPE_PV_IMPACTED": "indicatorMismatchWhite16.svg"
+                },
+                "style": {
+                    "bar": {
+                        "EP_CHANGE_TYPE_ADDED": "aw-ep-changeIndicationAdd",
+                        "EP_CHANGE_TYPE_UPDATED": "aw-ep-changeIndicationMismatch",
+                        "EP_CHANGE_TYPE_REMOVED": "aw-ep-changeIndicationMissing",
+                        "EP_CHANGE_TYPE_OCCURENCE_UPDATED": "aw-ep-changeIndicationMismatch",
+                        "EP_CHANGE_TYPE_REPLACED": "aw-ep-changeIndicationMismatch",
+                        "EP_CHANGE_TYPE_ADDED_AND_ASSIGNED": "aw-ep-changeIndicationAdd",
+                        "EP_CHANGE_TYPE_PV_IMPACTED": "aw-ep-changeIndicationMismatch"
+                    },
+                    "triangle": {
+                        "EP_CHANGE_TYPE_ADDED": "aw-ep-changeTriangleIndicationAdd",
+                        "EP_CHANGE_TYPE_UPDATED": "aw-ep-changeTriangleIndicationMismatch",
+                        "EP_CHANGE_TYPE_REMOVED": "aw-ep-changeTriangleIndicationMissing",
+                        "EP_CHANGE_TYPE_OCCURENCE_UPDATED": "aw-ep-changeTriangleIndicationMismatch",
+                        "EP_CHANGE_TYPE_REPLACED": "aw-ep-changeTriangleIndicationMismatch",
+                        "EP_CHANGE_TYPE_ADDED_AND_ASSIGNED": "aw-ep-changeTriangleIndicationAdd",
+                        "EP_CHANGE_TYPE_PV_IMPACTED": "aw-ep-changeTriangleIndicationMismatch"
+                    }
+                }
+            },
+            "subTileIndicator": {
+                "EP_CHANGE_TYPE_ADDED": {
+                    "3": "indicatorNonAssignedSummary16.svg",
+                    "56": "indicatorNonAssignedSummary16.svg"
+                },
+                "EP_CHANGE_TYPE_UPDATED": {
+                    "2": "indicatorMismatch16.svg",
+                    "6": "indicatorMismatch16.svg",
+                    "58": "indicatorMismatch16.svg"
+                },
+                "EP_CHANGE_TYPE_OCCURENCE_UPDATED": {
+                    "2": "indicatorMismatch16.svg",
+                    "6": "indicatorMismatch16.svg",
+                    "58": "indicatorMismatch16.svg"
+                },
+                "EP_CHANGE_TYPE_REMOVED": {
+                    "1": "indicatorMissingInSource16.svg",
+                    "55": "indicatorMissingInSource16.svg"
+                },
+                "EP_CHANGE_TYPE_REPLACED": {
+                    "2": "indicatorMismatch16.svg",
+                    "6": "indicatorMismatch16.svg",
+                    "58": "indicatorMismatch16.svg"
+                }
+            },
+            "subTileStatus": {
+                "notAssigned": "{{i18n.notAssigned}}"
+            },
+            "subTileViewName": "EpChangeSummarySubtileTooltip",
+            "showSubtileCommandBar":true
+        }
+    },
+    "conditions": {
+        "isChangeTypeRemoved":{
+            "expression":"props.cspContext.objectToSyncFromTile.syncObject.changeType === 'EP_CHANGE_TYPE_REMOVED'"
+        },
+        "isChangeTypeOfPV":{
+            "expression":"props.cspContext.objectToSyncFromTile.syncObject.changeType === 'EP_CHANGE_TYPE_PV_IMPACTED' || props.cspContext.objectToSyncFromTile.syncObject.changeType === 'EP_CHANGE_TYPE_PV_IMPACT_HANDLED'"
+        },
+        "isMessageLoading": {
+            "expression": "!(props.cspContext && props.cspContext.isLoadingComplete)"
+        },
+        "showConfirmationCSPRefresh": {
+            "expression": "props.cspContext.showConfirmationCSPRefresh"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initializeCSP",
+        "onUpdate": [
+            {
+                "action": "updateCSPTileSelectionToPortBatchAction",
+                "observers": [
+                    "props.cspContext.objectToSyncFromTile.syncObject.uid"
+                ]
+            },
+            {
+                "action": "loadCSPForPartOrPV",
+                "observers": [
+                    "props.cspContext.impactUpdatedFor"
+                ]
+            }
+        ],
+        "onUnmount": "unregisterCtxAndClearCspContextBatchAction"
+    },
+    "onEvent": [
+        {
+            "eventId": "epObjectPropertyCache.BOPImpactUpdated",
+            "action": "reloadCSPWithOrWithoutConfirmation",
+            "condition":"props.cspContext.impactUpdatedFor === null"
+        },
+        {
+            "eventId": "epObjectPropertyCache.changePVImpactedObjectsUpdated",
+            "action": "loadCSPDataForPVAndLoadUpdatedScopeList",
+            "condition":"props.cspContext.impactUpdatedFor === null"
+        },
+        {
+            "eventId": "csp.loadCSPDataAndLoadUpdatedScopeList",
+            "action":"loadCSPDataAndLoadUpdatedScopeList"
+        }
+    ],
+    "i18n": {
+        "epChangeSummaryHeaderTitle": [
+            "changeIndicationMessages"
+        ],
+        "epChangeSummaryHeaderSubTitle": [
+            "changeIndicationMessages"
+        ],
+        "epNoImpactedItems": [
+            "changeIndicationMessages"
+        ],
+        "epNoImpactedItemsTitle": [
+            "changeIndicationMessages"
+        ],
+        "epNoNewPartsTitle": [
+            "changeIndicationMessages"
+        ],
+        "epNoNewParts":[
+            "changeIndicationMessages"
+        ],
+        "changeTypeAdded": [
+            "changeIndicationMessages"
+        ],
+        "changeTypeRemoved": [
+            "changeIndicationMessages"
+        ],
+        "changeTypeUpdated": [
+            "changeIndicationMessages"
+        ],
+        "changeTypeReplaced": [
+            "changeIndicationMessages"
+        ],
+        "newAdditionsTitle": [
+            "changeIndicationMessages"
+        ],
+        "changesTitle": [
+            "changeIndicationMessages"
+        ],
+        "addedPartsTitle": [
+            "changeIndicationMessages"
+        ],
+        "epCSPFilterListTitle": [
+            "changeIndicationMessages"
+        ],
+        "epCSPFilterScopeButton": [
+            "changeIndicationMessages"
+        ],
+        "tooltipForFilterButtonInCSP":[
+            "changeIndicationMessages"
+        ],
+        "cancel": [
+            "changeIndicationMessages"
+        ],
+        "refresh": [
+            "changeIndicationMessages"
+        ],
+        "changeTypeImpactHandled": [
+            "changeIndicationMessages"
+        ],
+        "changeTypeAddedAndImpactHandled": [
+            "changeIndicationMessages"
+        ],
+        "changeTypeAssignedAndImpactHandled":[
+            "changeIndicationMessages"
+        ],
+        "changeTypeAddedAndAssigned":[
+            "changeIndicationMessages"
+        ]
+    }
+}

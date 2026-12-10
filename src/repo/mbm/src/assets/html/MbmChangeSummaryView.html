@@ -1,0 +1,67 @@
+<div class="sw-column h-12">
+    <!--Change Summary Header start-->
+   <div class="aw-mbm-changeSummaryHeader aw-mbm-changeSummaryHeaderContainer afx-alt-content-background">
+       <aw-i18n class="aw-mbm-changeSummaryHeaderTitle">i18n.mbmChangeSummaryHeaderTitle</aw-i18n>
+       <div class="aw-mbm-changeSummaryHeaderSubTitle" title="{{data.mbmECNChangeSummaryHeaderSubTitle}}" >{{data.mbmECNChangeSummaryHeaderSubTitle}}</div>
+       <div exist-when="conditions.isMbmEnableBomFiltering" >
+            <div class="sw-row align-center justify-justified  aw-mbm-focusOnScope" aw-class="{'disabled':conditions.isNoMbomImpactedScope || conditions.isMessageLoading}">
+                <div class="w-12">
+                    <aw-widget prop="data.focusOnScopeList"  class="sw-row justify-left"></aw-widget>
+                </div>
+                <aw-button button-type="base" action="mbmFocusOnScopeListBatchAction" size="auto">
+                    <aw-i18n>i18n.mbmFocusOffCommandTitle</aw-i18n>
+                </aw-button>
+            </div>
+       </div>
+   </div>
+   <!--Change Summary Header end-->
+   <!--Change Summary contents start-->
+   <div class="aw-mbm-changeSummaryContainer afx-alt-content-background">
+       <div class="aw-mbm-changeSummaryTileContainer">
+           <div class="h-12" visible-when="conditions.isMessageLoading">
+               <mfe-loading-message class="h-12"></mfe-loading-message>
+           </div>
+
+           <div exist-when="!(conditions.isMbmEnableBomFiltering) && subPanelContext.cspContext.isLoadingComplete">
+               <div class="w-12" aw-repeat="changeSummary:subPanelContext.cspContext.changeSummaries">
+                   <ep-change-summary-tile  sub-panel-context="{...data.tileContext, ...changeSummary}" ></ep-change-summary-tile>
+               </div>
+           </div>
+
+           <div exist-when="conditions.isMbmEnableBomFiltering" visible-when="conditions.isAssignmentScopeSectionVisible">
+               <div class="w-12" aw-repeat="changeSummary:subPanelContext.cspContext.changeSummaries">
+                   <ep-change-summary-tile visible-when="!changeSummary.isDisable && changeSummary.scopeUids"  sub-panel-context="{...data.tileContext, ...changeSummary}" ></ep-change-summary-tile>
+               </div>
+           </div>
+
+           <div exist-when="conditions.isMbmEnableBomFiltering" visible-when="conditions.isFocusScopeSectionVisible" class='aw-mbm-focusSection'>
+               <aw-command-panel-section caption="i18n.mbmImpactedItemInFocusScope" collapsed="false">
+                   <div exist-when="!(conditions.isFocusScopeSectionEmpty) && changeSummary.hasOwnProperty('inFocus') && changeSummary.inFocus" aw-repeat="changeSummary:subPanelContext.cspContext.changeSummaries">
+                       <ep-change-summary-tile sub-panel-context="{...data.tileContext, ...changeSummary}"></ep-change-summary-tile>
+                   </div>
+                   <div exist-when="conditions.isFocusScopeSectionEmpty">
+                       <!-- No  changes in Impacted items-->
+                       <aw-i18n class="aw-mbm-noTileMessagePanel">i18n.mbmNoImpactedItemsInFocus</aw-i18n>
+                   </div>
+               </aw-command-panel-section>
+           </div>
+
+           <div exist-when="conditions.isMbmEnableBomFiltering" visible-when="conditions.isOutFocusScopeSectionVisible" class='aw-mbm-outFocusSection'>
+               <aw-command-panel-section caption="i18n.mbmImpactedItemNotInFocusScope" collapsed="true">
+                   <div exist-when="changeSummary.hasOwnProperty('inFocus') && !changeSummary.inFocus" aw-repeat="changeSummary:subPanelContext.cspContext.changeSummaries">
+                       <ep-change-summary-tile sub-panel-context="changeSummary" tile-context="{...data.tileContext, ...changeSummary}"></ep-change-summary-tile>
+                   </div>
+               </aw-command-panel-section>
+           </div>
+
+           <div exist-when="conditions.isMbmEnableBomFiltering" visible-when="conditions.isNoAssignmentScopeSectionVisible" class='aw-mbm-noAssignmentScopeSection'>
+               <aw-command-panel-section caption="i18n.mbmImpactedItemNotInAssignmentScope" collapsed="true">
+                   <div exist-when="changeSummary.isDisable && !changeSummary.hasOwnProperty('inFocus')" aw-repeat="changeSummary:subPanelContext.cspContext.changeSummaries">
+                       <ep-change-summary-tile sub-panel-context="{...data.tileContext, ...changeSummary}"></ep-change-summary-tile>
+                   </div>
+               </aw-command-panel-section>
+           </div>
+       </div>
+   </div>
+<!--Change Summary contents end-->
+</div>

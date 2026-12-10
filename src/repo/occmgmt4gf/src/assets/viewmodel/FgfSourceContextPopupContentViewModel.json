@@ -1,0 +1,164 @@
+{
+    "schemaVersion": "1.0.0",
+    "imports": [],
+    "actions": {
+        "getAllSourceContextsAction": {
+            "actionType": "dataProvider",
+            "method": "getSourceContexts"
+        },
+        "changeSourceContext": {
+            "actionType": "JSFunction",
+            "method": "updateValueOnCtxOrState",
+            "inputData": {
+                "path": null,
+                "value": {
+                    "configContext": {
+                        "baselinerev_uid": "{{data.eventMap['getSourceContexts.selectionChangeEvent'].selectedObjects['0'].uid}}"
+                    }
+                },
+                "target": "{{subPanelContext.occContext}}"
+            },
+            "deps": "js/occmgmtUtils"
+        },
+        "setRequestPrefAndApplyNoneContext": {
+            "actionType": "JSFunction",
+            "method": "updateValueOnCtxOrState",
+            "inputData": {
+                "path": null,
+                "value": {
+                    "configContext": {
+                        "baselinerev_uid": "{{data.eventMap['getSourceContexts.selectionChangeEvent'].selectedObjects['0'].uid}}"
+                    },
+                    "transientRequestPref": {
+                        "unsetSourceContext": "true"
+                    }
+                },
+                "target": "{{subPanelContext.occContext}}"
+            },
+            "deps": "js/occmgmtUtils"
+        },
+        "closePopupPanel": {
+            "actionType": "JSFunctionAsync",
+            "method": "close",
+            "deps": "js/popupService"
+        },
+        "getSourceContexts": {
+            "actionType": "TcSoaService",
+            "serviceName": "Query-2014-11-Finder",
+            "method": "performSearch",
+            "inputData": {
+                "searchInput": {
+                    "maxToLoad": 20,
+                    "maxToReturn": 20,
+                    "providerName": "Fgf0SourceContextProvider",
+                    "searchCriteria": {
+                        "uid": "{{props.subPanelContext.occContext.productContextInfo.props.awb0Product.dbValues[0]}}",
+                        "searchString": "{{data.sourceContextFilterBox.dbValue}}"
+                    },
+                    "searchFilterFieldSortType": "Priority",
+                    "startIndex": "{{function:evaluateStartIndex}}"
+                }
+            },
+            "outputData": {
+                "searchResults": "{{function:addNoneOptionToResults}}",
+                "totalFound": "totalFound"
+            },
+            "policy": {
+                "types": [
+                    {
+                        "name": "Mdl0BaselineRevision",
+                        "properties": [
+                            {
+                                "name": "object_name"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Mdl0SubsetDefinition",
+                        "properties": [
+                            {
+                                "name": "object_name"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "deps": "js/fgfConfigurationService"
+        },
+        "applyContext": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "setRequestPrefAndApplyNoneContext",
+                    "condition": "conditions.isContextSetAsNone"
+                },
+                {
+                    "action": "changeSourceContext",
+                    "condition": "conditions.isContextChanged"
+                },
+                {
+                    "action": "closePopupPanel"
+                }
+            ]
+        }
+    },
+    "dataProviders": {
+        "getSourceContexts": {
+            "action": "getSourceContexts",
+            "response": "{{data.searchResults}}",
+            "totalFound": "{{data.totalFound}}",
+            "selectionModelMode": "single"
+        }
+    },
+    "functions": {
+        "evaluateStartIndex": {
+            "functionName": "evaluateStartIndexForSourceContextDataProvider",
+            "parameters": [
+                "{{data}}"
+            ]
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "getAllSourceContextsAction",
+        "onUpdate": {
+            "action": "getAllSourceContextsAction",
+            "observers": [
+                "props.subPanelContext.occContext.productContextInfo"
+            ]
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "getSourceContexts.selectionChangeEvent",
+            "cacheEventData": true,
+            "action": "applyContext",
+            "eventSource": "current"
+        }
+    ],
+    "messages": {},
+    "data": {
+        "sourceContextfilterBox": {
+            "displayName": "",
+            "type": "STRING",
+            "dbValue": ""
+        },
+        "noneSourceContext": {
+            "displayName": "{{i18n.FgfNone}}",
+            "uiValue": "{{i18n.FgfNone}}",
+            "type": "STRING"
+        }
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "conditions": {
+        "isContextChanged": {
+            "expression": "data.eventMap['getSourceContexts.selectionChangeEvent'].selectedObjects.length > 0 && data.eventMap['getSourceContexts.selectionChangeEvent'].selectedObjects[ 0 ].uid !== undefined && data.eventMap['getSourceContexts.selectionChangeEvent'].selectedObjects[ 0 ].uid !== 'noneObject' && data.eventMap['getSourceContexts.selectionChangeEvent'].selectedObjects[ 0 ].uid !== subPanelContext.occContext.productContextInfo.props.fgf0CurrentSourceContext.dbValues[ 0 ]"
+        },
+        "isContextSetAsNone": {
+            "expression": "data.eventMap['getSourceContexts.selectionChangeEvent'].selectedObjects.length > 0 && data.eventMap['getSourceContexts.selectionChangeEvent'].selectedObjects[ 0 ].uid !== undefined && data.eventMap['getSourceContexts.selectionChangeEvent'].selectedObjects[ 0 ].uid === 'noneObject' && subPanelContext.occContext.productContextInfo.props.fgf0CurrentSourceContext !== undefined && subPanelContext.occContext.productContextInfo.props.fgf0CurrentSourceContext.dbValues[ 0 ]"
+        }
+    }
+}

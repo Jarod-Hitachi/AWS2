@@ -1,0 +1,39 @@
+<aw-panel>
+    <aw-panel-body>
+		<aw-panel-section caption="Weight Update">
+			<aw-break></aw-break>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_WeightClassComp"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_MassSumUp"></aw-widget>
+			<aw-break></aw-break>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_TargetMass" enable-when="conditions.estimate" aw-enter="actions.remindSaveClick"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_DesignMass" enable-when="conditions.calculate" aw-enter="actions.remindSaveClick"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_ActualMass" enable-when="conditions.weight" aw-enter="actions.remindSaveClick"></aw-widget>
+			<aw-break></aw-break>
+		</aw-panel-section>
+		<aw-panel-section caption="More Properties" collapsed="true">
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_WeightClassCln" enable-when="conditions.isadmin"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_WeightGObj" enable-when="conditions.isadmin"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_WeightKGObj" enable-when="conditions.isadmin"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_ObjNameComp" enable-when="conditions.isadmin"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_ObjNameCln" enable-when="conditions.isadmin"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_MinorComp" enable-when="conditions.isadmin"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_MinorCln" enable-when="conditions.isadmin"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_ItemRevIDComp" enable-when="conditions.isadmin"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_ItemRevIDCln" enable-when="conditions.isadmin"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_ProjsListComp" enable-when="conditions.isadmin"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_ProjsListCln" enable-when="conditions.isadmin"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_ModuleComp" enable-when="conditions.isadmin"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_ModuleCln" enable-when="conditions.isadmin"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_DesignCodeComp" enable-when="conditions.isadmin"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_DesignCodeCln" enable-when="conditions.isadmin"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_GroupCodeComp" enable-when="conditions.isadmin"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_GroupCodeCln" enable-when="conditions.isadmin"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_MaterialComp" enable-when="conditions.isadmin"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_MaterialCln" enable-when="conditions.isadmin"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_HeatSurfComp" enable-when="conditions.isadmin"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_HeatSurfCln" enable-when="conditions.isadmin"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_ThicknessComp" enable-when="conditions.isadmin"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_ThicknessCln" enable-when="conditions.isadmin"></aw-widget>
+		</aw-panel-section>
+    </aw-panel-body>
+</aw-panel>

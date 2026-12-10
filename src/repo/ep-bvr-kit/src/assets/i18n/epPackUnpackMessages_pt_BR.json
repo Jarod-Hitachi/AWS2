@@ -1,0 +1,12 @@
+{
+    "epPack" : "Compactar",
+    "epUnpack" : "Descompactar",
+    "epPackAll" : "Compactar Abaixo",
+    "epUnpackAll" : "Descompactar Abaixo",
+    "epUnpackAllDesc":"Descompacte o nó selecionado e os níveis abaixo.",
+    "epPackAllDesc":"Compacte o nó selecionado e os níveis abaixo.",
+    "epPackAllPartsTable":"Compactar Peças Consumidas",
+    "epUnpackAllPartsTable":"Descompactar Peças Consumidas",
+    "epPackAllPartsTableDesc":"Compacte as peças consumidas no nó selecionado.",
+    "epUnpackAllPartsTableDesc":"Descompacte as peças consumidas no nó selecionado."
+}

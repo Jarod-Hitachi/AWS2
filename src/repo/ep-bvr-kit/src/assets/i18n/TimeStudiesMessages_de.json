@@ -1,0 +1,14 @@
+{
+    "showTimeStudiesCmdTitle": "Zeitstudien anzeigen",
+    "hideTimeStudiesCmdTitle": "Zeitstudien ausblenden",
+    "noStudiesInStation": "Es gibt keine Zeitstudien für die ausgewählte Station.",
+    "selectStation": "Wählen Sie eine Prozessstation aus, um ihre Zeitstudien anzuzeigen.",
+    "timeStudiesTitle": "Zeitstudien",
+    "timeStudyTitlePageTitle": "Zeitstudie",
+    "utilization": "Verwendung",
+    "createTimeStudyCmdTitle": "Zeitstudie erstellen",
+    "createTimeStudyCmdDescription": "Erstellen Sie eine neue Zeitstudie und deren Eigenschaften.",
+    "publishFromTimeStudyCmdTitle": "Veröffentlichen aus Studie",
+    "synchronizeToTimeStudyCmdTitle": "Synchronisieren mit Studie"
+}
+

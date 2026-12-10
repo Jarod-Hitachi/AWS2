@@ -1,0 +1,173 @@
+{
+    "schemaVersion": "1.0.0",
+
+    "data": {
+        "workflowData": {},
+        "creationType":{
+            "props":{
+                "type_name":{
+                    "dbValues":["{{subPanelContext.mfgChangeNoticeType}}"]
+                }
+            }
+        },
+        "xrtState": {
+            "initialValues": {},
+            "meta": {
+                "xrtVMO": {
+                    "field": "true",
+                    "type": "viewModelObject"
+                }
+            }
+        }
+    },
+    "editHandlers": {
+        "addPanelEditHandler": {
+            "context": "CREATE_PANEL_CONTEXT",
+            "dataSource": {
+                "xrtVMO": "{{data.xrtState}}"
+            }
+        }
+    },
+    "actions": {
+        "closePopup": {
+            "actionType": "JSFunctionAsync",
+            "method": "hide",
+            "inputData": {
+                "popupEl": "{{subPanelContext.popupApi.getCurrent().id}}"
+            },
+            "deps": "js/popupService"
+        },
+        "createMCN": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "getCreateInput"
+                },
+                {
+                    "action": "createMCNAction"
+                },
+                {
+                    "action": "mbmAssociateMCNUpdateWorkPackageAction"
+                },
+                {
+                    "action": "mbmUpdateChangeNoticeStatus"
+                },
+                {
+                    "action": "closePopup"
+                }
+            ]
+        },
+        "createMCNAndSubmitToWorkflow": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "addWorkflowData"
+                },
+                {
+                    "action": "createMCN"
+                }
+            ]
+        },
+        "createMCNAction": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-Core-2012-10-DataManagement",
+            "method": "createRelateAndSubmitObjects",
+            "inputData": {
+                "inputs": "{{data.createChangeInput}}"
+            },
+            "outputData": {
+                "createdObject": "{{function:getCreatedObject}}"
+            },
+            "deps": "js/addObjectUtils"
+        },
+        "getCreateInput": {
+            "actionType": "JSFunction",
+            "method": "getCreateInput",
+            "inputData": {
+                "data": "{{data}}",
+                "extensionVMProps": "",
+                "creationType": "",
+                "editHandler": "{{editHandlers.addPanelEditHandler}}"
+            },
+            "outputData": {
+                "createChangeInput": ""
+            },
+            "deps": "js/addObjectUtils"
+        },
+        "mbmAssociateMCNUpdateWorkPackageAction": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2006-03-DataManagement",
+            "method": "createRelations",
+            "inputData": {
+                "input": [
+                    {
+                        "clientId": "AW_Client",
+                        "relationType": "CMReferences",
+                        "primaryObject": {
+                            "uid": "{{data.createdObject.uid}}",
+                            "type": "{{data.createdObject.type}}"
+                        },
+                        "secondaryObject": {
+                            "uid": "{{subPanelContext.selectedObject.uid}}",
+                            "type": "{{subPanelContext.selectedObject.type}}"
+                        }
+                    },
+                    {
+                        "clientId": "AW_Client",
+                        "relationType": "CMImplements",
+                        "primaryObject": {
+                            "uid": "{{data.createdObject.uid}}",
+                            "type": "{{data.createdObject.type}}"
+                        },
+                        "secondaryObject": {
+                            "uid": "{{subPanelContext.contextObject.uid}}",
+                            "type": "{{subPanelContext.contextObject.type}}"
+                        }
+                    }
+                ]
+            },
+            "policy": {
+                "types": [
+                    {
+                        "name": "MECollaborationContext",
+                        "properties": [
+                            {
+                                "name": "mbm0AssociatedActiveCNs"
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        "mbmUpdateChangeNoticeStatus": {
+            "actionType": "JSFunction",
+            "method": "mbmUpdateChangeNoticeStatus",
+            "inputData": {
+                "contextObject": "{{subPanelContext.contextObject}}",
+                "workpackageToUpdate": ["{{subPanelContext.selectedObject}}"]
+            },
+            "deps": "js/mbmChangeNoticeService"
+        },
+        "addWorkflowData": {
+            "actionType": "JSFunction",
+            "method": "updatePropertyValues",
+            "inputData": {
+                "dataObject": "{{data.workflowData}}",
+                "dataProperty": "submitToWorkflow",
+                "dataPropertyValue": ["1"]
+            },
+            "deps": "js/declUtils"
+        }
+    },
+    "i18n": {
+        "mbmCancel": [
+            "mbmMessages"
+        ],
+        "mbmCreate": [
+            "mbmMessages"
+        ],
+        "mbmCreateAndSubmit": [
+            "mbmMessages"
+        ]
+    }
+}

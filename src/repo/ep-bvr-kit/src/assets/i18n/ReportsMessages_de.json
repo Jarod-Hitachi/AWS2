@@ -1,0 +1,10 @@
+{
+    "createReportCommandTitle": "Berichte",
+    "cancelReportBtn": "Abbrechen",
+    "createReportBtn": "Erstellen",
+    "selectReportTypeLabel": "Berichttyp auswählen",
+    "createReportPopupTitle": "Bericht erstellen",
+    "reportCommandSelectionBasedDesc": "Bericht für den ausgewählten Knoten erstellen.",
+    "reportCommandDesc": "Bericht für den Umfang erstellen.",
+    "runInBackGroundActionBox": "Im Hintergrund erstellen"
+}

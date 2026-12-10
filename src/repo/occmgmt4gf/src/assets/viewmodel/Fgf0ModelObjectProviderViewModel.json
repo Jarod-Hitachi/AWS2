@@ -1,0 +1,35 @@
+{
+    "schemaVersion": "1.0.0",
+    "data":
+    {
+        "mdl0model_object":
+        {
+            "type": "STRING",
+            "isEditable": true,
+            "dbValue": "{{props.subPanelContext.occContext.productContextInfo.props.awb0Product.dbValues[0]}}"
+        }
+    },
+    "actions":
+    {
+        "updateDataSource": {
+            "actionType": "JSFunction",
+            "method": "addHtmlPanelInDataSource",
+            "inputData": {
+                "data": "{{data}}",
+                "type": "{{data.subPanelContext.xrtType}}",
+                "panelID": "Fgf0ModelObjectProvider"
+            },
+            "deps": "js/addObjectUtils"
+        }
+    },
+
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+
+    "lifecycleHooks": {
+        "onMount": "updateDataSource"
+    }
+}

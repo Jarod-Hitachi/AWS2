@@ -1,0 +1,21 @@
+<div class="sw-flex-row" exist-when="conditions.isReadOnlyMode">
+    <aw-guidance-message message="{{ctx.mfgReadOnlyMode.readOnlyMessage}}" closable="false" banner-style="false" show-icon="false" show-type="false"></aw-guidance-message>
+</div>
+
+<div class="aw-lineLayout-headerContainer">
+    <div class="sw-flex-column align-center" show-when="data.loading === false">
+        <div class="sw-flex-row justify-left align-center">
+            <div class="aw-lineLayout-headerLineName">{{data.lineNameTitle}}</div>
+            <aw-separator class="aw-theme-separator aw-vertical-separator aw-lineLayout-headerWorkPackageName"></aw-separator>
+            <div class="aw-lineLayout-headerWorkPackageName" show-when="data.loading === false">{{data.workPackageNameTitle}}</div>
+        </div>
+    </div>
+
+    <div class="sw-flex-column offsetFixed-1">
+        <div class="sw-flex-row" justify-right align-center>
+               <!-- IA Session control -->
+               <aw-session-controls></aw-session-controls>
+            <aw-logo></aw-logo>
+        </div>
+    </div>
+</div>

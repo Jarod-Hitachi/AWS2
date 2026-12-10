@@ -1,12 +1,7 @@
-node_modules/ 
-out/ 
-lib/ 
-build/ 
-localNpmServer/ 
-tarLibs/ 
-xsd/ 
-public/ 
-bin/ 
-.vscode/ 
-*.7z 
-package-lock.json 
+# Ignore everything 
+* 
+ 
+# Track these 
+!.gitignore 
+!src/ 
+!src/** 

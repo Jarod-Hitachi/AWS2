@@ -1,0 +1,14 @@
+{
+    "showTimeStudiesCmdTitle": "顯示時間研究",
+    "hideTimeStudiesCmdTitle": "隱藏時間研究",
+    "noStudiesInStation": "選定工位沒有時間研究。",
+    "selectStation": "選取工藝工位以檢視其時間研究。",
+    "timeStudiesTitle": "時間研究",
+    "timeStudyTitlePageTitle": "時間研究",
+    "utilization": "利用率",
+    "createTimeStudyCmdTitle": "建立時間研究",
+    "createTimeStudyCmdDescription": "建立新時間研究並且編創其屬性。",
+    "publishFromTimeStudyCmdTitle": "從研究發佈",
+    "synchronizeToTimeStudyCmdTitle": "同步到研究"
+}
+

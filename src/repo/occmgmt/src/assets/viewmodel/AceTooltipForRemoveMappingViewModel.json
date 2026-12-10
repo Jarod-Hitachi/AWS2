@@ -1,0 +1,57 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "removeMappingCmd": {
+            "action": "removeSubstituteMappingAction",
+            "iconName": "cmdClearText"
+        }
+    },
+    "actions": {
+        "removeSubstituteMappingAction": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2023-06-Finder",
+            "method": "performSearchViewModel5",
+            "inputData": {
+                "searchInput": {
+                    "maxToLoad": 50,
+                    "maxToReturn": 50,
+                    "providerName": "Awb0SubstitutesProvider",
+                    "searchCriteria": {
+                        "selectedElement": "{{subPanelContext.vmoHovered.uid}}",
+                        "selectedLines":"{{subPanelContext.vmoHovered.uid}}",
+                        "inputGroupSet": "{{subPanelContext.vmoHovered.fnd0setId.uid}}",
+                        "substituteGroup": "{{subPanelContext.vmoHovered.fnd0OccSubstGroupObj.uid}}",
+                        "usecase": "DeleteSubstituteMapping"
+                    },
+                    "searchFilterFieldSortType": "Priority"
+                }
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "reloadsubstituteGroupTable"
+                    }
+                ]
+            },
+            "actionMessages": {
+                "failure": [{
+                    "message": "removeMappingFailure"
+                }]
+            },
+            "deps": "js/aceOccurrenceSubstituteGroupService"
+        }
+    },
+    "i18n": {
+        "removeSubstituteMappingLabel": [
+            "OccurrenceManagementConstants"
+        ]
+    },
+    "lifecycleHooks": {
+    },
+    "messages": {
+        "removeMappingFailure": {
+            "messageType": "ERROR",
+            "messageText": "{{errorCode}}"
+        }
+    }
+}

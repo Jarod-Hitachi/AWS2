@@ -1,0 +1,8 @@
+{
+    "compareLabel": "比较",
+    "refreshButton": "刷新",
+    "cancelButton": "取消",
+    "refreshNotificationMsg": "要查看所做的更改，刷新消耗和影响状态。注意：更新消耗和影响状态可能需要大量时间。通过关闭和打开指示，可以在以后刷新消耗和影响状态。",
+    "defaultPreferenceDescription" : "Easy Plan 默认设置",
+    "defaultPreferenceDisplayName" : "Easy Plan 默认"
+}

@@ -1,0 +1,132 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "ports": {
+        "EpPlanningOperationsSequence_sequenceSelectedInProcessPlanningPRI": {
+            "syncObject": {}
+        }
+    },
+    "actions": {
+        "updateSelection": {
+            "actionType": "Sync",
+            "inputData": {
+                "port": "EpPlanningOperationsSequence_sequenceSelectedInProcessPlanningPRI",
+                "syncObject": "{{data.selection.operation}}"
+            }
+        },
+        "loadStationPRI": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadStationPRI",
+            "inputData": {
+                "selectedObject": "{{data.subPanelContext.contextObject}}"
+            },
+            "events": {
+                "success": [ {
+                    "name": "ep.reloadStationPRI"
+                } ]
+            },
+            "deps": "js/epPertGraphDataProviderService"
+        },
+        "initialize": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "registerReloadTiles"
+                },
+                {
+                    "action": "updateStationAsSelectedObject"
+                }
+            ]
+        },
+        "registerReloadTiles": {
+            "actionType": "JSFunction",
+            "method": "registerReloadInput",
+            "inputData": {
+                "name": "StationPRI",
+                "type": {
+                    "reloadTypeName": "StationPRI",
+                    "object": "{{props.subPanelContext.sharedSelectionData.priStation}}"
+                }
+            },
+            "deps": "js/epReloadService"
+        },
+        "updateSharedSelectionData": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetObj": "{{props.subPanelContext.sharedSelectionData}}",
+                "sourceObj": {
+                    "selected": ["{{data.selection.operation}}"]
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "updateStationAsSelectedObject": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetObj": "{{props.subPanelContext.sharedSelectionData}}",
+                "sourceObj": {
+                    "selected": ["{{props.subPanelContext.sharedSelectionData.priStation}}"]
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "unregisterReloadTiles": {
+            "actionType": "JSFunction",
+            "method": "unregisterReloadInput",
+            "inputData": {
+                "name": "StationPRI"
+            },
+            "deps": "js/epReloadService"
+        },
+        "updateSharedSelectionDataBatchJob": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "updateSelection"
+                },
+                {
+                    "action": "updateSharedSelectionData",
+                    "condition": "conditions.isOperationSelected"
+                }
+            ]
+        }
+    },
+    "data": {
+        "selection": {
+            "initialValues": {},
+            "meta": {}
+        }
+    },
+    "conditions": {
+        "isOperationSelected": {
+            "expression": "data.selection.operation"
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "ep.allocationIndicationEvents",
+            "action": "loadStationPRI",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        }
+    ],
+    "lifecycleHooks": {
+        "onUpdate": [
+            {
+                "action": "updateSharedSelectionDataBatchJob",
+                "observers": [
+                    "viewModel.atomicData.selection"
+                ]
+            }
+        ],
+        "onMount": "initialize",
+        "onUnmount": "unregisterReloadTiles"
+    }
+}

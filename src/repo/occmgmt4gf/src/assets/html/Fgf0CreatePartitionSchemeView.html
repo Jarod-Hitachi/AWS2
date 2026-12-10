@@ -1,0 +1,14 @@
+<aw-command-panel panel-id="Fgf0CreatePartitionSchemePanel" caption="i18n.OrganizationSchemeSectionName" context="subPanelContext">
+    <aw-add include-types="Ptn0PartitionScheme"
+        type-override-id="Ptn0PartitionScheme" visible-tabs="new" max-recent-count="0"
+        add-panel-state="fields.addPanelState"
+        xrt-state="data.xrtState"
+        edit-handler="editHandlers.addPanelEditHandler"
+        sub-panel-context="{ ...subPanelContext }">
+    </aw-add>
+    <aw-panel-footer>
+      <aw-button action="createPartitionScheme" visible-when="conditions.isNewTabAddButtonVisible" enable-when="formProp.attributes.valid && conditions.isNewTabAddButtonVisible">
+         <aw-i18n>i18n.addButtonTitle</aw-i18n>
+      </aw-button>
+    </aw-panel-footer>
+  </aw-command-panel>

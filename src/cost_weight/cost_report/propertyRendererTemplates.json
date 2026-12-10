@@ -1,0 +1,290 @@
+{
+  "p99_native_audit_cost_24": {
+    "grids": [],
+    "columns": [
+      "p99_TV_With_Tooling_Cost"
+    ],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "",
+    "renderFunction": "renderCost24",
+    "deps": "js/bmx0AuditCostCellRenderer",
+    "dependentServices": []
+  },
+  "p99_native_audit_cost_25": {
+    "grids": [],
+    "columns": [
+      "p99_TV_With_Tool_Cost_RM"
+    ],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "",
+    "renderFunction": "renderCost25",
+    "deps": "js/bmx0AuditCostCellRenderer",
+    "dependentServices": []
+  },
+  "p99_native_audit_cost_26": {
+    "grids": [],
+    "columns": [
+      "p99_TV_Variable_Cost"
+    ],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "",
+    "renderFunction": "renderCost26",
+    "deps": "js/bmx0AuditCostCellRenderer",
+    "dependentServices": []
+  },
+  "p99_native_audit_cost_27": {
+    "grids": [],
+    "columns": [
+      "p99_TV_Variable_Cost_RM"
+    ],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "",
+    "renderFunction": "renderCost27",
+    "deps": "js/bmx0AuditCostCellRenderer",
+    "dependentServices": []
+  },
+  "p99_native_audit_cost_28": {
+    "grids": [],
+    "columns": [
+      "p99_TV_Tooling_Cost"
+    ],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "",
+    "renderFunction": "renderCost28",
+    "deps": "js/bmx0AuditCostCellRenderer",
+    "dependentServices": []
+  },
+  "p99_native_audit_cost_29": {
+    "grids": [],
+    "columns": [
+      "p99_TV_Tool_Cost_RM"
+    ],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "",
+    "renderFunction": "renderCost29",
+    "deps": "js/bmx0AuditCostCellRenderer",
+    "dependentServices": []
+  },
+  "p99_native_audit_cost_30": {
+    "grids": [],
+    "columns": [
+      "p99_TV_Total_Tooling_Cost"
+    ],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "",
+    "renderFunction": "renderCost30",
+    "deps": "js/bmx0AuditCostCellRenderer",
+    "dependentServices": []
+  },
+  "p99_native_audit_cost_31": {
+    "grids": [],
+    "columns": [
+      "p99_TV_Total_Tool_Cost_RM"
+    ],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "",
+    "renderFunction": "renderCost31",
+    "deps": "js/bmx0AuditCostCellRenderer",
+    "dependentServices": []
+  },
+  "p99_native_audit_cost_32": {
+    "grids": [],
+    "columns": [
+      "p99_LVI_With_Tooling_Cost"
+    ],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "",
+    "renderFunction": "renderCost32",
+    "deps": "js/bmx0AuditCostCellRenderer",
+    "dependentServices": []
+  },
+  "p99_native_audit_cost_33": {
+    "grids": [],
+    "columns": [
+      "p99_LVI_With_Tool_Cost_RM"
+    ],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "",
+    "renderFunction": "renderCost33",
+    "deps": "js/bmx0AuditCostCellRenderer",
+    "dependentServices": []
+  },
+  "p99_native_audit_cost_34": {
+    "grids": [],
+    "columns": [
+      "p99_LVI_Variable_Cost"
+    ],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "",
+    "renderFunction": "renderCost34",
+    "deps": "js/bmx0AuditCostCellRenderer",
+    "dependentServices": []
+  },
+  "p99_native_audit_cost_35": {
+    "grids": [],
+    "columns": [
+      "p99_LVI_Variable_Cost_RM"
+    ],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "",
+    "renderFunction": "renderCost35",
+    "deps": "js/bmx0AuditCostCellRenderer",
+    "dependentServices": []
+  },
+  "p99_native_audit_cost_36": {
+    "grids": [],
+    "columns": [
+      "p99_LVI_Tooling_Cost"
+    ],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "",
+    "renderFunction": "renderCost36",
+    "deps": "js/bmx0AuditCostCellRenderer",
+    "dependentServices": []
+  },
+  "p99_native_audit_cost_37": {
+    "grids": [],
+    "columns": [
+      "p99_LVI_Tool_Cost_RM"
+    ],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "",
+    "renderFunction": "renderCost37",
+    "deps": "js/bmx0AuditCostCellRenderer",
+    "dependentServices": []
+  },
+  "p99_native_audit_cost_38": {
+    "grids": [],
+    "columns": [
+      "p99_LVI_Total_Tooling_Cost"
+    ],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "",
+    "renderFunction": "renderCost38",
+    "deps": "js/bmx0AuditCostCellRenderer",
+    "dependentServices": []
+  },
+  "p99_native_audit_cost_39": {
+    "grids": [],
+    "columns": [
+      "p99_LVI_Total_Tool_Cost_RM"
+    ],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "",
+    "renderFunction": "renderCost39",
+    "deps": "js/bmx0AuditCostCellRenderer",
+    "dependentServices": []
+  },
+  "p99_native_audit_cost_40": {
+    "grids": [],
+    "columns": [
+      "p99_LVV_With_Tooling_Cost"
+    ],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "",
+    "renderFunction": "renderCost40",
+    "deps": "js/bmx0AuditCostCellRenderer",
+    "dependentServices": []
+  },
+  "p99_native_audit_cost_41": {
+    "grids": [],
+    "columns": [
+      "p99_LVV_With_Tool_Cost_RM"
+    ],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "",
+    "renderFunction": "renderCost41",
+    "deps": "js/bmx0AuditCostCellRenderer",
+    "dependentServices": []
+  },
+  "p99_native_audit_cost_42": {
+    "grids": [],
+    "columns": [
+      "p99_LVV_Variable_Cost"
+    ],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "",
+    "renderFunction": "renderCost42",
+    "deps": "js/bmx0AuditCostCellRenderer",
+    "dependentServices": []
+  },
+  "p99_native_audit_cost_43": {
+    "grids": [],
+    "columns": [
+      "p99_LVV_Variable_Cost_RM"
+    ],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "",
+    "renderFunction": "renderCost43",
+    "deps": "js/bmx0AuditCostCellRenderer",
+    "dependentServices": []
+  },
+  "p99_native_audit_cost_44": {
+    "grids": [],
+    "columns": [
+      "p99_LVV_Tooling_Cost"
+    ],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "",
+    "renderFunction": "renderCost44",
+    "deps": "js/bmx0AuditCostCellRenderer",
+    "dependentServices": []
+  },
+  "p99_native_audit_cost_45": {
+    "grids": [],
+    "columns": [
+      "p99_LVV_Tool_Cost_RM"
+    ],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "",
+    "renderFunction": "renderCost45",
+    "deps": "js/bmx0AuditCostCellRenderer",
+    "dependentServices": []
+  },
+  "p99_native_audit_cost_46": {
+    "grids": [],
+    "columns": [
+      "p99_LVV_Total_Tooling_Cost"
+    ],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "",
+    "renderFunction": "renderCost46",
+    "deps": "js/bmx0AuditCostCellRenderer",
+    "dependentServices": []
+  },
+  "p99_native_audit_cost_47": {
+    "grids": [],
+    "columns": [
+      "p99_LVV_Total_Tool_Cost_RM"
+    ],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "",
+    "renderFunction": "renderCost47",
+    "deps": "js/bmx0AuditCostCellRenderer",
+    "dependentServices": []
+  }
+}

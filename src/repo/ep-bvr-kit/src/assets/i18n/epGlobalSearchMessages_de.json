@@ -1,0 +1,7 @@
+{
+    "epGlobalSearchCommandTitle": "Suchen",
+    "epGlobalSearchCommandDesc": "Objekte unterhalb der ausgewählten Zeile finden.",
+    "epSearchResultsOutOfScopeInfo": "Einige der Suchergebnisse sind möglicherweise außerhalb des Bereichs für diese Seite.",
+    "epSearchNotSupportedInfo": "Eine Suche unter einer Prozessressource wird nicht unterstützt.",
+    "epOutOfScope": "Außerhalb Bereich"
+}

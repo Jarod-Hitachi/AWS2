@@ -1,0 +1,14 @@
+<aw-command-panel caption="i18n.vSKUFilterTitle" context="subPanelContext">
+    <aw-command-panel-section class="afx-default-background">
+        <div class="bold align-center justify-center sw-row h-4">
+            <div class="vm-filter-right"><aw-i18n>i18n.OR</aw-i18n></div>
+            <aw-togglebutton prop="data.filterType" action='selectTypeOfFilter'></aw-togglebutton>
+            <div class="vm-filter-left"><aw-i18n>i18n.AND</aw-i18n></div>
+        </div>
+    </aw-command-panel-section>
+    <aw-panel-body>   
+        <aw-panel-section>
+            <aw-filter-panel sub-panel-context="{ searchState: fields.filterState }"><aw-filter-panel>
+        </aw-panel-section>
+    </aw-panel-body>
+</aw-command-panel>

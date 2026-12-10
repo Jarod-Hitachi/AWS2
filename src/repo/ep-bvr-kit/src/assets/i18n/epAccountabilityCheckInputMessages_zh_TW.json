@@ -1,0 +1,8 @@
+{
+    "compareLabel": "比較",
+    "refreshButton": "重新整理",
+    "cancelButton": "取消",
+    "refreshNotificationMsg": "要檢視所做的變更，重新整理消耗和影響狀態。注意：更新消耗和影響狀態可能需要大量時間。通過關閉和開啟指示，可以在以後重新整理消耗和影響狀態。",
+    "defaultPreferenceDescription" : "Easy Plan 預設設定",
+    "defaultPreferenceDisplayName" : "Easy Plan 預設"
+}

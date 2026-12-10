@@ -1,0 +1,90 @@
+<div class="sw-column h-12 ep-change-summary-panel">
+    <div class="aw-ep-changeSummaryHeader aw-ep-changeSummaryHeaderContainer afx-alt-content-background">
+        <aw-i18n class="sw-column aw-ep-changeSummaryHeaderTitle">i18n.epChangeSummaryHeaderTitle</aw-i18n>
+        <!--Scope Filter start-->
+        <div class="sw-row align-center afx-alt-content-background justify-justified  aw-ep-filterScope"
+            exist-when="props.cspContext.impactedBOPNodes.length !== 0">
+            <div class="w-12">
+                <aw-widget prop="data.filterScopeList" class="sw-row justify-left" options="data.bulkSelect"></aw-widget>
+            </div>
+            <aw-button button-type="base" action="setScopesInCSP" size="auto">
+                <aw-i18n>i18n.epCSPFilterScopeButton</aw-i18n>
+            </aw-button>
+        </div>
+        <!--Scope Filter end-->
+    </div>
+    <div class="aw-ep-changeSummaryContainer afx-alt-content-background">
+        <div class="aw-ep-changeSummaryTileContainer">
+            <div class="h-12" visible-when="conditions.isMessageLoading">
+                <mfe-loading-message class="h-12"></mfe-loading-message>
+            </div>
+
+            <div exist-when="!conditions.isMessageLoading">
+
+                 <!-- Missing In Target Operations -->
+                <aw-i18n class="aw-ep-changeSummaryHeaderTitle">i18n.missingInTargetTitle</aw-i18n>
+                <aw-empty-workarea exist-when="(props.cspContext.missingInTargetOperations.CSPTileObjects.length === 0 && !props.cspContext.noImpactForSelectedFilter) || props.cspContext.noImpactForSelectedFilter " hint="i18n.epNoNewOperations">
+                </aw-empty-workarea>
+                <div exist-when="props.cspContext.missingInTargetOperations.CSPTileObjects.length > 0">
+                    <aw-panel-section caption="i18n.addedOperations" collapsed="true">
+                        <div class="sw-row justify-right">
+                            <aw-command-bar anchor="missingInTargetOperations_uiAnchor" alignment="HORIZONTAL"
+                                context="{cspContext:props.cspContext}"></aw-command-bar>
+                        </div>
+                        <aw-search-box prop="data.newlyAddedOperationsSearchBox"
+                            placeholder="i18n.searchByFunctionalGroup" change-action="searchInNewlyAddedOperations"
+                            reset-action="searchInNewlyAddedOperations"></aw-search-box>
+                        <div class="w-12"
+                            aw-repeat="tileChangeSummary:props.cspContext.addedOperationsTiles.CSPTileObjects" exist-when="!data.newlyAddedOperationsSearchBox.dbValue">
+                            <ep-change-summary-tile sub-panel-context="{...tileChangeSummary}"
+                                show-when="tileChangeSummary.isVisible"
+                                csp-context="props.cspContext"></ep-change-summary-tile>
+                        </div>
+                        <div class="w-12"
+                            aw-repeat="tileChangeSummary:props.cspContext.filteredAddedOperationsTiles.CSPTileObjects" exist-when="data.newlyAddedOperationsSearchBox.dbValue">
+                            <ep-change-summary-tile sub-panel-context="{...tileChangeSummary}"
+                                show-when="tileChangeSummary.isVisible"
+                                csp-context="props.cspContext"></ep-change-summary-tile>
+                        </div>
+                    </aw-panel-section>
+                </div>
+                
+                <aw-i18n class="aw-ep-changeSummaryHeaderTitle">i18n.changesTitle</aw-i18n>
+
+                <!-- Missing in Source Operations -->
+                <aw-empty-workarea exist-when="(props.cspContext.impactedBOPNodes.length === 0 && props.cspContext.missingInSourceOperations.CSPTileObjects.length === 0) || props.cspContext.noImpactForSelectedFilter"
+                    title="i18n.epNoImpactedItemsTitle" hint="i18n.epNoImpactedItemsForBOPCompare">
+                </aw-empty-workarea>
+
+
+                <div exist-when="props.cspContext.missingInSourceOperations.CSPTileObjects.length > 0">
+                    <aw-panel-section caption="i18n.missingInSource" collapsed="true">
+                        <div class="w-12"
+                            aw-repeat="tileChangeSummary:props.cspContext.missingInSourceOperations.CSPTileObjects">
+                            <ep-change-summary-tile
+                                sub-panel-context="{...tileChangeSummary, tileContext:fields.tileContext}"
+                                csp-context="props.cspContext"></ep-change-summary-tile>
+                        </div>
+                    </aw-panel-section>
+                </div>
+
+                <div exist-when="props.cspContext.impactedBOPNodes.length > 0">
+                    <aw-panel-section caption="{{changeSummary.parentObject.props.object_string.dbValues[0]}}"
+                        exist-when="changeSummary.isVisible" collapsed="true"
+                        aw-repeat="changeSummary:props.cspContext.impactedBOPNodes"
+                        include-component-name="EpImpactedNodeStatus" context="{{changeSummary}}">
+                        <div class="sw-row justify-right">
+                            <aw-command-bar anchor="EpCSPSection_uiAnchor" alignment="HORIZONTAL"
+                                context="{...changeSummary, tileContext:fields.tileContext,cspContext:props.cspContext}"></aw-command-bar>
+                        </div>
+                        <div class="w-12" aw-repeat="tileChangeSummary:changeSummary.CSPTileObjects">
+                            <ep-change-summary-tile
+                                sub-panel-context="{...tileChangeSummary, tileContext:fields.tileContext}"
+                                csp-context="props.cspContext"></ep-change-summary-tile>
+                        </div>
+                    </aw-panel-section>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

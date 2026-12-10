@@ -1,0 +1,8 @@
+<div class="sw-column w-12" exist-when="conditions.isProductBopExist">
+    <div class="sw-row aw-ep-searchBoxStyle">
+        <ep-structure-search  view-id="EpFunctionalPlanReadOnlyTree_EpStructureSearch" sub-panel-context="fields.epProductBopSearchContext" exist-when="ctx.preferences.EP_EnableStructureSearch[0] === 'true'"></ep-structure-search>
+    </div>
+    <div class="sw-row h-12">
+        <ep-tree-table view-id="EpFunctionalPlanReadOnlyTree_EpTreeTable" sub-panel-context="{...data.functionalPlanStructureData, ...props.subPanelContext}" structure-search-context="fields.epProductBopSearchContext" selection-data="data.selectionData"></ep-tree-table>
+    </div>
+</div>

@@ -1,0 +1,19 @@
+{
+  "name": "ep-bvr-kit",
+  "description": "",
+  "modules": [
+    "ep-bvr-kit"
+  ],
+  "version": "7.1.7",
+  "OOTB": true,
+  "soaDeps": [
+    "Mbc0.Soa.MfgBvrCore"
+  ],
+  "extraDeps": [
+    "js/epPertGraphRenderService",
+    "js/epPertGraphDragAndDropHandler",
+    "js/epWorkflowIndicationService",
+    "js/epAssignmentIndicationService",
+    "js/epLeavePlaceHandler"
+  ]
+}

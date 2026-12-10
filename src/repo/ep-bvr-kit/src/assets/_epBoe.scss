@@ -1,0 +1,112 @@
+// @<COPYRIGHT>@
+// ==================================================
+// Copyright 2022.
+// Siemens Product Lifecycle Management Software Inc.
+// All Rights Reserved.
+// ==================================================
+// @<COPYRIGHT>@
+
+
+/*=========================================================================*/
+/*============================ EP boe =====================================*/
+/*=========================================================================*/
+
+.aw-ep-epAssignWorkAreaTree .aw-jswidgets-grid {
+    .aw-splm-tablePinnedContainer .ui-grid-row:last-child {
+        border-bottom-width: 0;
+    }
+
+    .aw-splm-tableScrollContainer .ui-grid-row:last-child {
+        border-bottom-width: 0;
+    }
+}
+
+.aw-epStructureSearch-body {
+    padding: $padding_small;
+    margin-bottom: $margin_xsmall;
+    overflow: hidden;
+    min-height: rem-calc(38);
+
+    .aw-uiwidgets-searchBoxContainer {
+        margin-bottom: 0;
+    }
+}
+
+.aw-epStructureSearch-resultItemTitle {
+    display: inherit;
+    padding: rem-calc(9) 0 $padding_small rem-calc(5);
+    height: rem-calc(34);
+}
+
+.aw-epStructureSearchResults {
+    height: rem-calc(100);
+
+    .aw-widgets-cellListItemContainer {
+        align-items: center;
+    }
+
+    .aw-widgets-cellListItem.sw-aria-border {
+        padding-bottom: rem-calc(4);
+        padding-top: rem-calc(4);
+    }
+}
+
+.aw-epStructureSearch-list {
+    li {
+        padding: $padding_xsmall 0 $padding_xsmall 0;
+        border-width: 0;
+        width: 100%;
+
+        .aw-widgets-cellListItemCell {
+            white-space: nowrap;
+            display: contents;
+        }
+    }
+
+    .aw-widgets-modelObjectList {
+        margin-bottom: 0;
+    }
+}
+
+.aw-epStructureSearch-resultItemIcon {
+    height: rem-calc(24);
+    padding-right: $padding_small+$padding_xsmall;
+    vertical-align: bottom;
+}
+
+.aw-epStructureSearch-resultItemText {
+    text-overflow: ellipsis;
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.aw-epStructureSearch-boxstyle {
+
+    textarea,
+    input,
+    input[type="text"],
+    input[type="password"] {
+        border-style: none;
+        padding: rem-calc(5);
+    }
+
+    textarea:focus,
+    textarea:hover,
+    input:focus,
+    input:hover,
+    input[type="text"]:focus,
+    input[type="text"]:hover,
+    input[type="password"]:focus,
+    input[type="password"]:hover {
+        padding: rem-calc(5);
+    }
+}
+
+.aw-ep-searchBoxStyle {
+    max-height: rem-calc(150);
+}
+
+.aw-ep-assignWorkareaTree {
+    overflow-y: auto;
+}

@@ -1,0 +1,10 @@
+{
+    "createMappingPanelTitle": "Добавить",
+    "unMappingCommandTitle": "Исключить",
+    "createMappingCommandTitle": "Добавить",
+    "createMappingButtonTitle": "Добавить",
+    "noTargetPartitionSelected": "Не удалось сопоставить \"{0}\", так как целевой раздел не выбрана",
+    "noSourcePartitionSelected": "Не удалось сопоставить \"{0}\", так как исходный раздел не выбран",
+    "createMappingFailed": "Сопоставленный целевой раздел не был добавлен из-за \"{0}\"",
+    "addButtonTitle" : "Добавить"
+}

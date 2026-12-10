@@ -1,0 +1,68 @@
+{
+    "schemaVersion": "1.0.0",
+    "ports": {
+        "mbmTaskBar_inputObjectPort": {
+            "onChangeAction": "updateMbmTaskBarContext",
+            "syncObject": {}
+        }
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "ctx": {
+        "taskbarfullscreen": null,
+        "taskPageContext": {
+            "cnObject": null,
+            "cnName": null
+        }
+    },
+    "actions": {
+        "updateMbmTaskBarContext": {
+            "actionType": "JSFunction",
+            "method": "updateValueInData",
+            "inputData": {
+                "taskBarInfo": "{{ports.mbmTaskBar_inputObjectPort.syncObject}}"
+            },
+            "outputData": {
+                "mbmTaskBarContext": ""
+            },
+            "deps": "js/mbmTaskBarService"
+        },
+        "updateMbmTaskBarContextAfterToggleChanged": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "taskBarInfo": "{{parameters.eventData.taskBarContext}}"
+            },
+            "outputData": {
+                "mbmTaskBarContext": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "mbm.assignmentStateToggleChanged",
+            "action": "updateMbmTaskBarContextAfterToggleChanged",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        }
+    ],
+    "conditions": {
+        "isTaskbarFullScreen": {
+            "expression": "ctx.taskbarfullscreen && ctx.taskbarfullscreen === 'true'"
+        },
+        "isShowAssignmentState": {
+            "expression": "data.mbmTaskBarContext.mbmOnDemandCompareInfo.showAssignmentState && data.mbmTaskBarContext.mbmOnDemandCompareInfo.showAssignmentState === true"
+        },
+        "isPartialCompareActive": {
+            "expression": "data.mbmTaskBarContext.partialComapareInfo.showPartialCompareBaner === true"
+        },
+        "isTrackingCnEnabled" : {
+            "expression": "ctx.state.params.tracking_cn"
+        }
+    }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "declarativeSecondaryWorkareaTabsSchema-1.0.0.json",
+  "tabs": {
+    "SearchChartAwSearchChart": {
+      "name": "SearchChart",
+      "priority": 50,
+      "view": "AwSearchChart",
+      "visibleWhen": "context.searchState.categories.length > 0 && context.searchState.totalFound > 0 && selection.length === 0 && context.searchState && context.searchState.chartTitle && context.searchState.forceChart && !(context.searchState.thresholdExceeded==='true')"
+    },
+    "SearchResultsEmptyWorkareaAwp0AdvancedSearchSWAEmptyState": {
+      "name": "SearchResultsEmptyWorkarea",
+      "view": "Awp0AdvancedSearchSWAEmptyState",
+      "visibleWhen": "context.searchState.totalFound === 0 && selection.length === 0  && context.nameToken === 'com.siemens.splm.client.search:SearchResultsSubLocation' && !context.searchState.chartProvider"
+    },
+    "AdvancedResultsEmptyWorkareaAwp0AdvancedSearchSWAEmptyState": {
+      "name": "AdvancedResultsEmptyWorkarea",
+      "view": "Awp0AdvancedSearchSWAEmptyState",
+      "visibleWhen": "selection.length === 0  && context.clientScopeURI === 'Awp0AdvancedSearch' && !context.searchState.chartProvider"
+    },
+    "SavedEmptyWorkareaAwp0AdvancedSearchSWAEmptyState": {
+      "name": "SavedEmptyWorkarea",
+      "view": "Awp0AdvancedSearchSWAEmptyState",
+      "visibleWhen": "context.searchState && context.searchState.totalFound > 0 && selection.length === 0  && context.clientScopeURI === 'Awp0SavedSearch' && !context.searchState.chartProvider"
+    }
+  }
+}

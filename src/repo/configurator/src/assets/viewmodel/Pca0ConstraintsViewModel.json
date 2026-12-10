@@ -1,0 +1,86 @@
+{
+    "schemaVersion": "1.0.0",
+    "actions": {},
+    "data": {
+        "_provider": {
+            "name": "Pca0ConstraintsSubLocation",
+            "label": {
+                "source": "/i18n/ConfiguratorExplorerMessages",
+                "key": "Pca0Constraints"
+            },
+            "clientScopeURI": "Pca0Constraints",
+            "nameToken": "com.siemens.splm.client.configuratorexplorer:Pca0ConstraintsSubLocation",
+            "viewBase": "Pca0ConstraintsWrapper",
+            "pwaViewModes": [ "table" ],
+            "context": {
+                "search": {
+                    "hideInContentSearchBox": true
+                }
+            }
+            ,
+            "defaultLayout": {
+                "layout": {
+                    "column": [
+                        {"row":[{ "pwaViewMode": "table" }]},
+                        {"row":[{ "secondaryWorkarea": true}] }
+                    ]
+                },
+                "layoutId": "Awp0LeftRightLayout"
+            }
+        },
+        "searchState": {
+            "initialValues": {
+                "provider": "Pca0ConstraintsProvider",
+                "constraintTypeFilterCategory": {
+                    "isPopulated" : false,
+                    "panelCollapsedState" : false,
+                    "filterValues": []
+                },
+                "featuresFilterCategory": {
+                    "isPopulated" : false,
+                    "panelCollapsedState" : true,
+                    "filterValues": []
+                },
+                "selectedVariability": {
+                    "vmoSelected": [],
+                    "featureSelected": [],
+                    "modelsSelected": [],
+                    "familiesNotExpanded": [],
+                    "userSelectionsPickAndChooseGrid": []
+                },
+                "selectionData": {},
+                "pca0ConstraintsFilterCount" : {
+                    "dbValues" : [0]
+                }
+            },
+            "meta": {
+                "constraintTypeFilterCategory": {
+                    "filterValues": [ {
+                        "selected": {
+                            "field": "true",
+                            "type": "ViewModelProperty"
+                        }
+                    } ]
+                },
+                "featuresFilterCategory": {
+                    "filterValues": [ {
+                        "selected": {
+                            "field": "true",
+                            "type": "ViewModelProperty"
+                        }
+                    } ]
+                },
+                "selectionData": {},
+                "selectedVariability": {}
+            }
+        }
+    },
+    "ctx": {
+        "ConfiguratorCtx": null
+    },
+    "selectionModels": {
+        "constraintsSelectionModel": {
+            "selectionMode": "multiple"
+        }
+    }
+}

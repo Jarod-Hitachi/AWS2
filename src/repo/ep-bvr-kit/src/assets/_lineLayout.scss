@@ -1,0 +1,81 @@
+// @<COPYRIGHT>@
+// ==================================================
+// Copyright 2020.
+// Siemens Product Lifecycle Management Software Inc.
+// All Rights Reserved.
+// ==================================================
+// @<COPYRIGHT>@
+
+.aw-lineLayout-imageViewer {
+    height: 100%;
+    margin: 0 $margin_large;
+
+    aw-viewer-header {
+        display: none;
+    }
+}
+
+.aw-lineLayout-headerContainer {
+    @include flexbox();
+    @include flex-direction(row);
+    @include justify-content(space-between);
+    @include align-items(center);
+    width: 100%;
+    height: rem-calc(56);
+
+    .sw-sessionControls-header {
+        justify-content: flex-end;
+    }
+}
+
+.aw-lineLayout-headerWorkPackageName {
+    font-family: $font_family;
+    font-size: $fontsize_2x_large;
+    font-weight: $normal_font_weight;
+    height: rem-calc(27);
+}
+
+.aw-lineLayout-headerLineName {
+    white-space: nowrap;
+    margin-left: $margin_large;
+    font-family: $font_family;
+    font-size: $fontsize_2x_large;
+    font-weight: $bold_font_weight;
+}
+
+.aw-lineLayout-associatedElementCommandsPanel {
+    display: inline-flex;
+    align-items: center;
+    border: rem-calc(2) dashed;
+    height: rem-calc(216);
+    box-sizing: border-box;
+    width: rem-calc(598);
+    margin: 18% 0 0 34%;
+    box-shadow: none;
+    cursor: pointer;
+
+    .aw-commands-svg {
+        height: rem-calc(22);
+        width: rem-calc(22);
+        display: inline-flex;
+        margin-right: 0;
+    }
+
+    .aw-lineLayout-commandsLabel {
+        margin-right: auto;
+    }
+}
+
+.aw-lineLayout-disabled {
+    cursor: unset;
+
+    .aw-commands-svg {
+        opacity: 60%;
+    }
+}
+
+.aw-lineLayout-commandsLabel {
+    margin-left: rem-calc(10);
+    font-size: $h3_font_size;
+    font-weight: $normal_font_weight;
+}

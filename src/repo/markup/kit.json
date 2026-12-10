@@ -1,0 +1,12 @@
+{
+  "name": "markup",
+  "description": "",
+  "modules": [
+    "markup"
+  ],
+  "version": "7.1.7",
+  "OOTB": true,
+  "soaDeps": [
+    "Awp0.Soa.Markup"
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "slots": {
+    "mfeEpTaskHeaderSlot": {
+      "name": "mfe_header",
+      "view": "EpTaskHeader",
+      "activeWhen": {
+        "condition": "conditions.isOnEPTaskPage"
+      }
+    },
+    "mfeEpTaskBarSlot": {
+      "name": "mfe_taskBar",
+      "view": "MfeTaskbar",
+      "activeWhen": {
+        "condition": "conditions.isOnEPTaskPage"
+      }
+    },
+    "mfeEpToolbarRightSlot": {
+      "name": "mfe_toolbar",
+      "view": "EpToolBar",
+      "activeWhen": {
+        "condition": "conditions.isOnEPTaskPage"
+      }
+    },
+    "showManageHeaderPage": {
+      "name": "ep_taskNavigation",
+      "view": "EpHeaderPageName",
+      "activeWhen": {
+        "condition": "conditions.isOnManagePage"
+      }
+    },
+    "epHeaderNavSlot": {
+      "name": "ep_taskNavigation",
+      "view": "EpTaskNavigation",
+      "activeWhen": {
+        "condition": "conditions.isNotOnManagePage"
+      }
+    },
+    "epProductBOPCnIndicationbarSlot": {
+      "name": "mfe_taskbarLeftSlot",
+      "view": "EpCnIndication",
+      "activeWhen": {
+        "condition": "conditions.isOnProductBOPPage"
+      }
+    },
+    "epFunctionalPlanAccountabilityCheckSettingsSelectorSlot": {
+      "name": "epAccountabilityCheckSettingsSelectorSlot",
+      "view": "EpFunctionalPlanAccountabilityCheckSettingsSelector",
+      "activeWhen": {
+        "condition": "conditions.isOnProductBOPPageWithOrWithoutCN"
+      }
+    },
+    "epAssemblyPlanningSlot": {
+      "name": "mfe_taskbarLeftSlot",
+      "view": "EpBOPLowLevelTaskBarLeftBar",
+      "activeWhen": {
+        "condition": "conditions.isAssemblyPlanningPageAndProcessStructureLoaded"
+      }
+    },
+    "epAssemblyPlanningAccountabilityCheckSettingsSelectorSlot": {
+      "name": "epAccountabilityCheckSettingsSelectorSlot",
+      "view": "ApAccountabilityCheckSettingsSelector",
+      "activeWhen": {
+        "condition": "conditions.isAssemblyPlanningPage"
+      }
+    },
+    "mfeEpIndicationbarSlot": {
+      "name": "mfe_taskbarLeftSlot",
+      "view": "EpBOPLowLevelTaskBarLeftBar",
+      "activeWhen": {
+        "condition": "conditions.isOnWIPage"
+      }
+    },
+    "epAccountabilityCheckSettingsSelectorSlot": {
+      "name": "epAccountabilityCheckSettingsSelectorSlot",
+      "view": "WiAccountabilityCheckSettingsSelector",
+      "activeWhen": {
+        "condition": "conditions.isOnWIPage"
+      }
+    },
+    "epBalancingMfeTaskBarLeftSlot": {
+      "name": "mfe_taskbarLeftSlot",
+      "view": "EpLineBalancingMfeTaskbarLeftSlot",
+      "activeWhen": {
+        "condition": "conditions.isOnLBPage"
+      }
+    },
+    "lineLayoutPageTaskHeaderSlot": {
+      "name": "mfe_header",
+      "view": "LineLayoutPageHeader",
+      "activeWhen": {
+        "condition": "conditions.isOnLineLayoutPage"
+      }
+    },
+    "operationPlanningPageScopeSlot": {
+      "name": "mfe_taskbarLeftSlot",
+      "view": "EpOperationPlanningPageScope",
+      "activeWhen": {
+        "condition": "conditions.isOnOperationPlanningPage"
+      }
+    },
+    "operationPlanningPageTaskbarSlot": {
+      "name": "mfe_toolbar",
+      "view": "EpOperationPlanningPageTaskbar",
+      "activeWhen": {
+        "condition": "conditions.isOnOperationPlanningPage"
+      }
+    },
+    "epBOPCnIndicationbarSlot": {
+      "name": "mfe_taskbarLeftSlot",
+      "view": "EpCnIndication",
+      "activeWhen": {
+        "condition": "conditions.isOnHighLevelPlanningPage"
+      }
+    },
+    "epHeaderScopeSlot": {
+      "name": "ep_taskScope",
+      "view": "EpHeaderScope",
+      "activeWhen": {
+        "condition": "conditions.shouldAddHeaderScopeSlot"
+      }
+    },
+    "epHeaderAdditionsSlot": {
+      "name": "ep_headerAdditions",
+      "view": "EpHeaderAdditions",
+      "activeWhen": {
+        "condition": "conditions.shouldAddHeaderScopeSlot"
+      }
+    },
+    "epHeaderMsgSlot": {
+      "name": "ep_taskHeaderMsg",
+      "view": "EpHeaderMsg",
+      "activeWhen": {
+        "condition": "conditions.inOnEasyplanLocation"
+      }
+    },
+    "timeStudyPageScopeSlot": {
+      "name": "mfe_taskbarLeftSlot",
+      "view": "EpTimeStudyPageScope",
+      "activeWhen": {
+        "condition": "conditions.isOnTimeStudyPage"
+      }
+    },
+    "timeStudyPageTaskbarSlot": {
+      "name": "mfe_toolbar",
+      "view": "EpTimeStudyPageTaskbar",
+      "activeWhen": {
+        "condition": "conditions.isOnTimeStudyPage"
+      }
+    }
+  },
+  "conditions": {
+    "isOnEPTaskPage": {
+      "expression": "ctx.locationContext['ActiveWorkspace:Location'] === 'easyplan'"
+    },
+    "isOnManagePage": {
+      "expression": "ctx.locationContext['ActiveWorkspace:SubLocation'] === 'manageWorkPackageNewSubLocation'"
+    },
+    "isNotOnManagePage": {
+      "expression": "ctx.locationContext['ActiveWorkspace:SubLocation'] !== 'manageWorkPackageNewSubLocation' && ctx.locationContext['ActiveWorkspace:SubLocation'] !== 'operationPlanning' && ctx.locationContext['ActiveWorkspace:SubLocation'] !== 'timeStudy'"
+    },
+    "isOnProductBOPPageWithOrWithoutCN": {
+      "expression": "ctx.sublocation.nameToken==='functionalPlan'"
+    },
+    "isOnProductBOPPage": {
+      "expression": "ctx.sublocation.nameToken==='functionalPlan' && ctx.state.params.tracking_cn && ctx.state.params.tracking_cn !== null"
+    },
+    "isAssemblyPlanningPage": {
+      "expression": "ctx.sublocation.nameToken === 'assemblyPlanning'"
+    },
+    "isAssemblyPlanningPageAndProcessStructureLoaded": {
+      "expression": {
+        "$or": [
+          {
+            "$and": [
+              {
+                "$source": "ctx.sublocation.nameToken",
+                "$query": {
+                  "$eq": "assemblyPlanning"
+                }
+              },
+              {
+                "$source": "ctx.epTaskPageContext.processStructure.uid",
+                "$query": {
+                  "$notNull": true
+                }
+              }
+            ]
+          },
+          {
+            "$and": [
+              {
+                "$source": "ctx.sublocation.nameToken",
+                "$query": {
+                  "$eq": "functionalPlan"
+                }
+              },
+              {
+                "$source": "ctx.epTaskPageContext.functionalPlan.uid",
+                "$query": {
+                  "$notNull": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "isOnWIPage": {
+      "expression": "ctx.sublocation.nameToken === 'workInstructions'"
+    },
+    "isOnLBPage": {
+      "expression": {
+        "$source": "ctx.sublocation.nameToken",
+        "$query": {
+          "$eq": "lineBalancing"
+        }
+      }
+    },
+    "isOnLineLayoutPage": {
+      "expression": "ctx.locationContext['ActiveWorkspace:SubLocation'] === 'lineLayoutPage'"
+    },
+    "isOnOperationPlanningPage": {
+      "expression": "ctx.sublocation && ctx.sublocation.nameToken && ctx.sublocation.nameToken === 'operationPlanning'"
+    },
+    "isOnHighLevelPlanningPage": {
+      "expression": "ctx.sublocation.nameToken==='highLevelPlanning' && ctx.state.params.tracking_cn && ctx.state.params.tracking_cn !== null"
+    },
+    "inOnEasyplanLocation": {
+      "expression": "ctx.locationContext['ActiveWorkspace:Location'] === 'easyplan' && (ctx.readOnlyEffectivityModeData || (ctx.ep.scopeObject.props.bl_rev_checked_out_user && ctx.ep.scopeObject.props.bl_rev_checked_out_user.dbValues[0] !== ' ' && ctx.ep.scopeObject.props.bl_rev_checked_out_user.dbValues[0] !== ctx.userSession.props.user.displayValues[0]))"
+    },
+    "shouldAddHeaderScopeSlot": {
+      "expression": "!conditions.isOnAlignEbomMbomPage &&  ctx.sublocation.nameToken !== 'manageWorkPackageNewSubLocation' && ctx.sublocation.nameToken  !== 'globalMbomManager:taskPageSubLocation' && ctx.sublocation.nameToken  !== 'integratedBomManager:taskPageSubLocation'"
+    },
+    "isOnTimeStudyPage": {
+      "expression": "ctx.sublocation && ctx.sublocation.nameToken && ctx.sublocation.nameToken === 'timeStudy'"
+    }
+  }
+}

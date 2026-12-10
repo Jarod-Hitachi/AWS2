@@ -1,0 +1,10 @@
+{
+    "cancel": "Anuluj",
+    "clone": "Klonuj",
+    "pasteSuccessMessage": "\"{0}\" dodano do {1}",
+    "pasteMultipleSuccessMessage": "{0} wyborów dodano do \"{1}\"",
+    "pasteBeforeSuccessMessage": "Dodano \"{0}\" przed {1}",
+    "pasteAfterSuccessMessage": "\"{0}\" dodano po {1}",
+    "pasteAfterMultipleSuccessMessage": "Dodano {0} wyborów po \"{1}\"",
+    "pasteBeforeMultipleSuccessMessage": "Dodano {0} wyborów przed \"{1}\""
+}

@@ -1,0 +1,21 @@
+<div class="aw-reports-defaultView" exist-when="data.showDefaultMessage">
+    <aw-empty-workarea
+        image="graEmptyReport128"
+        hint="i18n.generateReportHint"
+        action="actions.openGenerateReport"
+        link-visibility="true"
+        link-text="i18n.generateAdvCommandName">
+    </aw-empty-workarea>
+</div>
+<div class="sw-column" exist-when="!data.showDefaultMessage" justify="center">
+    <div class="sw-row aw-reportView-containerSize w-12" align-content="center" exist-when="!data.showAwReport">
+        <iframe title="{{i18n.reportsPage}}" class="aw-reports-frameSize"></iframe>
+    </div>
+    <div class="sw-row aw-reportView-containerSize w-12" align-content="center" exist-when="data.showAwReport">
+        <!-- <aw-include name="showReportImage" class="aw-reports-frameSize" sub-panel-context="data.selectedReport"></aw-include> -->
+        <!-- <aw-report-viewer class="aw-reports-frameSize" sub-panel-context="{...data.selectedReport, selectionData:subPanelContext.selectionData}"></aw-report-viewer> -->
+        <aw-active-report-viewer report-template="data.selectedReport" sub-panel-context="{ ...subPanelContext}"></aw-active-report-viewer>
+    </div>
+</div>
+
+

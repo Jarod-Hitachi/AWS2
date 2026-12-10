@@ -1,0 +1,147 @@
+{
+    "schemaVersion": "1.0.0",
+    "actions": {
+        "brexValidate": {
+            "actionType": "TcSoaService",
+            "serviceName": "ContMgmtS1000D40-2014-06-ContMgmtS1000D40",
+            "method": "brexValidation",
+            "inputData": {
+                "input": "{{function:getValidationInputs}}",
+                "isAsync": "{{function:getAsyncInput}}"
+            },
+            "outputData": {
+                "brexReadTicket": "logTransientFileReadTicket",
+                "brexSvcData": "ServiceData"
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "complete",
+                        "eventData": {
+                            "source": "toolAndInfoPanel"
+                        }
+                    },
+                    {
+                        "name": "ctm1.brexComplete"
+                    },
+                    {
+                        "name": "ctm1.closePopup"
+                    }
+                ],
+                "failure": [
+                    {
+                        "name": "complete",
+                        "eventData": {
+                            "source": "toolAndInfoPanel"
+                        }
+                    },
+                    {
+                        "name": "ctm1.brexComplete"
+                    }
+                ]
+            },
+            "actionMessages": {
+                "success": [
+                    {
+                        "condition": "data.brexIsSync.dbValue === true",
+                        "message": "brexValidationInProgress"
+                    }
+                ],
+                "failure": [
+                    {
+                        "message": "brexValidationError"
+                    }
+                ]
+            },
+            "deps": "js/Ctm1BrexValidationService"
+        },
+        "downloadBrexLog": {
+            "actionType": "JSFunction",
+            "method": "downloadBrexLog",
+            "inputData": {
+                "data": "{{data}}"
+            },
+            "deps": "js/Ctm1BrexValidationService"
+        },
+        "closePopupWindow": {
+            "actionType": "JSFunction",
+            "method": "hide",
+            "inputData": {
+                "popupId": "{{subPanelContext.popupOptions.popupId}}"
+            },
+            "deps": "js/popupService"
+        }
+    },
+
+    "onEvent": [
+        {
+            "eventId": "ctm1.brexComplete",
+            "action": "downloadBrexLog"
+        },
+        {
+            "eventId": "ctm1.closePopup",
+            "action": "closePopupWindow"
+        }
+    ],
+
+    "functions": {
+        "getValidationInputs":
+        {
+            "functionName": "getValidationInputs",
+            "parameters":
+            [
+                "{{ctx}}"
+            ]
+        },
+        "getAsyncInput":
+        {
+            "functionName": "getAsyncInput",
+            "parameters":
+            [
+                "{{data}}"
+            ]
+        }
+    },
+
+    "messages": {
+        "brexValidationInProgress": {
+            "messageType": "INFO",
+            "messageText": "{{i18n.brexValidationInProgress}}"
+        },
+        "brexValidationError": {
+            "messageType": "ERROR",
+            "messageText": "{{errorCode}}"
+        }
+    },
+
+    "data": {
+        "brexIsSync": {
+            "type": "BOOLEAN",
+            "isRequired": "false",
+            "isEditable": "true",
+            "dbValue": false,
+            "displayName": "{{i18n.brexRunInBackground}}",
+            "vertical": true,
+            "labelPosition": "PROPERTY_LABEL_AT_LEFT",
+            "propertyRadioFalseText": "{{i18n.brexWaitForResults}}"
+        }
+    },
+
+    "ctx": {
+        "xrtSummaryContextObject": {
+            "type": "object"
+        }
+    },
+
+    "i18n": {
+        "brexValidation": ["ContentMgmtMessages"],
+        "brexTargetHeader": ["ContentMgmtMessages"],
+        "brexRunInBackground": ["ContentMgmtMessages"],
+        "brexWaitForResults": ["ContentMgmtMessages"],
+        "brexValidationBtn": ["ContentMgmtMessages"],
+        "brexValidationInProgress": ["ContentMgmtMessages"],
+        "brexLogDownloadSuccess": ["ContentMgmtMessages"],
+        "brexLogDownloadFailure": ["ContentMgmtMessages"],
+        "closeBrexLog": ["ContentMgmtMessages"]
+    }
+}

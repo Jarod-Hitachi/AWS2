@@ -1,0 +1,5 @@
+<mfe-message sub-panel-context="data.messages.noActivities" exist-when="conditions.showNoActivitiesMsg"></mfe-message>
+<div class="flex-auto sw-row" show-when="conditions.hasInput">
+    <aw-splm-table show-when="conditions.hasActivities || conditions.noActivitiesAfterFilter" gridid="EpActivitiesTable" class="aw-ep-treeTable" table-context="{ columnsData: fields.columnsData }"></aw-splm-table>
+</div>
+

@@ -1,0 +1,38 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "headerIconUrl": "assets/image/indicatorInfo16.svg",
+        "legendDetails": {
+            "legendType": "SelectionSummaryDialogTreeHeader",
+            "legendItems": [ {
+                    "icon": "indicatorApprovedPass16",
+                    "label": "{{i18n.positiveSelectionTitle}}"
+                },
+                {
+                    "icon": "miscUiExcludeBox18",
+                    "label": "{{i18n.negativeSelectionTitle}}"
+                },
+                {
+                    "icon": "indicatorDefaultSelection16",
+                    "label": "{{i18n.defaultSelectionTitle}}"
+                },
+                {
+                    "icon": "indicatorSystemSelection16",
+                    "label": "{{i18n.systemSelectionTitle}}"
+                },
+                {
+                    "icon": "indicatorConfiguredOut16",
+                    "label": "{{i18n.isUnconfigured}}"
+                }
+            ]
+        }
+    },
+    "i18n": {
+        "positiveSelectionTitle": [ "ConfiguratorCommonMessages" ],
+        "negativeSelectionTitle": [ "ConfiguratorCommonMessages" ],
+        "defaultSelectionTitle": [ "ConfiguratorMessages" ],
+        "systemSelectionTitle": [ "ConfiguratorMessages" ],
+        "isUnconfigured": [ "FullScreenConfigurationMessages" ]
+
+    }
+}

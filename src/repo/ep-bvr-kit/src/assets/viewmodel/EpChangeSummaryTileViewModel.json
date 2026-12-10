@@ -1,0 +1,86 @@
+{
+    "schemaVersion": "1.0.0",
+
+    "data":{},
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        },
+        "csp-context":{
+            "type": "object"
+        }
+    },
+    "actions":{
+        "updateSubTileSelectionChange":{
+            "actionType":"JSFunction",
+            "method":"updateSubTileSelectionChange",
+            "inputData": {
+                "data": "{{subPanelContext}}",
+                "eventData":"{{parameters.eventData.contextData}}",
+                "syncObject":"{{props.cspContext}}"
+            },
+            "outputData":{
+                "selectedObject":{}
+            },
+            "events": {
+                "success": [ {
+                    "name": "mbm.subTileSelectionChange",
+                    "eventData": {
+                        "selectedObject":"{{data.selectedObject}}"
+                    },
+                    "condition": "data.selectedObject"
+                } ]
+            },
+            "deps":"js/epChangeSummaryTileInstance"
+        },
+        "deleteSubTileInfo":{
+            "actionType":"JSFunction",
+            "method":"deleteSubTileInfo",
+            "inputData": {
+                "data": "{{subPanelContext}}"
+            },
+            "deps":"js/epChangeSummaryTileInstance"
+        },
+        "allAction":{
+            "actionType":"Event",
+            "method": "Event",
+            "inputData":{
+                "events": [
+                    {
+                        "name": "allActionEvent",
+                        "eventData": {
+                            "contextData": "{{subPanelContext}}"
+                        }
+                    }
+                ]
+            }
+        }
+    },
+
+    "conditions": {
+        "allActionVisible": {
+            "expression": "subPanelContext.configData.actions && subPanelContext.configData.actions.allActions && subPanelContext.configData.actions.allActions[subPanelContext.changeType.type]"
+        },
+        "shouldUpdateSubTileSelectionChange": {
+            "expression": "!subPanelContext.configData.limitEvents"
+        }
+    },
+    "onEvent":[
+        {
+            "eventId": "ep.subTileClickEvent",
+            "action": "updateSubTileSelectionChange",
+            "condition":"conditions.shouldUpdateSubTileSelectionChange",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId":"mbm.updateChangeSummary",
+            "action":"deleteSubTileInfo"
+        },
+        {
+            "eventId":"mbm.focusModeUpdatedEvent",
+            "action":"deleteSubTileInfo"
+        }
+    ]
+}

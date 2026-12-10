@@ -1,0 +1,10 @@
+{
+    "cancel": "취소",
+    "clone": "복제",
+    "pasteSuccessMessage": "\"{0}\"이(가) {1}에 추가되었습니다.",
+    "pasteMultipleSuccessMessage": "{0} 선택이 \"{1}\"에 추가되었습니다.",
+    "pasteBeforeSuccessMessage": "\"{0}\"이(가) {1} 앞에 추가되었습니다.",
+    "pasteAfterSuccessMessage": "\"{0}\"이(가) {1} 뒤에 추가되었습니다.",
+    "pasteAfterMultipleSuccessMessage": "{0} 선택 항목이 \"{1}\" 뒤에 추가되었습니다.",
+    "pasteBeforeMultipleSuccessMessage": "{0} 선택 항목이 \"{1}\" 앞에 추가되었습니다."
+}

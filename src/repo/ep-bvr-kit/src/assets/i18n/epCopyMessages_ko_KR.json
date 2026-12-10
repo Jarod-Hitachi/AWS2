@@ -1,0 +1,16 @@
+{
+    "copyObjectToClipboard": "{0}이(가) 클립보드로 복사되었습니다.",
+    "epCopySingleSuccessful": "\"{0}\"이(가) 클립보드로 복사되었습니다.",
+    "epCopyMultipleSuccessful": "{0} 선택 사항이 클립보드로 복사되었습니다.",
+    "epCmdPasteIntoTitle": "대상에 붙여 넣기",
+    "epCmdPasteGroupTitle": "붙여넣기",
+    "epCmdPasteBeforeTitle": "앞에 붙여넣기",
+    "epCmdPasteAfterTitle": "뒤에 붙여넣기",
+    "epPasteRefPartsTitle": "참조로 붙여넣기",
+    "epPasteRefPartsDescription": "개체를 참조 파트로 할당합니다.",
+    "epPasteRefPartsCriteria": "붙여넣기 전에 EBOM-MBOM 정렬 타스크 페이지의 MBOM 구조에서 개체를 복사해야 합니다.",
+    "epPasteInspectionDefinitionPartsTitle": "검사로 붙여넣기",
+    "epPasteInspectionDefinitionPartsDescription": "검사 정의 개체를 검사 파트로 할당합니다.",
+    "epPasteInspectionDefinitionPartsCriteria": "붙여넣기 전에 관련 개체 페이지의 제어 계획 구조에서 개체를 복사해야 합니다.",
+    "epCutCopyMultipleObjectsMessage": "동일한 부모를 가지는 개체만 잘라내거나 복사할 수 있습니다."
+}

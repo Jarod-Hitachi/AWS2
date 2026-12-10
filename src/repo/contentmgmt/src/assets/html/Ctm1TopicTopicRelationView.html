@@ -1,0 +1,5 @@
+<aw-panel visible-when="conditions.isAddChildOrSiblingInPallette">
+    <aw-widget prop="data.relationSelection" visible-when="conditions.showRelationSelection"></aw-widget>
+    <aw-widget prop="data.referenceTopicType" visible-when="conditions.showDitaRefTopicType" depend-on="relationSelection" on-change="updateReferenceTopicType"></aw-widget>
+    <aw-widget prop="data.ctm0KeyName" visible-when="conditions.showDitaRefTopicType"></aw-widget>
+</aw-panel>

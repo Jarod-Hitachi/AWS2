@@ -1,0 +1,20 @@
+{
+  "$schema": "declarativeIndicatorsSchema-1.0.0.json",
+  "indicators": {
+    "occmgmt_checked_out": {
+      "tooltip": {
+        "showPropDisplayName": false,
+        "propNames": [
+          "checked_out_user",
+          "checked_out_date"
+        ]
+      },
+      "type": {
+        "names": [
+          "Mdl0ApplicationModel"
+        ]
+      },
+      "iconId": "indicatorCheckedOut"
+    }
+  }
+}

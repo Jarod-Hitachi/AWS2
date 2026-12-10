@@ -1,0 +1,8 @@
+{
+    "awb0_variantCommands": "Příkazy variant",
+    "showExcludedByVariants": "Zobrazit vyloučené položky podle variant",
+    "Awb0AddNewVariantRuleCmdDesc": "Přidejte další pravidlo varianty pro konfiguraci struktury.",
+    "Awb0ShowUnconfiguredByVariantsDesc": "Přepnutím zobrazte nebo skryjte výskyty vyloučené aktuálně použitou konfigurací varianty.",
+    "Awb0SaveVariantRuleDesc": "Uložte změny pravidla varianty.",
+    "configure":"Konfigurovat"
+}

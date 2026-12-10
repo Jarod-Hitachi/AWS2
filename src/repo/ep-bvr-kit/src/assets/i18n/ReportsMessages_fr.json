@@ -1,0 +1,10 @@
+{
+    "createReportCommandTitle": "Rapports",
+    "cancelReportBtn": "Annuler",
+    "createReportBtn": "Créer",
+    "selectReportTypeLabel": "Sélectionner un type de rapport",
+    "createReportPopupTitle": "Créer un rapport",
+    "reportCommandSelectionBasedDesc": "Générer un rapport pour le noeud sélectionné.",
+    "reportCommandDesc": "Générer un rapport pour le domaine.",
+    "runInBackGroundActionBox": "Créer en tâche de fond"
+}

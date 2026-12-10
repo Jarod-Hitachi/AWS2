@@ -1,0 +1,151 @@
+{
+    "schemaVersion": "1.0.0",
+    "dataProviders": {},
+    "i18n": {
+        "workPackageLinkLabel": [
+            "AuthorPlantMessages"
+        ]
+    },
+    "actions": {
+        "getLoadTypeInput": {
+            "actionType": "JSFunction",
+            "method": "getLoadTypeInputs",
+            "inputData": {
+                "loadType": ["Header"],
+                "objectUid": "{{ctx.state.params.cc_uid}}"
+            },
+            "outputData": {
+                "loadTypeInputs": ""
+            },
+            "deps": "js/epLoadInputHelper"
+        },
+        "loadObject": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadObject",
+            "parameters": {
+                "loadTypeInputs": "{{result.loadTypeInputs}}"
+            },
+            "inputData": {
+                "loadTypeInputs": "{{parameters.loadTypeInputs}}",
+                "replaceContext": true
+            },
+            "deps": "js/epLoadService"
+        },
+        "getWorkPackageForLink": {
+            "actionType": "JSFunction",
+            "method": "getCtx",
+            "inputData": {
+                "path": "epPageContext.collaborationContext.props.object_string.dbValues[0]"
+            },
+            "outputData": {
+                "workPackageLink.propertyDisplayName": ""
+            },
+            "deps": "js/appCtxService"
+        },
+        "initReadOnlyMode": {
+            "actionType": "JSFunction",
+            "method": "setReadOnlyMode",
+            "inputData": {
+                "readOnly": false,
+                "message": ""
+            },
+            "deps": "js/mfeReadOnlyService"
+        },
+        "updateTags": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "initReadOnlyMode"
+                },
+                {
+                    "action": "registerWorkareaPolicy"
+                },
+                {
+                    "action": "getLoadTypeInput",
+                    "outputArg": [
+                        "loadTypeInputs"
+                    ]
+                },
+                {
+                    "action": "loadObject",
+                    "inputArg": {
+                        "loadTypeInputs": "{{actionData.loadTypeInputs}}"
+                    },
+                    "outputArg": [
+                        "loadObjectResponse"
+                    ]
+                },
+                {
+                    "action": "getWorkPackageForLink"
+                }
+            ]
+        },
+        "unRegisterWorkareaPolicy": {
+            "actionType": "JSFunction",
+            "method": "unregister",
+            "inputData": {
+                "name": "workareaPolicy"
+            },
+            "deps": "js/mfePolicyService"
+        },
+        "registerWorkareaPolicy": {
+            "actionType": "JSFunction",
+            "method": "register",
+            "inputData": {
+                "name": "workareaPolicy",
+                "policyObj": {
+                    "types": [{
+                            "name": "Mfg0BvrWorkarea",
+                            "properties": [{
+                                "name": "Mfg0linkedPlantBOPObject"
+                            }]
+                        }
+                    ]
+                }
+            },
+            "deps": "js/mfePolicyService"
+        },
+        "navigateToManagePage": {
+            "actionType": "JSFunction",
+            "method": "navigateToManagePage",
+            "inputData": {
+                "objectToNavigate": "{{ctx.epPageContext.collaborationContext}}"
+            },
+            "deps": "js/epNavigationService"
+        },
+        "updateAceTreeLoadDataResult": {
+            "actionType": "JSFunction",
+            "method": "updateCtx",
+            "deps": "js/appCtxService",
+            "inputData": {
+                "name": "aceTreeLoadDataResult",
+                "value": "{{parameters.eventData.treeLoadResult}}"
+            }
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "occDataProvider.treeNodesLoaded",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            },
+            "action": "updateAceTreeLoadDataResult"
+        }
+    ],
+    "data" : {
+        "workPackageLink": {
+            "displayName": "",
+            "type": "STRING"
+        }
+    },
+    "messages": {},
+    "conditions": {},
+    "grids": {},
+    "dataParseDefinitions": {},
+    "functions": {},
+    "columnProviders": {},
+    "lifecycleHooks": {
+        "onMount": "updateTags",
+        "onUnmount": "unRegisterWorkareaPolicy"
+    }
+}

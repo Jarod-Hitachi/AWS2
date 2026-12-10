@@ -1,0 +1,10 @@
+{
+    "createMappingPanelTitle": "添加",
+    "unMappingCommandTitle": "移除",
+    "createMappingCommandTitle": "添加",
+    "createMappingButtonTitle": "添加",
+    "noTargetPartitionSelected": "由于未选择目标，因此未映射“{0}”",
+    "noSourcePartitionSelected": "由于未选择源分区，因此未映射“{0}”",
+    "createMappingFailed": "由于“{0}”的原因，未添加已映射的目标分区",
+    "addButtonTitle" : "添加"
+}

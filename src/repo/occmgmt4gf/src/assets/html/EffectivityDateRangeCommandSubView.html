@@ -1,0 +1,17 @@
+<aw-flex-row>
+    <aw-flex-column width="12">
+        <aw-panel-body>
+            <aw-flex-column width="12">
+                <aw-date prop="data.startDate"></aw-date>
+                <aw-listbox prop="data.endDateOptions" list="data.endDateList.dbValue">
+                </aw-listbox>
+                <aw-widget prop="data.endDate" exist-when="data.endDateOptions.dbValue=='Date'"></aw-widget>
+            </aw-flex-column>
+        </aw-panel-body>
+        <aw-panel-footer>
+            <aw-button action="handleConfigureButtonClick" visible-when="conditions.showConfigureButton">
+                <aw-i18n>i18n.configure</aw-i18n>
+            </aw-button>
+        </aw-panel-footer>
+    </aw-flex-column>
+</aw-flex-row>

@@ -1,0 +1,38 @@
+{
+  "slots": {
+    "ChangeContextChipSlot": {
+      "name": "aw_changeContext",
+      "view": "AwChangeContextChip",
+      "activeWhen": true
+    },
+    "Cm1MergeChangesHeaderTitleSlot": {
+      "name": "aw_headerTitle",
+      "view": "Cm1MergeChangesHeaderTitle",
+      "activeWhen": {
+        "condition": "conditions.IsMergeChangesSubLocation"
+      }
+    },
+    "Cm1MergeChangesTaskBarSlot": {
+      "name": "aw_taskBar",
+      "view": "Cm1MergeChangesTaskbar",
+      "activeWhen": {
+        "condition": "conditions.IsMergeChangesSubLocation"
+      }
+    },
+    "Cm1ChangeBomCommandBarSlot": {
+      "name": "aw_pwaCommandBar",
+      "view": "Cm1ChangeBomCommandBar",
+      "activeWhen": {
+        "condition": "conditions.IsChangeBOMSubLocation"
+      }
+    }
+  },
+  "conditions": {
+    "IsMergeChangesSubLocation": {
+      "expression": "ctx.sublocation.nameToken === 'com.siemens.splm.client.change:mergeChangesSubLocation' || ctx.state.params.srcPartUsgRevUID !== undefined"
+    },
+    "IsChangeBOMSubLocation": {
+      "expression": "ctx.sublocation.nameToken === 'com.siemens.splm.client.changeBomOccmgmt:ChangeBOMSubLocation'"
+    }
+  }
+}

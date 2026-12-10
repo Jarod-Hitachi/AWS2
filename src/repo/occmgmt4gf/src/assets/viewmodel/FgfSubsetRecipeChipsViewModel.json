@@ -1,0 +1,195 @@
+{
+    "schemaVersion": "1.0.0",
+    "imports": [],
+    "actions": {
+        "render": {
+            "method": "fgfSubsetRecipeChipsRenderFunction",
+            "deps": "js/FgfSubsetRecipeChipsService",
+            "options": {
+                "elementRefList": [
+                    "chiplist"
+                ]
+            }
+        },
+        "chipOverflowPopup": {
+            "actionType": "popup",
+            "options": {
+                "placement": "bottom-start",
+                "toggleMode": true,
+                "whenParentScrolls": "close",
+                "clickOutsideToClose": true,
+                "anchor": "closePopupAnchor",
+                "resizeToClose": true
+            }
+        },
+        "buildRecipeChips": {
+            "actionType": "JSFunction",
+            "method": "buildRecipeChips",
+            "inputData": {
+                "recipe": "{{props.recipeObject.recipe}}"
+            },
+            "outputData": {
+                "recipeChips": ""
+            },
+            "deps": "js/FgfSubsetRecipeChipsUtils"
+        },
+        "calculateOverflow": {
+            "actionType": "JSFunction",
+            "method": "calculateOverflow",
+            "inputData": {
+                "elementRefList": "{{parameters.elementRefList}}",
+                "data": "{{data}}",
+                "moreText": "{{i18n.MORE_LINK_TEXT}}"
+            },
+            "outputData": {
+                "displayRecipeChips": "displayChips",
+                "overflowConfig.overflownChips":"overflownChips",
+                "displayOverflowButton": "displayOverflowButton"
+            },
+            "deps": "js/FgfSubsetRecipeChipsService"
+        },
+        "clearRecipe": {
+            "actionType": "JSFunction",
+            "method": "clearRecipe",
+            "inputData": {
+                "recipeObject":"{{props.recipeObject}}"
+            },
+            "deps": "js/FgfSubsetRecipeChipsUtils"
+        },
+        "resetDisplayChipArray": {
+            "actionType": "JSFunction",
+            "method": "resetDisplayOverflow",
+            "inputData": {
+                "data": "{{data}}"
+            },
+            "outputData": {
+                "displayRecipeChips": "displayChips"
+            },
+            "deps": "js/FgfSubsetRecipeChipsService"
+        },
+        "clearAllConfirmationMessage": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {}
+                ]
+            },
+            "actionMessages": {
+                "success": [ {
+                    "message": "clearAllMessage"
+                } ]
+            }
+        },
+        "batchActionOnChipBuild":{
+            "actionType": "batchJob",
+            "steps":[
+                {
+                    "action":"buildRecipeChips"
+                },
+                {
+                    "action":"calculateOverflow"
+                }
+            ]
+        }
+    },
+    "data": {
+        "recipeChips": [],
+        "displayRecipeChips": [],
+        "chipsModel": [],
+        "inHeader": "",
+        "displayOverflowButton": "",
+        "clearAllDisplayName": "",
+        "overflowConfig": {
+            "overflownChips": [],
+            "hideMore": true
+        },
+        "operatorCommandFilter": {
+            "id": "miscFilter",
+            "action": "operatorClickFilter",
+            "iconName": "miscFilter",
+            "tooltip": "{{i18n.filterButtonTitle}}"
+        },
+        "operatorCommandInclude": {
+            "id": "miscFilterInclude",
+            "action": "operatorClickInclude",
+            "iconName": "miscFilterInclude",
+            "tooltip": "{{i18n.subsetRecipeOperatorInclude}}"
+        },
+        "operatorCommandExclude": {
+            "id": "miscFilterExclude",
+            "action": "operatorClickExclude",
+            "iconName": "miscFilterExclude",
+            "tooltip": "{{i18n.subsetRecipeOperatorExclude}}"
+        }
+    },
+    "conditions": {
+        "shouldShowFilterChips": {
+            "expression": "data.recipeChips && data.recipeChips.length > 0"
+        }
+    },
+    "messages": {
+        "clearAllMessage": {
+            "messageType": "WARNING",
+            "messageText": "{{i18n.confirmClearAllMsg}}",
+            "messageTextParams": [],
+            "navigationOptions": [ {
+                    "option": "cancel",
+                    "text": "{{i18n.CancelText}}",
+                    "action": ""
+                },
+                {
+                    "option": "clear",
+                    "text": "{{i18n.ClearText}}",
+                    "action": "clearRecipe"
+                }
+            ]
+        }
+    },
+    "onEvent": [
+    ],
+    "i18n": {
+        "ClearText": [
+            "OccurrenceManagementSubsetConstants"
+        ],
+        "CancelText": [
+            "OccurrenceManagementSubsetConstants"
+        ],
+        "confirmClearAllMsg": [
+            "OccurrenceManagementSubsetConstants"
+        ],
+        "nSelectedLabel": [
+            "OccurrenceManagementSubsetConstants"
+        ],
+        "MORE_LINK_TEXT": [ "BaseMessages" ],
+        "subsetRecipeOperatorInclude": [
+            "OccurrenceManagementSubsetConstants"
+        ],
+        "subsetRecipeOperatorExclude": [
+            "OccurrenceManagementSubsetConstants"
+        ],
+        "filterButtonTitle": [
+            "OccurrenceManagementSubsetConstants"
+        ]
+    },
+    "lifecycleHooks": {
+        "render": "render",
+        "onUpdate": [
+            {
+                "action": "batchActionOnChipBuild",
+                "observers": [ "props.recipeObject.recipe" ]
+            }
+        ]
+    },
+    "props": {
+        "search-object": {
+            "type": "object"
+        },
+        "recipe-object":{
+            "type": "object"
+        },
+        "subPanelContext" :{
+            "type": "object"
+        }
+    }
+}

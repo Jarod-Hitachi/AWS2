@@ -1,0 +1,7 @@
+{
+    "epGlobalSearchCommandTitle": "搜尋",
+    "epGlobalSearchCommandDesc": "在選定列下搜尋物件。",
+    "epSearchResultsOutOfScopeInfo": "某些搜尋結果可能超出此頁面的範圍。",
+    "epSearchNotSupportedInfo": "不支援在工藝資源下進行搜尋。",
+    "epOutOfScope": "超出範圍"
+}

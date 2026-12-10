@@ -1,0 +1,14 @@
+<div>
+    <aw-link-with-popup exist-when="!readonly" prop="currentselection">
+            <div class= "aw-occmgmt-mainScrollPanel aw-base-scrollPanel">
+                <div class="aw-occmgmt-popupScrollPanel" >
+                    <aw-list-filter prop="filterbox" dataprovider="dataprovider">
+                        <div class="aw-widgets-cellTop">{{item.props.object_name.dbValue}}</div>
+                    </aw-list-filter>
+                </div>
+            </div>
+    </aw-link-with-popup>
+
+    <!-- Read only display -->
+    <aw-property-non-edit-val prop="currentselection" exist-when="readonly"></aw-property-non-edit-val>
+</div>

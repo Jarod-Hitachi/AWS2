@@ -1,0 +1,43 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+
+    "actions":{
+        "updateRelationType": {
+            "actionType": "JSFunctionAsync",
+            "method": "updateRelationType",
+            "inputData": {
+                "selectedObject": "{{subPanelContext.selectedObject}}",
+                "relationType": "{{data.fileRelationList.dbValue}}",
+                "parentObject": "{{subPanelContext.parentObject}}"
+            },
+            "deps": "js/epFileAttachmentService"
+        }
+    },
+    
+    "data": {
+        "fileRelationList": {
+            "displayName": "{{i18n.updateFileRelation}}",
+            "type": "STRING",
+            "isRequired": "true",
+            "hasLov": "true"
+        },
+       
+        "fileRelationValues": {
+            "type": "STRING",
+            "dbValue": "{{subPanelContext.fileRelationsValues}}"
+        }
+    },
+    "i18n": {
+        "done": [
+            "DetailsMessages"
+        ],
+        "updateFileRelation": [
+            "DetailsMessages"
+        ]
+    }
+    }

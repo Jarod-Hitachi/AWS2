@@ -1,0 +1,18 @@
+{
+    "epShowActivitiesToggleCommandTitle": "Zeitverwaltung anzeigen",
+    "epHideActivitiesToggleCommandTitle": "Zeitverwaltung ausblenden",
+    "activitiesTitle": "Zeitverwaltung",
+    "noActivities": "Keine Aktivitäten vorhanden.",
+    "processDisplayName": "Prozess",
+    "operationDisplayName": "Vorgang",
+    "durationDataDisplayName": "Dauer",
+    "activityDetailsTitle": " ({0} von {1} Aktivitäten)",
+    "selectOperation": "Wählen Sie ein Vorgang aus, um seine Aktivitäten anzuzeigen.",
+    "cancelButton": "Abbrechen",
+    "deleteButton": "Löschen",
+    "deleteButtonTitle": "Löschen",
+    "deleteActivities": "Diese {0} Objekte dauerhaft löschen?",
+    "deleteActivite": "\"{0}\" dauerhaft löschen?",
+    "createClassicActivityCmdTitle": "Aktivität erstellen",
+    "createClassicActivityCmdDescription": "Erstellen Sie eine neue Aktivität und deren Eigenschaften."
+}

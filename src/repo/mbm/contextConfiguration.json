@@ -1,0 +1,17 @@
+{
+  "contexts": {
+    "plantContext": {
+      "view": "Plant"
+    }
+  },
+  "placements": {
+    "plantPlacement": {
+      "anchor": "headerContextPosition",
+      "contextId": "plantContext",
+      "priority": 80,
+      "visibleWhen": {
+        "condition": "ctx.preferences.EP_EnablePlantContext[0] === 'true'"
+      }
+    }
+  }
+}

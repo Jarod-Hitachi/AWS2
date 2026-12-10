@@ -1,0 +1,10 @@
+{
+    "cancel": "取消",
+    "clone": "克隆",
+    "pasteSuccessMessage": "“{0}”已添加到 {1}",
+    "pasteMultipleSuccessMessage": "{0} 个选定对象已添加到“{1}”",
+    "pasteBeforeSuccessMessage": "\"{0}\" 已添加于 {1} 之前",
+    "pasteAfterSuccessMessage": "\"{0}\" 已添加于 {1} 之后",
+    "pasteAfterMultipleSuccessMessage": "{0} 个选定对象已添加于 \"{1}\" 之后",
+    "pasteBeforeMultipleSuccessMessage": "{0} 个选定对象已添加于 \"{1}\" 之前"
+}

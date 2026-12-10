@@ -1,0 +1,146 @@
+{
+    "data": {
+        "borderLabel": {
+            "displayName": "{{i18n.featureBorder}}",
+            "dispValue": ""
+        },
+        "nameWidthLabel": {
+            "displayName": "{{i18n.featureWidth}}",
+            "dispValue": ""
+        },
+        "showSeparator": {
+            "displayName": "{{i18n.showSeparatorText}}",
+            "type": "BOOLEAN",
+            "isRequired": "false",
+            "isEditable": "true",
+            "dbValue": false,
+            "labelPosition": "PROPERTY_LABEL_AT_RIGHT"
+        },
+        "showIndicators": {
+            "displayName": "{{i18n.showViolationText}}",
+            "type": "BOOLEAN",
+            "isRequired": "false",
+            "isEditable": "true",
+            "dbValue": false,
+            "labelPosition": "PROPERTY_LABEL_AT_RIGHT"
+        },
+        "showColumnUI": {
+            "displayName": "{{i18n.showColumnUI}}",
+            "type": "BOOLEAN",
+            "isRequired": "false",
+            "isEditable": "true",
+            "dbValue": false,
+            "labelPosition": "PROPERTY_LABEL_AT_RIGHT"
+        },
+        "showGroupAsTab": {
+            "displayName": "{{i18n.showGroupAsTab}}",
+            "type": "BOOLEAN",
+            "isRequired": "false",
+            "isEditable": "true",
+            "dbValue": false,
+            "labelPosition": "PROPERTY_LABEL_AT_RIGHT"
+        },
+        "showTextUI": {
+            "displayName": "{{i18n.showTextUI}}",
+            "type": "BOOLEAN",
+            "isRequired": "false",
+            "isEditable": "true",
+            "dbValue": false,
+            "labelPosition": "PROPERTY_LABEL_AT_RIGHT"
+        },
+        "borderSlider": {
+            "isArray": "true",
+            "dbValue": [
+                {
+                    "sliderOption": {
+                        "disabled": false,
+                        "min": 100,
+                        "max": 500,
+                        "step": 200,
+                        "orientation": "horizontal",
+                        "range": false
+                    },
+                    "showIncrementButtons": true
+                }
+            ]
+        },
+        "featureNameWidthSlider": {
+            "isArray": "true",
+            "dbValue": [
+                {
+                    "sliderOption": {
+                        "disabled": false,
+                        "min": 100,
+                        "max": 500,
+                        "step": 200,
+                        "orientation": "horizontal",
+                        "range": false
+                    },
+                    "showIncrementButtons": true
+                }
+            ]
+        }
+    },
+    "actions": {
+        "changeFeatureStyle": {
+            "actionType": "JSFunction",
+            "method": "updateTextViewSettings",
+            "inputData": {
+                "settings": "{{data}}"
+            },
+            "outputData": {
+                "borderLabel.uiValue": "result.borderUIValue",
+                "borderLable.dbValue": "result.borderDBValue",
+                "nameWidthLabel.uiValue": "result.nameWidthUIValue",
+                "nameWidthLabel.dbValue": "result.nameWidthDBValue"
+            },
+            "deps": "js/Pca0SettingsService"
+        },
+        "initViewSettings": {
+            "actionType": "JSFunction",
+            "method": "initVCVLayoutViewSettings",
+            "inputData": {  },
+            "outputData": {
+                "borderSlider.dbValue.0.sliderOption.value": "result.borderSliderValue",
+                "featureNameWidthSlider.dbValue.0.sliderOption.value": "result.featureNameWidthSliderValue",
+                "borderLabel.uiValue": "result.borderUIValue",
+                "borderLable.dbValue": "result.borderDBValue",
+                "nameWidthLabel.uiValue": "result.nameWidthUIValue",
+                "nameWidthLabel.dbValue": "result.nameWidthDBValue",
+                "showColumnUi.dbValue": "result.showMultiFeatureCol",
+                "showSeparator.dbValue": "result.showSeparator",
+                "showIndicators.dbValue": "result.showIndicator",
+                "showGroupAsTab.dbValue": "result.showGroupAsTab",
+                "showTextUI.dbValue": "result.showTextUI"
+            },
+            "deps": "js/Pca0SettingsService"
+        }
+    },
+    "conditions": {
+        "isTextMode": {
+            "expression": "data.showTextUI.dbValue === true"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initViewSettings",
+        "onUpdate": [{
+            "action": "changeFeatureStyle",
+            "observers": [ "viewModel.data.borderSlider.dbValue.0.sliderOption.value", "viewModel.data.featureNameWidthSlider.dbValue.0.sliderOption.value" ]
+        }]
+    },
+    "i18n": {
+        "featureBorder": [ "FullScreenConfigurationMessages" ],
+        "featureWidth": [ "FullScreenConfigurationMessages" ],
+        "showSeparatorText": [ "FullScreenConfigurationMessages" ],
+        "showViolationText": [ "FullScreenConfigurationMessages" ],
+        "showColumnUI": [ "FullScreenConfigurationMessages" ],
+        "showGroupAsTab": [ "FullScreenConfigurationMessages" ],
+        "showTextUI": [ "FullScreenConfigurationMessages" ],
+        "largeText": [ "FullScreenConfigurationMessages" ],
+        "smallText": [ "FullScreenConfigurationMessages" ],
+        "mediumText": [ "FullScreenConfigurationMessages" ],
+        "noBorderText": [ "FullScreenConfigurationMessages" ],
+        "aroundBorderText": [ "FullScreenConfigurationMessages" ],
+        "allBorderText": [ "FullScreenConfigurationMessages" ]
+    }
+}

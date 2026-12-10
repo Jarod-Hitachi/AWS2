@@ -1,0 +1,142 @@
+{
+    "schemaVersion": "1.0.0",
+    "ports": {
+        "EpAddSubPanel_selectedRevRule": {
+            "syncObject": {},
+            "onChangeAction": "updateRevisionRule"
+        }
+    },
+    "data": {
+        "cloningRuleListBox": {
+            "displayName": "{{i18n.cloningRuleListInput}}",
+            "type": "STRING",
+            "isRequired": "true",
+            "hasLov": "true",
+            "dbValue": "",
+            "dispValue": ""
+        },
+        "inputPropName": {
+            "displayName": "{{i18n.Name}}",
+            "type": "STRING",
+            "isRequired": "true",
+            "isEditable": "true",
+            "dbValue": "{{subPanelContext.selectedObjects[0].props.object_name.dbValue}}",
+            "dispValue": "{{subPanelContext.selectedObjects[0].props.object_name.uiValue}}"
+        },
+        "description": {
+            "displayName": "{{i18n.Description}}",
+            "type": "STRING",
+            "isRequired": "false",
+            "isEditable": "true",
+            "dbValue": "",
+            "dispValue": ""
+        }
+    },
+    "dataProviders": {
+        "epSelectedObjectsListDataProvider": {
+            "dataProviderType": "Static",
+            "selectionModelMode": "none",
+            "response": "{{props.subPanelContext.selectedObjects}}",
+            "totalFound": "{{props.subPanelContext.selectedObjects.length}}",
+            "commandsAnchor": "selectedObjectsCellCommands",
+            "inputData": {
+                "selectionData": "{{props.selectedObjects}}"
+            }
+        }
+    },
+    "actions": {
+        "updateRevisionRule": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "stateName": "{{subPanelContext.subPanelState}}",
+                "updatedValues": {
+                    "selectedRevisionRule": "{{ports.EpAddSubPanel_selectedRevRule.syncObject}}"
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "updateSelectedCloningRule": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "stateName": "{{subPanelContext.subPanelState}}",
+                "updatedValues": {
+                    "selectedCloningRule": "{{data.cloningRuleListBox}}"
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "initializeSubPanelData": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "updateNameAndDescription",
+                    "condition": "subPanelContext.isNameDescModifiable"
+                },
+                {
+                    "action": "fetchCloningRuleList",
+                    "condition": "subPanelContext.cloningRulePreference"
+                },
+                {
+                    "action": "initializeDataProvider"
+                }
+            ]
+        },
+        "initializeDataProvider": {
+            "actionType": "dataProvider",
+            "method": "epSelectedObjectsListDataProvider"
+        },
+        "updateNameAndDescription": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "stateName": "{{subPanelContext.subPanelState}}",
+                "updatedValues": {
+                    "name": "{{data.inputPropName}}",
+                    "description": "{{data.description}}"
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "resetNameField": {
+            "actionType": "JSFunction",
+            "method": "updateProperty",
+            "inputData": {
+                "stateName": "{{subPanelContext.subPanelState.name}}",
+                "updatedValues": {
+                    "error": null,
+                    "dbValue": "",
+                    "uiValue": ""
+                }
+            },
+            "deps": "js/epAddPanelService"
+        },
+        "fetchCloningRuleList": {
+            "actionType": "JSFunction",
+            "method": "getCloningRuleSFromPreference",
+            "inputData": {
+                "cloningRulePreference": "{{subPanelContext.cloningRulePreference}}"
+            },
+            "outputData": {
+                "cloningRuleList": ""
+            },
+            "deps": "js/epAddObjectService"
+        }
+    },
+    "messages": {
+        "guidanceMessage": {
+            "messageType": "INFO",
+            "messageText": "{{subPanelContext.guidanceMessage}}"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initializeSubPanelData",
+        "onUnmount": "resetNameField"
+    },
+    "i18n": {
+        "Name": [ "AdminMessages" ],
+        "Description": [ "AdminMessages" ],
+        "selectedObjects": [ "AdminMessages" ],
+        "cloningRuleListInput": [ "AdminMessages" ]
+    }
+}

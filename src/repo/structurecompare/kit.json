@@ -1,0 +1,12 @@
+{
+  "name": "structurecompare",
+  "description": "",
+  "modules": [
+    "structurecompare"
+  ],
+  "version": "7.1.7",
+  "OOTB": true,
+  "soaDeps": [
+    "Awb0.Soa.ActiveWorkspaceBom"
+  ]
+}

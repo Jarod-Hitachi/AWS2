@@ -1,0 +1,48 @@
+<aw-panel>
+    <aw-panel-header aw-class="['sw-row','aw-mbm-comparePopupHeaderTitle']">
+        <aw-i18n class="aw-mbm-comparePopupValue">i18n.mbmComparingInstances</aw-i18n>
+        <aw-i18n class="aw-mbm-changeText">i18n.mbmEbom</aw-i18n>
+        <span>-</span>
+        <aw-i18n class="aw-mbm-oldText">{{i18n.mbmMbom}}.</aw-i18n>
+    </aw-panel-header>
+    <aw-scrollpanel class="aw-mbm-comparePopupContent">
+        <!--Revision property start-->
+        <div exist-when="data.compareInfo.propertyInfo.length>0" aw-repeat="prop: data.compareInfo.propertyInfo" aw-class="['aw-mbm-comparePopupPropertyContent']">
+            <div class="aw-mbm-comparePopupPropertyInfo">
+                <div class="aw-widgets-cellListCellTitleBlock">
+                    <h3 class="aw-widgets-cellListCellTitle">{{prop.propertyDisplayName}}</h3>
+                </div>
+                <span class="aw-jswidgets-change aw-mbm-comparePopupValue" title="{{prop.propertyCurrentValue}}">{{prop.propertyCurrentValue}}</span>
+                <span> </span>
+                <span class="aw-jswidgets-oldText" title="{{prop.propertyOldValue}}">{{prop.propertyOldValue}}</span>
+            </div>
+        </div>
+
+        <!--Revision property end-->
+        <!--Occurrance property start-->
+        <div exist-when="data.compareInfo.occPropertyInfo.length>0" >
+            <div aw-class="['aw-mbm-changeSummaryTilesSeparator']"></div>
+            <div>
+                <div aw-class="['aw-widgets-cellListCellTitleBlock','aw-mbm-comparePopupPropertyInfoSubHeader']">
+                    <h3 aw-class="['aw-widgets-cellListCellTitle']">
+                        <aw-i18n >i18n.mbmChangesInParentContext</aw-i18n>
+                    </h3>
+                </div>
+                <div  aw-repeat="occProp: data.compareInfo.occPropertyInfo" aw-class="['aw-mbm-comparePopupPropertyContent','aw-mbm-comparePopupPropertyInfo']">
+                    <div aw-class="['aw-widgets-cellListCellTitleBlock']">
+                        <h3 aw-class="['aw-widgets-cellListCellTitle']">{{occProp.propertyDisplayName}}</h3>
+                    </div>
+                    <span class="aw-jswidgets-change aw-mbm-comparePopupValue" title="{{occProp.propertyCurrentValue}}">{{occProp.propertyCurrentValue}}</span>
+                    <span class="aw-jswidgets-oldText" title="{{occProp.propertyOldValue}}">{{occProp.propertyOldValue}}</span>
+                </div>
+            </div>
+        </div>
+        <!--Occurrance property end-->
+    </aw-scrollpanel>
+    <div class="sw-row w-12 justify-right">
+        <div class="sw-button-group aw-mbm-comparePopupButtonPanel">
+            <aw-button class="small" size="auto" button-type="base" action="evaluatePropagateAction" enable-when="data.compareInfo"><aw-i18n>i18n.mbmUpdateMbom</aw-i18n></aw-button>
+            <aw-button  class="small" size="auto" action="closeAction"><aw-i18n>i18n.mbmClose</aw-i18n></aw-button>
+        </div>
+    </div>
+</aw-panel>

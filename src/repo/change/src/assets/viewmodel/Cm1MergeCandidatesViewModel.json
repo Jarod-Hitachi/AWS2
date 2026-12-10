@@ -1,0 +1,136 @@
+{
+    "schemaVersion": "1.0.0",
+    "imports": [
+        "js/aw-panel-body.directive",
+        "js/aw-default-cell.directive",
+        "js/aw-list.directive"
+    ],
+    "actions": {
+        "intialize": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "loadMergeCandidates",
+                    "condition": "conditions.isNotUsageBOM"
+                }
+            ]
+        },
+        "loadMergeCandidates":{
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "loadObjects"
+                },
+                {
+                    "action": "callGetMergeCandidatesSoa"
+                }
+            ]
+        },
+        "loadObjects": {
+            "actionType": "JSFunctionAsync",
+            "deps": "js/Cm1RevertMergeUtils",
+            "method": "loadObjects"
+        },
+        "callGetMergeCandidatesSoa": {
+            "actionType": "JSFunction",
+            "deps": "js/Cm1RevertMergeUtils",
+            "method": "callGetMergeCandidatesSoa",
+            "inputData": {
+                "data":"{{data}}"
+            },
+            "outputData": {
+                "showMergeAllButton": "showMergeAllButton"
+            }
+        },
+        "updateMergeCandidateProvider": {
+            "actionType": "JSFunction",
+            "method": "updateMergeCandidateProvider",
+            "inputData": {
+                "mergeCandidates": "{{data.mergeCandidates}}",
+                "data":"{{data}}"
+            },
+            "outputData": {
+                "showMergeAllButton": "showMergeAllButton"
+            },
+            "deps": "js/Cm1RevertMergeUtils"
+        },
+        "callGetMergeCandidatesSoaForUsgBomMerge": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "callGetMergeCandidatesSoaForUsgBomMerge",
+                        "condition": "props.subPanelContext.isUsageMerge"
+                    }
+                ]
+            }
+        },
+        "callMergeChangesSoa": {
+            "actionType": "TcSoaService",
+            "deps": "js/Cm1RevertMergeUtils",
+            "serviceName": "Internal-CmAws-2020-12-Changes",
+            "method": "mergeRedLineChanges",
+            "inputData": {
+                "mergeRedLineChangesInput": "{{function:getInputForMerge}}"
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "getMergeCandidates.reload"
+                    },
+                    {
+                        "name": "updateStartFreshNavigation"
+                    }
+                ]
+            }
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "intialize"
+    },
+    "onEvent": [
+        {
+            "eventId": "callGetMergeCandidatesSoaForUsgBomMerge",
+            "action": "loadMergeCandidates"
+        },
+        {
+            "eventId": "getMergeCandidates.retrieved",
+            "action": "updateMergeCandidateProvider"
+        },
+        {
+            "eventId": "getMergeCandidates.reload",
+            "action": "callGetMergeCandidatesSoa",
+            "condition": "conditions.isNotUsageBOM"
+        }
+    ],
+    "dataProviders": {
+        "mergeCandidatesDataProvider": {
+            "response": "{{data.mergeCandidates}}",
+            "totalFound": "{{data.totalFound}}"
+        }
+    },
+    "functions": {
+        "getInputForMerge": {
+            "functionName": "getInputForMerge",
+            "parameters": [
+                "{{data.dataProviders.mergeCandidatesDataProvider.viewModelCollection.loadedVMObjects}}"
+            ]
+        }
+    },
+    "props": {
+        "sub-panel-context":{
+            "type":"object"
+        }
+    },
+    "i18n": {
+        "Cm1MergeCandidatesTitle": [
+            "ChangeMessages"
+        ]
+    },
+    "conditions":{
+        "isNotUsageBOM":{
+            "expression":"subPanelContext.isUsageMerge === false"
+        }
+    }
+}

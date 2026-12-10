@@ -1,0 +1,18 @@
+<mfe-message exist-when="!conditions.hasInput" sub-panel-context="data.messages.noElementSelected"></mfe-message>
+<mfe-message exist-when="conditions.noDcd" sub-panel-context="data.messages.noAssigned"></mfe-message>
+<div class="sw-row w-12" exist-when="conditions.showDcd">
+    <div class="sw-column w-3">
+        <aw-scrollpanel>
+            <aw-list dataprovider="data.dataProviders.dcdList">
+                <div class="sw-row align-center">
+                    <img src="{{data.typeIconURL}}" class="aw-epDetails-fileIcon">
+                    <strong>{{item.props.object_string.dbValues[0]}}</strong>
+                </div>
+            </aw-list>
+        </aw-scrollpanel>
+    </div>
+    <aw-separator is-vertical="true"></aw-separator>
+    <div class="sw-column w-9">
+        <ep-information view-path="viewPath" view-id ="EpDCDs_epInformation" sub-panel-context="{...subPanelContext, ...data.subPanelContextForInformation}"></ep-information>
+    </div>
+</div>

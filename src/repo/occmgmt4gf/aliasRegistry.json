@@ -1,0 +1,32 @@
+{
+  "typeAttributeGroup48": [
+    "Mdl0AttributeGroup",
+    "Mdl0ManagedAttrGroup"
+  ],
+  "typeSubsetDefinition48": [
+    "Mdl0SubsetDefinition"
+  ],
+  "typeDynamicPartition48": [
+    "Ptn0Zone"
+  ],
+  "typePartition48": [
+    "Ptn0Design",
+    "Ptn0Functional",
+    "Ptn0Mfg",
+    "Ptn0Partition",
+    "Ptn0PartitionItem",
+    "Ptn0System"
+  ],
+  "typePartitionRevision48": [
+    "Ptn0PartitionItemRevision"
+  ],
+  "typePartitionScheme48": [
+    "Ptn0PartitionScheme"
+  ],
+  "typePartitionTemplate48": [
+    "Ptn0PartitionTemplateModel"
+  ],
+  "typeProductArchitectureModel48": [
+    "Ptn0ProductArchitectureModel"
+  ]
+}

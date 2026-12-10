@@ -1,0 +1,200 @@
+{
+    "schemaVersion": "1.0.0",
+    "imports": [],
+    "actions": {
+        "initializeViewSectionInfo": {
+            "actionType": "JSFunction",
+            "method": "getViewInfo",
+            "inputData": {
+                "occContext": "{{props.subPanelContext.occContext}}"
+            },
+            "outputData": {
+                "currentView": "view"
+            },
+            "deps": "js/fgfConfigurationService"
+        },
+        "getAllViews": {
+            "actionType": "TcSoaService",
+            "serviceName": "Administration-2012-09-PreferenceManagement",
+            "method": "getPreferences",
+            "inputData": {
+                "preferenceNames": [
+                    "AW_4G_SUPPORTED_VIEWS"
+                ],
+                "includePreferenceDescriptions": false
+            },
+            "outputData": {
+                "allViews": "{{function:getAllViews}}"
+            },
+            "deps": "js/fgfConfigurationService"
+        },
+        "applyViewChangeForApplicationModel": {
+            "actionType": "JSFunction",
+            "method": "updateValueOnCtxOrState",
+            "inputData": {
+                "path": null,
+                "value": {
+                    "transientRequestPref": {
+                        "viewType": "{{data.eventData.property.dbValue.dbValue}}"
+                    },
+                    "selectionsToModify": {
+                        "elementsToDeselect": "{{subPanelContext.occContext.pwaSelection}}"
+                    },
+                    "pwaReset": true
+                },
+                "target": "{{subPanelContext.occContext}}"
+            },
+            "deps": "js/occmgmtUtils"
+        },
+        "applyViewChangeForNonApplicationModel": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "getNearestfgfParent"
+                },
+                {
+                    "action": "applyViewChangeWithParent"
+                }
+            ]
+        },
+        "applyViewChangeWithParent": {
+            "actionType": "JSFunction",
+            "method": "updateValueOnCtxOrState",
+            "inputData": {
+                "path": null,
+                "value": {
+                    "transientRequestPref": {
+                        "viewType": "{{data.eventData.property.dbValue.dbValue}}"
+                    },
+                    "selectionsToModify": {
+                        "elementsToDeselect": "{{subPanelContext.occContext.pwaSelection}}"
+                    },
+                    "currentState": {
+                        "o_uid": "{{nearestFgParent}}",
+                        "c_uid": ""
+                    }
+                },
+                "target": "{{subPanelContext.occContext}}"
+            },
+            "deps": "js/occmgmtUtils"
+        },
+        "getNearestfgfParent": {
+            "actionType": "JSFunction",
+            "method": "getNearestFGParent",
+            "deps": "js/fgfConfigurationService",
+            "inputData": {
+                "selectedObject": "{{data.contextKey+'.openedElement'}}"
+            },
+            "outputData": {
+                "nearestFgParent": ""
+            }
+        }
+    },
+    "conditions": {
+        "isOpenedElementApplicationModel": {
+            "expression": {
+                "$and": [
+                    {
+                        "$source": "property.propertyName",
+                        "$query": {
+                            "$eq": "fgfView"
+                        }
+                    },
+                    {
+                        "$source": {
+                            "$adapt": "subPanelContext.occContext.openedElement"
+                        },
+                        "$query": {
+                            "$source": "modelType.typeHierarchyArray",
+                            "$query": {
+                                "$in": [
+                                    "Mdl0ApplicationModel",
+                                    "Ptn0Partition"
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        },
+        "isOpenedElementNotApplicationModel": {
+            "expression": {
+                "$and": [
+                    {
+                        "$source": "property.propertyName",
+                        "$query": {
+                            "$eq": "fgfView"
+                        }
+                    },
+                    {
+                        "$source": {
+                            "$adapt": "subPanelContext.occContext.openedElement"
+                        },
+                        "$query": {
+                            "$source": "modelType.typeHierarchyArray",
+                            "$query": {
+                                "$notin": [
+                                    "Mdl0ApplicationModel",
+                                    "Ptn0Partition"
+                                ]
+                            }
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "dataProviders": {
+        "getViews": {
+            "action": "getAllViews",
+            "response": "{{data.allViews}}",
+            "totalFound": "{{data.allViews.length}}",
+            "dataProviderType": "TcLOV"
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "awlinkPopup.selected",
+            "cacheEventData": true,
+            "action": "applyViewChangeForApplicationModel",
+            "eventSource": "current",
+            "condition": "conditions.isOpenedElementApplicationModel"
+        },
+        {
+            "eventId": "awlinkPopup.selected",
+            "cacheEventData": true,
+            "action": "applyViewChangeForNonApplicationModel",
+            "eventSource": "current",
+            "condition": "conditions.isOpenedElementNotApplicationModel"
+        }
+    ],
+    "messages": {},
+    "data": {
+        "currentView": {
+            "uiValue": "{{data.currentView}}",
+            "type": "STRING"
+        }
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initializeViewSectionInfo",
+        "onUpdate": [
+            {
+                "action": "initializeViewSectionInfo",
+                "observers": [
+                    "props.subPanelContext.occContext.productContextInfo"
+                ]
+            }
+        ]
+    },
+    "functions": {
+        "getAllViews": {
+            "functionName": "getAllViews",
+            "parameters": []
+        }
+    }
+}

@@ -1,0 +1,10 @@
+{
+    "cancel": "Storno",
+    "clone": "Klonovat",
+    "pasteSuccessMessage": "\"{0}\" bylo přidáno do {1}",
+    "pasteMultipleSuccessMessage": "{0} výběrů bylo přidáno do \"{1}\"",
+    "pasteBeforeSuccessMessage": "\"{0}\" bylo přidáno před {1}",
+    "pasteAfterSuccessMessage": "\"{0}\" bylo přidáno za {1}",
+    "pasteAfterMultipleSuccessMessage": "{0} výběry byly přidány za \"{1}\"",
+    "pasteBeforeMultipleSuccessMessage": "{0} výběrů bylo přidáno před \"{1}\""
+}

@@ -1,0 +1,133 @@
+{
+    "schemaVersion": "1.0.0",
+    "ports": {
+        "EpVisualsArea_inputObject": {
+            "onChangeAction": "cacheChangeInput",
+            "syncObject": {}
+        }
+    },
+    "props": {
+        "occ-context": {
+            "type": "object"
+        },
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "actions": {
+        "cacheInput": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "value": "{{ports.EpVisualsArea_inputObject.syncObject}}"
+            },
+            "outputData": {
+                "inputObject": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "cacheChangeInput": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "cacheInput"
+                },
+                {
+                    "action": "getChangeIndicationData"
+                },
+                {
+                    "action": "setChangeIndicationIconVisibility",
+                    "condition": "data.isImpactedDueToPV === 'Impacted' && props.subPanelContext.sharedSelectionData.isIndicationToggleOn ===true && ctx.state.params.tracking_cn !== null && ctx.state.params.tracking_cn !== undefined"
+                },
+                {
+                    "action": "resetChangeIndicationIconVisibility",
+                    "condition": "data.isImpactedDueToPV !== 'Impacted' ||  subPanelContext.sharedSelectionData.isIndicationToggleOn === false"
+                }
+            ]
+        },
+        "publishIsIconVisible": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "getChangeIndicationData"
+                },
+                {
+                    "action": "setChangeIndicationIconVisibility",
+                    "condition": "data.isImpactedDueToPV === 'Impacted'  && subPanelContext.sharedSelectionData.isIndicationToggleOn ===true && ctx.state.params.tracking_cn !== null && ctx.state.params.tracking_cn !== undefined"
+                },
+                {
+                    "action": "resetChangeIndicationIconVisibility",
+                    "condition": "data.isImpactedDueToPV !== 'Impacted' || subPanelContext.sharedSelectionData.isIndicationToggleOn ===false"
+                }
+            ]
+        },
+        "resetChangeIndicationIconVisibility": {
+            "actionType": "JSFunction",
+            "method": "setIconOnTab",
+            "inputData": {
+                "contentPanelData": "{{data.contentPanelData}}",
+                "tabKey": "EpVisualsGallery",
+                "shouldBeVisible": false
+            },
+            "outputData": {
+                "contentPanelData": ""
+            },
+            "deps": "js/epTabsService"
+        },
+        "getChangeIndicationData": {
+            "actionType": "JSFunction",
+            "method": "getProperty",
+            "inputData": {
+                "name": "{{ports.EpVisualsArea_inputObject.syncObject.uid}}",
+                "propertyName": "ImpactedChangePV"
+            },
+            "outputData": {
+                "isImpactedDueToPV": ""
+            },
+            "deps": "js/epObjectPropertyCacheService"
+        },
+        "setChangeIndicationIconVisibility": {
+            "actionType": "JSFunction",
+            "method": "setIconOnTab",
+            "inputData": {
+                "contentPanelData": "{{data.contentPanelData}}",
+                "tabKey": "EpVisualsGallery",
+                "shouldBeVisible": true,
+                "iconName": "indicatorImpacted"
+            },
+            "outputData": {
+                "contentPanelData": ""
+            },
+            "deps": "js/epTabsService"
+        }
+    },
+    "data": {
+        "contentPanelData": {
+            "tabs": [
+                {
+                    "name": "{{i18n.visualsTitle}}",
+                    "tabKey": "EpVisualsGallery"
+                }
+            ]
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "epObjectPropertyCache.ImpactedChangePVUpdated",
+            "action": "publishIsIconVisible"
+        }
+    ],
+    "i18n": {
+        "visualsTitle": [
+            "BvrGraphicsMessages"
+        ]
+    },
+    "lifecycleHooks": {
+        "onUpdate": {
+            "action": "publishIsIconVisible",
+            "observers": [
+                "props.subPanelContext.sharedSelectionData.isIndicationToggleOn"
+            ]
+        }
+    }
+}

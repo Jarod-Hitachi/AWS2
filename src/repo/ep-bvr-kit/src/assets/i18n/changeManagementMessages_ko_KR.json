@@ -1,0 +1,14 @@
+{
+    "showChangeSummaryCommandTitle": "변경 요약 표시",
+    "hideChangeSummaryCommandTitle": "변경 요약 숨기기",
+    "epShowAssociateCnWpPopupTitle": "작업 추적",
+    "epShowAssociateCnWpPopupDesc": "\"{0}\"에 대한 변경 사항을 추적하려면 변경 통보를 선택하십시오.",
+    "epWpTrackOptionText": "이 변경 통보로 추적:",
+    "epWpWithoutTrackOptionText": "변경 사항 추적 없이 작업",
+    "epCMImplementsMissingInfoMessage": "이 MCN은 엔지니어링 변경 통보에 연결되지 않았으므로 단독 제조 변경 통보입니다.",
+    "epContinue": "계속",
+    "epCancel": "취소",
+    "epReadOnlyChangeNotice": "선택한 변경 통보는 읽기 전용입니다. MBOM에 대한 변경 사항은 추적되지 않습니다.",
+    "epContinueWithoutTrackingButtonTitle": "추적하지 않고 계속",
+    "activeMcnNotExist": "'구현' 관계가 지정되지 않아 변경 통보 \"{0}\"을(를) 변경 내용 추적에 사용할 수 없습니다."
+}

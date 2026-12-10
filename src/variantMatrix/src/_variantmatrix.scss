@@ -1,0 +1,100 @@
+#matrix {
+    overflow-y: scroll !important;
+    width: -webkit-fill-available;
+    .variantMatrix{
+        width: 100%;
+    }
+    #matrixTable1 {
+        max-height: 482px;
+        z-index: 2;
+
+        .sw-flex-column.flex-auto {
+            flex-grow: 0 !important;
+        }
+    }
+    
+    #variantMatrixTable {
+        // max-height: 660px;
+        z-index: 2;
+
+        .aw-splm-tableHeaderRow {
+            user-select: none;
+        }
+        .aw-splm-tableCellContents {
+            align-items: end !important;
+        }
+        .aw-splm-tableScrollContainer .ui-grid-row {
+            background-color: #ffffff;
+            border-color: #dcdcdc;
+            margin-bottom: 0px !important;
+            border-bottom-width: 1px !important;
+        }
+        .ui-grid-cell {
+            border-width: 1px !important;
+            border-color: transparent;
+            border-style: solid;
+            border-right-color: #dcdcdc !important;
+        }
+    }
+
+    .vertical-header-container {
+        align-items: flex-start;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        justify-content: flex-end;
+    }
+
+    .vertical-header-template-example {
+        transform: rotate(180deg);
+        writing-mode: vertical-lr;
+        -ms-writing-mode: tb-lr;
+    }
+    .validation-failed-column {
+        color: red !important;
+    }
+    .vm3-substitute-checbox{
+        margin: auto;
+    }
+
+}
+.vm-layout-workarea {
+    display: flex;
+    flex-direction: row;
+    flex: 1 1 auto;
+    //overflow: hidden;
+    position: relative;
+}
+
+.vm-release-flag-indicator {
+    display: flex;
+    flex-direction: row;
+    flex: 1 1 auto;
+    margin-top: 5px;
+    margin-bottom: 3px;
+    position: relative;
+    justify-content: flex-end;
+    transform: rotate(-90deg);
+}
+
+.vm-filter-right {
+    padding-right:25px;
+}
+
+.sticky-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.vm-filter-left {
+    padding-left:10px;
+}
+
+.vm-table1-spacing {
+    height: 40px;
+}
+
+.aw-popup-command-bar[anchor="aw_vm3_matrixTable_columnMenu"]{
+    width:20rem
+}

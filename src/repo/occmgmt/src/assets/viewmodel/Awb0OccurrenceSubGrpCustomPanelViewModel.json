@@ -1,0 +1,103 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "xrtState": {
+            "initialValues": {},
+            "meta": {
+                "xrtVMO": {
+                    "field": "true",
+                    "type": "viewModelObject"
+                }
+            }
+        },
+        "numberOfElements": {
+            "dbValue": 1
+        }
+    },
+    "actions": {
+         "getPrimaryElementsProvider":
+        {
+            "actionType": "dataProvider",
+            "method": "getPrimaryElements"
+        },
+        "addPropertiesAndSetCreateInputContext": {
+            "actionType": "JSFunction",
+            "method": "buildElementCreateInputAndUpdateState",
+            "inputData": {
+                "value": "{{data}}",
+                "subPanelContext": {
+                    "addElementState": "{{props.subPanelContext.addElementState}}",
+                    "editHandler": "{{editHandlers.addSubstitutePanelEditHandler}}"
+                }
+            },
+            "outputData": {},
+            "events": {
+                "success": [
+                    {
+                        "name": "setCreateInputContextSuccess",
+                        "excludeLocalDataCtx": true
+                    }
+                ]
+            },
+            "deps": "js/aceAddElementService"
+        },
+        "getPrimaryElementsProviderBatchJob": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "getPrimaryElementsProvider",
+                    "condition": "props.subPanelContext.occContext.pwaSelection.length > 1"
+                }
+            ]
+        }
+
+    },
+    "editHandlers": {
+        "addSubstitutePanelEditHandler": {
+            "dataSource": {
+                "xrtVMO": "{{data.xrtState}}"
+            }
+        }
+    },
+    "lifecycleHooks": {
+        "onMount":"getPrimaryElementsProvider",
+        "onUpdate": {
+            "action": "getPrimaryElementsProviderBatchJob",
+            "observers": [
+                "props.subPanelContext.occContext.pwaSelection"
+            ]
+        }
+    },
+    "dataProviders": {
+        "getPrimaryElements": {
+            "totalFound" : "{{props.subPanelContext.occContext.pwaSelection.length}}",
+            "response": "{{props.subPanelContext.occContext.pwaSelection}}",
+            "selectionModelMode": "none"
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "awb0Element.addElementProperties",
+            "action": "addPropertiesAndSetCreateInputContext",
+            "condition": "!conditions.isElementPropertiesSectionVisible"
+        }
+    ],
+    "i18n": {
+        "primaryElements": [
+            "OccurrenceManagementConstants"
+        ],
+        "substitutes": [
+            "OccurrenceManagementConstants"
+        ]
+    },
+    "conditions": {
+        "isElementPropertiesSectionVisible":{
+            "expression": "props.subPanelContext.addElementState.Awb0ElementCreateSubView"
+        }
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    }
+}

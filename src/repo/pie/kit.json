@@ -1,0 +1,14 @@
+{
+  "name": "pie",
+  "description": "",
+  "modules": [
+    "pie"
+  ],
+  "version": "7.1.7",
+  "OOTB": true,
+  "soaDeps": [
+    "Teamcenter.Soa.GlobalMultiSite",
+    "Teamcenter.Soa.Cad",
+    "Teamcenter.Soa.Core"
+  ]
+}

@@ -1,0 +1,155 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": { },
+
+    "actions": {
+        "copyCompToCln": {
+            "actionType": "JSFunction",
+            "method": "copyCompToCln",
+            "inputData": {
+                "vmo": "{{props.subPanelContext.xrtState.xrtVMO}}"
+            },
+            "deps": "js/cloneUtils"
+        },
+		"updateWeightFromTargetMass": {
+			"actionType": "JSFunction",
+			"method": "updateWeightFromTargetMass",
+			"inputData": {
+				"vmo": "{{props.subPanelContext.xrtState.xrtVMO}}"
+			},
+			"deps": "js/cloneUtils"
+		},
+		"updateWeightFromDesignMass": {
+			"actionType": "JSFunction",
+			"method": "updateWeightFromDesignMass",
+			"inputData": {
+				"vmo": "{{props.subPanelContext.xrtState.xrtVMO}}"
+			},
+			"deps": "js/cloneUtils"
+		},
+		"updateWeightFromActualMass": {
+			"actionType": "JSFunction",
+			"method": "updateWeightFromActualMass",
+			"inputData": {
+				"vmo": "{{props.subPanelContext.xrtState.xrtVMO}}"
+			},
+			"deps": "js/cloneUtils"
+		},
+        "remindSaveClick": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "InfoMessageForEnterKeyEvent"
+                    }
+                ]
+            }
+        }
+    },
+
+    "onEvent": [
+		{
+            "eventId": "InfoMessageForEnterKeyEvent",
+            "message": "InfoMessageForEnterKey"
+        },
+		{
+			"eventId": "condition.expressionValueChanged",
+			"action": "copyCompToCln",
+			"criteria": { "condition": "conditions.weightClassCompChanged" },
+			"cacheEventData": true
+		},
+		{
+			"eventId": "condition.expressionValueChanged",
+			"action": "copyCompToCln",
+			"criteria": { "condition": "conditions.massSumUpCompChanged" },
+			"cacheEventData": true
+		},
+
+		{
+			"eventId": "condition.expressionValueChanged",
+			"action": "copyCompToCln",
+			"criteria": { "condition": "conditions.targetMassChanged" },
+			"cacheEventData": true
+		},
+		{
+			"eventId": "condition.expressionValueChanged",
+			"action": "updateWeightFromTargetMass",
+			"criteria": { "condition": "conditions.targetMassChanged" },
+			"cacheEventData": true
+		},
+
+		{
+			"eventId": "condition.expressionValueChanged",
+			"action": "copyCompToCln",
+			"criteria": { "condition": "conditions.designMassChanged" },
+			"cacheEventData": true
+		},
+		{
+			"eventId": "condition.expressionValueChanged",
+			"action": "updateWeightFromDesignMass",
+			"criteria": { "condition": "conditions.designMassChanged" },
+			"cacheEventData": true
+		},
+
+		{
+			"eventId": "condition.expressionValueChanged",
+			"action": "copyCompToCln",
+			"criteria": { "condition": "conditions.actualMassChanged" },
+			"cacheEventData": true
+		},
+		{
+			"eventId": "condition.expressionValueChanged",
+			"action": "updateWeightFromActualMass",
+			"criteria": { "condition": "conditions.actualMassChanged" },
+			"cacheEventData": true
+		}
+    ],
+
+    "conditions": {
+        "isadmin": {
+            "expression": "ctx.preferences.AWC_Group_Name[0] === 'dba'|| ctx.preferences.AWC_Group_Name[0] === 'TA'",
+            "trackValues": true
+        },		
+        "estimate": {
+            "expression": "props.subPanelContext.xrtState.xrtVMO.props.p99_WeightClassComp.value === 'Estimated'",
+            "trackValues": true
+        },
+        "calculate": {
+            "expression": "props.subPanelContext.xrtState.xrtVMO.props.p99_WeightClassComp.value === 'Calculated'",
+            "trackValues": true
+        },
+        "weight": {
+            "expression": "props.subPanelContext.xrtState.xrtVMO.props.p99_WeightClassComp.value === 'Weighted'",
+            "trackValues": true
+        },
+		"weightClassCompChanged": {
+			"expression": "props.subPanelContext.xrtState.xrtVMO.props.p99_WeightClassComp.value",
+			"trackValues": true
+		},
+		"massSumUpCompChanged": {
+			"expression": "props.subPanelContext.xrtState.xrtVMO.props.p99_MassSumUp.value",
+			"trackValues": true
+		},
+		"targetMassChanged": {
+			"expression": "props.subPanelContext.xrtState.xrtVMO.props.p99_TargetMass.value",
+			"trackValues": true
+		},
+		"designMassChanged": {
+			"expression": "props.subPanelContext.xrtState.xrtVMO.props.p99_DesignMass.value",
+			"trackValues": true
+		},
+		"actualMassChanged": {
+			"expression": "props.subPanelContext.xrtState.xrtVMO.props.p99_ActualMass.value",
+			"trackValues": true
+		}
+    },
+	
+    "messages": {
+        "InfoMessageForEnterKey": {
+            "messageType": "INFO",
+            "messageText": "Please select SAVE to confirm."
+        }
+    }
+
+}

@@ -1,0 +1,8 @@
+<div class="sw-column w-12 h-12 justify-center" >
+    <aw-guidance-message class="aw-epValidation-guidanceMessage" message="filterPanelMessage" closable="false" banner-style="false" show-icon="false" show-type="false">
+        <aw-chip-list class="sw-row" dataprovider="data.dataProviders.validationFilterDataProvider" action="filterAction" ></aw-chip-list>
+        <aw-link class="sw-column" prop="data.clearLink" action="clearAllFilterAndLoadTreeAction"></aw-link>
+    </aw-guidance-message>
+    <aw-splm-table gridid="EpValidationResultTable" use-tree="false" show-decorators="true"></aw-splm-table>
+    <mfe-message exist-when="conditions.noFilteredData" sub-panel-context='data.messages.noFilteredDataMessage'></mfe-message>
+</div>

@@ -1,0 +1,118 @@
+{
+	"schemaVersion": "1.0.0",
+	"actions": {
+		"revealAction": {
+			"actionType": "JSFunction",
+			"method": "addfiltersToCtx",
+			"inputData": {
+				"data":"{{data}}"
+			},
+			"outputData": {
+				"filterState.categories": "",
+				"searchState":""
+			},
+			"deps": "js/variantMatrixFilterService"
+        },
+        "selectFilter": {
+			"actionType": "JSFunction",
+			"method": "selectFilter",
+			"inputData": {
+				"category": "{{data.searchState}}",
+				"filterState":"{{data.filterState}}",
+				"data": "{{data}}"
+			},
+			"deps": "js/variantMatrixFilterService"
+		},
+        "selectTypeOfFilter": {
+			"actionType": "JSFunction",
+			"method": "selectTypeOfFilter",
+			"inputData": {
+				"data": "{{data}}"
+			},
+			"deps": "js/variantMatrixFilterService"
+		},
+		"scrollPositionFilterFunction": {
+            "actionType": "JSFunction",
+            "method": "scrollPositionFunction",
+            "inputData": {
+        
+            },
+            "deps": "js/variantMatrixPrepareDataService"
+        },
+		"doSKUFilterData": {
+			"actionType": "JSFunction",
+			"method": "doSKUFilterData",
+			"inputData": {
+				"filterData": "{{data.eventData}}"
+			},
+			"deps": "js/variantMatrixPrepareDataService"
+		}
+	},
+	"onEvent": [
+		{   
+			"eventId": "scrollRule",
+			"action": "scrollPositionFilterFunction"    
+		},
+		{
+			"eventId": "cdm.filterSkuData",
+			"action": "doSKUFilterData",
+			"cacheEventData": true
+		},
+		{
+			"eventId": "resetFilter",
+			"action": "revealAction"
+		}
+	],
+	"data": {
+		"filterState": {
+            "initialValues": {},
+            "meta": {
+                "categories": [ {
+                    "filterValues": [ {
+                        "selected": {
+                            "field": "true",
+                            "type": "BOOLEAN"
+                        }
+                    } ]
+                } ]
+            }
+        },
+		"filterType": {
+            "type": "BOOLEAN",
+            "isRequired": "false",
+            "isEditable": "true",
+            "dbValue": false,
+            "labelPosition": "NO_PROPERTY_LABEL"
+        }
+	
+	},
+	"messages": {
+		
+	},
+	"lifecycleHooks": {
+        "onUpdate": [ {
+            "action": "selectFilter",
+            "observers": [ "viewModel.atomicData.filterState" ]
+        } ],
+		"onMount": "revealAction"
+    },
+	"conditions": {
+	
+	},
+	"i18n": {
+		"vSKUFilterTitle": [
+			"variantMatrixMessages"
+		],
+		"AND": [
+			"variantMatrixMessages"
+		],
+		"OR": [
+			"variantMatrixMessages"
+		]
+	},
+	"props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    }
+}

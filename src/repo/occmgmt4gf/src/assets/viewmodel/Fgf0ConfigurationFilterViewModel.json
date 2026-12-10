@@ -1,0 +1,81 @@
+{
+    "schemaVersion": "1.0.0",
+    "actions": {
+        "initializeIntentContextInfo": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "loadInitialIntentContent"
+                },
+                {
+                    "action": "applyeffIntentCtx"
+                }
+            ]
+        },
+        "loadInitialIntentContent": {
+            "actionType": "JSFunction",
+            "method": "initIntentContext",
+            "inputData": {
+                "occContext": "{{props.subPanelContext.occContext}}"
+            },
+            "outputData": {
+                "effIntentCtx": ""
+            },
+            "deps": "js/apsEffectivityIntentService"
+        },
+        "applyeffIntentCtx": {
+            "actionType": "JSFunction",
+            "method": "updateValueOnCtxOrState",
+            "deps": "js/occmgmtUtils",
+            "inputData": {
+                "path": null,
+                "value": {
+                    "effIntentCtx": {
+                        "effIntentCtxId": "{{data.effIntentCtx.effIntentCtxId}}",
+                        "effIntentCtxNamespace": "{{data.effIntentCtx.effIntentCtxNamespace}}",
+                        "isReadOnly": "{{data.effIntentCtx.isReadOnly}}"
+                    }
+                },
+                "target": "{{subPanelContext.occContext}}"
+            }
+        },
+        "refreshSwaTabs": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "aceSecondaryWorkArea.refreshTabs"
+                    }
+                ]
+            }
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "occDataLoadedEvent",
+            "action": "initializeIntentContextInfo"
+        },
+        {
+            "eventId": "occDataLoadedEvent",
+            "action": "refreshSwaTabs",
+            "condition": "dataProviderActionType === 'initializeAction'"
+        }
+    ],
+    "i18n": {
+        "Fgf0ConfigurationFilterCmdName": [
+            "Occmgmt4GFMessages"
+        ]
+    },
+    "data": {
+        "activeView": "Fgf0ConfigurationFiltersSub"
+    },
+    "lifecycleHooks": {
+        "onMount": "initializeIntentContextInfo"
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    }
+}

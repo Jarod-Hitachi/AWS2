@@ -1,0 +1,9 @@
+{
+  "name": "audit",
+  "description": "",
+  "modules": [
+    "audit"
+  ],
+  "version": "7.1.7",
+  "OOTB": true
+}

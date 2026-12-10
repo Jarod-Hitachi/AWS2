@@ -1,0 +1,158 @@
+{
+    "schemaVersion": "1.0.0",
+    "actions": {
+        "loadComparationDetails": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadComparationDetails",
+            "inputData": {
+                "selectedObject": "{{subPanelContext.selectedObject}}"
+            },
+            "outputData": {
+                "compareInfo": ""
+            },
+            "deps": "js/mbmComparePopupService"
+        },
+        "closeAction": {
+            "actionType": "JSFunction",
+            "method": "close",
+            "inputData": {
+                "popupEl": "{{data.popupId}}"
+            },
+            "deps": "js/declpopupService"
+        },
+        "evaluatePropagateAction": {
+            "actionType": "JSFunction",
+            "method": "evaluatePropagateChanges",
+            "inputData": {
+                "mbmContext":"{{subPanelContext.mbmContext}}",
+                "selectedObjects": [
+                    "{{subPanelContext.selectedObject}}"
+                ],
+                "isPullPropagate": true
+            },
+            "outputData": {
+                "evaluatedObject": ""
+            },
+            "actionMessages": {
+                "success": [
+                    {
+                        "message": "mbmPropagateOverAssigneConfirmMessage",
+                        "condition": "data.evaluatedObject.hasOverAssigned && !data.evaluatedObject.outOfScope"
+                    },
+                    {
+                        "message": "mbmOverAssignedNotAllInScopeConfirmMessage",
+                        "condition": "data.evaluatedObject.hasOverAssigned && data.evaluatedObject.outOfScope"
+                    }
+                ]
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "mbm.evaluatePropagateActionCompleteEvent",
+                        "condition": "!data.evaluatedObject.hasOverAssigned"
+                    }
+                ]
+            },
+            "deps": "js/mbmComparePopupService"
+        },
+        "propagateChangeBatchAction": {
+            "actionType": "batchJob",
+            "steps":[
+                {
+                    "action":"performPropagateChange"
+                },
+                {
+                    "action":"closeAction"
+                }
+            ]
+        },
+        "performPropagateChange": {
+            "actionType": "JSFunctionAsync",
+            "method": "propagateChanges",
+            "inputData": {
+                "mbmContext":"{{subPanelContext.mbmContext}}",
+                "param": "{{data.evaluatedObject.objectsToPropagate}}"
+            },
+            "deps": "js/mbmPropagateService"
+        }
+    },
+    "lifecycleHooks": {
+        "onInit": "loadComparationDetails"
+    },
+    "onEvent": [
+        {
+            "eventId": "mbm.evaluatePropagateActionCompleteEvent",
+            "action": "propagateChangeBatchAction"
+        }
+    ],
+    "messages": {
+        "mbmPropagateOverAssigneConfirmMessage": {
+            "messageType": "WARNING",
+            "messageText": "{{i18n.mbmOverAssignedAdditionalPropagateMessage}}",
+            "messageTextParams": [
+                "{{subPanelContext.selectedObject.props.awb0Archetype.uiValues[0]}}"
+            ],
+            "navigationOptions": [
+                {
+                    "option": "Cancel",
+                    "text": "{{i18n.mbmCancel}}"
+                },
+                {
+                    "option": "propagateAll",
+                    "text": "{{i18n.mbmPropagateAll}}",
+                    "action": "propagateChangeBatchAction"
+                }
+            ]
+        },
+        "mbmOverAssignedNotAllInScopeConfirmMessage": {
+            "messageType": "WARNING",
+            "messageText": "{{i18n.mbmOverAssignedNotAllInScopeAdditionalPropagateMessage}}",
+            "messageTextParams": [
+              "{{subPanelContext.selectedObject.props.awb0Archetype.displayValues[0]}}"
+            ],
+            "navigationOptions": [
+              {
+                "option": "Cancel",
+                "text": "{{i18n.mbmCancel}}"
+              },
+              {
+                "option": "propagateAll",
+                "text": "{{i18n.mbmPropagateAll}}",
+                "action": "propagateChangeBatchAction"
+              }
+            ]
+          }
+    },
+    "i18n": {
+        "mbmUpdateMbom": [
+            "mbmMessages"
+        ],
+        "mbmClose": [
+            "mbmMessages"
+        ],
+        "mbmComparingInstances": [
+            "mbmMessages"
+        ],
+        "mbmEbom": [
+            "mbmMessages"
+        ],
+        "mbmMbom": [
+            "mbmMessages"
+        ],
+        "mbmOverAssignedAdditionalPropagateMessage": [
+            "mbmMessages"
+        ],
+        "mbmOverAssignedNotAllInScopeAdditionalPropagateMessage": [
+            "mbmMessages"
+        ],
+        "mbmPropagateAll": [
+            "mbmMessages"
+        ],
+        "mbmCancel": [
+            "mbmMessages"
+        ],
+        "mbmChangesInParentContext": [
+            "mbmMessages"
+        ]
+    }
+}

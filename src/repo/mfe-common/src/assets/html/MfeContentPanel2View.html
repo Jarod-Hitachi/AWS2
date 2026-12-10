@@ -1,0 +1,66 @@
+<div class="sw-column aw-mfe-contentPanelContainer w-12 h-12" id="{{props.contentPanelName}}">
+    <aw-advanced-bar type="TOOLBAR">
+        <div class="sw-row align-center justify-justified aw-mfe-contentPanelToolbar">
+            <aw-tab-bar anchor="{{props.tabsAnchorName}}" tab-context="props.subPanelContext" type="unmanage-content"
+                tab-selection-data="data.selectedTab"></aw-tab-bar>
+            <div class="sw-column aw-mfe-contentPanelToolbarLeftContent"
+                exist-when="props.contentPanelData.additionalHeaderComponent">
+                <aw-include name={{props.contentPanelData.additionalHeaderComponent}} sub-panel-context="props.subPanelContext">
+                </aw-include>
+            </div>
+            <div class="sw-column align-right"
+                aw-class="[{'aw-mfe-mfeContentPanelPinCommandBar': data.contentPanelData.cmdDisplayOption === 'menu'}]">
+                <div class="sw-row aw-mfe-contentPanelToolbar">
+                    <!--View Specific Commands for each Tab WITHOUT Pin Toolbar command -->
+                    <aw-command-bar exist-when="fields.selectedTab.view && data.contentPanelData.cmdDisplayOption === 'toolbarWithTabs'"
+                        context="{...data.selectedTab, occContext: props.occContext, ...props.subPanelContext}"
+                        anchor="{{fields.selectedTab.view+'_uiAnchor'}}"
+                        key="{{fields.selectedTab.view+'_uiAnchor'}}"
+                        alignment="HORIZONTAL">
+                    </aw-command-bar>
+                    <!--View Specific Commands for each Tab WITH Pin Toolbar command-->
+                    <div exist-when="fields.selectedTab.view && data.contentPanelData.cmdDisplayOption === 'menu'">
+                        <aw-command-bar 
+                            anchor="{{'mfePinToolBarCommandAnchor,'+fields.selectedTab.view+'_uiAnchor'}}"
+                            key="{{fields.selectedTab.view+'_uiAnchor'}}"
+                            context="{ ...data.selectedTab, occContext: props.occContext, ...props.subPanelContext, contentPanelData: data.contentPanelData }"
+                            alignment="HORIZONTAL"
+                            overflow="true">
+                        </aw-command-bar>
+                    </div>
+                    <!--Shared Commands among the Tabs -->
+                    <aw-command-bar exist-when="props.contentPanelData.sharedCommandAnchor !== undefined"
+                        class="aw-mfe-sharedCommandBar"
+                        context="{...data.selectedTab, occContext: props.occContext, ...props.subPanelContext }"
+                        anchor="{{props.contentPanelData.sharedCommandAnchor}}" alignment="HORIZONTAL" overflow="false">
+                    </aw-command-bar>
+                    <aw-command-bar exist-when="props.contentPanelData.closable"
+                        class="aw-mfe-sharedCommandBar" 
+                        anchor="contentPanel_uiAnchor" 
+                        context="{contentPanelName: props.contentPanelName}">
+                    </aw-command-bar>
+                </div>
+            </div>
+        </div>
+        <div class="sw-row afx-medium-background justify-left aw-mfe-contentPanelToolbar"
+            exist-when="fields.selectedTab.view && data.contentPanelData.cmdDisplayOption === 'toolbarBelowTabs'">
+            <!--View Specific Commands below Tabs -->
+            <aw-command-bar class="align-left w-12" context="{...data.selectedTab, occContext: props.occContext, ...props.subPanelContext}"
+                anchor="{{fields.selectedTab.view+'_uiAnchor'}}"
+                key="{{fields.selectedTab.view+'_uiAnchor'}}"
+                alignment="HORIZONTAL">
+            </aw-command-bar>
+            <!--UnPin command-->
+            <aw-command-bar class="align-right" anchor="mfeUnpinToolBarCommandAnchor" context="data.contentPanelData"
+                alignment="HORIZONTAL" show-command-labels="false">
+            </aw-command-bar>
+        </div>
+    </aw-advanced-bar>
+    <div class="sw-row aw-mfe-contentPanel h-12">
+        <aw-include view-id="{{fields.selectedTab.view}}"
+            name="{{fields.selectedTab.view}}"
+            sub-panel-context="{ ...data.selectedTab, occContext: props.occContext, ...props.subPanelContext}"
+            exist-when="fields.selectedTab.view"> 
+        </aw-include>
+    </div>
+</div>

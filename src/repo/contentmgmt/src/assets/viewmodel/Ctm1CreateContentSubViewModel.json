@@ -1,0 +1,654 @@
+{
+    "schemaVersion": "1.0.0",
+    "imports": [
+        "js/aw-panel-body.directive",
+        "js/aw-panel-section.directive",
+        "js/visible-when.directive",
+        "js/aw-panel-footer.directive",
+        "js/aw-button.directive",
+        "js/aw-i18n.directive",
+        "js/aw-list.directive",
+        "js/aw-list-filter.directive",
+        "js/aw-type-cell.directive",
+        "js/aw-type-icon.directive",
+        "js/aw-xrt.directive",
+        "js/aw-command-panel-section.directive",
+        "js/aw-default-cell.directive",
+        "js/aw-form.directive",
+        "js/aw-back-button.directive",
+        "js/aw-panel-header.directive",
+        "js/aw-break.directive",
+        "js/exist-when.directive"
+    ],
+    "actions": {
+        "initializeView": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "loadTopicTypes"
+                },
+                {
+                    "action": "enableContentTypesProvider"
+                }
+            ]
+        },
+        "createContentObject": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2016-09-DataManagement",
+            "method": "createAttachAndSubmitObjects",
+            "inputData": {
+                "inputs": "{{function:getCreateInput}}"
+            },
+            "outputData": {
+                "createdMainObject": "output[0].objects[0]",
+                "createdContentRevision": "output[0].objects[2]",
+                "createContentResponse": "output"
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "addObject.objectcreated",
+                        "eventData":
+                        {
+                            "createdContentRevision": "{{data.createdContentRevision}}"
+                        }
+                    },
+                    {
+                        "name": "assignProjectsToContent",
+                        "condition": "data.dataProviders.getAssignedProjectsProvider.viewModelCollection.loadedVMObjects.length>0"
+                    },
+                    {
+                        "name": "createRelationWithFolder"
+                    }
+                ]
+            },
+            "actionMessages": {
+                "failure": [ {
+                    "message": "soaOperationFailure"
+                } ]
+            },
+            "deps": "js/addObjectUtils"
+        },
+        "createRelationWithFolder": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2006-03-DataManagement",
+            "method": "createRelations",
+            "inputData": {
+                "input": [
+                    {
+                        "primaryObject": "{{ctx.selected}}",
+                        "secondaryObject": "{{data.createdMainObject}}",
+                        "relationType": "contents",
+                        "clientId": ""
+                    }
+                ]
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "primaryWorkarea.reset"
+                    },
+                    {
+                        "name": "cdm.relatedModified",
+                        "eventData": {
+                            "refreshLocationFlag": true,
+                            "relations": "",
+                            "relatedModified": [
+                                "{{ctx.selected}}"
+                            ]
+                        }
+                    },
+                    {
+                        "condition": "subPanelContext.panelPinned",
+                        "name": "ctm1.generateID"
+                    },
+                    {
+                        "condition": "!subPanelContext.panelPinned",
+                        "name": "ctm1.closePopup"
+                    }
+                ],
+                "failure": [
+                    {
+                        "name": "complete",
+                        "eventData": {
+                            "source": "toolAndInfoPanel"
+                        }
+                    }
+                ]
+            },
+            "actionMessages": {
+                "failure": [ {
+                    "message": "soaOperationFailure"
+                } ]
+            }
+        },
+        "generateID": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2008-06-DataManagement",
+            "method": "getNextIds",
+            "inputData": {
+                "vInfoForNextId": [ {
+                    "typeName": "DC_DitaItem",
+                    "propName": "item_id"
+                } ]
+            },
+            "outputData": {
+                "tempItem_id": "nextIds"
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "ctm1.updateEditHandler"
+                    }
+                ]
+            }
+        },
+        "updateEditHandler": {
+            "actionType": "JSFunction",
+            "method": "updateEditHandler",
+            "inputData": {
+                "itemID": "{{data.tempItem_id}}",
+                "editHandler": "{{editHandlers.addPanelEditHandler}}"
+            },
+            "deps": "js/Ctm1ContentMgmtCreateTopicTypeService"
+        },
+        "navigateToNewTabPage":{
+            "actionType":"Event",
+            "method":"Event",
+            "inputData":{
+               "events":[
+                  {
+                     "name":"awPanel.navigate",
+                     "eventData":{
+                        "destPanelId":"Ctm1CreateContentSub"
+                     }
+                  }
+               ]
+            }
+         },
+         "loadUserProjects":
+         {
+             "actionType": "JSFunctionAsync",
+             "method": "loadObjects",
+             "inputData":
+             {
+                 "data": ["{{ctx.userSession.props.project.dbValues[0]}}"]
+             },
+              "events":
+             {
+                 "success":
+                 [
+                     {
+                         "condition": "ctx.userSession.props.project.dbValues[0] !== ''",
+                         "name": "init.assignedSchProjectsProvider"
+                     }
+                 ]
+              },
+             "deps": "soa/dataManagementService"
+         },
+        "assignProjectsToNewContent": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2007-09-ProjectLevelSecurity",
+            "method": "assignOrRemoveObjects",
+            "inputData": {
+                "assignedOrRemovedobjects": [ {
+                    "projects": "{{data.dataProviders.getAssignedProjectsProvider.viewModelCollection.loadedVMObjects}}",
+                    "objectToAssign": [
+                        "{{data.createdMainObject}}"
+                    ],
+                    "objectToRemove": []
+                } ]
+            },
+            "actionMessages": {
+                "failure": [ {
+                    "message": "soaOperationFailure"
+                } ]
+            }
+        },
+        "loadTopicTypes":{
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2012-10-Finder",
+            "method": "findObjectsByClassAndAttributes2",
+            "inputData":
+            {
+                "input":
+                {
+                    "clientId": "GWT_THIN_CLIENT",
+                    "startIndex":"{{data.dataProviders.neutralPartSelected.startIndex}}",
+                    "maxLoad": 500,
+                    "maxToReturn": 500,
+                    "searchCriteria":
+                    [
+                        {
+                            "className": "DC_TopicType",
+                            "searchAttributes":
+                            {
+                                "object_type": "DC_TopicType"
+                            }
+                        },
+                        {
+                            "className": "DC_TopicType",
+                            "searchAttributes":
+                            {
+                                "object_type": "DC_PubType"
+                            }
+                        }
+                    ],
+
+                    "searchMode": "GeneralQuery",
+                    "uids":
+                    [
+
+                    ],
+
+                    "attributes":
+                    [
+
+                    ]
+                }
+            },
+            "policy": {
+                "types": [
+                    {
+                        "name": "DC_TopicType",
+                        "properties": [
+                            {
+                                "name": "applyClassName"
+                            }
+                        ]
+                    }
+                ]
+            },
+
+            "outputData":
+            {
+
+                "ctmBOsWithTopicType": "{{function:getClassNamesWithValidTopicType}}"
+            },
+            "deps": "js/Ctm1ContentMgmtCreateTopicTypeService"
+        },
+
+        "getCreatableContentTypeAction": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2016-03-Finder",
+            "method": "performSearch",
+            "inputData":
+            {
+                "searchInput":
+                {
+                    "maxToLoad": 200,
+                    "maxToReturn": 200,
+                    "providerName": "Awp0TypeSearchProvider",
+                    "searchCriteria":
+                    {
+                        "searchString": "{{data.filterBox.dbValue}}",
+                        "typeSelectorId": "CTM",
+                        "listOfIncludeObjectTypes": "DC_Topic,DC_Publication,TranslationOrder",
+                        "loadSubTypes": "true"
+                    },
+                    "attributesToInflate": [
+                        "parent_types",
+                        "type_name",
+                        "object_string"
+                    ],
+                    "startIndex": 0
+                }
+            },
+
+            "policy": {
+                "types": [
+                    {
+                        "name": "ImanType",
+                        "properties": [
+                            {
+                                "name": "type_name"
+                            },
+                            {
+                                "name": "fnd0InternalName"
+                            },
+                            {
+                                "name": "object_string"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "outputData": {
+                "ctmTypeList": "{{function:getCtmObjectTypesWithTopicType}}"
+            },
+
+            "deps": "js/Ctm1ContentMgmtCreateTopicTypeService"
+        },
+        "handleTypeSelection": {
+            "actionType": "JSFunction",
+            "method": "handleTypeSelectionJs",
+            "inputData": {
+                "data": "{{data}}"
+            },
+            "outputData": {
+                "creationType": "creationType",
+                "selectedType": "selectedType"
+            },
+            "deps": "js/Ctm1ContentMgmtCreateTopicTypeService"
+        },
+        "clearSelectedType": {
+            "actionType": "JSFunction",
+            "method": "clearSelectedType",
+            "inputData": {
+                "data": "{{data}}"
+            },
+            "outputData": {
+                "selectedType": "selectedType",
+                "creationType": "creationType"
+            },
+            "deps": "js/Ctm1ContentMgmtCreateTopicTypeService"
+        },
+        "enableContentTypesProvider": {
+            "actionType": "dataProvider",
+            "method": "getCreatableContentTypes"
+        },
+        "getCtmOwningProjectsAct": {
+            "actionType": "JSFunction",
+            "method": "createViewModelObjectById",
+            "inputData": {
+                "uid": "{{ctx.userSession.props.project.dbValues[0]}}",
+                "operationName": "CREATE"
+            },
+
+            "outputData": {
+                "owningProjects": ""
+            },
+
+            "deps": "js/tcViewModelObjectService"
+        },
+        "assignUserProjectsJob": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "navigateToSubView",
+                    "condition": "conditions.isAssignUserProject"
+                },
+                {
+                    "action": "updateAssignedProjectsProvider",
+                    "condition": "conditions.isAssignUserProject"
+                },
+                {
+                    "action": "updateAssignTrigger",
+                    "condition": "conditions.isAssignUserProject"
+                }
+            ]
+        },
+        "updateAssignTrigger": {
+            "actionType": "JSFunction",
+            "method": "updateAtomicDataValue",
+            "inputData": {
+                "AtomicObj": "{{subPanelContext}}",
+                "value" : {
+                    "triggerAssign": false
+                }
+            },
+            "deps": "js/addObjectUtils"
+        },
+        "navigateToSubView": {
+            "actionType": "JSFunction",
+            "method": "updateAtomicDataValue",
+            "inputData": {
+                "AtomicObj": "{{subPanelContext.activeState}}",
+                "value" : {
+                    "activeView": "Ctm1CreateContentSub"
+
+                }
+            },
+            "deps": "js/addObjectUtils"
+        },
+        "updateAssignedProjectsProvider": {
+            "actionType": "JSFunction",
+            "method": "updateAssignedProjectsProvider",
+            "inputData": {
+                "data": "{{data}}",
+                "selectedObjects": "{{subPanelContext.projectState.value.selectedProjects}}",
+                "removeOnly": "{{subPanelContext.projectState.value.triggerRemove}}"
+            },
+            "deps": "js/addObjectUtils"
+        },
+        "removeUserProjectsJob": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "updateAssignedProjectsProvider",
+                    "condition": "conditions.isRemoveUserProject"
+                },
+                {
+                    "action": "updateRemoveTrigger",
+                    "condition": "conditions.isRemoveUserProject"
+                }
+            ]
+        },
+        "updateRemoveTrigger": {
+            "actionType": "JSFunction",
+            "method": "updateAtomicDataValue",
+            "inputData": {
+                "AtomicObj": "{{subPanelContext.projectState}}",
+                "value" : {
+                    "triggerRemove": false
+                }
+            },
+            "deps": "js/addObjectUtils"
+        },
+        "closePopupWindow": {
+            "actionType": "JSFunction",
+            "method": "hide",
+            "inputData": {
+                "popupId": "{{subPanelContext.popupOptions.popupId}}"
+            },
+            "deps": "js/popupService"
+        }
+    },
+    "functions": {
+        "getCreateInput": {
+            "functionName": "getCreateInput",
+            "parameters": [
+                "{{data}}",
+                "",
+                "{{data.selectedType}}",
+                "{{editHandlers.addPanelEditHandler}}"
+            ]
+        },
+        "getCtmObjectTypesWithTopicType":
+        {
+            "functionName": "getCtmObjectTypesWithTopicType",
+            "parameters":
+            [
+                "{{data}}"
+            ]
+        },
+        "getClassNamesWithValidTopicType":
+        {
+            "functionName": "getClassNamesWithValidTopicType",
+            "parameters":
+            [
+            ]
+        }
+    },
+    "data": {
+        "projectSectionCommands": "ctm1_projectSectionCommands",
+        "selectedType": {
+            "type": "STRING",
+            "dbValue": ""
+        },
+        "filterBox": {
+            "displayName": "",
+            "type": "STRING"
+        },
+        "selectedTypeDisplayName": {
+            "type": "STRING",
+            "dbValue": ""
+        },
+        "xrtState": {
+            "initialValues": {},
+            "meta": {
+                "xrtVMO": {
+                    "field": "true",
+                    "type": "viewModelObject"
+                }
+            }
+        }
+    },
+    "editHandlers": {
+        "addPanelEditHandler": {
+            "context": "CREATE_PANEL_CONTEXT",
+            "dataSource": {
+                "xrtVMO": "{{data.xrtState}}"
+            }
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "awPanel.reveal",
+            "criteria": {
+                "panelId": "Ctm1CreateContentSub"
+            },
+            "action": "initializeView"
+        },
+        {
+            "eventId": "awPanel.reveal",
+            "criteria": {
+                "panelId": "Ctm1CreateContentSub"
+            },
+            "action": "loadUserProjects"
+         },
+        {
+            "eventId": "createRelationWithFolder",
+            "action": "createRelationWithFolder"
+        },
+        {
+            "eventId": "assignProjectsToContent",
+            "action": "assignProjectsToNewContent"
+        },
+        {
+            "eventId": "userProjects.assignProjects",
+            "action": "getAssignedProjectsProvider"
+        },
+        {
+            "eventId": "userProjects.assignProjects",
+            "action": "navigateToNewTabPage"
+        },
+        {
+            "eventId": "getCreatableContentTypes.selectionChangeEvent",
+            "action": "handleTypeSelection"
+        },
+        {
+            "eventId": "ctm1.closePopup",
+            "action": "closePopupWindow"
+        },
+        {
+            "eventId": "ctm1.generateID",
+            "action": "generateID"
+        },
+        {
+            "eventId": "ctm1.updateEditHandler",
+            "action": "updateEditHandler"
+        }
+    ],
+    "dataProviders": {
+        "getCreatableContentTypes": {
+            "action":"getCreatableContentTypeAction",
+            "response": "{{data.ctmTypeList}}",
+            "totalFound": "{{data.ctmTypeList.length}}",
+            "preSelection": false,
+            "selectionModelMode": "single"
+        },
+        "getAssignedProjectsProvider":{
+            "response": "{{subPanelContext.projectState.selectedProjects}}",
+            "totalFound": "{{subPanelContext.projectState.selectedProjects.length}}",
+            "selectionModelMode":"single",
+            "commands":{
+               "Awp0RemoveProjectsCell":{
+                  "id":"cmdRemove",
+                  "areas":[
+                     "com.siemens.splm.clientfx.ui.modelObjectListActionCommands"
+                  ],
+                  "priorities":[
+                     300
+                  ],
+                  "dependencies":[
+                     "js/removeObjectCellCommandHandler"
+                  ],
+                  "displayOption":"ON_HOVER_AND_SELECTION",
+                  "position":"TOP_RIGHT"
+               }
+            }
+         },
+        "getCtmOwningProjectsProvider": {
+            "action": "getCtmOwningProjectsAct",
+            "response": [ "{{data.owningProjects}}" ],
+            "totalFound": "{{data.owningProjects.length}}",
+            "preSelection": false,
+            "selectionModelMode": "single",
+            "commands": {
+                "Awp0ShowObjectCell": {
+                    "id": "cmdOpen",
+                    "areas": [
+                        "com.siemens.splm.clientfx.ui.modelObjectListActionCommands"
+                    ],
+
+                    "priorities": [
+                        300
+                    ],
+
+                    "dependencies": [
+                        "js/showObjectCommandHandler"
+                    ],
+
+                    "displayOption": "ON_HOVER_AND_SELECTION",
+                    "position": "TOP_RIGHT"
+                }
+            }
+        }
+    },
+    "messages": {
+        "soaOperationFailure": {
+            "messageType": "ERROR",
+            "messageText": "{{errorCode}}"
+        }
+    },
+    "conditions": {
+        "isTypeSelected": {
+            "expression": "data.selectedType.dbValue =='' "
+        },
+        "isLanguageSelected": {
+            "expression": "data.xrtState.xrtVMO.props.ctm0MasterLanguageTagref && (data.xrtState.xrtVMO.props.ctm0MasterLanguageTagref.dbValue !==null && data.xrtState.xrtVMO.props.ctm0MasterLanguageTagref.dbValue !=='') "
+        },
+        "isAssignUserProject": {
+            "expression": "subPanelContext.projectState.value.triggerAssign == true"
+        },
+        "isRemoveUserProject": {
+            "expression": "subPanelContext.projectState.value.triggerRemove == true"
+        }
+    },
+    "i18n": {
+        "ownProjectSectionTitle": [
+            "awAddDirectiveMessages"
+        ],
+        "projectsSectionTitle": [
+            "awAddDirectiveMessages"
+        ],
+        "create": [
+            "ContentMgmtMessages"
+        ],
+        "objectType": [
+            "ContentMgmtMessages"
+        ]
+    },
+    "lifecycleHooks": {
+        "onUpdate": [
+            {
+                "action": "assignUserProjectsJob",
+                "observers": [ "viewModel.subPanelContext.projectState.triggerAssign" ]
+            },
+            {
+                "action": "removeUserProjectsJob",
+                "observers": [ "viewModel.subPanelContext.projectState.triggerRemove" ]
+            }
+        ]
+    }
+}

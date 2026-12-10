@@ -1,0 +1,16 @@
+{
+    "name": "cost_weight",
+    "level": 7,
+    "kitDeps": [
+        "tc-aw-solution",
+        "occmgmt",
+        "tc-aw-framework"
+    ],
+    "modules": [
+        "costbystage_carryover",
+        "costbystage_exclusive",
+        "costcurrencyupdate",
+        "weightupdate",
+        "cost_report"
+    ]
+}

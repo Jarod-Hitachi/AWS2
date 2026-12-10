@@ -1,0 +1,37 @@
+<aw-header-contribution>
+    <aw-property-label prop="data.RevisionRule"></aw-property-label>
+    <awb0-revision-rule sub-panel-context="props.subPanelContext"></awb0-revision-rule>
+</aw-header-contribution>
+
+<aw-header-contribution
+    exist-when="props.subPanelContext.occContext.supportedFeatures.Awb0DateEffectivityConfigFeature">
+    <awb0-date-effectivity
+        exist-when="props.subPanelContext.occContext.supportedFeatures.Awb0DateEffectivityConfigFeature == true && props.subPanelContext.occContext.supportedFeatures.Awb0DateEffectivityConfigFeature != undefined && props.subPanelContext.occContext.productContextInfo.props.awb0EffDate.dbValues[0] != null"
+        sub-panel-context="props.subPanelContext">
+    </awb0-date-effectivity>
+</aw-header-contribution>
+
+<aw-header-contribution
+    exist-when="(props.subPanelContext.occContext.supportedFeatures.Awb0UnitRangeEffectivityFeature != undefined && props.subPanelContext.occContext.supportedFeatures.Awb0UnitRangeEffectivityFeature===true) || (props.subPanelContext.occContext.supportedFeatures.Awb0DateRangeEffectivityFeature != undefined && props.subPanelContext.occContext.supportedFeatures.Awb0DateRangeEffectivityFeature===true) || (props.subPanelContext.occContext.supportedFeatures.Fgf0AllEffectivityConfigFeature != undefined && props.subPanelContext.occContext.supportedFeatures.Fgf0AllEffectivityConfigFeature===true)">
+    <aw-property-label prop="data.Effectivity"></aw-property-label>
+    <awb0-header-effectivity-feature sub-panel-context="props.subPanelContext"></awb0-header-effectivity-feature>
+</aw-header-contribution>
+
+<aw-header-contribution
+    exist-when="props.subPanelContext.occContext.supportedFeatures.Fgf0OrganizationSchemeFeature != undefined && props.subPanelContext.occContext.supportedFeatures.Fgf0OrganizationSchemeFeature===true">
+    <aw-property-label prop="data.Organization"></aw-property-label>
+    <fgf0-organization-scheme-feature sub-panel-context="props.subPanelContext"></fgf0-organization-scheme-feature>
+</aw-header-contribution>
+<aw-header-contribution
+    exist-when="props.subPanelContext.occContext.supportedFeatures.Fgf0SourceContextFeature != undefined && props.subPanelContext.occContext.supportedFeatures.Fgf0SourceContextFeature===true">
+    <aw-property-label prop="data.SourceContext"></aw-property-label>
+    <div title="{{data.currentSourceContextConfigStr}}">
+        <fgf0-source-context-feature sub-panel-context="props.subPanelContext"></fgf0-source-context-feature>
+    </div>
+</aw-header-contribution>
+<aw-header-contribution
+    exist-when="props.subPanelContext.occContext.supportedFeatures.Fgf0ViewFeature != undefined && props.subPanelContext.occContext.supportedFeatures.Fgf0ViewFeature===true">
+    <aw-property-label prop="data.view"></aw-property-label>
+    <fgf0-view-feature sub-panel-context="props.subPanelContext"></fgf0-view-feature>
+</aw-header-contribution>
+<fgf-configurator-tabs-visibility></fgf-configurator-tabs-visibility>

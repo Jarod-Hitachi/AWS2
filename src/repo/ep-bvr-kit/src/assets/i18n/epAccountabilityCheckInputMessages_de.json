@@ -1,0 +1,8 @@
+{
+    "compareLabel": "Vergleichen",
+    "refreshButton": "Aktualisieren",
+    "cancelButton": "Abbrechen",
+    "refreshNotificationMsg": "Um die vorgenommenen Änderungen anzuzeigen, aktualisieren Sie den Verbrauchs- und Auswirkungszustand. Hinweis: Die Aktualisierung des Verbrauchs- und Auswirkungszustands kann einige Zeit in Anspruch nehmen. Sie können den Verbrauchs- und Auswirkungszustand später aktualisieren, indem Sie die Anzeigen aus- und einschalten.",
+    "defaultPreferenceDescription" : "Easy Plan - Standardeinstellung",
+    "defaultPreferenceDisplayName" : "Easy Plan - Standard"
+}

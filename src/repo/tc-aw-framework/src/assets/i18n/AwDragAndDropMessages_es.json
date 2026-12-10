@@ -1,0 +1,4 @@
+{
+    "dropFailed": "No se pudo cargar \"{0}\". Puede que haya otra aplicación que utilice el archivo o una incidencia con la red.",
+    "dropFailureDefaultRelation": "La opción Arrastrar intenta relacionarse con una relación predeterminada que no se visualizaría. Intente usar el comando Agregar para seleccionar un tipo de relación que sí se visualizaría."
+}

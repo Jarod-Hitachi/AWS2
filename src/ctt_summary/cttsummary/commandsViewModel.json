@@ -1,0 +1,174 @@
+{
+    "commands": {
+        "cmd_generate_ctt_summary": {
+            "iconId": "cmdReports",
+            "title": "{{i18n.cmd_generate_ctt_summaryTitle}}",
+            "extendedTooltip": {
+                "messages": {
+                    "single": "{{i18n.cmd_generate_ctt_summaryDescription}}"
+                },
+                "view": "ExtendedTooltipDefault"
+            }
+        },
+        "cmd_generate_ctt_report": {
+            "iconId": "cmdReports",
+            "title": "{{i18n.cmd_generate_ctt_reportTitle}}",
+            "extendedTooltip": {
+                "messages": {
+                    "single": "{{i18n.cmd_generate_ctt_reportDescription}}"
+                },
+                "view": "ExtendedTooltipDefault"
+            }
+        }
+    },
+    "commandHandlers": {
+        "cmd_generate_ctt_summaryHandler": {
+            "id": "cmd_generate_ctt_summary",
+            "action": "activatecmd_generate_ctt_summary",
+            "activeWhen": true,
+            "visibleWhen": {
+                "condition": "conditions.IsP99CTTProdDocRevSelected"
+            },
+            "enableWhen": {
+                "condition": "conditions.cttIsNotInProcess"
+            }
+        },
+        "cmd_generate_ctt_reportHandler": {
+            "id": "cmd_generate_ctt_report",
+            "action": "activatecmd_generate_ctt_report",
+            "activeWhen": true,
+            "visibleWhen": {
+                "condition": "conditions.IsP99CTTProdDocRevSelected"
+            },
+            "enableWhen": {
+                "condition": "conditions.cttIsNotInProcess"
+            }
+        }
+    },
+    "commandPlacements": {
+        "cmd_generate_ctt_summaryaw_workarea_toolbar": {
+            "id": "cmd_generate_ctt_summary",
+            "priority": 900,
+            "parentGroupId": "Awp0NewGroup"
+        },
+        "cmd_generate_ctt_reportaw_workarea_toolbar": {
+            "id": "cmd_generate_ctt_report",
+            "priority": 901,
+            "parentGroupId": "Awp0NewGroup"
+        }
+    },
+    "actions": {
+        "activatecmd_generate_ctt_summary": {
+            "actionType": "JSFunction",
+            "method": "launchCttWorkflow",
+            "deps": "js/cttSummaryService",
+            "inputData": {},
+            "actionMessages": {
+                "success": [
+                    {
+                        "message": "summarySuccessful"
+                    }
+                ],
+                "failure": [
+                    {
+                        "message": "summaryFailed"
+                    }
+                ]
+            }
+        },
+        "activatecmd_generate_ctt_report": {
+            "actionType": "JSFunction",
+            "method": "launchCttReportWorkflow",
+            "deps": "js/cttSummaryService",
+            "inputData": {},
+            "actionMessages": {
+                "success": [
+                    {
+                        "message": "reportSuccessful"
+                    }
+                ],
+                "failure": [
+                    {
+                        "message": "reportFailed"
+                    }
+                ]
+            }
+        }
+    },
+    "conditions": {
+        "IsP99CTTProdDocRevSelected": {
+            "expression": {
+                "$or": [
+                    {
+                        "$source": "ctx.selected.modelType.typeHierarchyArray",
+                        "$query": {
+                            "$in": [
+                                "P99_CTT_Prod_DocRevision"
+                            ]
+                        }
+                    },
+                    {
+                        "$source": "ctx.selected.props.awb0UnderlyingObjectType.dbValues[0]",
+                        "$query": {
+                            "$eq": "P99_CTT_Prod_DocRevision"
+                        }
+                    }
+                ]
+            }
+        },
+        "cttIsNotInProcess": {
+            "expression": {
+                "$or": [
+                    {
+                        "$source": "ctx.selected.props.fnd0InProcess.dbValue",
+                        "$query": {
+                            "$eq": false
+                        }
+                    },
+                    {
+                        "$source": "ctx.selected.props.awb0UnderlyingObjectType.dbValues[0]",
+                        "$query": {
+                            "$eq": "P99_CTT_Prod_DocRevision"
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "messages": {
+        "summarySuccessful": {
+            "messageType": "INFO",
+            "messageText": "CTT Summary generated successfully."
+        },
+        "summaryFailed": {
+            "messageType": "ERROR",
+            "messageText": "An error occurred when generating the CTT Summary."
+        },
+        "reportSuccessful": {
+            "messageType": "INFO",
+            "messageText": "CTT Report generated successfully."
+        },
+        "reportFailed": {
+            "messageType": "ERROR",
+            "messageText": "An error occurred when generating the CTT Report."
+        }
+    },
+    "preferences": [
+        "WRKFLW_CTT_Summary_default_template",
+        "WRKFLW_CTT_Report_default_template"
+    ],
+    "i18n": {
+        "cmd_generate_ctt_summaryTitle": [
+            "cttsummaryMessages"
+        ],
+        "cmd_generate_ctt_summaryDescription": [
+            "cttsummaryMessages"
+        ],
+        "cmd_generate_ctt_reportTitle": [
+            "cttsummaryMessages"
+        ],
+        "cmd_generate_ctt_reportDescription": [
+            "cttsummaryMessages"
+        ]
+    }
+}

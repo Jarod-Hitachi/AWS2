@@ -1,0 +1,98 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+    },
+    "actions": {
+        "initializeDataProvider":{
+            "actionType": "dataProvider",
+            "method": "assignmentScopesProvider"
+        },
+        "rowSelected": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "assignmentScopesProvider.multiSelectModeAction",
+                        "eventData": {
+                            "multiSelect": true
+                        }
+                    }
+                ]
+            }
+        },
+        "removeScopesBatchAction":{
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "removeScope"
+                },
+                {
+                    "action": "closePopup"
+                }
+            ]
+        },
+        "removeScope": {
+            "actionType": "JSFunctionAsync",
+            "method": "removeScope",
+            "inputData":
+            {
+                "contextKey":"{{subPanelContext.contextKey}}",
+                "mbmContext":"{{subPanelContext.mbmContext}}",
+                "sourceObject": "{{data.dataProviders.assignmentScopesProvider.selectedObjects}}",
+                "targetObject": "{{subPanelContext.assignmentScopeInfo.targetObject}}",
+                "action": "removeScope"
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "mbm.reloadSubContextDetailsEvent"
+                    }
+                ]
+            },
+            "deps": "js/mbmScopingService"
+        },
+        "closePopup": {
+            "actionType": "JSFunction",
+            "method": "hide",
+            "inputData": {
+                "popupId": "{{data.popupId}}"
+            },
+            "deps": "js/popupService"
+        }
+    },
+    "dataProviders":
+        {
+        "assignmentScopesProvider": {
+            "dataProviderType": "Static",
+            "response": "{{subPanelContext.assignmentScopeInfo.sourceObjects}}",
+            "selectionModelMode": "multiple"
+        }
+    },
+    "lifecycleHooks": {
+        "onInit": "initializeDataProvider"
+    },
+    "onEvent":
+    [
+        {
+            "eventId": "assignmentScopesProvider.selectionChangeEvent",
+            "action": "rowSelected"
+        }
+    ],
+    "conditions": {
+        "isScopeSelectedToRemove": {
+            "expression": "data.dataProviders.assignmentScopesProvider.getSelectedObjects().length > 0"
+        }
+    },
+    "i18n": {
+        "mbmCancel": [
+            "mbmMessages"
+        ],
+        "mbmRemove": [
+            "mbmMessages"
+        ],
+        "mbmRemoveScopePopupSubHeader": [
+            "mbmMessages"
+        ]
+    }
+}

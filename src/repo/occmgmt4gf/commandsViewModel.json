@@ -1,0 +1,1690 @@
+{
+  "commands": {
+    "Fgf0ReplayRecipe": {
+      "iconId": "cmdRefreshFilter",
+      "title": "{{i18n.Fgf0ReplayRecipeCmdName}}",
+      "description": "{{i18n.Fgf0ReplayRecipeDesc}}"
+    },
+    "Fgf0ReplayRecipeOutOfSync": {
+      "iconId": "cmdRefreshFilterEmphasize",
+      "title": "{{i18n.Fgf0ReplayRecipeCmdName}}",
+      "description": "{{i18n.Fgf0ReplayRecipeDescOutOfSync}}",
+      "scope": {
+        "condition": "conditions.hasAuthorAccess"
+      }
+    },
+    "Fgf0ReplayPartitionRecipe": {
+      "iconId": "cmdRefreshFilter",
+      "title": "{{i18n.Fgf0ReplayRecipeCmdName}}",
+      "description": "{{i18n.Fgf0ReplayPartitionRecipeDesc}}",
+      "scope": {
+        "condition": "conditions.hasAuthorAccess"
+      }
+    },
+    "Fgf0ConfigurationFilter": {
+      "iconId": "cmdConfiguration",
+      "title": "{{i18n.Fgf0ConfigurationFilterCmdName}}",
+      "description": "{{i18n.Awb0ConfigurationFilterDesc}}",
+      "hasDialog": true
+    },
+    "FgfSubset": {
+      "iconId": "cmdfilter",
+      "title": "{{i18n.subsetPanelName}}",
+      "description": "{{i18n.FgfSubsetDesc}}",
+      "hasDialog": true
+    },
+    "Test4GFPinCommand": {
+      "iconId": "cmdfilter",
+      "title": "{{i18n.Fgf0ReplayRecipeCmdName}}"
+    },
+    "Filter": {
+      "iconId": "miscFilter",
+      "title": "{{i18n.filterButtonTitle}}",
+      "description": "{{i18n.FilterDesc}}"
+    },
+    "Include": {
+      "iconId": "miscFilterInclude",
+      "title": "{{i18n.SubsetRecipeOperatorInclude}}",
+      "description": "{{i18n.IncludeDesc}}"
+    },
+    "Exclude": {
+      "iconId": "miscFilterExclude",
+      "title": "{{i18n.SubsetRecipeOperatorExclude}}",
+      "description": "{{i18n.ExcludeDesc}}"
+    },
+    "filterRecipeOperator": {
+      "iconId": "miscFilter",
+      "title": "{{i18n.filterButtonTitle}}",
+      "description": "{{i18n.FilterDesc}}",
+      "isShuttle": true,
+      "scope": {
+        "condition": "conditions.hasAuthorAccess"
+      }
+    },
+    "filterRecipeOperatorInFilterPopup": {
+      "iconId": "miscFilter",
+      "title": "{{i18n.filterButtonTitle}}",
+      "description": "{{i18n.FilterDesc}}",
+      "scope": {
+        "condition": "conditions.hasAuthorAccess"
+      }
+    },
+    "includeRecipeOperatorInFilterPopup": {
+      "iconId": "miscFilterInclude",
+      "title": "{{i18n.SubsetRecipeOperatorInclude}}",
+      "description": "{{i18n.IncludeDesc}}",
+      "scope": {
+        "condition": "conditions.hasAuthorAccess"
+      }
+    },
+    "excludeRecipeOperatorInFilterPopup": {
+      "iconId": "miscFilterExclude",
+      "title": "{{i18n.SubsetRecipeOperatorExclude}}",
+      "description": "{{i18n.ExcludeDesc}}",
+      "scope": {
+        "condition": "conditions.hasAuthorAccess"
+      }
+    },
+    "Fgf0AddAttrGroup": {
+      "iconId": "cmdAdd",
+      "isGroup": false,
+      "title": "{{i18n.Fgf0AddAttrGroup}}",
+      "description": "{{i18n.Fgf0AddAttrGroupDesc}}",
+      "scope": {
+        "condition": "conditions.hasAuthorAccess"
+      }
+    },
+    "Fgf0PasteAttrGroup": {
+      "iconId": "cmdPaste",
+      "isGroup": false,
+      "title": "{{i18n.Fgf0PasteAttrGroup}}",
+      "description": "{{i18n.Fgf0PasteAttrGroupDesc}}",
+      "scope": {
+        "condition": "conditions.hasAuthorAccess"
+      }
+    },
+    "Fgf0CutAttrGroup": {
+      "iconId": "cmdRemove",
+      "isGroup": false,
+      "title": "{{i18n.Fgf0CutAttrGroup}}",
+      "description": "{{i18n.Fgf0CutAttrGroupDesc}}",
+      "scope": {
+        "condition": "conditions.hasAuthorAccess"
+      }
+    },
+    "Fgf0CreateMapping": {
+      "iconId": "cmdAdd",
+      "isGroup": false,
+      "title": "{{i18n.Fgf0CreateMapping}}",
+      "description": "{{i18n.Fgf0CreateMappingDesc}}",
+      "scope": {
+        "condition": "conditions.hasAuthorAccess"
+      }
+    },
+    "Fgf0UnMapping": {
+      "iconId": "cmdRemove",
+      "isGroup": false,
+      "title": "{{i18n.Fgf0UnMapping}}",
+      "description": "{{i18n.Fgf0UnMappingDesc}}",
+      "scope": {
+        "condition": "conditions.hasAuthorAccess"
+      }
+    },
+    "Fgf0ClosePartitionPopup": {
+      "iconId": "cmdClosePanel",
+      "isGroup": false,
+      "title": "{{i18n.Fgf0ClosePartitionPopup}}",
+      "description": "{{i18n.Fgf0ClosePartitionPopupDesc}}"
+    }
+  },
+  "commandHandlers": {
+    "filterRecipeOperatorCommandHandler": {
+      "id": "filterRecipeOperator",
+      "activeWhen": true
+    },
+    "filterRecipeOperatorInFilterPopupCommandHandler": {
+      "id": "filterRecipeOperatorInFilterPopup",
+      "action": "filterOperatorClickAction",
+      "activeWhen": true,
+      "selectWhen": {
+        "condition": "conditions.isFilterSelected"
+      }
+    },
+    "includeRecipeOperatorInFilterPopupCommandHandler": {
+      "id": "includeRecipeOperatorInFilterPopup",
+      "action": "includeOperatorClickAction",
+      "activeWhen": true,
+      "selectWhen": {
+        "condition": "conditions.isIncludeFilterSelected"
+      }
+    },
+    "excludeRecipeOperatorInFilterPopupCommandHandler": {
+      "id": "excludeRecipeOperatorInFilterPopup",
+      "action": "excludeOperatorClickAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "selectWhen": {
+        "condition": "conditions.isExcludeFilterSelected"
+      }
+    },
+    "Fgf0ClosePartitionPopupCommandHandler": {
+      "id": "Fgf0ClosePartitionPopup",
+      "action": "closePartitionPopupAction",
+      "activeWhen": true,
+      "visibleWhen": true
+    },
+    "replayRecipeCommandHandler": {
+      "id": "Fgf0ReplayRecipe",
+      "action": "replayRecipeCommandAction",
+      "activeWhen": {
+        "condition": "conditions.replayRecipeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.replayRecipeCommandCondition"
+      }
+    },
+    "replayRecipeOutOfSyncCommandHandler": {
+      "id": "Fgf0ReplayRecipeOutOfSync",
+      "action": "replayRecipeCommandAction",
+      "activeWhen": {
+        "condition": "conditions.replayRecipeOutOfSyncCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.replayRecipeOutOfSyncCommandCondition"
+      }
+    },
+    "replayPartitionRecipeCommandHandler": {
+      "id": "Fgf0ReplayPartitionRecipe",
+      "action": "setActiveContextBeforePartitionReplyRecipe",
+      "activeWhen": {
+        "condition": "conditions.replayPartitionRecipeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.replayPartitionRecipeCommandCondition"
+      }
+    },
+    "fgfConfigurationFilterCommandHandler": {
+      "id": "Fgf0ConfigurationFilter",
+      "action": "fgfConfigurationFilterCommandAction",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.fgfConfigurationFilterCommandCondition"
+      }
+    },
+    "fgfSubsetCommandHandler": {
+      "id": "FgfSubset",
+      "action": "fgfSubsetCommandAction",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.fgfSubsetCommandCondition"
+      }
+    },
+    "fgfPartitionShowObjectCommandHandler": {
+      "id": "Awp0ShowObject",
+      "action": "loadModelObjectPropertyForShowObjectAction",
+      "activeWhen": {
+        "condition": "conditions.fgfPartitionShowObjectCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.fgfPartitionShowObjectCondition"
+      }
+    },
+    "fgfPartitionShowObjectUsingCommandContextCommandHandler": {
+      "id": "Awp0ShowObject",
+      "action": "getObjectFromClientDataModel",
+      "activeWhen": {
+        "condition": "conditions.fgfPartitionShowObjectUsingCommandContextCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.fgfPartitionShowObjectUsingCommandContextCondition"
+      }
+    },
+    "fgfPartitionShowObjectCellCommandHandler": {
+      "id": "Awp0ShowObjectCell",
+      "action": "getObjectFromClientDataModel",
+      "activeWhen": {
+        "condition": "conditions.fgfPartitionShowObjectCellCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.fgfPartitionShowObjectCellCondition"
+      }
+    },
+    "fgfPartitionShowObjectCellUsingCommandContextCommandHandler": {
+      "id": "Awp0ShowObjectCell",
+      "action": "getObjectFromClientDataModel",
+      "activeWhen": {
+        "condition": "conditions.fgfPartitionShowObjectUsingCommandContextCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.fgfPartitionShowObjectUsingCommandContextCondition"
+      }
+    },
+    "fgfPartitionShowObjectCellNavigationCommandHandler": {
+      "id": "Awp0ShowObjectCellForObjectNavigation",
+      "action": "getObjectFromClientDataModel",
+      "activeWhen": {
+        "condition": "conditions.fgfPartitionShowObjectCellNavigationCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.fgfPartitionShowObjectCellNavigationCondition"
+      }
+    },
+    "fgfPartitionOpenInNewTabOutsideACECommandHandler": {
+      "id": "Awp0OpenInNewTab",
+      "action": "loadPartitionPropertyForOpenInNewTab",
+      "activeWhen": {
+        "condition": "conditions.fgfPartitionOpenInNewTabOutsideACECondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.fgfPartitionOpenInNewTabOutsideACECondition"
+      }
+    },
+    "fgfPartitionOpenInNewTabInsideACECommandHandler": {
+      "id": "Awp0OpenInNewTab",
+      "action": "fgfOpenInNewTabInsideACE",
+      "activeWhen": {
+        "condition": "conditions.fgfPartitionOpenInNewTabInsideACECondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.fgfPartitionOpenInNewTabInsideACECondition"
+      }
+    },
+    "fgfPartitionOpenInNewWindowOutsideACECommandHandler": {
+      "id": "Awp0OpenInNewWindow",
+      "action": "loadPartitionPropertyForOpenInNewWindow",
+      "activeWhen": {
+        "condition": "conditions.fgfPartitionOpenInNewWindowOutsideACECondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.fgfPartitionOpenInNewWindowOutsideACECondition"
+      }
+    },
+    "fgfPartitionOpenInNewWindowInsideACECommandHandler": {
+      "id": "Awp0OpenInNewWindow",
+      "action": "fgfOpenInNewWindowInsideACE",
+      "activeWhen": {
+        "condition": "conditions.fgfPartitionOpenInNewWindowInsideACECondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.fgfPartitionOpenInNewWindowInsideACECondition"
+      }
+    },
+    "fgfPinObjectCommandHandler": {
+      "id": "Awp0PinObject",
+      "action": "fgLoadModelObjectPropertyForPinObjectAction",
+      "activeWhen": {
+        "condition": "conditions.fgfPinObjectDelegateActive"
+      },
+      "visibleWhen": {
+        "condition": "conditions.fgfPinObjectDelegateActive"
+      }
+    },
+    "FilterHandler": {
+      "id": "Filter",
+      "action": "toggleFilter",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "selectWhen": {
+        "condition": "conditions.filterOpSelectWhenInSubsetPanel"
+      }
+    },
+    "IncludeHandler": {
+      "id": "Include",
+      "action": "toggleInclude",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "selectWhen": {
+        "condition": "conditions.includeOpSelectWhenInSubsetPanel"
+      }
+    },
+    "ExcludeHandler": {
+      "id": "Exclude",
+      "action": "toggleExclude",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "selectWhen": {
+        "condition": "conditions.excludeOpSelectWhenInSubsetPanel"
+      }
+    },
+    "Fgf0AddAttrGroupHandler": {
+      "id": "Fgf0AddAttrGroup",
+      "action": "FgfCreateAttrGroupAction",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.fgf0IsAddAttrGroupActive"
+      }
+    },
+    "Fgf0PasteAttrGroupHandler": {
+      "id": "Fgf0PasteAttrGroup",
+      "action": "Fgf0PasteAttrGroupAction",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.fgf0IsPasteAttrGroupActive"
+      }
+    },
+    "Fgf0CutAttrGroupHandler": {
+      "id": "Fgf0CutAttrGroup",
+      "action": "Fgf0CutAttrGroupAction",
+      "activeWhen": {
+        "condition": "conditions.fgf0IsCutAttrGroupActive"
+      },
+      "visibleWhen": {
+        "condition": "conditions.fgf0IsCutAttrGroupActive"
+      }
+    },
+    "Fgf0CutCommandHandler": {
+      "id": "Awp0Cut",
+      "activeWhen": {
+        "condition": "conditions.fgf0CutCommandActive"
+      },
+      "enableWhen": false
+    },
+    "Fgf0CutCtxMenuCommandHandler": {
+      "id": "Awp0CutContextMenu",
+      "activeWhen": {
+        "condition": "conditions.fgf0CutCommandActive"
+      },
+      "visibleWhen": false
+    },
+    "fgfPartitionShowObjectAfterReviseInsideAce": {
+      "id": "Awp0ShowObject",
+      "action": "fgfPartitionShowObjectAfterReviseInsideAceAction",
+      "activeWhen": {
+        "condition": "conditions.fgfPartitionShowObjectAfterReviseInsideAceCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.fgfPartitionShowObjectAfterReviseInsideAceCondition"
+      }
+    },
+    "hideAceStructureFilterCommandHandler": {
+      "id": "Awb0StructureFilterCommand",
+      "activeWhen": {
+        "condition": "conditions.is4GD"
+      },
+      "visibleWhen": false,
+      "enableWhen": false
+    }
+  },
+  "commandPlacements": {
+    "filterRecipeOperatorCommandPlacement": {
+      "id": "filterRecipeOperator",
+      "uiAnchor": "aw_filterRecipeOperator",
+      "priority": 200,
+      "showGroupSelected": false
+    },
+    "filterRecipeOperatorInFilterPopupCommandPlacement": {
+      "id": "filterRecipeOperatorInFilterPopup",
+      "priority": 200,
+      "parentGroupId": "filterRecipeOperator"
+    },
+    "includeRecipeOperatorInFilterPopupCommandPlacement": {
+      "id": "includeRecipeOperatorInFilterPopup",
+      "priority": 200,
+      "parentGroupId": "filterRecipeOperator"
+    },
+    "excludeRecipeOperatorInFilterPopupCommandPlacement": {
+      "id": "excludeRecipeOperatorInFilterPopup",
+      "priority": 200,
+      "parentGroupId": "filterRecipeOperator"
+    },
+    "fgfClosePartitionCommandPlacement": {
+      "id": "Fgf0ClosePartitionPopup",
+      "uiAnchor": "closePartitionPopupAnchor",
+      "priority": 300
+    },
+    "showReplayRecipeInDisplay": {
+      "id": "Fgf0ReplayRecipe",
+      "uiAnchor": "aw_primaryWorkArea",
+      "priority": 350
+    },
+    "showReplayRecipeOutOfSyncInDisplay": {
+      "id": "Fgf0ReplayRecipeOutOfSync",
+      "uiAnchor": "aw_primaryWorkArea",
+      "priority": 350
+    },
+    "showReplayPartitionRecipeInDisplay": {
+      "id": "Fgf0ReplayPartitionRecipe",
+      "uiAnchor": "aw_primaryWorkArea",
+      "priority": 340
+    },
+    "showFgfConfigurationFilter": {
+      "id": "Fgf0ConfigurationFilter",
+      "uiAnchor": "aceContextBar",
+      "priority": 30,
+      "showTitle": "never"
+    },
+    "showFgfConfigurationFilterInContextBarExpandedMode": {
+      "id": "Fgf0ConfigurationFilter",
+      "uiAnchor": "aceContextBarRightSlot",
+      "priority": 20
+    },
+    "showFgfConfigurationFilterCommandPlacement": {
+      "id": "Fgf0ConfigurationFilter",
+      "uiAnchor": "aw_primaryWorkArea",
+      "priority": 22,
+      "showTitle": "never"
+    },
+    "fgfSubsetCommandPlacement": {
+      "id": "FgfSubset",
+      "uiAnchor": "aw_primaryWorkArea",
+      "priority": 20
+    },
+    "FilterPlacement": {
+      "id": "Filter",
+      "uiAnchor": "aw_SubsetFilterOpsCommandAnchor",
+      "priority": 10
+    },
+    "IncludePlacement": {
+      "id": "Include",
+      "uiAnchor": "aw_SubsetFilterOpsCommandAnchor",
+      "priority": 20,
+      "relativeTo": "Filter"
+    },
+    "ExcludePlacement": {
+      "id": "Exclude",
+      "uiAnchor": "aw_SubsetFilterOpsCommandAnchor",
+      "priority": 20,
+      "relativeTo": "Include"
+    },
+    "PartitionFilterPlacement": {
+      "id": "Filter",
+      "uiAnchor": "aw_PartitionFilterOpsCommandAnchor",
+      "priority": 10
+    },
+    "PartitionIncludePlacement": {
+      "id": "Include",
+      "uiAnchor": "aw_PartitionFilterOpsCommandAnchor",
+      "priority": 20,
+      "relativeTo": "Filter"
+    },
+    "PartitionExcludePlacement": {
+      "id": "Exclude",
+      "uiAnchor": "aw_PartitionFilterOpsCommandAnchor",
+      "priority": 20,
+      "relativeTo": "Include"
+    },
+    "Fgf0UnMappingPlacement": {
+      "id": "Fgf0UnMapping",
+      "uiAnchor": "aw_rightWall",
+      "priority": 300,
+      "parentGroupId": "Awp0EditGroup"
+    }
+  },
+  "actions": {
+    "filterOperatorClickAction": {
+      "actionType": "JSFunction",
+      "method": "recipeLogicClickAction",
+      "deps": "js/recipeOperatorService",
+      "inputData": {
+        "newSelection": "{{i18n.subsetRecipeOperatorFilter}}",
+        "currentSelection": "{{commandContext.recipeTerm.criteriaOperatorType}}",
+        "index": "{{commandContext.recipeTermIndex}}"
+      }
+    },
+    "includeOperatorClickAction": {
+      "actionType": "JSFunction",
+      "method": "recipeLogicClickAction",
+      "deps": "js/recipeOperatorService",
+      "inputData": {
+        "newSelection": "{{i18n.subsetRecipeOperatorInclude}}",
+        "currentSelection": "{{commandContext.recipeTerm.criteriaOperatorType}}",
+        "index": "{{commandContext.recipeTermIndex}}"
+      }
+    },
+    "excludeOperatorClickAction": {
+      "actionType": "JSFunction",
+      "method": "recipeLogicClickAction",
+      "deps": "js/recipeOperatorService",
+      "inputData": {
+        "newSelection": "{{i18n.subsetRecipeOperatorExclude}}",
+        "currentSelection": "{{commandContext.recipeTerm.criteriaOperatorType}}",
+        "index": "{{commandContext.recipeTermIndex}}"
+      }
+    },
+    "closePartitionPopupAction": {
+      "actionType": "Event",
+      "method": "Event",
+      "inputData": {
+        "events": [
+          {
+            "name": "showcaseApp.closePopup"
+          }
+        ]
+      }
+    },
+    "replayRecipeCommandAction": {
+      "actionType": "batchJob",
+      "steps": [
+        {
+          "action": "setActiveContextBeforeCommandExecution"
+        },
+        {
+          "action": "resetAcePWA"
+        },
+        {
+          "action": "relatedModified"
+        }
+      ]
+    },
+    "relatedModified": {
+      "actionType": "Event",
+      "method": "Event",
+      "inputData": {
+        "events": [
+          {
+            "name": "cdm.relatedModified",
+            "eventData": {
+              "refreshLocationFlag": true,
+              "relations": "",
+              "forceReloadAceSWA": true,
+              "relatedModified": [
+                "{{commandContext.occContext.pwaSelection[0]}}"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "resetAcePWA": {
+      "actionType": "JSFunction",
+      "method": "updateValueOnCtxOrState",
+      "deps": "js/occmgmtUtils",
+      "inputData": {
+        "path": "",
+        "value": {
+          "transientRequestPref": {
+            "retainTreeExpansionStates": true,
+            "replayRecipe": "true"
+          },
+          "pwaReset": true
+        },
+        "target": "{{commandContext.occContext}}"
+      }
+    },
+    "setActiveContextBeforePartitionReplyRecipe": {
+      "actionType": "Event",
+      "method": "Event",
+      "inputData": {
+        "events": [
+          {
+            "name": "ace.activateWindow",
+            "eventData": {
+              "key": "{{commandContext.viewKey}}"
+            }
+          },
+          {
+            "name": "activeContextSetForPartitionReplayRecipe"
+          }
+        ]
+      }
+    },
+    "callPersistDynamicMembersSOA": {
+      "actionType": "TcSoaService",
+      "serviceName": "Partition-2011-06-PartitionManagement",
+      "method": "persistDynamicMembers",
+      "inputData": {
+        "inputs": "{{function:preparePersistDynamicMembersInput}}"
+      },
+      "outputData": {
+        "partialErrors": "partialErrors",
+        "updatedPartitions": "updated",
+        "errorMessages": "{{function:processPartialErrors}}"
+      },
+      "events": {
+        "success": [
+          {
+            "name": "acePwa.reset",
+            "eventData": {
+              "retainTreeExpansionStates": true
+            }
+          }
+        ],
+        "failure": [
+          {
+            "name": "acePwa.reset",
+            "eventData": {
+              "retainTreeExpansionStates": true
+            },
+            "condition": "data.updatedPartitions && data.updatedPartitions.length > 0"
+          }
+        ]
+      },
+      "actionMessages": {
+        "success": [
+          {
+            "condition": "(ctx.mselected && ctx.mselected.length === 1 && data.updatedPartitions.length === 1)",
+            "message": "replayPartitionSingleSuccessMessage"
+          }
+        ],
+        "failure": [
+          {
+            "condition": "(ctx.mselected && ctx.mselected.length === 1)",
+            "message": "replayPartitionSingleFailedMessage"
+          },
+          {
+            "condition": "(ctx.mselected && ctx.mselected.length > 1)",
+            "message": "replayPartitionMultiplePartialSuccessMessage"
+          },
+          {
+            "condition": "(ctx.mselected && ctx.mselected.length > 1 && data.errorMessages && data.errorMessages.count > 0)",
+            "message": "replayPartitionMultipleFailureMessage"
+          }
+        ]
+      },
+      "deps": "js/replayPartitionRecipeService"
+    },
+    "fgfConfigurationFilterCommandAction": {
+      "actionType": "batchJob",
+      "steps": [
+        {
+          "action": "setActiveContextBeforeCommandExecution"
+        },
+        {
+          "action": "openConfigurationPanelAfterActiveContextSet"
+        }
+      ]
+    },
+    "openConfigurationPanelAfterActiveContextSet": {
+      "actionType": "JSFunction",
+      "method": "launchCustomDialogPanel",
+      "deps": "js/occmgmtCustomDialogService",
+      "inputData": {
+        "customDialogAction": "{{commandContext.customDialogAction}}",
+        "options": {
+          "view": "Fgf0ConfigurationFilter",
+          "placement": "left",
+          "parent": ".aw-layout-workarea",
+          "width": "STANDARD",
+          "height": "FULL",
+          "subPanelContext": "{{commandContext}}",
+          "push": true,
+          "isCloseVisible": false
+        }
+      }
+    },
+    "fgfPartitionShowObjectAction": {
+      "actionType": "Navigate",
+      "navigateTo": "com_siemens_splm_clientfx_tcui_xrt_showObject",
+      "navigationParams": {
+        "uid": {
+          "$adapt": "{{ctx.selected}}",
+          "path": "props.mdl0model_object.dbValues[0]"
+        },
+        "c_uid": {
+          "$adapt": "{{ctx.selected}}",
+          "path": "uid"
+        },
+        "o_uid": {
+          "$adapt": "{{ctx.selected}}",
+          "path": "props.mdl0model_object.dbValues[0]"
+        }
+      },
+      "events": {
+        "success": [
+          {
+            "name": "primaryWorkarea.reset"
+          }
+        ]
+      }
+    },
+    "fgfPartitionShowObjectCellAction": {
+      "actionType": "Navigate",
+      "navigateTo": "com_siemens_splm_clientfx_tcui_xrt_showObject",
+      "navigationParams": {
+        "uid": "{{data.objectForShowObjectCell.props.mdl0model_object.dbValues[0]}}",
+        "c_uid": "{{data.objectForShowObjectCell.uid}}",
+        "o_uid": "{{data.objectForShowObjectCell.props.mdl0model_object.dbValues[0]}}"
+      }
+    },
+    "loadModelObjectPropertyForShowObjectAction": {
+      "actionType": "JSFunctionAsync",
+      "method": "getProperties",
+      "deps": "soa/dataManagementService",
+      "inputData": {
+        "uids": {
+          "$adapt": [
+            "{{ctx.selected}}"
+          ],
+          "path": "uid"
+        },
+        "propNames": [
+          "mdl0model_object",
+          "object_name"
+        ]
+      },
+      "events": {
+        "success": [
+          {
+            "name": "loadModelObjectPropertyForShowObjectActionSuccess"
+          }
+        ]
+      }
+    },
+    "getObjectFromClientDataModel": {
+      "actionType": "JSFunction",
+      "method": "getObject",
+      "inputData": {
+        "data": {
+          "$adapt": "{{commandContext.vmo}}",
+          "path": "uid"
+        }
+      },
+      "outputData": {
+        "objectForShowObjectCell": ""
+      },
+      "deps": "soa/kernel/clientDataModel",
+      "events": {
+        "success": [
+          {
+            "name": "getObjectFromCDMSuccess",
+            "eventData": {
+              "objectFromCDM": "{{data.objectForShowObjectCell}}"
+            }
+          }
+        ]
+      }
+    },
+    "getMdl0ModelObjectFromClientDataModel": {
+      "actionType": "JSFunction",
+      "method": "getObject",
+      "inputData": {
+        "data": {
+          "$adapt": "{{commandContext.vmo}}",
+          "path": "uid"
+        }
+      },
+      "outputData": {
+        "mdl0ModelObjectForShowObjectCell": ""
+      },
+      "events": {
+        "success": [
+          {
+            "name": "mdl0ModelObjectFromClientDataModelLoaded",
+            "eventData": {
+              "mdl0ModelObjectFromCDM": "{{data.mdl0ModelObjectForShowObjectCell}}"
+            }
+          }
+        ]
+      },
+      "deps": "soa/kernel/clientDataModel"
+    },
+    "loadModelObjectPropertyForShowObjectCellAction": {
+      "actionType": "JSFunctionAsync",
+      "method": "getProperties",
+      "deps": "soa/dataManagementService",
+      "inputData": {
+        "uids": [
+          "{{data.objectForShowObjectCell.uid}}"
+        ],
+        "propNames": [
+          "mdl0model_object",
+          "object_name"
+        ]
+      },
+      "events": {
+        "success": [
+          {
+            "name": "loadModelObjectPropertyForShowObjectCellActionSuccess"
+          }
+        ]
+      }
+    },
+    "loadPartitionPropertyForOpenInNewWindow": {
+      "actionType": "JSFunctionAsync",
+      "method": "getProperties",
+      "deps": "soa/dataManagementService",
+      "inputData": {
+        "uids": {
+          "$adapt": [
+            "{{ctx.selected}}"
+          ],
+          "path": "uid"
+        },
+        "propNames": [
+          "mdl0model_object",
+          "object_name"
+        ]
+      },
+      "events": {
+        "success": [
+          {
+            "name": "loadPartitionPropertyForOpenInNewWindowSuccess"
+          }
+        ]
+      }
+    },
+    "loadPartitionPropertyForOpenInNewTab": {
+      "actionType": "JSFunctionAsync",
+      "method": "getProperties",
+      "deps": "soa/dataManagementService",
+      "inputData": {
+        "uids": {
+          "$adapt": [
+            "{{ctx.selected}}"
+          ],
+          "path": "uid"
+        },
+        "propNames": [
+          "mdl0model_object",
+          "object_name"
+        ]
+      },
+      "events": {
+        "success": [
+          {
+            "name": "loadPartitionPropertyForOpenInNewTabSuccess"
+          }
+        ]
+      }
+    },
+    "getMdl0ModelObjectObjectType": {
+      "actionType": "JSFunction",
+      "method": "getMdl0ModelObjectObjectType",
+      "inputData": {
+        "objectForShowObjectCell": "{{data.objectForShowObjectCell}}"
+      },
+      "outputData": {
+        "mdl0ModelObjectType": ""
+      },
+      "events": {
+        "success": [
+          {
+            "name": "partition.open4gdPartition",
+            "condition": "!conditions.isModelObjectTypeOfStrPartition"
+          },
+          {
+            "name": "partition.openStructurePartition",
+            "condition": "conditions.isModelObjectTypeOfStrPartition"
+          }
+        ]
+      },
+      "deps": "js/fgfOpenService"
+    },
+    "fgfOpenInNewTabInsideACE": {
+      "actionType": "Navigate",
+      "navigateTo": "com_siemens_splm_clientfx_tcui_xrt_showObject",
+      "navigationParams": "{{ctx.state.processed}}",
+      "navigateIn": "newTab"
+    },
+    "fgfOpenInNewWindowInsideACE": {
+      "actionType": "Navigate",
+      "navigateTo": "com_siemens_splm_clientfx_tcui_xrt_showObject",
+      "navigationParams": "{{ctx.state.processed}}",
+      "navigateIn": "newWindow"
+    },
+    "fgfSubsetCommandAction": {
+      "actionType": "batchJob",
+      "steps": [
+        {
+          "action": "setActiveContextBeforeCommandExecution"
+        },
+        {
+          "action": "openSubsetPanelAfterActiveContextSet"
+        }
+      ]
+    },
+    "openSubsetPanelAfterActiveContextSet": {
+      "actionType": "dialog",
+      "inputData": {
+        "options": {
+          "view": "FgfSubset",
+          "placement": "left",
+          "parent": ".aw-layout-workarea",
+          "width": "STANDARD",
+          "height": "FULL",
+          "subPanelContext": "{{commandContext}}",
+          "isCloseVisible": false,
+          "push": true
+        }
+      }
+    },
+    "fgfOpenInNewWindowAction": {
+      "actionType": "Navigate",
+      "navigateTo": "com_siemens_splm_clientfx_tcui_xrt_showObject",
+      "navigationParams": {
+        "uid": {
+          "$adapt": "{{ctx.selected}}",
+          "path": "uid"
+        },
+        "locale": "{{ctx.userSession.props.fnd0locale.dbValues[0]}}",
+        "page": "{{i18n.occMgmtTitle}}"
+      },
+      "navigateIn": "newWindow",
+      "options": {
+        "top": 10,
+        "left": 10
+      }
+    },
+    "fgfPartitionOpenInNewTabAction": {
+      "actionType": "Navigate",
+      "navigateTo": "com_siemens_splm_clientfx_tcui_xrt_showObject",
+      "navigationParams": {
+        "uid": {
+          "$adapt": "{{ctx.selected}}",
+          "path": "props.mdl0model_object.dbValues[0]"
+        },
+        "c_uid": {
+          "$adapt": "{{ctx.selected}}",
+          "path": "uid"
+        },
+        "o_uid": {
+          "$adapt": "{{ctx.selected}}",
+          "path": "props.mdl0model_object.dbValues[0]"
+        },
+        "locale": "{{ctx.userSession.props.fnd0locale.dbValues[0]}}",
+        "page": "{{i18n.occMgmtTitle}}"
+      },
+      "navigateIn": "newTab"
+    },
+    "fgfPartitionOpenInNewWindowAction": {
+      "actionType": "Navigate",
+      "navigateTo": "com_siemens_splm_clientfx_tcui_xrt_showObject",
+      "navigationParams": {
+        "uid": {
+          "$adapt": "{{ctx.selected}}",
+          "path": "props.mdl0model_object.dbValues[0]"
+        },
+        "c_uid": {
+          "$adapt": "{{ctx.selected}}",
+          "path": "uid"
+        },
+        "o_uid": {
+          "$adapt": "{{ctx.selected}}",
+          "path": "props.mdl0model_object.dbValues[0]"
+        },
+        "locale": "{{ctx.userSession.props.fnd0locale.dbValues[0]}}",
+        "page": "{{i18n.occMgmtTitle}}"
+      },
+      "navigateIn": "newWindow",
+      "options": {
+        "top": 10,
+        "left": 10
+      }
+    },
+    "fgLoadModelObjectPropertyForPinObjectAction": {
+      "actionType": "JSFunctionAsync",
+      "method": "getProperties",
+      "deps": "soa/dataManagementService",
+      "inputData": {
+        "uids": {
+          "$adapt": "{{ctx.mselected}}",
+          "path": "uid"
+        },
+        "propNames": [
+          "mdl0model_object",
+          "object_name"
+        ]
+      },
+      "events": {
+        "success": [
+          {
+            "name": "fgModelObjectPropertyLoadedForPinObjectSuccessfully"
+          }
+        ]
+      }
+    },
+    "fgGetParamsForPinObjectAction": {
+      "actionType": "JSFunction",
+      "method": "buildInputForPinDelegate",
+      "inputData": {
+        "uid": {
+          "$adapt": "{{ctx.selected}}",
+          "path": "props.mdl0model_object.dbValues[0]"
+        },
+        "c_uid": {
+          "$adapt": "{{ctx.selected}}",
+          "path": "uid"
+        },
+        "o_uid": {
+          "$adapt": "{{ctx.selected}}",
+          "path": "props.mdl0model_object.dbValues[0]"
+        }
+      },
+      "outputData": {
+        "fgfPinObjectParamString": ""
+      },
+      "events": {
+        "success": [
+          {
+            "name": "fgParamsConstructedForPinObjectSuccessfully",
+            "eventData": {
+              "pinDelegateParamString": "{{data.fgfPinObjectParamString}}"
+            }
+          }
+        ]
+      },
+      "deps": "js/fgfOpenService"
+    },
+    "SubsetCommandAction": {
+      "actionType": "JSFunction",
+      "method": "activateCommandPanel",
+      "deps": "js/commandPanel.service",
+      "inputData": {
+        "commandId": "FgfSubset",
+        "location": "aw_navigation"
+      }
+    },
+    "toggleFilter": {
+      "actionType": "JSFunction",
+      "method": "toggleRecipeOperator",
+      "deps": "js/subsetPanelService",
+      "inputData": {
+        "commandId": "Filter"
+      }
+    },
+    "toggleInclude": {
+      "actionType": "JSFunction",
+      "method": "toggleRecipeOperator",
+      "deps": "js/subsetPanelService",
+      "inputData": {
+        "commandId": "Include"
+      }
+    },
+    "toggleExclude": {
+      "actionType": "JSFunction",
+      "method": "toggleRecipeOperator",
+      "deps": "js/subsetPanelService",
+      "inputData": {
+        "commandId": "Exclude"
+      }
+    },
+    "FgfCreateAttrGroupAction": {
+      "actionType": "dialog",
+      "inputData": {
+        "options": {
+          "view": "Fgf0AddAttrGroup",
+          "placement": "right",
+          "parent": ".aw-layout-workarea",
+          "width": "STANDARD",
+          "height": "FULL",
+          "subPanelContext": "{{commandContext}}",
+          "isCloseVisible": false,
+          "push": false
+        }
+      }
+    },
+    "Fgf0PasteAttrGroupAction": {
+      "actionType": "JSFunction",
+      "method": "AddAttrGroupOperation",
+      "inputData": {
+        "createdObject": ""
+      },
+      "deps": "js/fgf0AttrGroupService"
+    },
+    "Fgf0CutAttrGroupAction": {
+      "actionType": "TcSoaService",
+      "serviceName": "Core-2006-03-DataManagement",
+      "method": "deleteRelations",
+      "inputData": {
+        "input": "{{function:prepareCutAttrGroupInput}}"
+      },
+      "events": {
+        "success": [
+          {
+            "name": "cdm.relatedModified",
+            "eventData": {
+              "relatedModified": [
+                "{{ctx.pselected}}"
+              ],
+              "refreshLocationFlag": true
+            }
+          }
+        ]
+      },
+      "deps": "js/fgf0AttrGroupService"
+    },
+    "fgfPartitionShowObjectAfterReviseInsideAceAction": {
+      "actionType": "JSFunction",
+      "method": "go",
+      "deps": "js/locationNavigation.service",
+      "inputData": {
+        "showObject": "com_siemens_splm_clientfx_tcui_xrt_showObject",
+        "toParams": {
+          "c_uid": "{{commandContext.vmo.uid}}",
+          "option": {
+            "inherit": true
+          }
+        }
+      }
+    },
+    "setActiveContextBeforeCommandExecution": {
+      "actionType": "Event",
+      "method": "Event",
+      "inputData": {
+        "events": [
+          {
+            "name": "ace.activateWindow",
+            "eventData": {
+              "key": "{{commandContext.viewKey}}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "conditions": {
+    "isFilterSelected": {
+      "expression": "commandContext.recipeTerm.criteriaOperatorType === 'Filter'"
+    },
+    "isIncludeFilterSelected": {
+      "expression": "commandContext.recipeTerm.criteriaOperatorType === 'Include'"
+    },
+    "isExcludeFilterSelected": {
+      "expression": "commandContext.recipeTerm.criteriaOperatorType === 'Exclude'"
+    },
+    "replayRecipeCommandCondition": {
+      "expression": "ctx.visibleServerCommands.Fgf0ReplayRecipe && conditions.is4GD && !conditions.replayRecipeOutOfSyncCommandCondition"
+    },
+    "replayPartitionRecipeCommandCondition": {
+      "expression": "ctx.visibleServerCommands.Fgf0ReplayPartitionRecipe"
+    },
+    "fgfConfigurationFilterCommandCondition": {
+      "expression": "conditions.isCommandVisibleInContextBarOrPWA && commandContext.occContext.supportedFeatures.Fgf0EnableConfigurationPanelFeature != undefined && commandContext.occContext.supportedFeatures.Fgf0EnableConfigurationPanelFeature===true"
+    },
+    "fgfSelectedObjectIsPtn0Partition": {
+      "expression": "ctx.selected.modelType.typeHierarchyArray.indexOf('Ptn0Partition')>-1"
+    },
+    "fgfSelectedObjectIsFgf0PartitionElement": {
+      "expression": "ctx.selected.modelType.typeHierarchyArray.indexOf('Fgf0PartitionElement')>-1"
+    },
+    "fgfPartitionOpenInNewWindowOutsideACECondition": {
+      "expression": "conditions.cmdOpenInNewWindowCommandActive && conditions.fgfSelectedObjectIsPtn0Partition"
+    },
+    "fgfPartitionOpenInNewTabOutsideACECondition": {
+      "expression": "conditions.cmdOpenInNewTabCommandActive && conditions.fgfSelectedObjectIsPtn0Partition"
+    },
+    "fgfPartitionOpenInNewTabInsideACECondition": {
+      "expression": "conditions.isACEOpenInTabDelegateActive && conditions.fgfSelectedObjectIsFgf0PartitionElement"
+    },
+    "fgfPartitionOpenInNewWindowInsideACECondition": {
+      "expression": "conditions.isACEOpenInWindowDelegateActive  && conditions.fgfSelectedObjectIsFgf0PartitionElement"
+    },
+    "fgdPartitionOpenCondition": {
+      "expression": "conditions.isOccurrenceManagementSubLocation || (conditions.cmdOpenBaseVisibleCondition && (conditions.fgfSelectedObjectIsPtn0Partition || conditions.fgfSelectedObjectIsFgf0PartitionElement))"
+    },
+    "fgfPartitionShowObjectCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$source": "conditions.fgdPartitionOpenCondition",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$source": "ctx.mselected.length",
+            "$query": {
+              "$eq": 1
+            }
+          },
+          {
+            "$source": "ctx.selected.uid",
+            "$query": {
+              "$ne": "{{ctx.state.processed.uid}}"
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.selected"
+            },
+            "$query": {
+              "$source": "modelType.typeHierarchyArray",
+              "$query": {
+                "$in": [
+                  "Ptn0Partition",
+                  "Fgf0PartitionElement"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "fgfPartitionShowObjectUsingCommandContextCondition": {
+      "expression": {
+        "$source": {
+          "$adapt": "commandContext.vmo"
+        },
+        "$query": {
+          "$source": "modelType.typeHierarchyArray",
+          "$query": {
+            "$in": [
+              "Ptn0Partition",
+              "Fgf0PartitionElement"
+            ]
+          }
+        }
+      }
+    },
+    "fgfPartitionShowObjectCellCondition": {
+      "expression": {
+        "$source": {
+          "$adapt": "commandContext.vmo"
+        },
+        "$query": {
+          "$source": "modelType.typeHierarchyArray",
+          "$query": {
+            "$in": [
+              "Ptn0Partition"
+            ]
+          }
+        }
+      }
+    },
+    "fgfPartitionShowObjectCellNavigationCondition": {
+      "expression": "conditions.cmdAwp0ShowObjectCellForObjectNavigationBaseVisibleCondition && ( commandContext.vmo.modelType.typeHierarchyArray.indexOf('Ptn0Partition') > -1 || commandContext.vmo.modelType.typeHierarchyArray.indexOf('Fgf0PartitionElement') > -1)"
+    },
+    "is4GD": {
+      "expression": "commandContext.occContext.supportedFeatures['4GStructureFeature']"
+    },
+    "fgfSubsetCommandCondition": {
+      "expression": "commandContext.occContext.supportedFeatures.Awb0SubsetFeature != undefined && commandContext.occContext.supportedFeatures.Awb0SubsetFeature === true"
+    },
+    "fgfPinObjectDelegateActive": {
+      "expression": {
+        "$and": [
+          {
+            "$source": "ctx.visibleServerCommands.Awp0PinObject",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$source": "ctx.mselected.length",
+            "$query": {
+              "$eq": 1
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.selected"
+            },
+            "$query": {
+              "$source": "modelType.typeHierarchyArray",
+              "$query": {
+                "$in": [
+                  "Ptn0Partition"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "filterOpSelectWhenInSubsetPanel": {
+      "expression": "ctx.occmgmtContext.recipeOperator === 'Filter'"
+    },
+    "includeOpSelectWhenInSubsetPanel": {
+      "expression": "ctx.occmgmtContext.recipeOperator === 'Include'"
+    },
+    "excludeOpSelectWhenInSubsetPanel": {
+      "expression": "ctx.occmgmtContext.recipeOperator === 'Exclude'"
+    },
+    "fgf0IsAddAttrGroupActive": {
+      "expression": {
+        "$and": [
+          {
+            "$source": "ctx.selected",
+            "$query": {
+              "$source": "props.is_modifiable.dbValues.0",
+              "$query": {
+                "$eq": "1"
+              }
+            }
+          },
+          {
+            "$source": "commandContext",
+            "$query": {
+              "$source": "objectSetSourceArray",
+              "$query": {
+                "$in": [
+                  "Fgf0ConfiguredAttrGroupProvider.Mdl0ModelElement"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "fgf0IsPasteAttrGroupActive": {
+      "expression": {
+        "$and": [
+          {
+            "$source": {
+              "$adapt": "ctx.awClipBoardProvider"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$in": [
+                    "Mdl0ManagedAttrGroup",
+                    "Mdl0AttributeGroup"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "$source": "ctx.selected",
+            "$query": {
+              "$source": "props.is_modifiable.dbValues.0",
+              "$query": {
+                "$eq": "1"
+              }
+            }
+          },
+          {
+            "$source": "commandContext",
+            "$query": {
+              "$source": "objectSetSourceArray",
+              "$query": {
+                "$in": [
+                  "Fgf0ConfiguredAttrGroupProvider.Mdl0ModelElement"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "fgf0IsCutAttrGroupActive": {
+      "expression": {
+        "$and": [
+          {
+            "$source": "ctx.selected",
+            "$query": {
+              "$source": "props.is_modifiable.dbValues.0",
+              "$query": {
+                "$eq": "1"
+              }
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.selected"
+            },
+            "$query": {
+              "$source": "modelType.typeHierarchyArray",
+              "$query": {
+                "$in": [
+                  "Mdl0ManagedAttrGroup",
+                  "Mdl0AttributeGroup"
+                ]
+              }
+            }
+          },
+          {
+            "$source": "commandContext",
+            "$query": {
+              "$source": "objectSetSourceArray",
+              "$query": {
+                "$in": [
+                  "Fgf0ConfiguredAttrGroupProvider.Mdl0ModelElement"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "clientDataModelObjectTypePartition": {
+      "expression": "( objectFromCDM.type ==='Ptn0Partition' || objectFromCDM.modelType.typeHierarchyArray.indexOf('Ptn0Partition') > -1) "
+    },
+    "fgf0CutCommandActive": {
+      "expression": "(ctx.visibleServerCommands.Awp0Cut === true && ctx.relationContext.relationInfo.length > 0 && ctx.selected.modelType.typeHierarchyArray.indexOf( 'BusinessObject' ) > -1 && (ctx.relationContext.relationInfo[0].relationType == 'mdl0model_object' || ctx.relationContext.relationInfo[0].relationType == 'Fgf0ParentPartitionsProvider' || ctx.relationContext.relationInfo[0].relationType == 'Fgf0RealizedPartitionsProvider'))"
+    },
+    "fgfPartitionShowObjectAfterReviseInsideAceCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$source": "ctx.selected",
+            "$query": {
+              "$source": "modelType.typeHierarchyArray",
+              "$query": {
+                "$in": [
+                  "Fgf0PartitionElement"
+                ]
+              }
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.selected"
+            },
+            "$query": {
+              "$and": [
+                {
+                  "$source": "props.ptn0partition_id.dbValues.0",
+                  "$query": {
+                    "$eq": "{{commandContext.vmo.props.ptn0partition_id.dbValues.0}}"
+                  }
+                },
+                {
+                  "$source": "props.object_string.dbValues.0",
+                  "$query": {
+                    "$ne": "{{commandContext.vmo.props.object_string.dbValues.0}}"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "replayRecipeOutOfSyncCommandCondition": {
+      "expression": "ctx.visibleServerCommands.Fgf0ReplayRecipe && ( ( commandContext.occContext.supportedFeatures.Awb04GSubsetConfigurationDelayed != undefined && commandContext.occContext.supportedFeatures.Awb04GSubsetConfigurationDelayed === true ) || ( commandContext.occContext.supportedFeatures.Awb04GSubsetFilterRecipeDelayed != undefined && commandContext.occContext.supportedFeatures.Awb04GSubsetFilterRecipeDelayed === true ) )"
+    },
+    "isModelObjectTypeOfStrPartition": {
+      "expression": "data.mdl0ModelObjectType !== '' && data.mdl0ModelObjectType === 'Ptn0PSPartitionContainer'"
+    }
+  },
+  "data": {
+    "mdl0ModelObjectType": ""
+  },
+  "messages": {
+    "replayPartitionSingleSuccessMessage": {
+      "messageType": "INFO",
+      "messageText": "{{i18n.replayPartitionSingleSuccess}}",
+      "messageTextParams": [
+        "{{ctx.mselected[0].props.awb0UnderlyingObject.uiValues[0]}}"
+      ]
+    },
+    "replayPartitionSingleFailedMessage": {
+      "messageType": "INFO",
+      "messageText": "{{i18n.replayPartitionSingleFailed}}",
+      "messageTextParams": [
+        "{{ctx.mselected[0].props.awb0UnderlyingObject.uiValues[0]}}"
+      ]
+    },
+    "replayPartitionMultiplePartialSuccessMessage": {
+      "messageType": "INFO",
+      "messageText": "{{i18n.replayPartitionMultiplePartialSuccess}}",
+      "expression": {
+        "successCount": "ctx.mselected.length - data.partialErrors.length"
+      },
+      "messageTextParams": [
+        "{{expression.successCount}}",
+        "{{ctx.mselected.length}}"
+      ]
+    },
+    "replayPartitionMultipleFailureMessage": {
+      "messageType": "ERROR",
+      "messageText": "{{i18n.replayPartitionMultipleFailure}}",
+      "messageTextParams": [
+        "{{data.errorMessages.msg}}"
+      ]
+    },
+    "replayPartitionFailureMessageMultiple": {
+      "messageType": "ERROR",
+      "messageText": "{{i18n.replayPartitionRecipeFailedMultiple}}",
+      "messageTextParams": [
+        "{{data.errorMessages.msg}}"
+      ]
+    }
+  },
+  "onEvent": [
+    {
+      "eventId": "fgModelObjectPropertyLoadedForPinObjectSuccessfully",
+      "action": "fgGetParamsForPinObjectAction"
+    },
+    {
+      "eventId": "fgParamsConstructedForPinObjectSuccessfully",
+      "action": "getPinDelegateInputs",
+      "cacheEventData": true
+    },
+    {
+      "eventId": "loadPartitionPropertyForOpenInNewWindowSuccess",
+      "action": "fgfPartitionOpenInNewWindowAction"
+    },
+    {
+      "eventId": "loadPartitionPropertyForOpenInNewTabSuccess",
+      "action": "fgfPartitionOpenInNewTabAction"
+    },
+    {
+      "eventId": "loadModelObjectPropertyForShowObjectActionSuccess",
+      "action": "fgfPartitionShowObjectAction"
+    },
+    {
+      "eventId": "getObjectFromCDMSuccess",
+      "action": "loadModelObjectPropertyForShowObjectCellAction",
+      "condition": "conditions.clientDataModelObjectTypePartition",
+      "cacheEventData": true
+    },
+    {
+      "eventId": "mdl0ModelObjectFromClientDataModelLoaded",
+      "action": "fgfPartitionShowObjectCellAction"
+    },
+    {
+      "eventId": "loadModelObjectPropertyForShowObjectCellActionSuccess",
+      "action": "getMdl0ModelObjectObjectType"
+    },
+    {
+      "eventId": "activeContextSetForPartitionReplayRecipe",
+      "action": "callPersistDynamicMembersSOA"
+    },
+    {
+      "eventId": "partition.open4gdPartition",
+      "action": "getMdl0ModelObjectFromClientDataModel"
+    }
+  ],
+  "functions": {
+    "preparePersistDynamicMembersInput": {
+      "functionName": "preparePersistDynamicMembersInput",
+      "parameters": [
+        "{{commandContext.occContext.productContextInfo}}"
+      ]
+    },
+    "prepareCutAttrGroupInput": {
+      "functionName": "getCutAttrGroupInput",
+      "parameters": []
+    }
+  },
+  "i18n": {
+    "subsetRecipeOperatorFilter": [
+      "OccurrenceManagementSubsetConstants"
+    ],
+    "subsetRecipeOperatorInclude": [
+      "OccurrenceManagementSubsetConstants"
+    ],
+    "subsetRecipeOperatorExclude": [
+      "OccurrenceManagementSubsetConstants"
+    ],
+    "Fgf0ReplayRecipeCmdName": [
+      "Occmgmt4GFMessages"
+    ],
+    "Fgf0ConfigurationFilterCmdName": [
+      "Occmgmt4GFMessages"
+    ],
+    "occMgmtTitle": [
+      "OccurrenceManagementConstants"
+    ],
+    "subsetPanelName": [
+      "Occmgmt4GFMessages"
+    ],
+    "filterButtonTitle": [
+      "Occmgmt4GFMessages"
+    ],
+    "SubsetRecipeOperatorInclude": [
+      "Occmgmt4GFMessages"
+    ],
+    "SubsetRecipeOperatorExclude": [
+      "Occmgmt4GFMessages"
+    ],
+    "Fgf0AddAttrGroup": [
+      "Occmgmt4GFMessages"
+    ],
+    "Fgf0PasteAttrGroup": [
+      "Occmgmt4GFMessages"
+    ],
+    "Fgf0CutAttrGroup": [
+      "Occmgmt4GFMessages"
+    ],
+    "Fgf0CreateMapping": [
+      "Occmgmt4GFMessages"
+    ],
+    "Fgf0UnMapping": [
+      "Occmgmt4GFMessages"
+    ],
+    "replayPartitionSingleSuccess": [
+      "Occmgmt4GFMessages"
+    ],
+    "replayPartitionSingleFailed": [
+      "Occmgmt4GFMessages"
+    ],
+    "replayPartitionMultiplePartialSuccess": [
+      "Occmgmt4GFMessages"
+    ],
+    "replayPartitionMultipleFailure": [
+      "Occmgmt4GFMessages"
+    ],
+    "OrganizationSchemeSectionName": [
+      "Occmgmt4GFMessages"
+    ],
+    "aw_SubsetFilterOpsCommandAnchor": [
+      "Occmgmt4GFMessages"
+    ],
+    "Fgf0ReplayRecipeDesc": [
+      "Occmgmt4GFMessages"
+    ],
+    "Fgf0ReplayPartitionRecipeDesc": [
+      "Occmgmt4GFMessages"
+    ],
+    "FgfSubsetDesc": [
+      "Occmgmt4GFMessages"
+    ],
+    "FilterDesc": [
+      "Occmgmt4GFMessages"
+    ],
+    "IncludeDesc": [
+      "Occmgmt4GFMessages"
+    ],
+    "ExcludeDesc": [
+      "Occmgmt4GFMessages"
+    ],
+    "Fgf0AddAttrGroupDesc": [
+      "Occmgmt4GFMessages"
+    ],
+    "Fgf0PasteAttrGroupDesc": [
+      "Occmgmt4GFMessages"
+    ],
+    "Fgf0CutAttrGroupDesc": [
+      "Occmgmt4GFMessages"
+    ],
+    "Fgf0CreateMappingDesc": [
+      "Occmgmt4GFMessages"
+    ],
+    "Fgf0UnMappingDesc": [
+      "Occmgmt4GFMessages"
+    ],
+    "Fgf0ClosePartitionPopup": [
+      "Occmgmt4GFMessages"
+    ],
+    "Fgf0ClosePartitionPopupDesc": [
+      "Occmgmt4GFMessages"
+    ],
+    "Fgf0ReplayRecipeDescOutOfSync": [
+      "Occmgmt4GFMessages"
+    ]
+  }
+}

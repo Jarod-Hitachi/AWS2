@@ -1,0 +1,14 @@
+{
+    "showTimeStudiesCmdTitle": "시간 스터디 표시",
+    "hideTimeStudiesCmdTitle": "시간 스터디 숨기기",
+    "noStudiesInStation": "선택한 스테이션에 대한 시간 스터디가 없습니다.",
+    "selectStation": "프로세스 스테이션을 선택하여 시간 스터디를 볼 수 있습니다.",
+    "timeStudiesTitle": "시간 스터디",
+    "timeStudyTitlePageTitle": "시간 스터디",
+    "utilization": "활용",
+    "createTimeStudyCmdTitle": "시간 스터디 생성",
+    "createTimeStudyCmdDescription": "새 시간 스터디를 생성하고 해당 속성을 작성합니다.",
+    "publishFromTimeStudyCmdTitle": "스터디에서 게시",
+    "synchronizeToTimeStudyCmdTitle": "스터디에 동기화"
+}
+

@@ -1,0 +1,295 @@
+{
+    "schemaVersion": "1.0.0",
+	"data": {
+		"awc_Currency": {
+			"displayName": "Currency (INFO)",
+			"labelPosition": "PROPERTY_LABEL_AT_TOP",
+			"type": "STRING",
+			"isRequired": "false",
+			"isEditable": "true",
+			"dbValue": "MYR",
+			"uiValue": "MYR",
+			"dispValue": ""
+		}
+	},
+	"dataProviders": {},
+    "actions": {
+        "logCExchangeR": {
+            "actionType": "JSFunction",
+            "method": "logCExchangeR",
+            "inputData": {
+                "vmo": "{{props.subPanelContext.xrtState.xrtVMO}}"
+            },
+            "deps": "js/sumUtils"
+        },
+        "clearInitialValue": {
+            "actionType": "JSFunction",
+            "method": "clearInitialValue",
+            "inputData": {
+                "": "{{props.subPanelContext.xrtState.xrtVMO}}"
+            },
+            "deps": "js/sumUtils"
+        },
+        "updateCurrencyToMYR": {
+            "actionType": "JSFunction",
+            "method": "updateCurrencyToMYR",
+            "inputData": {
+                "": "{{props.subPanelContext.xrtState.xrtVMO}}"
+            },
+            "deps": "js/sumUtils"
+        },
+		"copyRMToNative": {
+			"actionType": "JSFunction",
+			"method": "copyRMToNative",
+			"inputData": {
+				"": "{{props.subPanelContext.xrtState.xrtVMO}}"
+			},
+			"deps": "js/sumUtils"
+		},
+        "updateAwcCurrencyToMYR": {
+            "actionType": "JSFunction",
+            "method": "updateAwcCurrencyToMYR",
+            "inputData": {
+                "": "{{props.subPanelContext.xrtState.xrtVMO}}"
+            },
+			"outputData": {
+				"data.awc_Currency.dbValue": "currency", 
+				"data.awc_Currency.uiValue": "currency"
+			},
+            "deps": "js/sumUtils"
+        },
+        "updateRVForTVLVI": {
+			"actionType": "batchJob",
+			"steps": [
+			
+			
+				{
+					"action": "copyRMToNative"
+				},
+				{
+					"action": "updateCurrencyToMYR"
+				},
+				{
+					"action": "updateAwcCurrencyToMYR"
+				}
+			]
+		},
+		"applyVariableCostDelta": {
+			"actionType": "JSFunction",
+			"method": "applyVariableCostDelta",
+			"inputData": {
+				"": "{{props.subPanelContext.xrtState.xrtVMO}}"
+			},
+			"deps": "js/sumUtils"
+		},
+		"applyToolingCostDelta": {
+			"actionType": "JSFunction",
+			"method": "applyToolingCostDelta",
+			"inputData": {
+				"": "{{props.subPanelContext.xrtState.xrtVMO}}"
+			},
+			"deps": "js/sumUtils"
+		},
+		"applyTotalToolingCostDelta": {
+			"actionType": "JSFunction",
+			"method": "applyTotalToolingCostDelta",
+			"inputData": {
+				"": "{{props.subPanelContext.xrtState.xrtVMO}}"
+			},
+			"deps": "js/sumUtils"
+		},
+        "updateAllRMValues": {
+            "actionType": "JSFunction",
+            "method": "updateAllRMValues",
+            "inputData": {
+                "": "{{props.subPanelContext.xrtState.xrtVMO}}"
+            },
+            "deps": "js/sumUtils"
+        },
+        "updateRVwTC": {
+            "actionType": "JSFunction",
+            "method": "calculateRefSum",
+            "inputData": {
+                "": "{{props.subPanelContext.xrtState.xrtVMO}}"
+            },
+            "outputData": {
+                "props.p99_Total_Cost.value": "sum"
+            },
+            "deps": "js/sumUtils"
+        },
+		"copyReferenceCostToStage": {
+			"actionType": "JSFunction",
+			"method": "copyReferenceCostToStage",
+			"inputData": {
+				"": "{{props.subPanelContext.xrtState.xrtVMO}}"
+			},
+            "actionMessages": {
+                "success": [ {
+                    "message": "updateSuccessful"
+                } ],
+                "failure": [ {
+                    "message": "updateFailed"
+                } ]
+            },
+			"deps": "js/sumUtils"
+		},
+        "remindSave": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "InfoMessageForEnterKeyEvent"
+                    }
+                ]
+            }
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "InfoMessageForEnterKeyEvent",
+            "message": "InfoMessageForEnterKey"
+        },
+        {
+            "eventId": "editHandlerStateChange",
+			"condition": "state === 'starting'",
+            "action": "clearInitialValue",
+            "cacheEventData": true
+        },
+        {
+            "eventId": "condition.expressionValueChanged",
+            "action": "updateRVForTVLVI",
+            "criteria": {
+                "condition": "conditions.tarval"
+            },
+            "cacheEventData": true
+        },
+        {
+            "eventId": "condition.expressionValueChanged",
+            "action": "updateRVForTVLVI",
+            "criteria": {
+                "condition": "conditions.intest"
+            },
+            "cacheEventData": true
+        },
+        {
+            "eventId": "condition.expressionValueChanged",
+            "action": "updateAllRMValues",
+            "criteria": {
+                "condition": "conditions.CurrencyChanged"
+            },
+            "cacheEventData": true
+        },
+        {
+            "eventId": "condition.expressionValueChanged",
+            "action": "updateRVwTC",
+            "criteria": {
+                "condition": "conditions.RVVarChanged"
+            },
+            "cacheEventData": true
+        },
+        {
+            "eventId": "condition.expressionValueChanged",
+            "action": "updateAllRMValues",
+            "criteria": {
+                "condition": "conditions.RVVarChanged"
+            },
+            "cacheEventData": true
+        },
+        {
+            "eventId": "condition.expressionValueChanged",
+            "action": "updateRVwTC",
+            "criteria": {
+                "condition": "conditions.RVToolChanged"
+            },
+            "cacheEventData": true
+        },
+        {
+            "eventId": "condition.expressionValueChanged",
+            "action": "updateAllRMValues",
+            "criteria": {
+                "condition": "conditions.RVToolChanged"
+            },
+            "cacheEventData": true
+        },
+        {
+            "eventId": "condition.expressionValueChanged",
+            "action": "updateAllRMValues",
+            "criteria": {
+                "condition": "conditions.RVTotalToolChanged"
+            },
+            "cacheEventData": true
+        }
+    ],
+    "lifecycleHooks": {
+        "onMount": "logCExchangeR"
+    },
+    "conditions": {
+        "isEditing": {
+            "expression": "ctx.editInProgress",
+            "trackValues": true
+        },
+        "isTVLVNonEditing": {
+            "expression": "(props.subPanelContext.xrtState.xrtVMO.props.p99_Cost_Stage.value === 'Target Value' || props.subPanelContext.xrtState.xrtVMO.props.p99_Cost_Stage.value === 'DRE Estimation - P Change' || props.subPanelContext.xrtState.xrtVMO.props.p99_Cost_Stage.value === 'DRE Estimation - PR Change' || props.subPanelContext.xrtState.xrtVMO.props.p99_Cost_Stage.value === 'DRE Estimation - SOP') && !ctx.editInProgress",
+            "trackValues": true
+        },
+        "isLVVNonEditing": {
+            "expression": "(props.subPanelContext.xrtState.xrtVMO.props.p99_Cost_Stage.value === 'Vendor Quotation - SOR' || props.subPanelContext.xrtState.xrtVMO.props.p99_Cost_Stage.value === 'Vendor Quotation - P Change' || props.subPanelContext.xrtState.xrtVMO.props.p99_Cost_Stage.value === 'Vendor Quotation - PR Change' || props.subPanelContext.xrtState.xrtVMO.props.p99_Cost_Stage.value === 'Vendor Quotation - SOP') && !ctx.editInProgress",
+            "trackValues": true
+        },
+        "CurrencyChanged": {
+            "expression": "props.subPanelContext.xrtState.xrtVMO.props.p99_Currency.value",
+            "trackValues": true
+        },
+        "TVnull": {
+            "expression": "props.subPanelContext.xrtState.xrtVMO.props.p99_TV_With_Tooling_Cost.value === ''",
+            "trackValues": true
+        },
+        "LVInull": {
+            "expression": "props.subPanelContext.xrtState.xrtVMO.props.p99_LVI_With_Tooling_Cost.value === ''",
+            "trackValues": true
+        },
+        "LVVnull": {
+            "expression": "props.subPanelContext.xrtState.xrtVMO.props.p99_LVV_With_Tooling_Cost.value === ''",
+            "trackValues": true
+        },
+        "tarval": {
+            "expression": "props.subPanelContext.xrtState.xrtVMO.props.p99_Cost_Stage.value === 'Target Value' && ctx.editInProgress",
+            "trackValues": true
+        },
+        "intest": {
+            "expression": "(props.subPanelContext.xrtState.xrtVMO.props.p99_Cost_Stage.value === 'DRE Estimation - P Change' || props.subPanelContext.xrtState.xrtVMO.props.p99_Cost_Stage.value === 'DRE Estimation - PR Change' || props.subPanelContext.xrtState.xrtVMO.props.p99_Cost_Stage.value === 'DRE Estimation - SOP') && ctx.editInProgress",
+            "trackValues": true
+        },
+        "venquo": {
+            "expression": "(props.subPanelContext.xrtState.xrtVMO.props.p99_Cost_Stage.value === 'Vendor Quotation - SOR' || props.subPanelContext.xrtState.xrtVMO.props.p99_Cost_Stage.value === 'Vendor Quotation - P Change' || props.subPanelContext.xrtState.xrtVMO.props.p99_Cost_Stage.value === 'Vendor Quotation - PR Change' || props.subPanelContext.xrtState.xrtVMO.props.p99_Cost_Stage.value === 'Vendor Quotation - SOP') && ctx.editInProgress",
+            "trackValues": true
+        },
+        "RVVarChanged": {
+            "expression": "props.subPanelContext.xrtState.xrtVMO.props.p99_Variable_Cost.value",
+            "trackValues": true
+        },
+        "RVToolChanged": {
+            "expression": "props.subPanelContext.xrtState.xrtVMO.props.p99_Tooling_Cost.value",
+            "trackValues": true
+        },
+        "RVTotalToolChanged": {
+            "expression": "props.subPanelContext.xrtState.xrtVMO.props.p99_Total_Tooling_Cost.value",
+            "trackValues": true
+        }
+    },
+    "messages": {
+        "InfoMessageForEnterKey": {
+            "messageType": "INFO",
+            "messageText": "Please select CONFIRM COST INPUT to proceed."
+        },
+        "updateSuccessful": {
+            "messageType": "INFO",
+            "messageText": "Value successfully updated to COST BY STAGE fields. Please select SAVE"
+        },
+        "updateFailed": {
+            "messageType": "ERROR",
+            "messageText": "An error occurred when updating to cost by stage field. Please contact administrator"
+        }
+    }
+}

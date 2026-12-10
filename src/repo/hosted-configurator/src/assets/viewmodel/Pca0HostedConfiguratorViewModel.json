@@ -1,0 +1,367 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "tabModels": [],
+        "selection": [],
+        "configCtx": {},
+        "configPerspective": {},
+        "isHostedPCAMode": true,
+        "showAttachmentChoice": false
+    },
+    "i18n": {
+        "configuration": [ "FullScreenConfigurationMessages" ],
+        "variantConditions": [ "ConfiguratorMessages" ],
+        "nothingSelected": [ "HostedConfiguratorMessages" ],
+        "variantConditionsGridLoadingInfoMessage": [ "HostedConfiguratorMessages" ]
+    },
+    "conditions": {
+        "showVcaPage": {
+            "expression": "conditions.isVcaPageAvailable && data.selectedTab.tabKey === 'vcaPage' && data.configPerspective.uid.length>0"
+        },
+        "showVcvPage": {
+            "expression": "conditions.isVcvPageAvailable && data.selectedTab.tabKey === 'vcvPage'"
+        },
+        "isVcvPageAvailable": {
+            "expression": "data.hideViews === undefined || (data.hideViews && !data.hideViews.Pca0FullScreenConfiguration)"
+        },
+        "isVcaPageAvailable": {
+            "expression": "data.hideViews === undefined || (data.hideViews && !data.hideViews.Pca0VariantConditionAuthoringGrid)"
+        }
+    },
+    "actions": {
+        "doInitActions": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "handleInitActions"
+                },
+                {
+                    "action": "getConfigPerspectiveFromServer"
+                }
+            ]
+        },
+        "handleInitActions": {
+            "actionType": "JSFunction",
+            "method": "handleInitActions",
+            "inputData": {
+                "data": "{{data}}"
+            },
+            "outputData": {
+                "configCtx": "result.configCtx",
+                "tabModels": "result.tabModels"
+            },
+            "deps": "js/pca0HostedConfiguratorUtils"
+        },
+        "getConfigPerspectiveFromServer": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-ProductConfiguratorAw-2022-12-ConfiguratorManagement",
+            "method": "variantConfigurationView3",
+            "inputData": {
+                "input": {
+                    "selectedContext": "{{data.configCtx}}",
+                    "requestInfo": {
+                        "requestType": [ "getConfigSettings" ],
+                        "mode": [ "fetchActiveSettings" ]
+                    }
+                }
+            },
+            "outputData": {
+                "propertiesResponse": ""
+            },
+            "events": {
+                "success": [ {
+                    "name": "Pca0HostedConfigurator.postProcessGetConfigPerspectiveFromServer"
+                } ]
+            },
+            "actionMessages": {
+                "failure": [ {
+                    "message": "displayErrorCode"
+                } ]
+            }
+        },
+        "getConfigPerspectiveFromResponse": {
+            "actionType": "JSFunction",
+            "method": "getConfigPerspectiveFromResponse",
+            "inputData": {
+                "propertiesResponse": "{{data.propertiesResponse}}"
+            },
+            "outputData": {
+                "configPerspective": ""
+            },
+            "events": {
+                "success": [ {
+                    "name": "Pca0HostedConfigurator.hostedCfgLocationLoaded"
+                } ]
+            },
+            "deps": "js/pca0HostedConfiguratorUtils"
+        },
+        "cacheDisplayFormula": {
+            "actionType": "JSFunction",
+            "method": "cacheDisplayFormula",
+            "inputData": {
+                "hostingAppSelections": "{{data.hostingAppSelections}}",
+                "configPerspectiveObj": "{{data.configPerspective}}"
+            },
+            "deps": "js/pca0HostedConfiguratorUtils"
+        },
+        "handleHostingAppSelectionChange": {
+            "actionType": "JSFunction",
+            "method": "handleHostingAppSelectionChange",
+            "inputData": {
+                "provider": "{{parameters.eventData}}"
+            },
+            "outputData": {
+                "variantExpressions": "result.variantFormulae",
+                "hostingAppSelections": "result.hostingAppSelections",
+                "selectedObjectsUidsWithFormula": "result.selectedObjectsUidsWithFormula"
+            },
+            "events": {
+                "success": [ {
+                        "name": "Pca0HostedConfigurator.convertVariantExpressions",
+                        "condition": "data.selectedObjectsUidsWithFormula.length > 0  && conditions.isVcaPageAvailable",
+                        "eventData": {
+                            "expressionFormat": "json_grid"
+                        }
+                    },
+                    {
+                        "name": "Pca0HostedConfigurator.postProcessConvertVariantFormulaeToGridExpressions",
+                        "condition": "data.selectedObjectsUidsWithFormula.length === 0  && conditions.isVcaPageAvailable"
+                    }
+                ]
+            },
+            "deps": "js/pca0HostedConfiguratorUtils"
+        },
+        "sendVariantFormulae": {
+            "actionType": "JSFunction",
+            "method": "sendVariantFormulae",
+            "inputData": {
+                "provider": "{{data.soaResponse}}",
+                "data": "{{data.selection}}",
+                "configPerspectiveObj": "{{data.configPerspective}}",
+                "affectedObjUids": "{{data.affectedObjUids}}"
+            },
+            "outputData": {
+                "selection": ""
+            },
+            "events": {
+                "success": [ {
+                    "name": "Pca0HostedConfigurator.saveCompleteInNonTcApp",
+                    "eventData": {
+                        "editOperation": "saveComplete"
+                    }
+                } ]
+            },
+            "deps": "js/pca0HostedConfiguratorUtils"
+        },
+        "prepareSoaInputToConvertVariantExpressions": {
+            "actionType": "JSFunction",
+            "method": "prepareSoaInputToConvertVariantExpressions",
+            "inputData": {
+                "provider": "{{parameters.eventData}}",
+                "hostingAppSelections": "{{data.hostingAppSelections}}"
+            },
+            "outputData": {
+                "variantExpressions": "result.variantExpressions",
+                "hostingAppSelections": "result.hostingAppSelections",
+                "affectedObjUids": "result.affectedObjUids"
+            },
+            "events": {
+                "success": [ {
+                    "name": "Pca0HostedConfigurator.convertVariantExpressions",
+                    "eventData": {
+                        "expressionFormat": "tc_formula"
+                    }
+                } ]
+            },
+            "deps": "js/pca0HostedConfiguratorUtils"
+        },
+        "postProcessConvertVariantFormulaeToGridExpressions": {
+            "actionType": "JSFunction",
+            "method": "postProcessConvertVariantFormulaeToGridExpressions",
+            "inputData": {
+                "provider": "{{parameters.eventData.soaResponse}}",
+                "hostingAppSelections": "{{data.hostingAppSelections}}",
+                "selectedObjectsUidsWithFormula": "{{data.selectedObjectsUidsWithFormula}}"
+            },
+            "outputData": {
+                "selection": ""
+            },
+            "events": {
+                "success": [ {
+                        "name": "Pca0HostedConfigurator.changeSelectedTabToVcaPage",
+                        "condition": "!conditions.showVcaPage && conditions.isVcaPageAvailable"
+                    },
+                    {
+                        "name": "Pca0HostedConfigurator.cacheDisplayFormula",
+                        "condition": "conditions.showVcaPage"
+                    }
+                ]
+            },
+            "deps": "js/pca0HostedConfiguratorUtils"
+        },
+        "convertVariantExpressions": {
+            "actionType": "TcSoaService",
+            "serviceName": "Configurator-2023-06-ConfiguratorManagement",
+            "method": "convertVariantExpressions",
+            "inputData": {
+                "perspective": "{{data.configPerspective}}",
+                "variantExpressions": "{{data.variantExpressions}}",
+                "expressionFormat": "{{parameters.eventData.expressionFormat}}",
+                "requestInfo": []
+            },
+            "outputData": {
+                "soaResponse": ""
+            },
+            "events": {
+                "success": [ {
+                        "name": "Pca0HostedConfigurator.postProcessConvertVariantFormulaeToGridExpressions",
+                        "eventData": {
+                            "soaResponse": "{{data.soaResponse}}",
+                            "selectedObjectsUidsWithFormula": "{{data.selectedObjectsUidsWithFormula}}"
+                        },
+                        "condition": "parameters.eventData.expressionFormat === 'json_grid'"
+                    },
+                    {
+                        "name": "Pca0HostedConfigurator.sendVariantFormulae",
+                        "condition": "parameters.eventData.expressionFormat === 'tc_formula'"
+                    }
+                ]
+            },
+            "actionMessages": {
+                "failure": [ {
+                    "message": "displayErrorCode"
+                } ]
+            },
+            "deps": "js/pca0HostedConfiguratorUtils"
+        },
+        "getExpressionGridFromFormula": {
+            "actionType": "TcSoaService",
+            "serviceName": "Configurator-2023-06-ConfiguratorManagement",
+            "method": "convertVariantExpressions",
+            "inputData": {
+                "perspective": "{{data.configPerspective}}",
+                "variantExpressions": [ "{{data.eventMap['Pca0VariantFormulaEditor.saveFormula'].formula}}" ],
+                "expressionFormat": "json_grid",
+                "requestInfo": []
+            },
+            "outputData": {
+                "gridFromServer": ""
+            },
+            "events": {
+                "success": [ {
+                    "name": "Pca0HostedConfigurator.sendFormulasAndUpdateExpressionGrid"
+                } ]
+            },
+            "actionMessages": {
+                "failure": [ {
+                    "message": "displayErrorCode"
+                } ]
+            },
+            "deps": "js/pca0HostedConfiguratorUtils"
+        },
+        "sendFormulasAndUpdateExpressionGrid": {
+            "actionType": "JSFunction",
+            "method": "sendFormulasAndUpdateExpressionGrid",
+            "inputData": {
+                "expressionGrid": "{{data.gridFromServer}}",
+                "affectedObjectUid": "{{data.eventMap['Pca0VariantFormulaEditor.saveFormula'].affectedObjectUid}}",
+                "hostingAppSelections": "{{data.hostingAppSelections}}",
+                "configPerspectiveObj": "{{data.configPerspective}}"
+            },
+            "outputData": {
+                "selection": ""
+            },
+            "events": {
+                "success": [ {
+                    "name": "Pca0HostedConfigurator.saveCompleteInNonTcApp",
+                    "eventData": {
+                        "editOperation": "saveComplete"
+                    }
+                } ]
+            },
+            "deps": "js/pca0HostedConfiguratorUtils"
+        },
+        "changeSelectedTabToVcaPage": {
+            "actionType": "JSFunctionAsync",
+            "method": "changeTabToVcaPage",
+            "inputData": {
+                "data": "{{data}}",
+                "tabKey": "vcaPage"
+            },
+            "outputData": {
+                "selectedTab": ""
+            },
+            "deps": "js/pca0HostedConfiguratorUtils"
+        }
+    },
+    "onEvent": [ {
+            "eventId": "Pca0HostedConfigurator.postProcessGetConfigPerspectiveFromServer",
+            "action": "getConfigPerspectiveFromResponse"
+        },
+        {
+            "eventId": "Pca0HostedConfigurator.authorVariantConditions",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            },
+            "action": "handleHostingAppSelectionChange"
+        },
+        {
+            "eventId": "vcagrid.save",
+            "action": "prepareSoaInputToConvertVariantExpressions",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "Pca0HostedConfigurator.sendVariantFormulae",
+            "action": "sendVariantFormulae"
+        },
+        {
+            "eventId": "Pca0HostedConfigurator.postProcessConvertVariantFormulaeToGridExpressions",
+            "action": "postProcessConvertVariantFormulaeToGridExpressions",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "Pca0HostedConfigurator.convertVariantExpressions",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            },
+            "action": "convertVariantExpressions"
+        },
+        {
+            "eventId": "Pca0VariantFormulaEditor.saveFormula",
+            "action": "getExpressionGridFromFormula",
+            "cacheEventData": true
+        },
+        {
+            "eventId": "Pca0HostedConfigurator.sendFormulasAndUpdateExpressionGrid",
+            "action": "sendFormulasAndUpdateExpressionGrid"
+        },
+        {
+            "eventId": "configuratorVcaTable.gridLoaded",
+            "action": "cacheDisplayFormula"
+        },
+        {
+            "eventId": "Pca0HostedConfigurator.changeSelectedTabToVcaPage",
+            "action": "changeSelectedTabToVcaPage"
+        },
+        {
+            "eventId": "Pca0HostedConfigurator.cacheDisplayFormula",
+            "action": "cacheDisplayFormula"
+        }
+    ],
+    "messages": {
+        "displayErrorCode": {
+            "messageType": "ERROR",
+            "messageText": "{{errorCode}}"
+        },
+        "variantConditionsGridLoadingInfoMessage": {
+            "messageType": "INFO",
+            "messageText": "{{i18n.variantConditionsGridLoadingInfoMessage}}"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "doInitActions"
+    }
+}

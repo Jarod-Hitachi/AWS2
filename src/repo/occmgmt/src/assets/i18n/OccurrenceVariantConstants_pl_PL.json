@@ -1,0 +1,8 @@
+{
+    "awb0_variantCommands": "Polecenia wariantu",
+    "showExcludedByVariants": "Pokaż wykluczone według wariantów",
+    "Awb0AddNewVariantRuleCmdDesc": "Dodaj kolejną regułę wariantu w celu skonfigurowania struktury.",
+    "Awb0ShowUnconfiguredByVariantsDesc": "Przełącz, aby wyświetlić lub ukryć wystąpienia, które wykluczono za pomocą obecnie zastosowanej konfiguracji wariantu.",
+    "Awb0SaveVariantRuleDesc": "Zapisz zmiany w regule wariantu.",
+    "configure":"Konfiguruj"
+}

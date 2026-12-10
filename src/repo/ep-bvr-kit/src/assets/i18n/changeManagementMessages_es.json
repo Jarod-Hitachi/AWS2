@@ -1,0 +1,14 @@
+{
+    "showChangeSummaryCommandTitle": "Mostrar el resumen de cambios",
+    "hideChangeSummaryCommandTitle": "Ocultar el resumen de cambios",
+    "epShowAssociateCnWpPopupTitle": "Siga su trabajo",
+    "epShowAssociateCnWpPopupDesc": "Selecciona un aviso de cambio para seguir los cambios que realizó en \"{0}\".",
+    "epWpTrackOptionText": "Siga este aviso de cambio:",
+    "epWpWithoutTrackOptionText": "Trabaje sin seguir los cambios",
+    "epCMImplementsMissingInfoMessage": "Este MCN es un aviso de cambio de fabricación independiente, porque no está enlazado con un aviso de cambio de ingeniería.",
+    "epContinue": "Continuar",
+    "epCancel": "Cancelar",
+    "epReadOnlyChangeNotice": "El aviso de cambio seleccionado es de solo lectura. No se seguirán los cambios hechos en la MBOM.",
+    "epContinueWithoutTrackingButtonTitle": "Continuar sin realizar el seguimiento",
+    "activeMcnNotExist": "No se puede utilizar el aviso de cambio \"{0}\" para rastrear los cambios porque no se ha especificado la relación 'Implementa'."
+}

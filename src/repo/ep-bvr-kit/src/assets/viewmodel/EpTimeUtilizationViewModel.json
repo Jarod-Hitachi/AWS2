@@ -1,0 +1,295 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "data": {
+        "balancingData": {
+            "initialValues": {
+                "loadedData": {},
+                "selectionData": {}
+            },
+            "meta": {}
+        }
+    },
+    "actions": {
+        "load": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "loadStationUtilization"
+                },
+                {
+                    "action": "registerStationTilesPolicy"
+                },
+                {
+                    "action": "registerRelatedObjectsInput"
+                },
+                {
+                    "action": "registerReloadTiles"
+                },
+                {
+                    "action": "registerReloadTimeStudyTree"
+                },
+                {
+                    "action": "loadPVs"
+                }
+            ]
+        },
+        "loadStationUtilization": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadStationUtilization",
+            "inputData": {
+                "stationUid": "{{props.subPanelContext.sharedSelectionData.stationUid}}"
+            },
+            "outputData": {
+                "stations": "loadedData.balancingStations",
+                "balancingData.loadedData": "loadedData"
+            },
+            "deps": "js/epTimeStudyUtilizationService"
+        },
+        "checkSaveEvents": {
+            "actionType": "JSFunction",
+            "method": "checkSaveEvents",
+            "inputData": {
+                "saveEventsData": "{{parameters.eventData}}"
+            },
+            "deps": "js/epBalancingService"
+        },
+        "updateStation": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "updateBalancingStations"
+                },
+                {
+                    "action": "updateStationTile"
+                }
+            ]
+        },
+        "updateBalancingStations": {
+            "actionType": "JSFunction",
+            "method": "updateBalancingStations",
+            "inputData": {
+                "balancingStations": "{{data.stations}}",
+                "updatedStations": "{{parameters.eventData}}"
+            },
+            "outputData": {
+                "stations": ""
+            },
+            "deps": "js/epBalancingService"
+        },
+        "registerReloadTiles": {
+            "actionType": "JSFunction",
+            "method": "registerReloadInput",
+            "inputData": {
+                "name": "StationTile",
+                "type": {
+                    "reloadTypeName": "StationTile",
+                    "object": "{{data.stations}}"
+                }
+            },
+            "deps": "js/epReloadService"
+        },
+        "unregisterReloadTiles": {
+            "actionType": "JSFunction",
+            "method": "unregisterReloadInput",
+            "inputData": {
+                "name": "StationTile"
+            },
+            "deps": "js/epReloadService"
+        },
+        "registerStationTilesPolicy": {
+            "actionType": "JSFunction",
+            "method": "registerStationTilesPolicy",
+            "deps": "js/epBalancingService"
+        },
+        "unRegisterStationTilesPolicy": {
+            "actionType": "JSFunction",
+            "method": "unRegisterStationTilesPolicy",
+            "deps": "js/epBalancingService"
+        },
+        "registerRelatedObjectsInput": {
+            "actionType": "JSFunction",
+            "method": "registerRelatedObjectsInput",
+            "inputData": {
+                "keyName": "timeStudy",
+                "relatedObjects": "{{data.balancingData.loadedData.relatedObjects}}"
+            },
+            "deps": "js/epRelatedObjectService"
+        },
+        "unregisterRelatedObjectsInput": {
+            "actionType": "JSFunction",
+            "method": "unregisterRelatedObjectsInput",
+            "inputData": {
+                "keyName": "timeStudy"
+            },
+            "deps": "js/epRelatedObjectService"
+        },
+        "registerReloadTimeStudyTree": {
+            "actionType": "JSFunction",
+            "method": "registerReloadInput",
+            "inputData": {
+                "name": "CommonExpand",
+                "type": {
+                    "reloadTypeName": "CommonExpand",
+                    "object": "{{data.stations[0]}}",
+                    "additionalLoadParams": [ {
+                        "tagName": "expandType",
+                        "attributeName": "type",
+                        "attributeValue": "ExpandProcessDetailedPlanning"
+                    },
+                    {
+                        "tagName": "expandInfo",
+                        "attributeName": "level",
+                        "attributeValue": "CHILDREN"
+                    } ]
+                }
+            },
+            "deps": "js/epReloadService"
+        },
+        "unregisterReloadTimeStudyTree": {
+            "actionType": "JSFunction",
+            "method": "unregisterReloadInput",
+            "inputData": {
+                "name": "CommonExpand"
+            },
+            "deps": "js/epReloadService"
+        },
+        "unload": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "unregisterReloadTiles"
+                },
+                {
+                    "action": "unregisterReloadTimeStudyTree"
+                },
+                {
+                    "action": "unregisterRelatedObjectsInput"
+                },
+                {
+                    "action": "unRegisterStationTilesPolicy"
+                },
+                {
+                    "action": "clearStationUtilization"
+                }
+            ]
+        },
+        "loadPVs": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [ {
+                        "name": "ep.timeStudyPage.loadPVs"
+                    }
+                ]
+            }
+        },
+        "clearStationUtilization": {
+            "actionType": "JSFunction",
+            "method": "removeObjectUtilizationFromCache",
+            "inputData": {
+                "station": "{{data.stations[0]}}"
+            },
+            "deps": "js/epBalancingUtilizationService"
+        },
+        "updateStationTile": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "calculateBalancingInformation"
+                },
+                {
+                    "action": "updateBalancingData"
+                }
+            ]
+        },
+        "calculateBalancingInformation": {
+            "actionType": "JSFunction",
+            "method": "calculateBalancingInformation",
+            "inputData": {
+                "balancingStations": "{{data.stations}}",
+                "scopeTaktTime": "{{data.balancingData.loadedData.scopeTaktTime}}"
+            },
+            "outputData": {
+                "maxStationsCycleTime": "maxStationsCycleTime",
+                "numberOfStations": "numberOfStations",
+                "allProcessResources": "allProcessResources",
+                "numberOfUniqueProcessResources": "numberOfUniqueProcessResources",
+                "totalWaitTime": "totalWaitTime",
+                "unassignedTime": "unassignedTime",
+                "lineHasOverridingTaktTime": "lineHasOverridingTaktTime",
+                "problematicStations": "problematicStations",
+                "maxTimeInLine": "maxTimeInLine"
+            },
+            "deps": "js/epBalancingService"
+        },
+        "updateBalancingData": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetAtomicData": "{{fields.balancingData}}",
+                "updatedValues": {
+                    "loadedData": {
+                        "balancingStations": "{{data.stations}}",
+                        "maxStationsCycleTime": "{{data.maxStationsCycleTime}}",
+                        "numberOfStations": "{{data.numberOfStations}}",
+                        "allProcessResources": "{{data.allProcessResources}}",
+                        "numberOfUniqueProcessResources": "{{data.numberOfUniqueProcessResources}}",
+                        "totalWaitTime": "{{data.totalWaitTime}}",
+                        "unassignedTime": "{{data.unassignedTime}}",
+                        "lineHasOverridingTaktTime": "{{data.lineHasOverridingTaktTime}}",
+                        "problematicStations": "{{data.problematicStations}}",
+                        "maxTimeInLine": "{{data.maxTimeInLine}}"
+                    }
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        }
+    },
+    "conditions": {
+        "stationExist": {
+            "expression": "data.stations && data.stations.length > 0"
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "ep.saveEvents",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            },
+            "action": "checkSaveEvents"
+        },
+        {
+            "eventId": "ep.calculateInformation",
+            "action": "updateStationTile"
+        },
+        {
+            "eventId": "ep.updateStationsAndCalculateInformation",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            },
+            "action": "updateStation"
+        }
+    ],
+    "lifecycleHooks": {
+        "onUpdate": [
+            {
+                "action": "load",
+                "observers": [
+                    "props.subPanelContext.sharedSelectionData.stationUid"
+                ]
+            },
+            {
+                "action": "updateStationTile",
+                "observers": [
+                    "viewModel.data.stations[0].props.elb0cycleTime.dbValue"
+                ]
+            }
+        ],
+        "onUnmount": "unload"
+    }
+}

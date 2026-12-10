@@ -1,0 +1,12 @@
+{
+    "epPack" : "Packen",
+    "epUnpack" : "Entpacken",
+    "epPackAll" : "Unterhalb packen",
+    "epUnpackAll" : "Unterhalb entpacken",
+    "epUnpackAllDesc":"Entpacken Sie den ausgewählten Knoten und die Ebenen unterhalb.",
+    "epPackAllDesc":"Packen Sie den ausgewählten Knoten und die Ebenen unterhalb.",
+    "epPackAllPartsTable":"Verbrauchte Teile packen",
+    "epUnpackAllPartsTable":"Verbrauchte Teile entpacken",
+    "epPackAllPartsTableDesc":"Packen Sie die im ausgewählten Knoten verbrauchten Teile.",
+    "epUnpackAllPartsTableDesc":"Entpacken Sie die im ausgewählten Knoten verbrauchten Teile."
+}

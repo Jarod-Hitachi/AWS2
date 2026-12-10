@@ -1,0 +1,11 @@
+{
+    "name": "cvss_report",
+    "level": 7,
+    "kitDeps": [
+        "tc-aw-solution",
+        "variantMatrix"
+    ],
+    "modules": [
+        "cvssreports"
+    ]
+}

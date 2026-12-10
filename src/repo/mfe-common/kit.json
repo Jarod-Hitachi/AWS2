@@ -1,0 +1,9 @@
+{
+  "name": "mfe-common",
+  "description": "",
+  "modules": [
+    "mfe-common"
+  ],
+  "version": "7.1.7",
+  "OOTB": true
+}

@@ -1,0 +1,12 @@
+{
+    "showActions": "Menü anzeigen",
+    "switchToToolbar":"Menü als Symbolleiste anheften",
+    "switchToMenu": "Symbolleiste lösen",
+    "mfeMaximizeVerticallyCmdTitle" : "Vertikal maximieren",
+    "mfeRestoreVerticallyCmdTitle" : "Vertikal wiederherstellen",
+    "remove": "Entfernen",
+    "add": "Hinzufügen",
+    "hideContentPanel": "Ausblenden",
+    "showHiddenContentPanels": "Alle ausgeblendeten Fenster anzeigen",
+    "restoreLayout": "Layout wiederherstellen"
+}

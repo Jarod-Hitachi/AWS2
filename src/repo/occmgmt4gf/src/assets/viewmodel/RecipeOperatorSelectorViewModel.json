@@ -1,0 +1,76 @@
+{
+    "data": {
+    },
+
+    "actions": {
+      "modifyRecipeFilter":{
+        "actionType": "Event",
+        "method": "Event",
+        "inputData": {
+            "events": [
+                {
+                    "name": "operatorModified",
+                    "eventData": {
+                        "criteriaOperatorType" : "{{subPanelContext.currentSelection}}",
+                        "recipeIndex": "{{subPanelContext.index}}"
+                    }
+                }
+            ]
+        }
+      },
+      "filterOperatorClickAction": {
+        "actionType": "JSFunction",
+        "method": "recipeLogicClickAction",
+        "inputData": {
+            "newSelection": "{{i18n.subsetRecipeOperatorFilter}}",
+            "currentSelection":"{{subPanelContext.currentSelection}}",
+            "index": "{{subPanelContext.index}}"
+        },
+        "deps": "js/recipeOperatorService"
+      },
+      "includeOperatorClickAction": {
+        "actionType": "JSFunction",
+        "method": "recipeLogicClickAction",
+        "inputData": {
+            "newSelection": "{{i18n.subsetRecipeOperatorInclude}}",
+            "currentSelection":"{{subPanelContext.currentSelection}}",
+            "index": "{{subPanelContext.index}}"
+        },
+        "deps": "js/recipeOperatorService"
+      },
+      "excludeOperatorClickAction": {
+        "actionType": "JSFunction",
+        "method": "recipeLogicClickAction",
+        "inputData": {
+            "newSelection": "{{i18n.subsetRecipeOperatorExclude}}",
+            "currentSelection":"{{subPanelContext.currentSelection}}",
+            "index": "{{subPanelContext.index}}"
+        },
+        "deps": "js/recipeOperatorService"
+      }
+    },
+    "lifecycleHooks": {
+    },
+    "onEvent":
+    [
+    ],
+    "i18n": {
+        "filterButtonTitle": [
+            "OccurrenceManagementSubsetConstants"
+        ],
+        "subsetRecipeOperatorFilter": [
+            "OccurrenceManagementSubsetConstants"
+        ],
+        "subsetRecipeOperatorInclude": [
+            "OccurrenceManagementSubsetConstants"
+        ],
+        "subsetRecipeOperatorExclude": [
+            "OccurrenceManagementSubsetConstants"
+        ]
+    },
+    "props": {
+        "subPanelContext" :{
+            "type": "object"
+        }
+    }
+}

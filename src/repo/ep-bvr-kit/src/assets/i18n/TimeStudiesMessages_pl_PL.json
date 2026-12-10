@@ -1,0 +1,14 @@
+{
+    "showTimeStudiesCmdTitle": "Pokaż analizy czasu",
+    "hideTimeStudiesCmdTitle": "Ukryj analizy czasu",
+    "noStudiesInStation": "Dla wybranej stacji nie ma analiz czasu.",
+    "selectStation": "Wybierz stację procesu, aby wyświetlić jej analizy czasu.",
+    "timeStudiesTitle": "Analizy czasu",
+    "timeStudyTitlePageTitle": "Analiza czasu",
+    "utilization": "Wykorzystanie",
+    "createTimeStudyCmdTitle": "Utwórz analizę czasu",
+    "createTimeStudyCmdDescription": "Utwórz nową analizę czasu i utwórz jej właściwości.",
+    "publishFromTimeStudyCmdTitle": "Publikuj z analizy",
+    "synchronizeToTimeStudyCmdTitle": "Synchronizuj do analizy"
+}
+

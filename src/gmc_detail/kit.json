@@ -1,0 +1,12 @@
+{
+    "name": "gmc_detail",
+    "level": 7,
+    "kitDeps": [
+        "cost_weight",
+        "tc-aw-solution",
+        "variantMatrix"
+    ],
+    "modules": [
+        "gmc_detail"
+    ]
+}

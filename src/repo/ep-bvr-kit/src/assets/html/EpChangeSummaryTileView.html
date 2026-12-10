@@ -1,0 +1,119 @@
+<div class="aw-ep-changeSummaryTileContent aw-ep-isstanceTile-anim w-12" aw-class="[{'aw-ep-tileInstanceDisable': subPanelContext.isDisable}]">
+    <div class="aw-ep-changeSummaryTile afx-content-background w-12">
+        <div class="sw-row justify-right aw-ep-changeTypeIndicationPanel" aw-class="[{'aw-ep-changeSummaryHandled':subPanelContext.isHandle}]" exist-when='subPanelContext.changeType && subPanelContext.changeType.showType'>
+            <span class="aw-ep-changeSummaryTileChangeStatus">{{subPanelContext.configData.changeTypeTitle[subPanelContext.changeType.type]}}</span>
+        </div>
+        <div exist-when="subPanelContext.showIndication" class="{{subPanelContext.configData.indication.style.bar[subPanelContext.changeType.type + subPanelContext.disableIndication]}}"></div>
+        <div exist-when="subPanelContext.isHandle && subPanelContext.isDisable===false" class="afx-alt-content-background aw-ep-changeIndicationHandled">
+            <div class="aw-ep-changeSummaryHandled"></div>
+        </div>
+        <div exist-when="subPanelContext.showIndication" class="{{subPanelContext.configData.indication.style.triangle[subPanelContext.changeType.type + subPanelContext.disableIndication]}}"></div>
+        <aw-icon  exist-when="subPanelContext.showIndication"  icon-id="{{subPanelContext.configData.indication.icon[subPanelContext.changeType.type + subPanelContext.disableIndication]}}" class="aw-ep-changeIndication"></aw-icon>
+
+
+        <div class="sw-column" aw-class="[{'aw-ep-changeSummaryHandled': subPanelContext.isHandle  && subPanelContext.isDisable===false}]">
+            <!-- tile header start-->
+            <div  class="sw-row align-center aw-ep-changeSummaryTileHeaderPanel">
+                <aw-model-icon vmo="subPanelContext.vmo" class="aw-ep-changeSummaryTileHeaderIcon"></aw-model-icon>
+                <span class="aw-ep-changeSummaryTileHeaderTitle aw-ep-changeSummaryTileItemName">{{subPanelContext.vmo.cellHeader1}}</span>
+                <span class="aw-ep-changeSummaryTileHeaderTitle" exist-when="subPanelContext.vmo.cellHeader2">|</span>
+                <span class="aw-ep-changeSummaryTileHeaderTitle aw-ep-changeSummaryTileItemId">{{subPanelContext.vmo.cellHeader2}}</span>
+                <span class="aw-ep-changeSummaryTileHeaderTitle" exist-when="subPanelContext.vmo.props.item_revision_id.uiValues[0]">|</span>
+                <span class="aw-ep-changeSummaryTileHeaderTitle aw-ep-changeSummaryTileItemRevision">{{subPanelContext.vmo.props.item_revision_id.uiValues[0]}}</span>
+            </div>
+             <!-- tile header end-->
+             <div exist-when ="subPanelContext.changeProperty && subPanelContext.changeProperty.showProperty">
+                <!-- property change info of part start-->
+                <div exist-when ="subPanelContext.changeProperty" class="aw-ep-changeSummaryTilePropertyInfo">
+                    <div aw-repeat="prop: subPanelContext.changeProperty.propertyInfo">
+                        <div class="aw-ep-changeSummaryTilePropertyPanel">
+                            <div class="aw-ep-impactedProperty">{{prop.propDisplayName}}</div>
+                            <span exist-when="prop.currentUIValue" class="aw-jswidgets-change aw-ep-changeText" title="{{prop.currentUIValue}}">{{prop.currentUIValue}}</span>
+                            <span exist-when="prop.oldUIValue" class="aw-jswidgets-oldText aw-ep-oldText" title="{{prop.oldUIValue}}">{{prop.oldUIValue}}</span>
+                        </div>
+                    </div>
+                    <div exist-when="!subPanelContext.changeProperty.propertyInfo" class="aw-ep-changeSummaryTilePropertyPanel">
+                        {{subPanelContext.configData.propChangeHeaderTitle.noChange}}
+                    </div>
+                </div>
+                <!--property change info of part end-->
+                <!--occurrance property change info of child start-->
+                <div exist-when="subPanelContext.changeProperty.childOccProperty" aw-repeat="childOccProp: subPanelContext.changeProperty.childOccProperty" class="aw-ep-changeSummaryTilePropertyLabel">
+                    <div class="aw-ep-changeSummaryTilesSeparator"></div>
+                    <div class="aw-ep-changeSummaryTileOccPropertyHeaderPanel">
+                        <div>{{childOccProp.displayName}}</div>
+                    </div>
+                    <div aw-repeat="occProp: childOccProp.propertyInfo" class="aw-ep-changeSummaryTileOccChildPropertyPanel">
+                        <div>{{occProp.propDisplayName}}</div>
+                        <span exist-when="occProp.currentUIValue" class="aw-jswidgets-change aw-ep-changeText" title="{{occProp.currentUIValue}}">{{occProp.currentUIValue}}</span>
+                        <span exist-when="occProp.oldUIValue" class="aw-jswidgets-oldText aw-ep-oldText" title="{{occProp.oldUIValue}}">{{occProp.oldUIValue}}</span>
+                    </div>
+                </div>
+                <!--occurrance property change info of child end-->
+                <!--occurrance property change info of part start-->
+                <div exist-when="subPanelContext.changeProperty.occProperty" >
+                    <div class="aw-ep-changeSummaryTilesSeparator"></div>
+                    <div class="aw-ep-changeSummaryTileOccPropertyHeaderPanel">
+                        {{subPanelContext.configData.propChangeHeaderTitle.changeInParentContext}}
+                    </div>
+                    <div  aw-repeat="occProp: subPanelContext.changeProperty.occProperty" class="aw-ep-changeSummaryTileOccPropertyPanel">
+                        <div>{{occProp.propDisplayName}}</div>
+                        <span exist-when="occProp.currentUIValue" class="aw-jswidgets-change aw-ep-changeText" title="{{occProp.currentUIValue}}">{{occProp.currentUIValue}}</span>
+                        <span exist-when="occProp.oldUIValue" class="aw-jswidgets-oldText aw-ep-oldText" title="{{occProp.oldUIValue}}">{{occProp.oldUIValue}}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--sub tiles info start-->
+        <div class="sw-row afx-alt-content-background aw-ep-changeSummarySubTilesHeader" aw-class= "[ {'h-12':subPanelContext.configData.showSubtileCommandBar || ( subPanelContext.changeSummaryContext === 'epProductBopTileContext' && subPanelContext.changeType.type !== 'EP_CHANGE_TYPE_ADDED' && subPanelContext.changePropertyName !== undefined ) }]" visible-when="subPanelContext.isDisable===false && subPanelContext.subTilesInfo && subPanelContext.subTilesInfo.contextInfo">
+            <div class="justify-justified sw-row aw-ep-changeSummarySubTilesHeaderContent w-12" aw-class= "[ {'aw-ep-changeSummaryHandled':subPanelContext.hasOwnProperty('isHandle') && subPanelContext.isHandle && subPanelContext.isDisable===false}]">
+                <div class="align-left align-self-center justify-center aw-ep-bold-text">
+                    {{subPanelContext.configData.subTilesTitle[subPanelContext.subTilesInfo.context]}}
+                </div>
+                 <aw-command-bar anchor="EpCSPTile_uiAnchor" alignment="HORIZONTAL" context="{...subPanelContext, cspContext:props.cspContext}" exist-when="subPanelContext.configData.showSubtileCommandBar || ( subPanelContext.changeSummaryContext === 'epProductBopTileContext' && subPanelContext.changeType.type !== 'EP_CHANGE_TYPE_ADDED' && subPanelContext.changePropertyName !== undefined )"></aw-command-bar>
+                <aw-button class="small" exist-when="conditions.allActionVisible && !subPanelContext.subTilesInfo.isDisable && subPanelContext.subTilesInfo.hasMultipleIssue && !subPanelContext.configData.showSubtileCommandBar"  button-type="base" size="auto" action="allAction">{{subPanelContext.configData.actions.allActions[subPanelContext.changeType.type].title}}</aw-button>
+            </div>
+        </div>
+
+        <div  visible-when="subPanelContext.isDisable===false && subPanelContext.subTilesInfo && subPanelContext.subTilesInfo.contextInfo" aw-repeat="subTileInfo:subPanelContext.subTilesInfo.contextInfo">
+            <div aw-click="subTileInfo.onClickSubTile">
+                <div aw-class="[{'aw-ep-changeSummarySubTile':subTileInfo.isHandle===false && subTileInfo.isDisable===false && !subTileInfo.isSelected}, {'aw-ep-changeSummarySubTileHandled':subTileInfo.isHandle && subTileInfo.isDisable===false }, {'aw-ep-changeSummarySubTileSelected': subTileInfo.isSelected}]" extended-tooltip-context="subTileInfo" extended-tooltip="subPanelContext.configData.subTileViewName" extended-tooltip-options="{placement : ['right']}">
+                    <div class="aw-ep-changeSummarySubTileContent">
+                        <div exist-when="subTileInfo.displayName" class="aw-widgets-cellListCellTitleBlock aw-ep-changeSummaryTileInfoSubHeader">
+                            <h3 class="aw-widgets-cellListCellTitle">{{subTileInfo.displayName}}</h3>
+                        </div>
+                        <div class="sw-row align-center justify-left">
+                            <div  class="aw-ep-changeSummarySubTileIndication" exist-when="subPanelContext.configData.subTileIndicator[subPanelContext.changeType.type] && subPanelContext.configData.subTileIndicator[subPanelContext.changeType.type][subTileInfo.compareStatus]">
+                                <aw-icon icon-id="{{subPanelContext.configData.subTileIndicator[subPanelContext.changeType.type][subTileInfo.compareStatus]}}"></aw-icon>
+                            </div>
+                            <!-- bread crumb-->
+                            <div class="sw-row align-center justify-left">
+                                <div aw-repeat="crumb: subTileInfo.breadCrumb" class="aw-layout-eachCrumb sw-row justify-left align-center">
+                                    <span >{{crumb.displayName}}</span>
+                                    <span exist-when="crumb.showArrow">
+                                        <aw-property-image  class="aw-ep-changeSummarySubTileArrow aw-jswidget-controlArrow" name="miscChevronRight" ></aw-property-image>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sw-row justify-right aw-ep-changeSummarySubTileStatusPanel" exist-when="subPanelContext.configData.subTileStatus[subTileInfo.subTileStatus]" aw-class="[{'aw-ep-bold-text aw-notification-cell-title-low':subTileInfo.subTileStatus==='mbmNotAssigned'}, {'aw-jswidgets-change':subTileInfo.subTileStatus!=='mbmNotAssigned'}]">
+                            {{subPanelContext.configData.subTileStatus[subTileInfo.subTileStatus]}}
+                        </div>
+                        <div class="sw-row justify-right aw-ep-changeSummarySubTileButtonPanel" exist-when="subTileInfo.isHandle===false && subPanelContext.configData.actions.subTileActions[subPanelContext.changeType.type]">
+                            <div aw-click="subTileInfo.onClickSubTileAction" >
+                                <aw-button button-type="base" size="auto" class="small" aw-class="{'disabled':subTileInfo.isDisable}">{{subPanelContext.configData.actions.subTileActions[subPanelContext.changeType.type].title}}</aw-button>
+                            </div>
+                        </div>
+                        <div class="sw-row justify-right aw-ep-changeSummarySubTileButtonPanel" exist-when="subPanelContext.configData.showSubtileCommandBar || ( subPanelContext.changeSummaryContext === 'epProductBopTileContext' && subPanelContext.changeType.type !== 'EP_CHANGE_TYPE_ADDED && subPanelContext.changePropertyName !== undefined )">
+                            <aw-command-bar anchor="EpCSPSubtile_uiAnchor" alignment="HORIZONTAL" context="{...subPanelContext, cspContext:props.cspContext, selectedSubTileInfo:subTileInfo}"  ></aw-command-bar>
+
+                        </div>
+                    </div>
+                    <div exist-when="subTileInfo.showSeparator" class="aw-ep-changeSummaryTilesSeparator"></div>
+                </div>
+            </div>
+        </div>
+        <!--sub tiles info end-->
+    </div>
+</div>

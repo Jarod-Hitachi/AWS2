@@ -1,0 +1,10 @@
+{
+    "INVALID_SYNTAX" : "Neplatná syntax",
+    "dateOption": "Datum",
+    "up":"UP - všechna data v budoucnosti",
+    "so":"SO - není skladem",
+    "startDateName": "Počátek",
+    "endDateName": "Konec",
+    "configure": "Konfigurovat",
+    "dateEffectivitySubPanelTitle": "Data platnosti"
+}

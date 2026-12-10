@@ -1,0 +1,212 @@
+{
+    "props": {
+        "view-id": {
+            "type": "string"
+        },
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+
+    "data":{
+        "selectionData": {
+            "initialValues": {},
+            "meta": {}
+        }
+    },
+    "actions":{
+
+        "xrtStateupdateOnSelectionChange":  {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action":"updateSelectionChange"
+                },
+                {
+                    "action":"getVisibleServerCommands",
+
+                    "outputArg": [
+                        "visibleCommands"
+                    ]
+                },
+                {
+                    "action":"updateXrtCommandContext",
+                    "inputArg":{
+                       "visibleCommands":"{{actionData.visibleCommands}}"
+                    }
+                }
+            ]
+        },
+        "xrtStateupdateOnContextChange":  {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action":"clearSelectionData"
+                },
+                {
+                    "action":"getVisibleServerCommands",
+
+                    "outputArg": [
+                        "visibleCommands"
+                    ]
+                },
+                {
+                    "action":"updateXrtCommandContext",
+                    "inputArg":{
+                       "visibleCommands":"{{actionData.visibleCommands}}"
+                    }
+                }
+            ]
+        },
+        "clearSelectionData":{
+            "actionType": "JSFunction",
+            "method":"clearSelectionData",
+            "inputData": {
+              "selectionData":"{{fields.selectionData}}"
+            },
+            "deps": "js/mbmDetailContentPanelService"
+        },
+            "getVisibleServerCommands":{
+                "actionType": "TcSoaService",
+                "serviceName": "Internal-AWS2-2016-03-UiConfig",
+                "method": "getVisibleCommands",
+                "inputData": {
+                    "getVisibleCommandsInfo": [ {
+                        "clientScopeURI": "Mbm0MbomManagement",
+                        "commandInfo": [
+                            {
+                                "commandCollectionId": "",
+                                "commandId": "Awb0RemoveSubstitutes"
+                            },
+                            {
+                                "commandCollectionId": "",
+                                "commandId": "Awb0UseSubstitute"
+                            },
+                            {
+                                "commandCollectionId": "",
+                                "commandId": "Awb0AddSubstitutes"
+                            },
+                            {
+                                "commandCollectionId": "",
+                                "commandId": "Awp0RemoveAlternate"
+                            },
+                            {
+                                "commandCollectionId": "",
+                                "commandId": "Awp0AddAlternate"
+                            }
+                        ],
+
+                        "selectionInfo":"{{function:getSelectionInfoForServerVisibility}}"
+                    } ]
+                },
+                "outputData": {
+                    "visibleCommands":""
+                },
+                "deps": "js/mbmDetailContentPanelService"
+            },
+            "updateXrtCommandContext":{
+                "actionType": "JSFunction",
+                "method": "updateXrtCommandContext",
+                "inputData": {
+                    "occContext": "{{props.subPanelContext.occContext}}",
+                    "response":"{{parameters.visibleCommands}}",
+                    "commandIds":[
+                        "Awb0AddSubstitutes",
+                        "Awb0RemoveSubstitutes",
+                        "Awb0UseSubstitute",
+                        "Awp0RemoveAlternate",
+                        "Awp0AddAlternate"
+                    ]
+                },
+                "deps": "js/mbmDetailContentPanelService"
+            },
+        "updateSelectionChange":{
+            "actionType": "JSFunctionAsync",
+            "method": "updateSelection",
+            "inputData": {
+                "selection": "{{fields.selectionData.selected}}",
+                "relationInfo":"{{fields.selectionData.relationInfo}}",
+                "occContext": "{{subPanelContext.occContext}}"
+            },
+            "deps": "js/mbmDetailContentPanelService"
+        },
+        "clearselectionOnDestroy":{
+            "actionType": "JSFunction",
+            "method": "clearselectionOnDestroy",
+            "inputData": {
+                "occContext": "{{props.subPanelContext.occContext}}",
+                "commandIds":[
+                    "Awb0AddSubstitutes",
+                    "Awb0RemoveSubstitutes",
+                    "Awb0UseSubstitute",
+                    "Awp0RemoveAlternate",
+                    "Awp0AddAlternate"
+                ]
+            },
+            "deps": "js/mbmDetailContentPanelService"
+        },
+        "refreshXrtTable":{
+            "actionType":"Event",
+            "method":"Event",
+            "inputData":{
+                "events":[
+                    {
+                        "name": "cdm.relatedModified",
+                        "eventData": {
+                            "refreshLocationFlag": false,
+                            "relations": "",
+                            "relatedModified": [
+                                "{{props.subPanelContext.occContext.pwaSelection[0]}}"
+                            ]
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "lifecycleHooks": {
+        "onUnmount": "clearselectionOnDestroy",
+         "onUpdate": [ {
+                "action": "xrtStateupdateOnSelectionChange",
+                "observers": [
+                    "viewModel.atomicData.selectionData"
+                ]
+            },
+            {
+                "action": "xrtStateupdateOnContextChange",
+                "observers": [
+                    "props.subPanelContext.occContext.pwaSelection"
+                ]
+            }
+        ]
+    },
+    "onEvent": [
+        {
+            "eventId": "addSubstitute",
+            "action": "clearSelectionData"
+        },
+        {
+            "eventId":"cdm.relatedModified",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            },
+            "action":"refreshXrtTable",
+            "condition":"relatedModified[0].uid === subPanelContext.occContext.pwaSelection[0].uid && refreshLocationFlag === true"
+        }
+    ],
+    "functions": {
+        "getSelectionInfoForServerVisibility": {
+            "functionName": "getSelectionInfoForServerVisibility",
+            "parameters": [
+                "{{fields.selectionData.selected}}", "{{props.subPanelContext.occContext}}"
+            ]
+        },
+
+        "processVisibleServerCommandsResponse": {
+            "functionName": "processVisibleServerCommandsResponse",
+            "parameters": [
+                "{{props.subPanelContext.mbmContext}}"
+            ]
+        }
+    }
+}

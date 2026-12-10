@@ -1,0 +1,410 @@
+{
+    "schemaVersion": "1.0.0",
+
+    "actions":
+    {
+
+        "modifyRecipeWithUpdatedValue": {
+            "actionType": "JSFunction",
+            "method": "modifyRecipeWithUpdatedValue",
+            "inputData": {
+                "recipe": "{{props.subPanelContext.recipe}}"
+            },
+            "outputData":{
+                "recipe" : "recipe"
+            },
+            "deps": "js/fgf0PartitionHierarchyPopupService"
+        },
+        "updateLocalValuesInPartitionHierarchyDialog": {
+            "actionType": "JSFunction",
+            "method": "modifyRecipeWithUpdatedValue",
+            "inputData": {
+                "recipe": "{{data.eventData.recipe}}"
+            },
+            "outputData":{
+                "recipe" : "recipe"
+            },
+            "deps": "js/fgf0PartitionHierarchyPopupService"
+        },
+
+        "showConfirmationMessageForUnsavedChanges": {
+            "actionType": "JSFunction",
+            "method": "showConfirmationMessageForUnsavedChanges",
+            "inputData": {
+                "data": "{{data}}",
+                "isSubset": "{{conditions.isSubset}}",
+                "viewKey":"{{props.subPanelContext.viewKey}}",
+                "rootElement": "{{props.subPanelContext.rootElement}}",
+                "currentState":"{{props.subPanelContext.currentState}}",
+                "productContextInfo": "{{props.subPanelContext.productContextInfo}}"
+            },
+            "deps": "js/fgf0PartitionHierarchyPopupService"
+        },
+        "closePopup": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "showcaseApp.closePopup"
+                    }
+                ]
+            }
+        },
+        "checkPartitions": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "partitionHierarchyPopup.operatorModified"
+                    }
+                ]
+            }
+        },
+        "getSelectedObjects": {
+            "actionType": "JSFunction",
+            "method": "onPartitionSelection",
+            "inputData": {
+                "data": "{{data}}",
+                "eventData": "{{data.eventMap}}"
+            },
+            "outputData": {
+                "newlySelectedPartitions": "newlySelectedPartitions",
+                "unSelectedPartitions": "unSelectedPartitions",
+                "prevSelectedPartitionsInSearchView": "prevSelectedPartitionsInSearchView",
+                "prevSelectedPartitionsInTreeView": "prevSelectedPartitionsInTreeView"
+            },
+            "deps": "js/fgf0PartitionHierarchyPopupService"
+        },
+        "doSearch": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "partitionHierarchyTreeTable.plTable.reload"
+                    }
+                ]
+            }
+        },
+        "saveUpdatedPartitionRecipeWithoutPWARefresh": {
+            "actionType": "JSFunction",
+            "method": "saveUpdatedPartitionRecipeWithoutPWARefresh",
+            "inputData": {
+                "data": "{{data}}",
+                "viewKey":"{{props.subPanelContext.viewKey}}",
+                "productContextInfo": "{{props.subPanelContext.productContextInfo}}",
+                "searchState" : "{{props.subPanelContext.searchState}}",
+                "updateAtomicData" : "{{props.subPanelContext.updateAtomicData}}"
+            },
+            "outputData":{
+                "recipe": "recipe",
+                "newlySelectedPartitions": "newlySelectedPartitions",
+                "unSelectedPartitions": "unSelectedPartitions"
+            },
+            "deps": "js/fgf0PartitionHierarchyPopupService"
+        },
+        "saveUpdatedPartitionRecipeWithPWARefresh": {
+            "actionType": "JSFunction",
+            "method": "saveUpdatedPartitionRecipeWithPWARefresh",
+            "inputData": {
+                "data": "{{data}}",
+                "viewKey":"{{props.subPanelContext.viewKey}}",
+                "productContextInfo": "{{props.subPanelContext.productContextInfo}}",
+                "searchState" : "{{props.subPanelContext.searchState}}",
+                "updateAtomicData" : "{{props.subPanelContext.updateAtomicData}}"
+            },
+            "deps": "js/fgf0PartitionHierarchyPopupService"
+        },
+        "loadColumns":
+        {
+            "actionType": "JSFunction",
+            "method": "loadColumns",
+            "inputData":
+            {
+                "dataProvider": "{{data.dataProviders.partitionDataProvider}}",
+                "data": "{{data}}"
+            },
+
+            "deps": "js/fgf0PartitionHierarchyPopupService"
+        },
+        "loadPartitionProperties": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadTreeTableProperties",
+            "inputData": {
+                "propertyLoadInput": "request.propertyLoadInput"
+            },
+            "outputData": {
+                "dataProviders.partitionDataProvider.columnConfig": "result.propertyLoadResult.columnConfig"
+            },
+            "events": {
+                "success": [ {
+                    "name": "partitionPropertyProvider.propertiesLoaded"
+                } ]
+            },
+            "deps": "js/fgf0PartitionHierarchyPopupService"
+        },
+        "getPartitionHierarchy": {
+            "actionType": "JSFunctionAsync",
+            "method": "getPartitionHierarchy",
+            "inputData": {
+                "data": "{{data}}",
+                "partitionScheme": "{{props.subPanelContext.partitionScheme}}",
+                "recipe": "{{props.subPanelContext.recipe}}",
+                "rootElement": "{{props.subPanelContext.rootElement}}",
+                "topElement": "{{props.subPanelContext.topElement}}",
+                "productContextInfo": "{{props.subPanelContext.productContextInfo}}"
+            },
+            "outputData":{
+                "treeLoadResult":"treeLoadResult",
+                "productContext": "productContext",
+                "vmNodes": "vmNodes"
+            },
+            "events": {
+                "success": [ {
+                    "name": "partitionDataProvider.multiSelectModeAction",
+                    "eventData": {
+                        "multiSelect": true
+                    }
+                } ]
+            },
+            "deps": "js/fgf0PartitionHierarchyPopupService"
+        },
+        "doSelectionOnLaunchOfPartitionPanel":
+        {
+            "actionType": "JSFunction",
+            "method": "doSelectionOnLaunchOfPartitionPanel",
+            "inputData":
+            {
+                "data": "{{data}}",
+                "viewKey": "{{props.subPanelContext.viewKey}}",
+                "partitionScheme": "{{props.subPanelContext.partitionScheme}}"
+            },
+            "outputData": {
+                "prevSelectedPartitionsInTreeView": "prevSelectedPartitions"
+            },
+            "deps": "js/fgf0PartitionHierarchyPopupService"
+        },
+        "resetVariables": {
+            "actionType": "JSFunction",
+            "method": "resetVariables",
+            "outputData": {
+                "newlySelectedPartitions": "newlySelectedPartitions",
+                "unSelectedPartitions": "unSelectedPartitions"
+            },
+            "deps": "js/fgf0PartitionHierarchyPopupService"
+        },
+        "partitionRecipeOperatorModified": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "resetVariables"
+                },
+                {
+                    "action": "doSelectionOnPartitionOperatorModified"
+                }
+            ]
+        },
+        "doSelectionOnPartitionOperatorModified" :{
+            "actionType": "JSFunction",
+            "method": "doSelectionOnPartitionOperatorModified",
+            "inputData":
+            {
+                "data": "{{data}}",
+                "viewKey": "{{props.subPanelContext.viewKey}}",
+                "partitionScheme": "{{props.subPanelContext.partitionScheme}}"
+            },
+            "outputData": {
+                "newlySelectedPartitions": "newlySelectedPartitions",
+                "unSelectedPartitions": "unSelectedPartitions",
+                "prevSelectedPartitionsInTreeView": "prevSelectedPartitions"
+            },
+            "deps": "js/fgf0PartitionHierarchyPopupService"
+        },
+        "updatePartitionData":{
+            "actionType": "JSFunction",
+            "method": "updatePartitionData",
+            "inputData": {
+                "data":  "{{data}}",
+                "viewKey": "{{props.subPanelContext.viewKey}}"
+            },
+            "outputData":{
+                "recipe": "recipe",
+                "newlySelectedPartitions": "newlySelectedPartitions",
+                "unSelectedPartitions": "unSelectedPartitions"
+            },
+            "deps": "js/fgf0PartitionHierarchyPopupService"
+        }
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "data":
+    {
+        "subsetLabel":{
+            "displayName": "{{i18n.subsetPanelName}}",
+            "type": "STRING",
+            "dispValue": "{{subPanelContext.rootElement.props.awb0UnderlyingObject.uiValues[0]}}"
+        },
+        "searchBox": {
+            "displayName": "",
+            "type": "STRING",
+            "isRequired": "true",
+            "dbValue": ""
+        },
+        "newlySelectedPartitions":
+        {
+            "isArray": "true",
+            "dbValue": [ ]
+        },
+        "unSelectedPartitions":
+        {
+            "isArray": "true",
+            "dbValue": [ ]
+        },
+        "prevSelectedPartitionsInTreeView":
+        {
+            "isArray": "true",
+            "dbValue": [ ]
+        },
+        "prevSelectedPartitionsInSearchView":
+        {
+            "isArray": "true",
+            "dbValue": [ ]
+        },
+        "vmNodes":
+        {
+            "isArray": "true",
+            "dbValue": [ ]
+        },
+        "searchVMNodes":
+        {
+            "isArray": "true",
+            "dbValue": [ ]
+        },
+        "state":
+        {
+            "displayName": "",
+            "type": "STRING",
+            "isRequired": "true",
+            "dbValue": ""
+        }
+    },
+    "grids": {
+        "partitionHierarchyTreeTable": {
+            "dataProvider": "partitionDataProvider",
+            "columnProvider": "partitionColumnProvider",
+            "propertyProvider": "partitionPropertyProvider",
+            "addIconColumn": false,
+            "gridOptions": {
+                "enableExpansionStateCaching": false,
+                "enableSorting": true
+            }
+        }
+    },
+    "columnProviders": {
+        "partitionColumnProvider":
+        {
+            "loadColumnAction": "loadColumns",
+            "columns": "{{data.columns}}",
+            "sortCriteria": [ ]
+        }
+    },
+    "dataProviders":
+    {
+        "partitionDataProvider": {
+            "action": "getPartitionHierarchy",
+            "initializeAction": "getPartitionHierarchy",
+            "treeLoadResult": "{{data.treeLoadResult}}",
+            "inputData": {
+                "accessMode": "tree",
+                "topNodeUid": "top"
+            },
+            "selectionModelMode": "multiple",
+            "multiSelectModeAction" : true
+        },
+
+        "partitionPropertyProvider": {
+            "action": "loadPartitionProperties",
+            "propertyLoadResult": "action.result.propertyLoadResult"
+        }
+    },
+    "conditions": {
+        "isRecipeAvailable": {
+            "expression": "data.recipe.length >=1"
+        },
+        "isSubset": {
+            "expression": "props.subPanelContext.rootElement.type === 'Fgd0DesignSubsetElement'"
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "updateLocalValuesInPartitionHierarchyDialog",
+            "cacheEventData": true,
+            "action": "updateLocalValuesInPartitionHierarchyDialog"
+        },
+        {
+            "eventId": "partitionHierarchyTreeTable.gridSelection",
+            "cacheEventData": true,
+            "action": "getSelectedObjects"
+        },
+        {
+            "eventId": "occmgmt4gf.operatorModified",
+            "cacheEventData": true,
+            "action": "checkPartitions"
+        },
+        {
+            "eventId": "Fgf0PartitionHierarchyPopup.closePopup",
+            "action": "closePopup"
+        },
+        {
+            "eventId": "partitionPropertyProvider.propertiesLoaded",
+            "cacheEventData": true,
+            "action": "doSelectionOnLaunchOfPartitionPanel"
+        },
+        {
+            "eventId": "partitionHierarchyPopup.operatorModified",
+            "action": "partitionRecipeOperatorModified"
+        },
+        {
+            "eventId":"partitionHierarchyPopup.updatePartitionData",
+            "action": "updatePartitionData"
+        }
+    ],
+    "i18n":
+    {
+        "openSchemeLabel":
+        [
+            "Occmgmt4GFMessages"
+        ],
+        "updateRecipeButtonTitle":
+        [
+            "Occmgmt4GFMessages"
+        ],
+        "cancelButtonTitle":
+        [
+            "Occmgmt4GFMessages"
+        ],
+        "subsetPanelName":
+        [
+            "Occmgmt4GFMessages"
+        ],
+        "unSavedChangesConfirmation": [
+            "Occmgmt4GFMessages"
+        ],
+        "discard": [
+            "Occmgmt4GFMessages"
+        ],
+        "filterButtonTitle" : ["Occmgmt4GFMessages"]
+    },
+    "ctx": {
+    },
+    "functions": {
+    },
+    "lifecycleHooks": {
+        "onMount": "modifyRecipeWithUpdatedValue"
+    }
+}

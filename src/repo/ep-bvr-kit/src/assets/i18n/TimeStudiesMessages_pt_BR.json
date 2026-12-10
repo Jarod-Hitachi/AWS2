@@ -1,0 +1,14 @@
+{
+    "showTimeStudiesCmdTitle": "Exibir Estudos de Tempo",
+    "hideTimeStudiesCmdTitle": "Ocultar Estudos de Tempo",
+    "noStudiesInStation": "Não há estudos de tempo para a estação selecionada.",
+    "selectStation": "Selecione uma estação de processo para visualizar seus estudos de tempo.",
+    "timeStudiesTitle": "Estudos de Tempo",
+    "timeStudyTitlePageTitle": "Estudo de Tempo",
+    "utilization": "Utilização",
+    "createTimeStudyCmdTitle": "Criar Estudo de Tempo",
+    "createTimeStudyCmdDescription": "Crie um novo estudo de tempo e suas propriedades.",
+    "publishFromTimeStudyCmdTitle": "Publicar a partir do estudo",
+    "synchronizeToTimeStudyCmdTitle": "Sincronizar para o estudo"
+}
+

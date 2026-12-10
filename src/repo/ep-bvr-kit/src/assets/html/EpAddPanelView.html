@@ -1,0 +1,47 @@
+<aw-command-panel caption="{{ctx.panelContext.panelTitle}}"
+    context="ctx.panelContext && !ctx.panelContext.hidePinUnpin?subPanelContext:undefined"
+    sub-panel-context="subPanelContext">
+    <aw-panel-body class="epAddPanel">
+        <aw-panel-header-section exist-when="!ctx.panelContext.hideHeaderSection" header-section-label="i18n.toTitle"
+            header-section-element="{{ctx.panelContext.headerObjectName}}"></aw-panel-header-section>
+        <aw-form name="epAddPanel" show-when="data.activeState.value.activeView==='AddObjectPrimarySub'">
+            <aw-add exist-when="data.panelDataInitialized" include-types="{{data.allowedCreateTypes}}"
+                type-filter="{{data.allowedSearchTypes}}" visible-tabs="{{data.visibleTabs}}" load-sub-types="false"
+                auto-select-on-unique-type="true" max-recent-count="0" is-include-sub-types="false"
+                selection-mode="{{ctx.panelContext.selectionMode}}" add-panel-state="fields.addPanelState"
+                project-state="data.projectState" xrt-state="data.xrtState" active-state="data.activeState"
+                edit-handler="editHandlers.addPanelEditHandler"
+                sub-panel-context="{ ...subPanelContext,  hideAddCommand: false, supportsAdvancedSearch:false }">
+            </aw-add>
+        </aw-form>
+        <aw-add-navigate active-state="data.activeState" action="actions.setActiveView"
+            project-state="data.projectState" exist-when="data.activeState.value.activeView !=='EpAddSubPanel'">
+        </aw-add-navigate>
+        <aw-navigate-panel pre-panel-id="AddObjectPrimarySub" panel-id="{{data.activeState.value.activeView}}"
+            action="actions.setActiveView"
+            sub-panel-context="{ ...data.epAddSubPanelContext, subPanelState:data.subPanelState }"
+            active-state="data.activeState" exist-when="data.activeState.value.activeView==='EpAddSubPanel'">
+        </aw-navigate-panel>
+    </aw-panel-body>
+    <aw-panel-footer>
+        <aw-button exist-when="conditions.isNewTabTabSelected"
+            enable-when="!data.inProgress && formProp.attributes.valid" action="createObjectAction" size="auto">
+            <aw-i18n>i18n.add</aw-i18n>
+        </aw-button>
+        <aw-button
+            exist-when="!conditions.isEpAddSubPanelVisible && (conditions.isPaletteTabSelected || conditions.isSearchTabSelected || conditions.isClassificationTabSelected)"
+            enable-when="data.validObjectsSelected && !data.inProgress && conditions.isValidSelectionForPalette" action="nextAction" size="auto">
+            <aw-i18n>i18n.next</aw-i18n>
+        </aw-button>
+        <aw-button
+            exist-when="conditions.hasAnySelection && conditions.isEpAddSubPanelVisible && conditions.isPaletteTabSelected"
+            action="shareObjectAction" size="auto">
+            <aw-i18n>i18n.addAsShare</aw-i18n>
+        </aw-button>
+        <aw-button
+            exist-when="conditions.hasAnySelection && conditions.isEpAddSubPanelVisible && (conditions.isClassificationTabSelected || conditions.isSearchTabSelected)"
+            enable-when="conditions.isCloneButtonEnable" action="cloneObjectAction" size="auto">
+            <aw-i18n>i18n.addAsClone</aw-i18n>
+        </aw-button>
+    </aw-panel-footer>
+</aw-command-panel>

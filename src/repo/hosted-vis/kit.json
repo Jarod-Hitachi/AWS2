@@ -1,0 +1,9 @@
+{
+  "name": "hosted-vis",
+  "description": "",
+  "modules": [
+    "hosted-vis"
+  ],
+  "version": "7.1.7",
+  "OOTB": true
+}

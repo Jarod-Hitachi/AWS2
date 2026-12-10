@@ -1,0 +1,10 @@
+{
+    "INVALID_SYNTAX" : "無効なシンタックス",
+    "dateOption": "日付",
+    "up":"UP - 以降",
+    "so":"SO - 在庫切れ",
+    "startDateName": "開始",
+    "endDateName": "終了",
+    "configure": "構成",
+    "dateEffectivitySubPanelTitle": "有効期限日"
+}

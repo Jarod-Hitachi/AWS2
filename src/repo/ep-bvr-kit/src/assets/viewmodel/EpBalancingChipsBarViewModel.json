@@ -1,0 +1,162 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "balancing-data": {
+            "type": "object"
+        }
+    },
+    "data": {
+        "utilizationChips": [
+            {
+                "chipType": "BUTTON",
+                "iconId": "indicatorHuman",
+                "labelDisplayName": "N/A"
+            },
+            {
+                "chipType": "BUTTON",
+                "iconId": "indicatorMachine",
+                "labelDisplayName": "N/A"
+            }
+        ],
+        "utilizationChipsTooltip": {
+            "extendedTooltipContent": "{{i18n.manageUtilization}}"
+        }
+    },
+    "actions": {
+        "getUtilizationData": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "getIsUtilizationMode"
+                },
+                {
+                    "action": "getUtilizationValues",
+                    "condition": "conditions.isUtilizationMode"
+                }
+            ]
+        },
+        "getIsUtilizationMode": {
+            "actionType": "JSFunction",
+            "method": "getIsUtilizationMode",
+            "inputData": {
+            },
+            "outputData": {
+                "IsUtilizationMode": ""
+            },
+            "deps": "js/epBalancingUtilizationService"
+        },
+        "getUtilizationValues": {
+            "actionType": "JSFunction",
+            "method": "getChipsData",
+            "inputData": {
+                "balancingScope": "{{props.balancingData.loadedData.balancingScope}}"
+            },
+            "outputData": {
+                "utilizationChips": ""
+            },
+            "deps": "js/epBalancingUtilizationService"
+        },
+        "utilizationUpdated": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "updatePageUtilization"
+                },
+                {
+                    "action": "getUtilizationValues"
+                }
+            ]
+        },
+        "updatePageUtilization": {
+            "actionType": "JSFunction",
+            "method": "utilizationUpdated",
+            "inputData": {
+                "vmo": "{{props.balancingData.loadedData.balancingScope}}",
+                "eventData": "{{parameters.eventData}}"
+            },
+            "outputData": {
+                "props.balancingData.loadedData.balancingScope": ""
+            },
+            "deps": "js/epBalancingUtilizationService"
+        },
+        "openUtilizationPopup": {
+            "actionType": "popup",
+            "method": "show",
+            "inputData": {
+                "options": {
+                    "view": "EpManageUtilizationPopup",
+                    "caption": "{{i18n.manageUtilization}}",
+                    "width": "420",
+                    "height": "380",
+                    "draggable": true,
+                    "preset": "modal",
+                    "subPanelContext": {
+                        "scopeObj": "{{ctx.epTaskPageContext.loadedObject}}"
+                    }
+                }
+            },
+            "deps": "js/popupService"
+        }
+    },
+    "conditions": {
+        "taktTimeDefined" : {
+            "expression": "props.balancingData.loadedData.scopeTaktTime !== 0"
+        },
+        "cycleTimeExceeded": {
+            "expression" : "conditions.taktTimeDefined && props.balancingData.loadedData.maxStationsCycleTime > props.balancingData.loadedData.scopeTaktTime"
+        },
+        "cycleTimeOk": {
+            "expression" : "conditions.taktTimeDefined && props.balancingData.loadedData.maxStationsCycleTime <= props.balancingData.loadedData.scopeTaktTime"
+        },
+        "processResourcesExist": {
+            "expression": {
+                "$and": [ {
+                        "$source": "props.balancingData.loadedData.allProcessResources",
+                        "$query": {
+                            "$neq": "undefined"
+                        }
+                    },
+                    {
+                        "$source": "props.balancingData.loadedData.allProcessResources.length",
+                        "$query": {
+                            "$gt": 0
+                        }
+                    }
+                ]
+            }
+        },
+        "isUtilizationMode": {
+            "expression" : "data.IsUtilizationMode === true"
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "ep.utilizationUpdated",
+            "action": "utilizationUpdated",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        }
+    ],
+    "lifecycleHooks": {
+        "onMount": "getUtilizationData",
+        "onUpdate": [
+            {
+                "action": "getUtilizationValues",
+                "observers": [
+                    "props.balancingData.loadedData.balancingScope"
+                ]
+            }
+        ]
+
+    },
+    "i18n": {
+        "taktTimeChip": [ "BalancingMessages" ],
+        "cycleTimeChip": [ "BalancingMessages" ],
+        "totalWaitTimeChip": [ "BalancingMessages" ],
+        "unassignedTimeChip": [ "BalancingMessages" ],
+        "numberOfResourcedChip": [ "BalancingMessages" ],
+        "overridingTaktTimeTooltip": [ "BalancingMessages" ],
+        "manageUtilization": [ "BalancingMessages" ]
+    }
+}

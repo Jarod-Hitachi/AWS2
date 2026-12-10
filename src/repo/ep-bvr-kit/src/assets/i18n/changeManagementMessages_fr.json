@@ -1,0 +1,14 @@
+{
+    "showChangeSummaryCommandTitle": "Afficher le résumé de modification",
+    "hideChangeSummaryCommandTitle": "Masquer le résumé de modification",
+    "epShowAssociateCnWpPopupTitle": "Suivi de votre travail",
+    "epShowAssociateCnWpPopupDesc": "Sélectionnez une notification de modification pour suivre les modifications que vous apportez à \"{0}\".",
+    "epWpTrackOptionText": "Faire le suivi avec cette notification de modification:",
+    "epWpWithoutTrackOptionText": "Travailler sans suivi des modifications",
+    "epCMImplementsMissingInfoMessage": "Cette MCN est une notification de modification de fabrication autonome, car elle n'est pas liée à une notification de modification technique.",
+    "epContinue": "Continuer",
+    "epCancel": "Annuler",
+    "epReadOnlyChangeNotice": "La notification de modification sélectionnée est en lecture seule. Les modifications apportées à la MBOM ne seront pas suivies.",
+    "epContinueWithoutTrackingButtonTitle": "Continuer sans suivi",
+    "activeMcnNotExist": "La Notification de modification \"{0}\" ne peut pas être utilisée pour le suivi des modifications car sa relation 'Met en oeuvre' n'est pas spécifiée."
+}

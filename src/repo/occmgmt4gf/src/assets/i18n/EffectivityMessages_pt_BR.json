@@ -1,0 +1,10 @@
+{
+    "INVALID_SYNTAX" : "Sintaxe inválida",
+    "dateOption": "Data",
+    "up":"UP - Todas as datas futuras",
+    "so":"SO - Sem estoque",
+    "startDateName": "Iniciar",
+    "endDateName": "End",
+    "configure": "Configurar",
+    "dateEffectivitySubPanelTitle": "Datas efetivas"
+}

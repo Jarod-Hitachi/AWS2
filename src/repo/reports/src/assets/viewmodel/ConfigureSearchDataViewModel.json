@@ -1,0 +1,204 @@
+{
+    "schemaVersion": "1.0.0",
+    "selectionModels": {
+        "searchSelectionModel": {
+            "selectionMode": "single"
+        }
+    },
+    "data": {
+        "selectionData": {
+            "initialValues": {},
+            "meta": {}
+        },
+        "searchState": {
+            "initialValues": {
+                "autoApplyFilters": true,
+                "provider": "Awp0FullTextSearchProvider",
+                "label" : {
+                    "source" : "/i18n/SearchMessages",
+                    "key": "resultsText"
+                }
+            },
+            "meta": {
+                "categories": [ {
+                    "filterValues": [ {
+                        "selected": {
+                            "field": "true",
+                            "type": "ViewModelProperty"
+                        }
+                    } ]
+                } ]
+            }
+        }
+    },
+    "actions": {
+        "initializeSearchState":{
+            "actionType": "JSFunction",
+            "deps": "js/AwConfigureReportViewerService",
+            "method": "initializeSearchState",
+            "inputData": {
+                "searchState": "{{fields.searchState}}",
+                "searchCriteria": "{{function:getConfigureSearchCriteria}}",
+                "filter": "{{function:getConfigureFilterString}}"
+            },
+            "outputData": {
+                "searchState": ""
+            }
+        },
+        "closePopup": {
+            "actionType": "JSFunction",
+            "method": "closeDialog",
+            "inputData": {
+                "editContext": "INFO_PANEL_CONTEXT",
+                "popupId": "{{subPanelContext.popupOptions.popupId}}"
+            },
+            "deps": "js/dialogService"
+        },
+        "saveCriteriaAndClose": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "saveConfiguredSearchAction"
+                },
+                {
+                    "action": "closePopup"
+                }
+            ]
+        },
+        "changeSourceObjConfirmation":{
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "performSearchForSelectedSourceObjWithAvailableRelations",
+                    "condition": "conditions.isRelationsPathAvailable"
+                },
+                {
+                    "action": "saveCriteriaAndClose",
+                    "condition": "!conditions.isRelationsPathAvailable || data.totalRelatedFound > 0"
+                }
+            ]
+        },
+        "performSearchForSelectedSourceObjWithAvailableRelations":{
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2023-06-Finder",
+            "method": "performSearchViewModel5",
+            "inputData": {
+                "columnConfigInput": {
+                    "clientName": "AWClient",
+                    "clientScopeURI": "",
+                    "columnsToExclude": [],
+                    "hostingClientName": ""
+                },
+                "saveColumnConfigData": {
+                    "columnConfigId": "",
+                    "clientScopeURI": "",
+                    "columns": [],
+                    "scope": "",
+                    "scopeName": ""
+                },
+                "searchInput": {
+                    "searchSortCriteria": "",
+                    "attributesToInflate": [],
+                    "internalPropertyName": "",
+                    "maxToLoad": -1,
+                    "maxToReturn": -1,
+                    "providerName": "Rb0ReportsDataProvider",
+                    "searchCriteria": {
+                        "sourceObject": "{{fields.selectionData.selected[0].uid}}",
+                        "relationsPath": "{{props.reportsState.reportParameters.ReportDefProps.ReportSearchInfo.SearchCriteria}}",
+                        "isFilterMapRequired": "false"
+                    },
+                    "startIndex": 0
+                },
+                "inflateProperties": false,
+                "noServiceData": false
+            },
+            "outputData":{
+                "totalRelatedFound": "totalFound"
+            },
+            "actionMessages": {
+                "failure": [ {
+                    "message": "changeSourceObjConfirmationMsg"
+                }],
+                "success": [ {
+                    "message": "changeSourceObjConfirmationMsg",
+                    "condition": "data.totalRelatedFound === 0"
+                }]
+            },
+            "deps": "js/AwConfigureReportViewerService"
+        },
+        "saveConfiguredSearchAction":{
+            "actionType": "JSFunction",
+            "deps": "js/AwConfigureReportViewerService",
+            "method": "saveConfiguredSearchAction",
+            "inputData": {
+                "searchState": "{{data.searchState}}",
+                "reportsState": "{{props.reportsState}}",
+                "selected": "{{fields.selectionData.selected[0]}}",
+                "i18n": "{{i18n}}"
+            },
+            "events":{
+                "success":[
+                    {
+                        "name": "sourceObjectView.plTable.reload",
+                        "condition": "!conditions.isSummaryReport"
+                    }
+                ]
+            }
+        }
+    },
+    "i18n": {
+        "CancelButtonLabel":["FileVersionsMessages"],
+        "saveReport": [ "ReportChartMessages" ],
+        "parentSource": [ "ReportChartMessages" ],
+        "select": ["ReportChartMessages"],
+        "changeSourceObjConfirmationMsg": ["ReportChartMessages"],
+        "continue": ["ReportChartMessages"]
+    },
+    "lifecycleHooks": {
+        "onMount": "initializeSearchState"
+    },
+    "conditions": {
+        "enableSaveButton": {
+            "expression": "(conditions.isSummaryReport && data.searchState.criteria.searchString.length>0 && data.searchState.totalFound>0)|| (!conditions.isSummaryReport && data.selectionData.selected.length>0)"
+        },
+        "isSummaryReport":{
+            "expression": "ctx.state.params.reportType==='4'"
+        },
+        "isRelationsPathAvailable":{
+            "expression": "props.reportsState.reportParameters.ReportDefProps.ReportSearchInfo.SearchCriteria"
+        }
+
+    },
+    "functions": {
+        "getConfigureSearchCriteria": {
+            "functionName": "getConfigureSearchCriteria",
+            "parameters": [
+                "{{props.reportsState.reportParameters.ReportDefProps.ReportSearchInfo.SearchCriteria}}"
+            ]
+        },
+        "getConfigureFilterString": {
+            "functionName": "getConfigureFilterString",
+            "parameters": [
+                "{{props.reportsState.reportParameters.ReportDefProps.ReportSearchInfo.activeFilterMap}}"
+            ]
+        }
+    },
+    "messages": {
+        "changeSourceObjConfirmationMsg":{
+            "messageType": "WARNING",
+            "messageText": "{{i18n.changeSourceObjConfirmationMsg}}",
+            "messageTextParams": [
+                "{{fields.selectionData.selected[0].props.object_name.dbValues[0]}}"
+            ],
+            "navigationOptions": [ {
+                "option": "CancelButtonLabel",
+                "text": "{{i18n.CancelButtonLabel}}"
+            }, {
+                "option": "proceedOption",
+                "text": "{{i18n.continue}}",
+                "action": "saveCriteriaAndClose"
+            } ]
+        }
+    }
+}

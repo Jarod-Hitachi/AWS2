@@ -1,0 +1,157 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "ports": {
+        "epConfigurationClearInputSelectionPort": {
+            "syncObject": {}
+        },
+        "EpVariantConfiguration_appliedConfigurationPort": {
+            "syncObject": {}
+        }
+    },
+    "data": {
+    },
+    "actions": {
+        "closeVariantRuleSavePanel": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [ {
+                    "name": "Pca0SaveVariant.closePanel"
+                } ]
+            }
+        },
+        "checkIsValidSelection": {
+            "actionType": "JSFunctionAsync",
+            "method": "isValidSelection",
+            "inputData": {
+            },
+            "outputData": {
+                "isAllowedType": ""
+            },
+            "deps": "js/epVariantConfigurationService"
+        },
+        "selectionUpdated": {
+            "actionType":"batchJob",
+            "steps":[
+                {
+                    "action":"closeVariantRuleSavePanel"
+                },
+                {
+                    "action":"checkIsValidSelection"
+                }
+            ]
+        },
+        "selectionUpdatedInEbmoMbomPage": {
+            "actionType":"batchJob",
+            "steps":[
+                {
+                    "action":"updateFscContext",
+                    "condition": "ctx.sublocation.clientScopeURI === 'Mbm0MbomManagement'"
+                }
+            ]
+        },
+        "updateFscContext": {
+            "actionType": "JSFunction",
+            "method": "updateCtx",
+            "deps": "js/appCtxService",
+            "inputData": {
+                "name": "fscContext.selectedModelObjects",
+                "value": "{{ctx.mbomContext.treeDataProvider.selectedObjects}}"
+            }
+        },
+        "doApplyConfiguration": {
+            "actionType":"batchJob",
+            "steps":[
+                {
+                    "action": "toggleOffAssignmentIndicationBeforeSubmit"
+                },
+                {
+                    "action": "clearSelectionPortAfterConfiguration"
+                },
+                {
+                    "action": "applyConfiguration"
+                },
+                {
+                    "action": "updateConfigurationPortOnConfigChange",
+                    "condition": "conditions.isMbmPage"
+                }
+            ]
+        },
+        "toggleOffAssignmentIndicationBeforeSubmit": {
+            "actionType": "JSFunction",
+            "method": "toggleOffAssignmentIndication",
+            "deps": "js/epToggleService"
+        },
+        "clearSelectionPortAfterConfiguration": {
+            "actionType": "Sync",
+            "inputData": {
+                "port": "epConfigurationClearInputSelectionPort",
+                "syncObject": {}
+            },
+             "events": {
+                "success": [ {
+                    "name": "ep.preSaveConfigurationEvent"
+                } ]
+            }
+        },
+        "applyConfiguration": {
+            "actionType": "JSFunctionAsync",
+            "method": "applyConfiguration",
+            "inputData": {
+                "eventData": "{{parameters.eventData}}"
+            },
+            "outputData": {
+                "appliedConfig": ""
+            },
+            "deps": "js/epVariantConfigurationService"
+        },
+        "updateConfigurationPortOnConfigChange": {
+            "actionType": "Sync",
+            "inputData": {
+                "port": "EpVariantConfiguration_appliedConfigurationPort",
+                "syncObject": {
+                    "contextKey": "mbomContext",
+                    "appliedConfig": "{{data.appliedConfig}}",
+                    "updatedConfigurationFlag": {}
+                }
+            }
+        }
+    },
+    "onEvent": [ {
+        "eventId": "Pca0FullScreenConfiguration.configureContent",
+        "action": "doApplyConfiguration",
+        "inputArgs": {
+            "eventData": "{{eventData}}"
+        }
+    } ],
+    "conditions": {
+        "isValidSelection": {
+            "expression": "data.isAllowedType && data.isAllowedType === true"
+        },
+        "isMbmPage": {
+            "expression": "ctx.sublocation.nameToken == 'multiBOMManager:mbomContextSublocation'"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "checkIsValidSelection",
+        "onUpdate": [
+            {
+                "action": "selectionUpdated",
+                "observers": [
+                    "viewModel.ctx.fscContext.selectedModelObjects"
+                ]
+            },
+            {
+                "action": "selectionUpdatedInEbmoMbomPage",
+                "observers": [
+                    "viewModel.ctx.mbomContext.treeDataProvider.selectedObjects"
+                ]
+            }
+        ]
+    }
+}

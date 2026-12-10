@@ -1,0 +1,315 @@
+/*
+   @<COPYRIGHT>@
+   ==================================================
+   Copyright 2023.
+   Siemens Product Lifecycle Management Software Inc.
+   All Rights Reserved.
+   ==================================================
+   @<COPYRIGHT>@
+*/
+
+.aw-ep-changeSummaryTileContainer {
+    padding: $padding_large rem-calc(6) 0 rem-calc(6);
+    height:100%;
+    overflow-y: auto;
+}
+
+.aw-ep-changeSummaryContainer {
+    padding-bottom: $padding_xlarge;
+    overflow: hidden;
+    height:100%;
+}
+
+.aw-ep-changeSummaryHeader {
+    padding-left: $padding_large;
+}
+
+.aw-ep-changeSummaryHeaderTitle,
+.aw-ep-changeSummaryHeaderSubTitle {
+    padding: 0 $padding_xlarge $padding_normal $padding_small;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.aw-ep-focusOnScope{
+    padding-left: $padding_small;
+    padding-top:$padding_normal;
+    .sw-property.sw-row {
+        .sw-property-name{
+            min-width:20%;
+            width: auto;
+            font-weight: normal;
+        }
+    }
+    .sw-property.sw-row,
+    .sw-lov-container
+    {
+        margin-right: $margin_normal;
+        margin-bottom: 0;
+        width:100%
+    }
+    .base-button{
+        height: rem-calc(32);
+        margin-right: $margin_large;
+    }
+
+}
+
+.aw-ep-changeSummaryHeaderTitle {
+    padding-top: $padding_xlarge;
+    font-size: $fontsize_large;
+    font-weight: $bold_font_weight;
+}
+
+.aw-ep-changeSummaryHeaderSubTitle,
+.aw-ep-noTileMessagePanel {
+    font-style: italic;
+}
+
+.aw-ep-changeSummaryHeaderContainer {
+    margin-bottom: $margin_xsmall;
+    padding-bottom:$padding_normal;
+}
+
+.aw-ep-changeSummaryTileContent {
+    padding-left: $padding_small;
+    padding-right: $padding_xsmall;
+    padding-bottom: $padding_xsmall;
+}
+
+.aw-ep-changeTypeIndicationPanel {
+    padding-top: $padding_small;
+    padding-bottom: $padding_normal;
+}
+
+.aw-ep-changeTypeIndicationPanel,
+.aw-ep-changeSummarySubTilesHeaderContent,
+.aw-ep-changeSummarySubTileContent {
+    padding-right: $padding_normal;
+}
+
+.aw-ep-changeSummaryTileOccPropertyHeaderPanel,
+.aw-ep-changeSummaryTileOccPropertyHeaderPanel,
+.aw-ep-changeSummaryTilePropertyPanel,
+.aw-ep-changeSummaryTileOccChildPropertyPanel,
+.aw-ep-changeSummaryTileOccPropertyPanel {
+    margin-right: $margin_large;
+
+    .aw-ep-oldText {
+        padding-left: $padding_normal;
+    }
+}
+
+.aw-ep-changeSummaryTileHeaderPanel,
+.aw-ep-changeSummaryTileOccChildPropertyHeaderPanel,
+.aw-ep-changeSummaryTileOccPropertyHeaderPanel,
+.aw-ep-changeSummaryTileOccChildPropertyPanel,
+.aw-ep-changeSummaryTileOccPropertyPanel,
+.aw-ep-changeSummaryTilePropertyPanel,
+.aw-ep-changeSummarySubTileContent {
+    padding-left: $padding_xlarge;
+}
+
+.aw-type-icon.aw-ep-changeSummaryTileHeaderIcon {
+    width: rem-calc(24);
+    height: rem-calc(24);
+    padding-right: $padding_small;
+}
+
+.aw-ep-changeSummaryTileHeaderTitle {
+    font-weight: $bold_font_weight;
+    padding: 0 $padding_xsmall;
+}
+
+.sw-section{
+    .sw-row{
+        .aw-ep-changeSummaryTileHeaderTitle,
+        .aw-ep-changeSummaryTileHeaderIcon{
+            margin:0;
+        }
+    }
+}
+
+.aw-ep-changeSummarySubTileContent{
+    .sw-row.aw-layout-eachCrumb,
+    .sw-row.aw-layout-eachCrumb > span{
+         margin:0;
+     }
+ }
+
+.aw-ep-changeTypeSeparator,
+.aw-ep-changeTypeHandledSeparator {
+    border-left-width: rem-calc(1);
+    width: 0;
+    border-style: solid;
+    margin: rem-calc(1) 0;
+}
+
+.aw-ep-changeSummaryTilePropertyInfo {
+    margin-bottom: $margin_small;
+}
+
+.aw-ep-changeSummaryTileOccChildPropertyHeaderPanel,
+.aw-ep-changeSummaryTileOccPropertyHeaderPanel,
+.aw-ep-changeSummaryTileOccChildPropertyPanel {
+    margin-top: $margin_normal;
+}
+
+.aw-ep-changeSummaryTileHeaderPanel,
+.aw-ep-changeSummaryTileOccChildPropertyPanel,
+.aw-ep-changeSummaryTileOccPropertyHeaderPanel,
+.aw-ep-changeSummaryTileOccPropertyPanel {
+    margin-bottom: $margin_normal;
+}
+
+.aw-ep-changeSummaryTileOccChildPropertyHeaderPanel,
+.aw-ep-changeSummaryTileOccPropertyHeaderPanel {
+    font-weight: $bold_font_weight;
+}
+
+.aw-ep-changeSummaryTilePropertyPanel {
+    margin-top: $margin_small;
+    margin-right: $margin_normal;
+    margin-bottom: $margin_small;
+}
+
+.aw-ep-headerPage {
+    margin-right: $margin_normal;
+    margin-left: rem-calc(6);
+
+}
+
+.aw-ep-changeSummaryTileInfoContent {
+    padding-bottom: $padding_xlarge;
+}
+
+.aw-ep-changeSummaryTile {
+    position: relative;
+    border-top-width: rem-calc(1);
+    border-right-width: rem-calc(1);
+    border-bottom-width: rem-calc(1);
+    border-style: solid;
+    overflow: hidden;
+}
+
+.aw-ep-changeIndicationHandled,
+.aw-ep-changeIndicationHandled .aw-ep-changeSummaryHandled,
+.aw-ep-changeIndicationAdd,
+.aw-ep-changeIndicationMismatch,
+.aw-ep-changeDisableIndicationMismatch,
+.aw-ep-changeIndicationMissing {
+    width: rem-calc(4);
+    height: 100%;
+    position: absolute;
+    top:0;
+}
+
+.aw-ep-changeTriangleIndicationAdd,
+.aw-ep-changeTriangleIndicationMismatch,
+.aw-ep-changeTriangleDisableIndicationMismatch,
+.aw-ep-changeTriangleIndicationMissing {
+    position: absolute;
+    top: 0;
+    width: rem-calc(52);
+    height: rem-calc(26);
+    transform: rotate(315deg);
+    transform-origin: 25% 100%;
+}
+
+.aw-ep-changeIndication {
+    position: absolute;
+    top: rem-calc(4);
+    left: rem-calc(2);
+}
+
+.aw-ep-changeIndication,
+.aw-ep-changeSummarySubTileIndication {
+    width: rem-calc(17);
+    height: rem-calc(17);
+}
+
+.aw-ep-changeSummarySubTileIndication {
+    margin-right: $margin_normal;
+}
+
+.aw-ep-changeSummaryTileHeader {
+    margin-top: $margin_x_large;
+    margin-right: $margin_large;
+    margin-bottom: $margin_large;
+    margin-left: rem-calc(28);
+}
+
+.aw-ep-changeSummaryTileProperty,
+.aw-ep-changeSummarySubTileContent,
+.aw-ep-comparePopupContent {
+    padding-top: $padding_normal;
+    padding-bottom: $padding_normal;
+}
+
+.aw-ep-changeSummaryTileProperty {
+    .aw-widgets-cellListCellTitleBlock {
+        .aw-widgets-cellListCellTitle {
+            padding-bottom: $padding_small;
+        }
+    }
+}
+
+.aw-ep-changeSummarySubTilesHeaderContent,
+.aw-ep-changeSummarySubTileContent,
+.aw-ep-changeSummaryTileProperty,
+.aw-ep-comparePopupPropertyContent {
+    font-size: $fontsize_normal;
+
+    .aw-widgets-cellListCellTitleBlock {
+        .aw-widgets-cellListCellTitle {
+            font-size: $fontsize_normal;
+        }
+    }
+}
+
+.aw-ep-changeSummarySubTileHandled,
+.aw-ep-changeSummarySubTile,
+.aw-ep-changeSummarySubTileSelected {
+    cursor: pointer;
+}
+
+.aw-ep-changeSummaryTilesSeparator {
+    display: block;
+    width: 100%;
+    border-bottom: rem-calc(1) solid;
+    clear: both;
+}
+
+.aw-ep-changeSummarySubTilesHeader {
+    flex: 0 0 auto;
+    padding-top:$padding_xsmall;
+    padding-bottom: $padding_xsmall;
+    height: rem-calc(34);
+}
+.aw-ep-changeSummarySubTilesHeaderContent{
+    padding-top:$padding_xsmall;
+    padding-bottom: $padding_xsmall;
+}
+.aw-ep-changeSummarySubTilesHeaderContent,
+.aw-ep-changeSummarySubTileBreadCrumb {
+    padding-left: $padding_normal;
+}
+
+.aw-ep-changeSummarySubTileArrow.aw-jswidget-controlArrow {
+    width: rem-calc(16);
+    height: rem-calc(18);
+    cursor: default;
+    margin-top: 0;
+}
+
+.aw-ep-changeSummarySubTileArrow.aw-jswidget-controlArrow svg {
+    margin-left: $margin_xsmall;
+    margin-top: rem-calc(3.2);
+}
+
+
+.aw-ep-changeSummarySubTileButtonPanel,
+.aw-ep-changeSummarySubTileStatusPanel {
+    padding-top: $padding_normal;
+}

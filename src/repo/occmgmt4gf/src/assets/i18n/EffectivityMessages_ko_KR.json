@@ -1,0 +1,10 @@
+{
+    "INVALID_SYNTAX" : "잘못된 구문",
+    "dateOption": "날짜",
+    "up":"UP - 모든 미래 날짜",
+    "so":"SO - 재고 부족",
+    "startDateName": "시작",
+    "endDateName": "끝",
+    "configure": "구성",
+    "dateEffectivitySubPanelTitle": "적용일자"
+}

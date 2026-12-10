@@ -1,0 +1,64 @@
+{
+    "schemaVersion": "1.0.0",
+    "actions": {
+        "initializeGridHeader": {
+            "actionType": "JSFunction",
+            "method": "initializeGridHeader",
+            "inputData": {
+                "columnData": "{{props.column}}"
+            },
+            "outputData": {
+                "constraintType": "constraintType",
+                "tooltipInfo": "tooltipInfo"
+            },
+            "deps": "js/pca0ConstraintsHeaderService"
+        },
+        "refreshTopHeader": {
+            "actionType": "JSFunction",
+            "method": "buildTopGridHeaderTooltipDetails",
+            "inputData": {
+                "columnData": "{{props.column}}"
+            },
+            "outputData": {
+                "tooltipInfo": ""
+            },
+            "deps": "js/pca0ConstraintsHeaderService"
+        },
+        "checkViolations": {
+            "actionType": "JSFunction",
+            "method": "checkViolations",
+            "inputData": {
+                "eventData": "{{parameters.eventData}}",
+                "data": "{{props.column}}"
+            },
+            "outputData": {
+                "violationsInColumn": "violationsInColumn",
+                "violationTooltipDetails": "tooltipDetails",
+                "errorIconUrl": "errorIconUrl"
+            },
+            "deps": "js/pca0RendererService"
+        }
+    },
+    "data": {},
+    "messages": {},
+    "onEvent": [ {
+            "eventId": "Pca0ConstraintsGridEditor.refreshTopHeader",
+            "action": "refreshTopHeader"
+        },
+        {
+            "eventId": "Pca0ConstraintsGrid.validationComplete",
+            "action": "checkViolations",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        }
+    ],
+    "conditions": {
+        "inVerticalMode": {
+            "expression": "props.column.isVertical"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initializeGridHeader"
+    }
+}

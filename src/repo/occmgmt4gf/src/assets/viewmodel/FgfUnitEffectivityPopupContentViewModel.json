@@ -1,0 +1,218 @@
+{
+    "schemaVersion": "1.0.0",
+    "imports": [],
+    "data": {
+        "currentEffectivity": {
+            "uiValue": "{{data.currentEffectivity}}",
+            "type": "STRING"
+        },
+        "effectivityInfo": {},
+        "isEffectivityReadOnly": {
+            "dbValue": false,
+            "type": "BOOLEAN"
+        },
+        "newEffUnitRange": {
+            "startUnit": {
+                "displayName": "",
+                "type": "STRING"
+            },
+            "endUnit": {
+                "displayName": "",
+                "type": "STRING"
+            }
+        },
+        "effectivityUnitSectionAllUnitsValue": {
+            "uiValue": "{{i18n.effectivityUnitSectionAllUnitsValue}}",
+            "displayName": "{{i18n.effectivityUnitSectionAllUnitsValue}}",
+            "type": "STRING"
+        },
+        "unitRangeText": {
+            "type": "STRING",
+            "isRequired": "false",
+            "isEditable": "true",
+            "displayName": "n or [n]..[m or UP or SO]",
+            "dbValue": "",
+            "validationCriteria": [
+                {
+                    "condition": "conditions.isValidationFailed",
+                    "value": ""
+                }
+            ]
+        }
+    },
+    "actions": {
+        "initializeUnitRangeEffSection": {
+            "actionType": "JSFunction",
+            "method": "getEffectivityDisplayInfo",
+            "inputData": {
+                "featureName": "Awb0UnitRangeEffectivityFeature",
+                "occContext": "{{props.subPanelContext.occContext}}"
+            },
+            "outputData": {
+                "effectivityInfo": "effectivityInfo",
+                "currentEffectivity": "currentEffectivity",
+                "isEffectivityReadOnly.dbValue": "featureReadOnly",
+                "unitRangeText.dbValue": "unitRangeText"
+            },
+            "deps": "js/fgfConfigurationService"
+        },
+        "validateInput": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "applyEffectivityAndClosePopup",
+                    "condition": "conditions.isValidationPassed"
+                }
+            ]
+        },
+        "applyEffectivityAndClosePopup": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "getEffectivity"
+                },
+                {
+                    "action": "applyBothUnitAndDateRangeEffectivity",
+                    "condition": "conditions.isAllEffectivityFeatureActive"
+                },
+                {
+                    "action": "applyUnitRangeEffectivity",
+                    "condition": "conditions.allEffectivityFeatureNotActive"
+                },
+                {
+                    "action": "initializeUnitRangeEffSection"
+                },
+                {
+                    "action": "closePopupPanel"
+                }
+            ]
+        },
+        "getEffectivity": {
+            "actionType": "JSFunction",
+            "method": "getEffectivity",
+            "inputData": {
+                "unitRangeText": "{{data.unitRangeText}}"
+            },
+            "outputData": {
+                "newEffUnitRange.startUnit": "startUnitValue",
+                "newEffUnitRange.endUnit": "endUnitValue"
+            },
+            "deps": "js/fgfConfigurationService"
+        },
+        "closePopupPanel": {
+            "actionType": "JSFunctionAsync",
+            "method": "close",
+            "deps": "js/popupService"
+        },
+        "validateUnitCriteria": {
+            "actionType": "JSFunction",
+            "method": "validateUnitCriteria",
+            "inputData": {
+                "unitRangeText": "{{data.unitRangeText}}"
+            },
+            "outputData": {
+                "unitRangeText.validationCriteria[0].value": "errorMsg",
+                "isValidUnitCriteria": "isValidUnitCriteria"
+            },
+            "deps": "js/apsEffectivityAuthoringService"
+        },
+        "onUpdateIsUnitValid": {
+            "actionType": "JSFunction",
+            "method": "updateField",
+            "inputData": {
+                "fields": "{{fields}}",
+                "fieldNameToValidate": "unitRangeText"
+            },
+            "deps": "js/occmgmtUtils"
+        },
+        "applyBothUnitAndDateRangeEffectivity": {
+            "actionType": "JSFunction",
+            "method": "updateValueOnCtxOrState",
+            "deps": "js/occmgmtUtils",
+            "inputData": {
+                "path": null,
+                "value": {
+                    "configContext": {
+                        "r_uid": "{{props.subPanelContext.occContext.productContextInfo.props.awb0CurrentRevRule.dbValues[0]}}",
+                        "var_uids": "{{props.subPanelContext.occContext.productContextInfo.props.awb0CurrentVariantRules.dbValues}}",
+                        "fromUnit": "{{data.newEffUnitRange.startUnit}}",
+                        "toUnit": "{{data.newEffUnitRange.endUnit}}",
+                        "startDate": "{{props.subPanelContext.occContext.productContextInfo.props.awb0StartEffDates.dbValues[0]}}",
+                        "endDate": "{{props.subPanelContext.occContext.productContextInfo.props.awb0EndEffDates.dbValues[0]}}",
+                        "intentFormula": "{{props.subPanelContext.occContext.productContextInfo.props.fgf0IntentFormulaList.dbValues[0]}}",
+                        "startFreshNavigation": true
+                    }
+                },
+                "target": "{{subPanelContext.occContext}}"
+            }
+        },
+        "applyUnitRangeEffectivity": {
+            "actionType": "JSFunction",
+            "method": "updateValueOnCtxOrState",
+            "deps": "js/occmgmtUtils",
+            "inputData": {
+                "path": null,
+                "value": {
+                    "configContext": {
+                        "r_uid": "{{props.subPanelContext.occContext.productContextInfo.props.awb0CurrentRevRule.dbValues[0]}}",
+                        "var_uids": "{{props.subPanelContext.occContext.productContextInfo.props.awb0CurrentVariantRules.dbValues}}",
+                        "fromUnit": "{{data.newEffUnitRange.startUnit}}",
+                        "toUnit": "{{data.newEffUnitRange.endUnit}}",
+                        "intentFormula": "{{props.subPanelContext.occContext.productContextInfo.props.fgf0IntentFormulaList.dbValues[0]}}",
+                        "startFreshNavigation": true
+                    }
+                },
+                "target": "{{subPanelContext.occContext}}"
+            }
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "condition.expressionValueChanged",
+            "action": "validateUnitCriteria",
+            "condition": "condition==='conditions.unitRangeTextChangedCondition'",
+            "cacheEventData": true
+        }
+    ],
+    "messages": {},
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "conditions": {
+        "unitRangeTextChangedCondition": {
+            "expression": "data.unitRangeText.dbValue",
+            "trackValues": true
+        },
+        "isValidationFailed": {
+            "expression": "!data.isValidUnitCriteria"
+        },
+        "isValidationPassed": {
+            "expression": "data.isValidUnitCriteria"
+        },
+        "isAllEffectivityFeatureActive": {
+            "expression": "props.subPanelContext.occContext.supportedFeatures.Fgf0AllEffectivityConfigFeature != undefined && props.subPanelContext.occContext.supportedFeatures.Fgf0AllEffectivityConfigFeature===true"
+        },
+        "allEffectivityFeatureNotActive": {
+            "expression": "!(props.subPanelContext.occContext.supportedFeatures.Fgf0AllEffectivityConfigFeature != undefined && props.subPanelContext.occContext.supportedFeatures.Fgf0AllEffectivityConfigFeature===true)"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initializeUnitRangeEffSection",
+        "onUpdate": [
+            {
+                "action": "onUpdateIsUnitValid",
+                "observers": [
+                    "viewModel.data.isValidUnitCriteria"
+                ]
+            },
+            {
+                "action": "initializeUnitRangeEffSection",
+                "observers": [
+                    "props.subPanelContext.occContext.productContextInfo"
+                ]
+            }
+        ]
+    }
+}

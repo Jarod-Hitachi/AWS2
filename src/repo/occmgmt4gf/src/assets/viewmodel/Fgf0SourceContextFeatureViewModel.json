@@ -1,0 +1,53 @@
+{
+    "schemaVersion": "1.0.0",
+    "imports": [],
+    "actions": {
+        "initializeSourceContextSectionInfo": {
+            "actionType": "JSFunction",
+            "method": "getSourceContextInfo",
+            "inputData": {
+                "occContext": "{{props.subPanelContext.occContext}}"
+            },
+            "outputData": {
+                "currentSourceContext": "sourceContextAsVMProperty",
+                "isSourceContextFeatureReadOnly.dbValue": "isSourceContextFeatureReadOnly"
+            },
+            "deps": "js/fgfConfigurationService"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initializeSourceContextSectionInfo",
+        "onUpdate": {
+            "action": "initializeSourceContextSectionInfo",
+            "observers": [
+                "props.subPanelContext.occContext.productContextInfo"
+            ]
+        }
+    },
+    "messages": {},
+    "data": {
+        "currentSourceContext": {
+            "uiValue": "{{data.currentSourceContext}}",
+            "type": "STRING"
+        },
+        "isSourceContextFeatureReadOnly": {
+            "dbValue": false,
+            "type": "BOOLEAN"
+        },
+        "noneSourceContext": {
+            "displayName": "{{i18n.FgfNone}}",
+            "uiValue": "{{i18n.FgfNone}}",
+            "type": "STRING"
+        }
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "i18n": {
+        "FgfNone": [
+            "Occmgmt4GFMessages"
+        ]
+    }
+}

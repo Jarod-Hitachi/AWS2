@@ -1,0 +1,267 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "provider": {
+            "label": "{{i18n.timeStudyTitlePageTitle}}",
+            "priority": 3,
+            "name": "timeStudy",
+            "clientScopeURI": "timeStudy",
+            "nameToken": "timeStudy"
+        },
+        "awSubLocationPref": {
+            "hideNavigationArea": false,
+            "hideRightWall": true,
+            "hideToolsAndInfoArea": false
+        },
+        "occContext": {
+            "initialValues": {
+                "viewKey": "",
+                "productContextInfo": null,
+                "elementToPCIMapCount": null,
+                "unifiedInContextSearchTitle": "",
+                "supportedFeatures": {
+                    "Awb0ScopedFindInStructure": true
+                },
+                "skipReloadOnConfigParamChange": true,
+                "unifiedInContextSearchConfig": {
+                    "disableSearchScope": false,
+                    "selectSearchScopeCheckbox": true
+                },
+                "currentState": {
+                    "c_uid": null
+                }
+            },
+            "meta": {}
+        },
+        "sharedSelectionData": {
+            "initialValues": {
+                "isPertModeActive": false,
+                "isIndicationToggleOn": false,
+                "isAllocationIndicationOn": false,
+                "isPRIModeActive": false,
+                "stationUid": null
+            },
+            "meta": {}
+        },
+        "leftAreaTabs": {
+            "tabs": [
+                {
+                    "name": "{{i18n.productBOPTitle}}",
+                    "tabKey": "EpFunctionalPlanReadOnlyTree"
+                }
+            ]
+        },
+        "timeStudyContext": {
+            "tabs": [
+                {
+                    "name": "{{i18n.epProcessTreeTitle}}",
+                    "tabKey": "EpTimeStudyTree"
+                }
+            ],
+            "cmdDisplayOption": "toolbarBelowTabs",
+            "sharedCommandAnchor": "processLayoutAreaAnchor"
+        },
+        "pertContext": {
+            "tabs": [ {
+                    "name": "{{i18n.epProcessTreeTitle}}",
+                    "tabKey": "EpPert",
+                    "contextObject": "{{data.sharedSelectionData.selected[0]}}"
+                }
+            ],
+            "cmdDisplayOption": "toolbarBelowTabs",
+            "sharedCommandAnchor": "processLayoutAreaAnchor"
+        },
+        "priContext": {
+            "tabs": [ {
+                    "name": "{{i18n.epProcessTreeTitle}}",
+                    "tabKey": "EpPlanningOperationsSequence",
+                    "contextObject": "{{data.sharedSelectionData.selected[0]}}"
+                }
+            ],
+            "cmdDisplayOption": "toolbarBelowTabs",
+            "sharedCommandAnchor": "processLayoutAreaAnchor"
+        },
+        "detailsTabsConfig": {
+            "tabs": [
+                {
+                    "name": "{{i18n.partTitle}}",
+                    "tabKey": "WiPartsTable",
+                    "loadInputObject": {
+                        "propertiesToLoad": [
+                            "Mfg0all_material"
+                        ]
+                    }
+                },
+                {
+                    "name": "{{i18n.resourcesTitle}}",
+                    "tabKey": "WiResourcesTable",
+                    "loadInputObject": {
+                        "propertiesToLoad": [
+                            "Mfg0used_equipment"
+                        ]
+                    }
+                },
+                {
+                    "name": "{{i18n.workareaTitle}}",
+                    "tabKey": "EpWorkareaTable",
+                    "loadInputObject": {
+                        "propertiesToLoad": [
+                            "Mfg0assigned_workarea"
+                        ]
+                    }
+                },
+                {
+                    "name": "{{i18n.summaryTitle}}",
+                    "tabKey": "EpInformation",
+                    "xrtType": "SUMMARY",
+                    "noElementSelectedMessageForXRT": [
+                        {
+                            "text": "{{i18n.epInformationNoSelectionMessage}}"
+                        }
+                    ]
+                },
+                {
+                    "name": "{{i18n.filesTitle}}",
+                    "tabKey": "EpFiles",
+                    "xrtType": "SUMMARY",
+                    "loadInputObject": {
+                        "propertiesToLoad": [
+                            "mbc0AttachedFiles"
+                        ]
+                    }
+                },
+                {
+                    "name": "{{i18n.documentsTitle}}",
+                    "tabKey": "EpDocuments",
+                    "xrtType": "SUMMARY",
+                    "loadInputObject": {
+                        "loadTypes": [
+                            "GetWeblinks"
+                        ],
+                        "propertiesToLoad": [
+                            "mbc0AssignedDocuments"
+                        ],
+                        "loadedObjectMapKeys": [
+                            "WebLink"
+                        ]
+                    }
+                },
+                {
+                    "name": "{{i18n.externalFlowsTitle}}",
+                    "namePrefix": "{{i18n.externalFlowsTitle}}",
+                    "tabKey": "EpExternalFlows",
+                    "loadInputObject": {
+                        "loadTypes": [
+                            "GetScopeFlows"
+                        ],
+                        "relatedObjectMapKey": [
+                            "ExternalPredecessors",
+                            "ExternalSuccessors"
+                        ]
+                    }
+                },
+                {
+                    "name": "{{i18n.inspectionTitle}}",
+                    "tabKey": "EpInspectionDefinitionsTable",
+                    "loadTypes": [
+                        "GetInspectionDefinition"
+                    ],
+                    "relatedObjectMapKey": [
+                        "InspectionDefinitions"
+                    ],
+                    "loadInputObject": {
+                        "loadTypes": [
+                            "GetInspectionDefinition"
+                        ],
+                        "relatedObjectMapKey": [
+                            "InspectionDefinitions"
+                        ]
+                    }
+                },
+                {
+                    "name": "{{i18n.dcdsTitle}}",
+                    "tabKey": "EpDCDsTable",
+                    "loadInputObject": {
+                        "propertiesToLoad": [
+                            "mes0DCDNodes"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "actions": {
+        "customDialogAction":{
+            "actionType": "dialog",
+            "inputData": {
+                "options": {}
+            }
+        },
+        "initialize": {
+            "actionType": "batchJob",
+            "steps": [{
+                    "action": "initializeEPPage"
+                },
+                {
+                    "action": "setFullScreen"
+                }
+            ]
+        },
+        "initializeEPPage": {
+            "actionType": "JSFunctionAsync",
+            "method": "initializeEPPage",
+            "inputData": {
+                "provider": "{{data.provider}}"
+            },
+            "deps": "js/epInitializationService"
+        },
+        "setFullScreen": {
+            "actionType": "JSFunction",
+            "method": "updateCtx",
+            "deps": "js/appCtxService",
+            "inputData": {
+                "name": "taskbarfullscreen",
+                "value": "true"
+            }
+        },
+        "resetFullScreen": {
+            "actionType": "JSFunction",
+            "method": "updateCtx",
+            "deps": "js/appCtxService",
+            "inputData": {
+                "name": "taskbarfullscreen",
+                "value": "false"
+            }
+        }
+    },
+    "conditions": {
+        "showStudyTreeView": {
+            "expression": "!data.sharedSelectionData.isPertModeActive && !data.sharedSelectionData.isPRIModeActive"
+        },
+        "showPERTSequenceView": {
+            "expression": "data.sharedSelectionData.isPertModeActive && !data.sharedSelectionData.isPRIModeActive"
+        },
+        "showPRISequenceView": {
+            "expression": "!data.sharedSelectionData.isPertModeActive && data.sharedSelectionData.isPRIModeActive"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initialize",
+        "onUnmount": "resetFullScreen"
+    },
+    "i18n": {
+        "timeStudyTitlePageTitle": ["TimeStudiesMessages"],
+        "epProcessTreeTitle": ["AssemblyMessages"],
+        "partTitle": ["DetailsMessages"],
+        "resourcesTitle": ["DetailsMessages"],
+        "workareaTitle": ["DetailsMessages"],
+        "summaryTitle": ["DetailsMessages"],
+        "filesTitle": ["DetailsMessages"],
+        "documentsTitle": ["DetailsMessages"],
+        "epInformationNoSelectionMessage": ["DetailsMessages"],
+        "dcdsTitle": ["DetailsMessages"],
+        "externalFlowsTitle": ["DetailsMessages"],
+        "inspectionTitle": ["DetailsMessages"],
+        "productBOPTitle": ["FunctionalPlanMessages"]
+    }
+}

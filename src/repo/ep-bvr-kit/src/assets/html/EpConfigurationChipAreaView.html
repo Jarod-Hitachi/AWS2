@@ -1,0 +1,12 @@
+<aw-advanced-bar type="TOOLBAR" negative exist-when="data.structuresConfigData" class="aw-epStructureConfiguration-bar">
+    <div class="sw-row afx-content-background aw-mfe-configurationChipsPanel">
+        <aw-expandable-row row-height="32px">
+            <ep-configuration-chip-btn aw-repeat="structureConfigData : data.structuresConfigData" chip-data="structureConfigData"></ep-configuration-chip-btn>
+        </aw-expandable-row>
+
+        <div class='sw-column flex-grow align-right'>
+            <aw-command-bar anchor="ep_configurationChipsCommandBar" alignment="HORIZONTAL" overflow="false">
+            </aw-command-bar>
+        </div>
+    </div>
+</aw-advanced-bar>

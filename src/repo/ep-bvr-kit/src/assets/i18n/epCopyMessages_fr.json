@@ -1,0 +1,16 @@
+{
+    "copyObjectToClipboard": "{0} a été copié vers le presse-papiers.",
+    "epCopySingleSuccessful": "\"{0}\" a été copié vers le presse-papiers.",
+    "epCopyMultipleSuccessful": "{0} sélections ont été copiées vers le presse-papiers.",
+    "epCmdPasteIntoTitle": "Coller dans",
+    "epCmdPasteGroupTitle": "Coller",
+    "epCmdPasteBeforeTitle": "Coller Avant",
+    "epCmdPasteAfterTitle": "Coller Après",
+    "epPasteRefPartsTitle": "Coller en tant que référence",
+    "epPasteRefPartsDescription": "Affecte des objets comme pièces de référence.",
+    "epPasteRefPartsCriteria": "Avant de coller, vous devez copier les objets depuis la structure MBOM dans la page de tâche Alignement EBOM-MBOM.",
+    "epPasteInspectionDefinitionPartsTitle": "Coller comme inspection",
+    "epPasteInspectionDefinitionPartsDescription": "Affecter un objet Définition d'inspection en tant que pièces d'inspection.",
+    "epPasteInspectionDefinitionPartsCriteria": "Avant de coller, vous devez copier les objets depuis la structure Plan de contrôle vers la page de l'objet concerné.",
+    "epCutCopyMultipleObjectsMessage": "Les objets peuvent uniquement être coupés ou copiés s'ils ont le même parent."
+}

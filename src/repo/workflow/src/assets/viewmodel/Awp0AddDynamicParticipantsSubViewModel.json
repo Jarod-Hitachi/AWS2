@@ -1,0 +1,143 @@
+{
+    "schemaVersion": "1.0.0",
+    
+    "actions": {
+        "initPanelBatchJob": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "initPanel"
+                },
+                {
+                    "action": "doModifySelectionMode"
+                }
+            ]
+        },
+        "initPanel": {
+            "actionType": "JSFunction",
+            "method": "populatePeopleSearchCriteriaContextData",
+            "inputData": {
+                "ctx": "{{subPanelContext}}",
+                "addUserPanelState": "{{data.addUserPanelState}}",
+                "criteria": {
+                    "providerContentType": "User,GroupMember,ResourcePool",
+                    "searchString": "*",
+                    "selectedObject": "{{ctx.pselected.uid}}",
+                    "searchSubGroup": "true"
+                }
+            },
+            "outputData": {
+                "addUserPanelState": "userPanelState",
+                "isDataInit": "isDataInit"
+            },
+            "deps": "js/Awp0WorkflowUtils"
+        },
+        "doModifySelectionMode": {
+            "actionType": "JSFunction",
+            "method": "modifySelectionModeForSelParticipantType",
+            "inputData": {
+                "userPanelData": "{{addUserPanelState}}",
+                "sharedData": "{{subPanelContext.sharedData}}"
+            },
+            "outputData":{
+                "addUserPanelState": ""
+            },
+            "deps": "js/Awp0ParticipantService"
+        },
+        "addParticipantsInternal": {
+            "actionType": "JSFunctionAsync",
+            "method": "addDynamicParticipants",
+            "inputData": {
+                "userPanelData": "{{addUserPanelState}}",
+                "subPanelContext": "{{subPanelContext}}"
+            },
+            "events": {
+
+                "success": [ {
+
+                    "name": "closeDialogPanel"
+                },{
+                    "name": "dynamicParticipants.plTable.reload"
+                } ]
+            },
+            "deps": "js/Awp0ParticipantService"
+        },
+        "closeDialog": {
+            "actionType": "JSFunction",
+            "method": "closeDialog",
+            "inputData": {
+                "editContext": "INFO_PANEL_CONTEXT",
+                "popupId": "{{subPanelContext.popupOptions.popupId}}"
+            },
+            "deps": "js/dialogService"
+        }
+    },
+
+    "dataProviders": {
+       
+    },
+
+    "functions": {
+        
+    },
+    "data": {
+        "addUserPanelState": {
+            "initialValues": {
+                "provider": "Awp0PeoplePickerProvider",
+                "selectionModelMode": "single",
+                "criteria": {
+                    "providerContentType": "User,GroupMember,ResourcePool",
+                    "searchString": "*",
+                    "selectedObject": "",
+                    "searchSubGroup": "true",
+                    "participantType": "",
+                    "group": "",
+                    "role": ""
+                },
+                "preferenceCriteria": [
+                    "WRKFLW_user_panel_content_display",
+                    "WRKFLW_allow_resourcepool_assignments",
+                    "WRKFLW_show_user_assignment_options"
+                ],
+                "selectedUsers": "",
+                "isAddButtonNeeded": false
+            },
+            "meta": {
+                "selectedUsers": {
+                    "field": "true",
+                    "type": "OBJECTARRAY"
+                }
+            }
+        }
+    },
+    "messages": {
+       
+    },
+
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+
+    "ctx": {
+       
+    },
+    "lifecycleHooks": {
+        "onMount": "initPanelBatchJob"
+    },
+    "onEvent": [
+        {
+            "eventId": "closeDialogPanel",
+            "action": "closeDialog"
+        }              
+    ],
+    "conditions": {
+        "isValidToAdd": {
+            "expression": "addUserPanelState.selectedUsers && addUserPanelState.selectedUsers.length > 0"
+        }        
+    },
+    "i18n": {
+        "Add_Title": [ "WorkflowCommandPanelsMessages" ]
+    }      
+}

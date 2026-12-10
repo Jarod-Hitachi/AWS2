@@ -1,0 +1,170 @@
+{
+  "typeLibraryActivity48": [
+    "Ept0LibraryActivityBase"
+  ],
+  "typeTimeActivity48": [
+    "Ept0InstanceActivityLine"
+  ],
+  "typeMECollaborativeContext48": [
+    "MECollaborationContext"
+  ],
+  "typePlantBOP48": [
+    "Mfg0MEPlantBOP"
+  ],
+  "typePlantBOPRevision48": [
+    "Mfg0BvrPlantBOP",
+    "Mfg0MEPlantBOPRevision"
+  ],
+  "typeLine48": [
+    "Mfg0MEProcLine"
+  ],
+  "typeLineRevision48": [
+    "Mfg0BvrProcessLine",
+    "Mfg0MEProcLineRevision",
+    "MELineRevision"
+  ],
+  "typeZone48": [
+    "Mfg0MEProcArea"
+  ],
+  "typeZoneRevision48": [
+    "Mfg0BvrProcessArea",
+    "Mfg0MEProcAreaRevision",
+    "MEZoneRevision"
+  ],
+  "typeStation48": [
+    "Mfg0MEProcStatn"
+  ],
+  "typeStationRevision48": [
+    "Mfg0BvrProcessStation",
+    "Mfg0MEProcStatnRevision",
+    "MEStationRevision"
+  ],
+  "typeProcessResource48": [
+    "Mfg0ProcResource"
+  ],
+  "typeProcessResourceRevision48": [
+    "Mfg0BvrProcessResource",
+    "Mfg0ProcResourceRevision"
+  ],
+  "typeMEProcess48": [
+    "MEProcess"
+  ],
+  "typeMEProcessRevision48": [
+    "MEProcessRevision",
+    "Mfg0BvrProcess"
+  ],
+  "typeMEOperation48": [
+    "MEOP"
+  ],
+  "typeMEOperationRevision48": [
+    "MEOPRevision",
+    "Mfg0BvrOperation"
+  ],
+  "typePlant48": [
+    "MEPlant"
+  ],
+  "typePlantRevision48": [
+    "MEPlantRevision"
+  ],
+  "typeWorkArea48": [
+    "MEWorkarea"
+  ],
+  "typeWorkAreaRevision48": [
+    "MEWorkareaRevision",
+    "Mfg0BvrWorkarea"
+  ],
+  "typeActivity48": [
+    "CfgActivityLine"
+  ],
+  "typeMEResourceRevision48": [
+    "Mfg0BvrResource",
+    "Mfg0MEResourceRevision"
+  ],
+  "typeConfiguratorContext48": [
+    "Cfg0ProductItemRevision"
+  ],
+  "typeDIPA48": [
+    "Mfg0BvrDynamicIPA"
+  ],
+  "typeProductBOP48": [
+    "MEProductBOP"
+  ],
+  "typeProductBOPRevision48": [
+    "Mfg0BvrProductBOP",
+    "MEProductBOPRevision"
+  ],
+  "typeFunctionalGroup48": [
+    "Mbc0FuncGroup"
+  ],
+  "typeFunctionalGroupRevision48": [
+    "Mbc0FuncGroupRevision"
+  ],
+  "typeCompoundOperation48": [
+    "Mfg0MECompOP"
+  ],
+  "typeCompoundOperationRevision48": [
+    "Mfg0MECompOPRevision",
+    "Mfg0BvrCompOP"
+  ],
+  "typeExecutionStep48": [
+    "Mfg0MEStep"
+  ],
+  "typeExecutionStepRevision48": [
+    "Mfg0MEStepRevision",
+    "Mfg0BvrStep"
+  ],
+  "typeProbeOperationNonRevision48": [
+    "Mfg0CMMInspMEOP"
+  ],
+  "typeProbeOperation48": [
+    "Mfg0CMMInspMEOPRevision"
+  ],
+  "typeMECMMProgram48": [
+    "Mfg0CMMProgram"
+  ],
+  "typeMENCMachine48": [
+    "Mfg0MENCMachine"
+  ],
+  "typeMENCMachineRevision48": [
+    "Mfg0MENCMachineRevision"
+  ],
+  "typeMENCProgram48": [
+    "MENCProgram"
+  ],
+  "typeMENCTool48": [
+    "Mfg0MENCTool"
+  ],
+  "typeMENCToolRevision48": [
+    "Mfg0MENCToolRevision"
+  ],
+  "typeMENCToolActivity48": [
+    "MENCToolActivity"
+  ],
+  "typeWireEDMOperationNonRevision48": [
+    "MEWEDM"
+  ],
+  "typeWireEDMOperation48": [
+    "MEWEDM Revision"
+  ],
+  "typeMENCMachining48": [
+    "MENCMachining"
+  ],
+  "typeMENCMachiningRevision48": [
+    "MENCMachining Revision"
+  ],
+  "homeCreateWorkPackage64": [
+    "createPackage"
+  ],
+  "typeStudyShared48": [
+    "Mfg0MEShdStudyRevision",
+    "Mfg0MEShdStudy"
+  ],
+  "typeStudyIsolated48": [
+    "Mfg0MESimStudyRevision",
+    "Mfg0MESimStudy"
+  ],
+  "typePMI48": [
+    "Mci0InspectionRevision",
+    "Mci0PMICharacteristic"
+  ]
+}

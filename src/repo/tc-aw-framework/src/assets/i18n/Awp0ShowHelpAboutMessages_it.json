@@ -1,0 +1,7 @@
+{
+    "clientBuildTime": "Ora build client",
+    "clientFramework": "Framework client",
+    "clientViewer": "Visualizzatore client",
+    "buildId": "ID del build",
+    "sessionLog": "Registro di sessione"
+}

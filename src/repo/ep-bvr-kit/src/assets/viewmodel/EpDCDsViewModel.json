@@ -1,0 +1,353 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "ports": {
+        "EpDCDs_inputObject": {
+            "onChangeAction": "handleInput",
+            "syncObject": {}
+        },
+        "EpDCDs_selectedObjects": {
+            "syncObject": {}
+        }
+    },
+    "data": {
+        "selectionData": {
+            "initialValues": {},
+            "meta": {}
+        },
+        "isTableEditable": true,
+        "messages": {
+            "noElementSelected": [{
+                "text": "{{i18n.selectProcessOrOperation}}",
+                "textParams": [
+                    "{{i18n.dcds}}"
+                ]
+            }],
+            "noAssigned": [
+                {
+                    "text": "{{i18n.noAssigned}}",
+                    "textParams": [
+                        "{{i18n.dcds}}"
+                    ]
+                }
+            ]
+        },
+        "subPanelContextForInformation": {
+            "xrtType": "{{subPanelContext.xrtType}}",
+            "noElementSelectedMessageForXRT": [
+                {
+                    "text": "{{i18n.noFileSelected}}"
+                }
+            ]
+        }
+    },
+    "actions": {
+        "getDCDsList": {
+            "actionType": "JSFunctionAsync",
+            "method": "getDCDsList",
+            "inputData": {
+                "objectToLoadProperties": "{{data.inputObject.uid}}",
+                "loadType": "{{subPanelContext.loadInputObject.loadTypes[0]}}"
+            },
+            "outputData": {
+                "totalFound": "totalFound",
+                "searchResults": "searchResults"
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "epDCDs.dataProviderLoaded"
+                    }
+                ]
+            },
+            "deps": "js/epDCDService"
+        },
+        "handleInput": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "leaveEditConfirmation",
+                    "condition": "ctx.editInProgress"
+
+                },
+                {
+                    "action": "startLoadingIndicator",
+                    "condition": "!ctx.editInProgress"
+                },
+                {
+                    "action": "saveInputToData",
+                    "condition": "!ctx.editInProgress"
+                },
+                {
+                    "action": "getDCDs",
+                    "condition": "!ctx.editInProgress"
+                }
+            ]
+        },
+        "leaveEditConfirmation": {
+            "actionType": "JSFunctionAsync",
+            "method": "leaveConfirmation",
+            "events": {
+                "success": [
+                    {
+                        "name": "epInformation.resetOnCancelEdits"
+                    }
+                ]
+            },
+            "deps": "js/editHandlerService"
+        },
+        "getDCDs": {
+            "actionType": "dataProvider",
+            "method": "dcdList"
+        },
+        "startLoadingIndicator": {
+            "actionType": "JSFunction",
+            "method": "setLoadingIndicator",
+            "inputData": {
+                "isLoading": true
+            },
+            "outputData": {
+                "isLoading": ""
+            },
+            "deps": "js/mfeMessagesService"
+        },
+        "stopLoadingIndicator": {
+            "actionType": "JSFunction",
+            "method": "setLoadingIndicator",
+            "inputData": {
+                "isLoading": false
+            },
+            "outputData": {
+                "isLoading": ""
+            },
+            "deps": "js/mfeMessagesService"
+        },
+        "saveInputToData": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "value": "{{ports.EpDCDs_inputObject.syncObject}}"
+            },
+            "outputData": {
+                "inputObject": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "updateSelectionPortAndCommandContext": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "getPersistentObjFromRuntime"
+                },
+                {
+                    "action": "updateSelectionPort"
+                },
+                {
+                    "action": "updateSelectionPortForNoSelection",
+                    "condition": "!data.dataProviders.dcdList.selectedObjects[0]"
+                },
+                {
+                    "action": "updateCommandContextForRemove"
+                }
+
+            ]
+        },
+        "updateSelectionPort": {
+            "actionType": "Sync",
+            "inputData": {
+                "port": "EpDCDs_selectedObjects",
+                "syncObject": "{{data.persistentInputObject}}"
+            }
+        },
+        "updateSelectionPortForNoSelection": {
+            "actionType": "Sync",
+            "inputData": {
+                "port": "EpDCDs_selectedObjects",
+                "syncObject": {}
+            }
+        },
+        "updateCommandContextForRemove": {
+            "actionType": "JSFunction",
+            "method": "setCommandContext",
+            "inputData": {
+                "tabModel": "{{subPanelContext}}",
+                "commandContext": {
+                    "selectedDCD": "{{data.dataProviders.dcdList.selectedObjects[0]}}"
+                }
+            },
+            "deps": "js/mfeContentPanelUtil"
+        },
+        "setDCDName": {
+            "actionType": "JSFunction",
+            "method": "setDCDName",
+            "inputData": {
+                "selectedObject":"{{parameters.eventData.scope.subPanelContext.selectedDCD}}",
+                "parentUid":"{{parameters.eventData.scope.subPanelContext.selection.uid}}",
+                "updatedPropvalue":"{{parameters.eventData.scope.props.subPanelContext.inputObject.props.object_string.dbValues[0]}}",
+                "oldPropvalue":"{{parameters.eventData.scope.subPanelContext.selectedDCD.props.object_string.dbValues[0]}}"
+            },
+            "deps": "js/epDCDService"
+        },
+        "updateCommandContextForCreateDcdCommand": {
+            "actionType": "JSFunction",
+            "method": "setCommandContext",
+            "inputData": {
+                "tabModel": "{{subPanelContext}}",
+                "commandContext": {
+                    "selection": "{{data.inputObject}}",
+                    "selectedDCD": "",
+                    "contentCount": "{{data.dataProviders.dcdList.viewModelCollection.loadedVMObjects.length}}"
+                }
+            },
+            "deps": "js/mfeContentPanelUtil"
+        },
+        "dataProviderLoaded": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "updateCommandContextForCreateDcdCommand"
+                },
+                {
+                    "action": "stopLoadingIndicator"
+                },
+                {
+                    "action": "setSelection",
+                    "condition": "conditions.isDcdAttached"
+                }
+            ]
+        },
+        "setSelection": {
+            "actionType": "JSFunction",
+            "method": "setSelection",
+            "inputData": {
+                "dataProvider": "{{data.dataProviders.dcdList}}",
+                "objectsToSelect": "{{data.searchResults[0]}}"
+            },
+            "deps": "js/mfeSyncUtils"
+        },
+        "getPersistentObjFromRuntime": {
+            "actionType": "JSFunction",
+            "method": "getPersistentObjFromRuntime",
+            "inputData": {
+                "syncObject": "{{data.dataProviders.dcdList.selectedObjects[0].uid}}"
+            },
+            "outputData": {
+                "persistentInputObject": ""
+            },
+            "deps": "js/epDCDService"
+        },
+        "updateDCDList": {
+            "actionType": "batchJob",
+            "steps": [
+
+                {
+                    "action": "handleAddRemoveSaveEvents"
+                },
+                {
+                    "action": "getPersistentObjFromRuntime"
+                },
+                {
+                    "action": "updateSelectionPort"
+                },
+                {
+                    "action": "updateTabCount"
+                }
+            ]
+        },
+        "handleAddRemoveSaveEvents": {
+            "actionType": "JSFunction",
+            "method": "handleAddRemoveSaveEvents",
+            "inputData": {
+                "saveEvents": "{{data.eventData}}",
+                "relationName": [
+                    "mes0DCDNodes"
+                ],
+                "dataProvider": "{{data.dataProviders.dcdList}}",
+                "inputObjectUid": "{{subPanelContext.selection.uid}}",
+                "selectAddedObjects": true
+            },
+            "deps": "js/epDCDService"
+        },
+        "updateTabCount": {
+            "actionType": "JSFunction",
+            "method": "setCommandContext",
+            "inputData": {
+                "tabModel": "{{subPanelContext}}",
+                "commandContext": {
+                    "contentCount": "{{data.dataProviders.dcdList.viewModelCollection.loadedVMObjects.length}}"
+                }
+            },
+            "deps": "js/mfeContentPanelUtil"
+        },
+        "getIconSourcePath": {
+            "actionType": "JSFunction",
+            "method": "getIconSourcePath",
+            "inputData": {
+                "typeIcon": "typeDataCollectionDefinition48.svg"
+            },
+            "outputData": {
+                "typeIconURL": ""
+            },
+            "deps": "js/epTableCellRenderer"
+        }
+    },
+    "dataProviders": {
+        "dcdList": {
+            "action": "getDCDsList",
+            "response": "{{data.searchResults}}",
+            "totalFound": "{{data.totalFound}}",
+            "selectionModelMode": "single"
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "epDCDs.dataProviderLoaded",
+            "action": "dataProviderLoaded"
+        },
+        {
+            "eventId": "dcdList.selectionChangeEvent",
+            "action": "updateSelectionPortAndCommandContext"
+        },
+        {
+            "eventId": "ep.addRemoveEvents",
+            "cacheEventData": true,
+            "action": "updateDCDList"
+        },
+        {
+            "eventId": "epInformation.resetOnCancelEdits",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            },
+            "action": "setDCDName"
+        }
+    ],
+    "conditions": {
+        "isLoading": {
+            "expression": "data.isLoading === true && conditions.hasInput"
+        },
+        "hasInput": {
+            "expression": "data.inputObject && data.inputObject.uid"
+        },
+        "isDcdAttached": {
+            "expression": "data.dataProviders.dcdList && !data.dataProviders.dcdList.noResults"
+        },
+        "noDcd": {
+            "expression": "data.isLoading === false && conditions.hasInput && !conditions.isDcdAttached"
+        },
+        "showDcd": {
+            "expression": "data.isLoading === false && conditions.hasInput && conditions.isDcdAttached"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "getIconSourcePath"
+    },
+    "i18n": {
+        "dcds": ["DetailsMessages"],
+        "selectProcessOrOperation": [ "DetailsMessages" ],
+        "noAssigned": [ "DetailsMessages" ]
+    }
+}

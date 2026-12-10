@@ -1,0 +1,14 @@
+{
+    "showChangeSummaryCommandTitle": "Zobrazit souhrn změn",
+    "hideChangeSummaryCommandTitle": "Skrýt souhrn změn",
+    "epShowAssociateCnWpPopupTitle": "Sledujte svou práci",
+    "epShowAssociateCnWpPopupDesc": "Vyberte oznámení změny, které bude sledovat změny provedené v \"{0}\".",
+    "epWpTrackOptionText": "Sledujte s tímto oznámením změny:",
+    "epWpWithoutTrackOptionText": "Pracujte bez změn sledování",
+    "epCMImplementsMissingInfoMessage": "Toto MCN je samostatné oznámení o výrobní změně, protože není propojeno s oznámením inženýrské změny.",
+    "epContinue": "Pokračovat",
+    "epCancel": "Storno",
+    "epReadOnlyChangeNotice": "Vybrané oznámení změny je pouze pro čtení. Změny, které provedete v MBOM nebudou sledovány.",
+    "epContinueWithoutTrackingButtonTitle": "Pokračovat bez sledování",
+    "activeMcnNotExist": "Oznámení změny \"{0}\" nelze použít pro sledování změn, protože není specifikován jeho vztah \"implementuje\"."
+}

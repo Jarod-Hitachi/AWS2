@@ -1,0 +1,570 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "data": {
+        "inProgress": false,
+        "xrtState": {
+            "initialValues": {
+                "context": {}
+            },
+            "meta": {
+                "xrtVMO": {
+                    "field": "true",
+                    "type": "viewModelObject"
+                }
+            }
+        },
+        "addPanelState": {
+            "initialValues": {
+                "creationType": "",
+                "createdObject": "",
+                "sourceObjects": [],
+                "selectedTab": ""
+            },
+            "meta": {}
+        },
+        "projectState": {
+            "initialValues": {
+                "selectedProjects": [],
+                "triggerAssign": false
+            },
+            "meta": {}
+        },
+        "subPanelState": {
+            "initialValues": {
+                "name": "",
+                "description": ""
+            },
+            "meta": {
+                "name": {
+                    "field": "true",
+                    "type": "ViewModelProperty"
+                },
+                "description": {
+                    "field": "true",
+                    "type": "ViewModelProperty"
+                }
+            }
+        },
+        "activeState": {
+            "initialValues": {
+                "activeView": "AddObjectPrimarySub",
+                "dynamicPanelId": "EpAddSubPanel",
+                "context": {}
+            },
+            "meta": {}
+        },
+        "policyId": {
+            "type": "STRING",
+            "dbValue": ""
+        }
+    },
+    "editHandlers": {
+        "addPanelEditHandler": {
+            "context": "CREATE_PANEL_CONTEXT",
+            "dataSource": {
+                "xrtVMO": "{{data.xrtState}}"
+            }
+        }
+    },
+    "actions": {
+        "nextAction": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "getEpAddSubPanelContext"
+                },
+                {
+                    "action": "activateEpAddPanelSubView"
+                }
+            ]
+        },
+        "getEpAddSubPanelContext": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "epAddSubPanelContext": {
+                    "activeView": "EpAddSubPanel",
+                    "selectedObjects": "{{fields.addPanelState.sourceObjects}}",
+                    "guidanceMessage": "{{ctx.panelContext.guidanceMessage}}",
+                    "isNameDescModifiable": "{{ctx.panelContext.isNameDescModifiable}}",
+                    "showRulesInput": "{{conditions.showRulesInputSection}}",
+                    "cloningRulePreference": "{{ctx.panelContext.cloningRulePreference}}"
+                }
+            },
+            "outputData": {
+                "epAddSubPanelContext": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "activateEpAddPanelSubView": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "stateName": "{{fields.activeState}}",
+                "updatedValues": {
+                    "activeView": "EpAddSubPanel"
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "setActiveView": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "stateName": "{{fields.activeState}}",
+                "updatedValues": {
+                    "activeView": "AddObjectPrimarySub"
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "loadPanelData": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "getVisibileTabs"
+                },
+                {
+                    "action": "loadAllowedCreateTypes",
+                    "condition": "data.visibleTabs.includes('new')"
+                },
+                {
+                    "action": "loadAllowedSearchTypes",
+                    "condition": "data.visibleTabs.includes('palette') || data.visibleTabs.includes('search') || data.visibleTabs.includes('classification')"
+                },
+                {
+                    "action": "initializedPanelData"
+                }
+            ]
+        },
+        "initializedPanelData": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "panelDataInitialized": true
+            },
+            "outputData": {
+                "panelDataInitialized": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "loadAllowedCreateTypes": {
+            "actionType": "JSFunctionAsync",
+            "method": "getAllowedTypesToCreate",
+            "inputData": {
+                "objectBaseType": "{{ctx.panelContext.objectBaseType}}",
+                "subTypesExcludeToCreate": "{{ctx.panelContext.subTypesExcludeToCreate}}",
+                "preferenceName": "{{ctx.panelContext.supportedTypePreferenceName}}",
+                "errorMessage": "{{i18n.preferenceError}}"
+            },
+            "outputData": {
+                "allowedCreateTypes": ""
+            },
+            "deps": "js/epAddPanelService"
+        },
+        "loadAllowedSearchTypes": {
+            "actionType": "JSFunctionAsync",
+            "method": "getAllowedTypesToSearch",
+            "inputData": {
+                "objectBaseType": "{{ctx.panelContext.objectBaseType}}",
+                "objectTypesToSearch": "{{ctx.panelContext.objectTypesToSearch}}",
+                "subTypesExcludeToSearch": "{{ctx.panelContext.subTypesExcludeToSearch}}",
+                "searchTypePreferenceNameSuffix": "{{ctx.panelContext.preferenceSuffixForTypesToSearch}}",
+                "supportedTypesForPallete": "{{ctx.panelContext.supportedTypesForPallete}}"
+            },
+            "outputData": {
+                "allowedSearchTypes": ""
+            },
+            "deps": "js/epAddPanelService"
+        },
+        "getVisibileTabs": {
+            "actionType": "JSFunction",
+            "method": "getVisibleTabs",
+            "inputData": {
+                "tabs": "{{ctx.panelContext.tabsToExlude}}"
+            },
+            "outputData": {
+                "visibleTabs": ""
+            },
+            "deps": "js/epAddPanelService"
+        },
+        "validateSelection": {
+            "actionType": "JSFunction",
+            "method": "isValidObjectsSelected",
+            "inputData": {
+                "selectedObjects": "{{fields.addPanelState.sourceObjects}}",
+                "supportedTypes": "{{data.allowedSearchTypes}}",
+                "disableMultiSelectionTypes": "{{ctx.panelContext.disableMultiSelection}}"
+            },
+            "outputData": {
+                "validObjectsSelected": ""
+            },
+            "deps": "js/epAddPanelService"
+        },
+        "cloneObjectAction": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "setInProgressStatus",
+                    "inputArg": {
+                        "inProgress": true
+                    }
+                },
+                {
+                    "action": "cloneObject"
+                },
+                {
+                    "action": "setInProgressStatus",
+                    "inputArg": {
+                        "inProgress": false
+                    },
+                    "condition": "subPanelContext.panelPinned"
+                },
+                {
+                    "action": "closeEpAddPanel",
+                    "condition": "subPanelContext.panelPinned !== true"
+                },
+                {
+                    "action": "setActiveView",
+                    "condition": "subPanelContext.panelPinned === true"
+                }
+            ]
+        },
+        "shareObjectAction": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "setInProgressStatus",
+                    "inputArg": {
+                        "inProgress": true
+                    }
+                },
+                {
+                    "action": "shareObject"
+                },
+                {
+                    "action": "setInProgressStatus",
+                    "inputArg": {
+                        "inProgress": false
+                    },
+                    "condition": "subPanelContext.panelPinned"
+                },
+                {
+                    "action": "closeEpAddPanel",
+                    "condition": "subPanelContext.panelPinned !== true"
+                },
+                {
+                    "action": "setActiveView",
+                    "condition": "subPanelContext.panelPinned === true"
+                }
+            ]
+        },
+        "cloneObject": {
+            "method": "cloneOrShareObject",
+            "actionType": "JSFunctionAsync",
+            "inputData": {
+                "selectedObject": "{{ctx.panelContext.selectedObject}}",
+                "objectToClone": "{{fields.addPanelState.sourceObjects}}",
+                "revisionRule": "{{fields.subPanelState.selectedRevisionRule}}",
+                "cloneType": "{{ctx.panelContext.cloneType}}",
+                "cloningRuleInput": "{{fields.subPanelState.selectedCloningRule.dbValue}}",
+                "isShare": false
+            },
+            "deps": "js/epBOPClonePasteService"
+        },
+        "shareObject": {
+            "method": "cloneOrShareObject",
+            "actionType": "JSFunctionAsync",
+            "inputData": {
+                "selectedObject": "{{ctx.panelContext.selectedObject}}",
+                "objectToClone": "{{fields.addPanelState.sourceObjects}}",
+                "revisionRule": "{{fields.subPanelState.selectedRevisionRule}}",
+                "cloneType": "{{ctx.panelContext.cloneType}}",
+                "cloningRuleInput": "",
+                "isShare": true
+            },
+            "deps": "js/epBOPClonePasteService"
+        },
+        "createObjectAction": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "setInProgressStatus",
+                    "inputArg": {
+                        "inProgress": true
+                    }
+                },
+                {
+                    "action": "generateObjectID"
+                },
+                {
+                    "action": "registerReloadForNewId"
+                },
+                {
+                    "action": "createObject"
+                },
+                {
+                    "action": "assignProjectsToCreatedObject",
+                    "condition": "conditions.isProjectsAndObjectsAvailable"
+                },
+                {
+                    "action": "unregisterReloadForNewId"
+                },
+                {
+                    "action": "generateNextValues",
+                    "condition": "subPanelContext.panelPinned === true"
+                },
+                {
+                    "action": "showObjectCreatedMessage",
+                    "condition": "subPanelContext.panelPinned === true && data.saveSuccessful"
+                },
+                {
+                    "action": "focusObjectName",
+                    "condition": "subPanelContext.panelPinned === true && data.saveSuccessful"
+                },
+                {
+                    "action": "setInProgressStatus",
+                    "inputArg": {
+                        "inProgress": false
+                    },
+                    "condition": "subPanelContext.panelPinned === true"
+                },
+                {
+                    "action": "closeEpAddPanel",
+                    "condition": "subPanelContext.panelPinned !== true"
+                }
+            ]
+        },
+        "generateNextValues": {
+            "actionType": "JSFunctionAsync",
+            "method": "autoAssignAllProperties",
+            "inputData": {
+                "data": null,
+                "operationType": "CREATE",
+                "createType": "{{addPanelState.creationType.props.type_name.dbValues[0]}}",
+                "editHandler": "{{editHandlers.addPanelEditHandler}}"
+            },
+            "deps": "js/autoAssignService"
+        },
+        "generateObjectID": {
+            "actionType": "JSFunction",
+            "method": "generateUniqueId",
+            "inputData": {
+                "id": "new_object_id"
+            },
+            "outputData": {
+                "newObjectID": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "registerReloadForNewId": {
+            "actionType": "JSFunction",
+            "method": "registerReloadSectionForCreate",
+            "inputData": {
+                "name": "epCreate",
+                "type": "{{ctx.panelContext.reloadType}}",
+                "object": "{{data.newObjectID}}",
+                "additionalLoadParams": [ {
+                    "tagName": "currentScope",
+                    "attributeName": "objectUid",
+                    "attributeValue": "{{ctx.epPageContext.loadedObject.uid}}"
+                } ]
+            },
+            "deps": "js/epCreateObjectService"
+        },
+        "unregisterReloadForNewId": {
+            "actionType": "JSFunction",
+            "method": "unregisterReloadInput",
+            "inputData": {
+                "name": "epCreate"
+            },
+            "deps": "js/epReloadService"
+        },
+        "createObject": {
+            "actionType": "JSFunctionAsync",
+            "method": "createObject",
+            "inputData": {
+                "data": "{{data}}",
+                "connectedTo": "{{ctx.panelContext.scopeObject}}",
+                "policyId": "{{data.policyId}}",
+                "workPackage": "{{ctx.panelContext.workPackage}}",
+                "newObjectId": "{{data.newObjectID}}",
+                "selectedObject": "{{ctx.panelContext.selectedObject}}",
+                "isResequenceNeeded": "{{ctx.panelContext.isResequenceNeeded}}",
+                "targetAssembly": "{{ctx.panelContext.targetAssembly}}",
+                "creationType": "{{addPanelState.creationType}}"
+            },
+            "outputData": {
+                "saveSuccessful": "saveSuccessful",
+                "createdObjectItem": "createdObjectItem"
+            },
+            "deps": "js/epCreateObjectService"
+        },
+        "assignProjectsToCreatedObject": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2007-09-ProjectLevelSecurity",
+            "method": "assignOrRemoveObjects",
+            "inputData": {
+                "assignedOrRemovedobjects": [ {
+                    "projects": "{{fields.projectState.selectedProjects}}",
+                    "objectToAssign": [
+                        "{{data.createdObjectItem}}"
+                    ],
+                    "objectToRemove": []
+                } ]
+            }
+        },
+        "showObjectCreatedMessage": {
+            "actionType": "JSFunction",
+            "method": "showInfo",
+            "inputData": {
+                "message": "{{i18n.objectCreatedSuccessfully}}"
+            },
+            "deps": "js/messagingService"
+        },
+        "focusObjectName": {
+            "actionType": "JSFunction",
+            "method": "focusInputField",
+            "inputData": {
+                "fieldName": "object_name"
+            },
+            "deps": "js/epAddPanelService"
+        },
+        "setInProgressStatus": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "inProgress": "{{parameters.inProgress}}"
+            },
+            "outputData": {
+                "inProgress": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "closeEpAddPanel": {
+            "actionType": "JSFunction",
+            "method": "handleCompleteEvent",
+            "inputData": {
+                "params": {
+                    "source": "toolAndInfoPanel"
+                }
+            },
+            "deps": "js/AwBaseSublocationService"
+        },
+        "closeEpAddPanelOnContextChange": {
+            "actionType": "batchJob",
+            "steps": [ {
+                "action": "closeEpAddPanel",
+                "condition": "data.panelDataInitialized"
+            } ]
+        },
+        "closeEpAddPanelOnSelectionChange": {
+            "actionType": "batchJob",
+            "steps": [ {
+                "action": "closeEpAddPanel",
+                "condition": "!data.inProgress && subPanelContext.panelPinned!==true && ((subPanelContext.occContext.selectedObjects != 'undefined'  && ctx.panelContext && ctx.panelContext.selectedObject.uid !== subPanelContext.occContext.selectedObjects[0].uid) || subPanelContext.occContext.selectedObjects.length >1)"
+            } ]
+        }
+    },
+    "onEvent": [ {
+            "eventId": "aw.closePopup",
+            "action": "closeEpAddPanel"
+        },
+        {
+            "eventId": "complete",
+            "action": "closeEpAddPanel",
+            "condition": "ctx.activeToolsAndInfoCommand.commandId==='EpAddPanel'"
+        }
+    ],
+    "lifecycleHooks": {
+        "onMount": "loadPanelData",
+        "onUpdate": [ {
+                "action": "validateSelection",
+                "observers": [ "viewModel.atomicData.addPanelState.sourceObjects" ]
+            },
+            {
+                "action": "closeEpAddPanelOnContextChange",
+                "observers": [ "props.subPanelContext.sharedSelectionData.isPertModeActive", "props.subPanelContext.sharedSelectionData.isPRIModeActive" ]
+            },
+            {
+                "action": "closeEpAddPanelOnSelectionChange",
+                "observers": [ "props.subPanelContext.occContext.selectedObjects" ]
+            }
+        ]
+    },
+    "i18n": {
+        "toTitle": [
+            "OccurrenceManagementConstants"
+        ],
+        "addAsClone": [
+            "AdminMessages"
+        ],
+        "add": [
+            "AdminMessages"
+        ],
+        "next": [
+            "AdminMessages"
+        ],
+        "preferenceError": [
+            "CreateObjectMessages"
+        ],
+        "objectCreatedSuccessfully": [
+            "CreateObjectMessages"
+        ],
+        "addAsShare": [
+            "AdminMessages"
+        ]
+    },
+    "conditions": {
+        "isProjectsAndObjectsAvailable":{
+            "expression":"fields.projectState.selectedProjects.length > 0 && data.createdObjectItem && (data.createdObjectItem.uid || data.createdObjectItem[0].uid)"
+        },
+        "isNewTabTabSelected": {
+            "expression": "addPanelState.selectedTab.view==='NewTabPageSub' && addPanelState.creationType && xrtState.xrtVMO"
+        },
+        "isPaletteTabSelected": {
+            "expression": "addPanelState.selectedTab.view==='PaletteTabPageSub'"
+        },
+        "isValidSelectionForPalette":{
+            "expression": {
+                "$or": [ {
+                    "$and": [ {
+                        "$source": "conditions.isPaletteTabSelected",
+                        "$query": {
+                            "$eq": true
+                        }
+                    },
+                    {
+                        "$source": "ctx.panelContext.isValidSelection",
+                        "$query": {
+                            "$eq": true
+                        }
+                    }]},
+                    {
+                        "$source": "conditions.isPaletteTabSelected",
+                        "$query": {
+                            "$eq": false
+                        }
+                    } ]
+        }
+       },
+        "isSearchTabSelected": {
+            "expression": "addPanelState.selectedTab.view==='SearchTabPageSub'"
+        },
+        "isClassificationTabSelected": {
+            "expression": "addPanelState.selectedTab.view==='ClassificationTabPageSub'"
+        },
+        "isEpAddSubPanelVisible": {
+            "expression": "activeState.activeView==='EpAddSubPanel'"
+        },
+        "hasAnySelection": {
+            "expression": "addPanelState.sourceObjects && addPanelState.sourceObjects.length > 0"
+        },
+        "isCloneButtonEnable": {
+            "expression": "!data.inProgress && (!ctx.panelContext.isNameDescModifiable || ctx.panelContext.isNameDescModifiable && subPanelState.name.dbValue.length > 0)"
+        },
+        "showRulesInputSection": {
+            "expression": "addPanelState.selectedTab.tabKey === 'classification' || addPanelState.selectedTab.tabKey === 'search'"
+        }
+    }
+}

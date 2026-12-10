@@ -1,0 +1,482 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "view-path": {
+            "type": "object"
+        },
+        "view-id": {
+            "type": "string"
+        },
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "data": {
+        "epProductBopSearchContext": {
+            "initialValues": {
+                "searchObjectType": ["Mfg0BvrOperation","Mfg0BvrProcess"],
+                "searchPlaceholderString": "{{i18n.search}}",
+                "searchScopeUid": ""
+            },
+            "meta": {}
+        },
+        "productBopStructureData": {
+            "editContext": "{{ctx.mfgReadOnlyMode.readOnlyMode === true ? '': 'EP_PROCESS_TREE_TABLE_EDIT_CONTEXT'}}",
+            "dataSetDefaultValueForAccChk": "BOM-ProductBOP",
+            "objectUid": "{{ctx.epTaskPageContext.functionalPlan.uid}}",
+            "preferenceName": "EP_FunctionalPlanOperationsColumnPreference",
+            "isTopNode": true,
+            "isLeafProperty": "hasChildren",
+            "reloadType": {
+                "epTreeTable": "CommonExpand"
+            },
+            "relatedObjectMapKey": "childAssembly",
+            "loadTypes": [
+                "CommonExpand"
+            ],
+            "additionalPolicyObjects": {
+                "name": "EpProductBopStructureTree",
+                "types": [
+                    {
+                        "name": "ImanItemBOPLine",
+                        "properties": [
+                            {
+                                "name": "bl_parent"
+                            },
+                            {
+                                "name": "bl_rev_last_release_status"
+                            },
+                            {
+                                "name": "bl_rev_fnd0InProcess"
+                            },
+                            {
+                                "name": "bl_rev_fnd0AllWorkflows"
+                            },
+                            {
+                                "name": "awb0RevisionRelStatusList"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "additionalLoadParamsForRootLoadInputData": [
+                {
+                    "tagName": "expandType",
+                    "attributeName": "type",
+                    "attributeValue": "ExpandProductBOP"
+                },
+                {
+                    "tagName": "expandInfo",
+                    "attributeName": "level",
+                    "attributeValue": "TOP_WITH_CHILDREN"
+                },
+                {
+                    "tagName": "expandInfo",
+                    "attributeName": "rootsProperty",
+                    "attributeValue": "RootObject"
+                }
+            ],
+            "additionalLoadParamsForChildLoadInputData": [
+                {
+                    "tagName": "expandType",
+                    "attributeName": "type",
+                    "attributeValue": "ExpandProductBOP"
+                },
+                {
+                    "tagName": "expandInfo",
+                    "attributeName": "level",
+                    "attributeValue": "CHILDREN"
+                }
+            ],
+            "clientColumns": [
+                {
+                    "clientColumn": true,
+                    "name": "graphicVisibility",
+                    "propertyDisplayName": "{{i18n.GraphicVisibilityColumnName}}"
+                },
+                {
+                    "clientColumn": true,
+                    "name": "releaseStatusFlag",
+                    "propertyDisplayName": "{{i18n.releaseStatusFlagColumnName}}"
+                },
+                {
+                    "clientColumn": true,
+                    "name": "changeIndication",
+                    "propertyDisplayName": "{{i18n.ChangeIndicationColumnName}}"
+                },
+                {
+                    "clientColumn": true,
+                    "name": "shareIndication",
+                    "propertyDisplayName": "{{i18n.ShareIndicationColumnName}}",
+                    "visibleWhen":"{{ctx.preferences.EP_AllowBOPSharing[0]==='true'}}"
+                }
+            ],
+            "epTreeTableCommandAnchor": "productBOP_onHoverCommand",
+            "treeNavigationColumnIndex": "{{ctx.preferences.EP_AllowBOPSharing[0]==='true' ? 4 : 3}}",
+            "initializeAction": "initializeLoadDataForTree",
+            "alwaysVisibleColumns":["object_string"],
+            "enableSorting":true
+        }
+    },
+    "actions": {
+        "initProductBopStructureContent": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "updateProductContextInfoToTabContext"
+                },
+                {
+                    "action": "getTabContext"
+                },
+                {
+                    "action": "updateSearchContextTitle"
+                }
+            ]
+        },
+        "clientTableRefresh": {
+            "actionType": "JSFunction",
+            "method": "refreshTable",
+            "inputData": {
+                "tableId": "EpTreeTable"
+            },
+            "deps": "js/mfeTableService"
+        },
+        "getTabContext": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "tabData": "{{subPanelContext}}"
+            },
+            "outputData": {
+                "productBopStructureData.tabContext": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "updateSearchContextTitle": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetAtomicData": "{{fields.epProductBopSearchContext}}",
+                "updatedValues": {
+                    "searchPlaceholderString": "{{i18n.search}}"
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "updateProductContextInfoToTabContext": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetContext": "{{props.subPanelContext}}",
+                "updatedValues": {
+                    "productContextInfo": "{{ctx.epTaskPageContext.functionalPlanPCI}}",
+                    "viewKey": "EpProductBopStructureTree"
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "updateTopElementInCommandContext":{
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetContext": "{{props.subPanelContext}}",
+                "updatedValues": {
+                    "topElement": "{{ctx.ep.scopeObject}}"
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "getBomlineOfSelectedObjectsAndSyncToTreeTable":{
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "getBomlineOfSelectedObjects",
+                    "condition": "conditions.isSearchPanelOpenInEpProductBopStructureTreeView"
+                },
+                {
+                    "action": "setSelectionFromSearchList",
+                    "condition": "conditions.isSearchPanelOpenInEpProductBopStructureTreeView"
+                },
+                {
+                    "action": "getAwbElementsFromBOMLineForTopElement",
+                    "outputArg": [
+                        "topElementAceObject"
+                    ],
+                    "condition": "conditions.isNodeSelectedInSearchPanel"
+                },
+                {
+                    "action": "updateSelectedModelObjectsForDeselection",
+                    "inputArg": {
+                        "topElementAceObject": "{{actionData.topElementAceObject}}"
+                    },
+                    "condition": "conditions.isNodeSelectedInSearchPanel"
+                },
+                {
+                    "action": "IsNodeToBeSelectedNotInTree",
+                    "condition": "conditions.isSearchPanelOpenInEpProductBopStructureTreeView"
+                }
+            ]
+        },
+        "updateSelectedModelObjectsForDeselection": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetContext": "{{props.subPanelContext.occContext}}",
+                "updatedValues": {
+                    "pwaSelection": "{{parameters.topElementAceObject}}"
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "IsNodeToBeSelectedNotInTree": {
+            "actionType": "JSFunctionAsync",
+            "method": "checkIfNodePresentInTree",
+            "inputData": {
+                "objectsToSelect": "{{props.subPanelContext.treeSelectionData.selected}}",
+                "selectedObjectFromSearchResult": "{{props.subPanelContext.occContext.selectionsToModify.elementsToSelect}}",
+                "bomLineObjOfSearchResult": "{{data.objectsToSelectInTreeTable}}"
+            },
+            "deps": "js/epTableService"
+        },
+        "getBomlineOfSelectedObjects": {
+            "actionType": "JSFunctionAsync",
+            "method": "getBackingObjects",
+            "inputData": {
+                "selectedObjects": "{{subPanelContext.occContext.selectionsToModify.elementsToSelect}}"
+            },
+            "outputData": {
+                "objectsToSelectInTreeTable": ""
+            },
+            "deps": "js/aceBackingObjectProviderService"
+        },
+        "setSelectionFromSearchList": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetContext": "{{props.subPanelContext}}",
+                "updatedValues": {
+                    "findIn": {
+                        "selectedFindIn":"{{data.objectsToSelectInTreeTable}}"
+                    }
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "getUpdatedOccContext": {
+            "actionType": "JSFunctionAsync",
+            "method": "getUpdatedOccContext",
+            "inputData": {
+                "occContext": "{{subPanelContext.occContext}}",
+                "objectArray": "{{props.subPanelContext.treeSelectionData.selected}}"
+            },
+            "deps": "js/epSetEffectivityService"
+        },
+        "updateSelectedCtx": {
+            "actionType": "JSFunction",
+            "method": "updateSelectedCtx",
+            "deps": "js/epInitializationService",
+            "inputData": {
+                "selectionData": "{{props.subPanelContext.treeSelectionData}}"
+            }
+        },
+        "updateSelectedModelObjectInOccContextBatchAction": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "getUpdatedOccContext",
+                    "condition": "conditions.hasReleaseStatus"
+                },
+                {
+                    "action": "updateSelectedCtx"
+                },
+                {
+                    "action": "getAwbElementsFromBOMLineForTopElement",
+                    "outputArg": [
+                        "topElementAceObject"
+                    ],
+                    "condition": "conditions.isSearchPanelOpenInEpProductBopStructureTreeViewWithNoSelection"
+                },
+                {
+                    "action": "updateSelectedModelObjectsInOccContext",
+                    "inputArg": {
+                        "aceObjects": "{{actionData.topElementAceObject}}"
+                    },
+                    "condition":"conditions.isSearchPanelOpenInEpProductBopStructureTreeViewWithNoSelection"
+                },
+                {
+                    "action": "getAwbElementsFromBOMLine",
+                    "outputArg": [
+                        "aceObjects"
+                    ],
+                    "condition":"conditions.isSearchPanelOpenInEpProductBopStructureTreeViewWithSelection"
+                },
+                {
+                    "action": "updateSelectedModelObjectsInOccContext",
+                    "inputArg": {
+                        "aceObjects": "{{actionData.aceObjects}}"
+                    },
+                    "condition":"conditions.isSearchPanelOpenInEpProductBopStructureTreeViewWithSelection"
+                },
+                {
+                    "action": "updateDisableSearchScope",
+                    "condition": "conditions.isSearchPanelOpenInEpProductBopStructureTreeViewWithTopOrLeafNodeSelected"
+                },
+                {
+                    "action": "IsNodeToBeSelectedNotInTree",
+                    "condition":"conditions.isSearchPanelOpenInEpProductBopStructureTreeViewWithSearchListSelection"
+                }
+            ]
+        },
+        "getAwbElementsFromBOMLine": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadAceObjects",
+            "inputData": {
+                "selectedObject": "{{props.subPanelContext.treeSelectionData.selected}}"
+            },
+            "outputData": {
+                "aceObjects": ""
+            },
+            "deps": "js/epLoadService"
+        },
+        "getAwbElementsFromBOMLineForTopElement": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadAceObjects",
+            "inputData": {
+                "selectedObject": "{{ctx.ep.scopeObject}}"
+            },
+            "outputData": {
+                "topElementAceObject": ""
+            },
+            "deps": "js/epLoadService"
+        },
+        "updateSelectedModelObjectsInOccContext": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetContext": "{{props.subPanelContext.occContext}}",
+                "updatedValues": {
+                    "unifiedInContextSearchConfig": {
+                        "disableSearchScope": false,
+                        "selectSearchScopeCheckbox": true
+                    },
+                    "pwaSelection": "{{parameters.aceObjects}}"
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "updateDisableSearchScope": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetContext": "{{props.subPanelContext.occContext}}",
+                "updatedValues": {
+                    "unifiedInContextSearchConfig": {
+                        "disableSearchScope": true,
+                        "selectSearchScopeCheckbox": true
+                    }
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "epCloseSearchPanelAction": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [ {
+                        "name": "awsidenav.openClose",
+                        "eventData": {
+                            "id": "toolAndInfoPanel"
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "releaseStatusUpdatedByEffectivityEvent",
+            "action": "updateSelectedModelObjectInOccContextBatchAction"
+        },
+        {
+            "eventId": "epObjectPropertyCache.isSharedUpdated",
+            "action": "clientTableRefresh",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            },
+            "condition": "conditions.isSharingEnabled"
+        }
+    ],
+    "conditions": {
+        "isSearchPanelOpenInEpProductBopStructureTreeViewWithSearchListSelection":{
+            "expression":"conditions.isSearchPanelOpenInEpProductBopStructureTreeView && props.subPanelContext.occContext.selectionsToModify.elementsToSelect.length > 0"
+        },
+        "isSearchPanelOpenInEpProductBopStructureTreeView":{
+            "expression":"conditions.epIsSearchPanelOpenCondition && props.subPanelContext.occContext.viewKey==='EpProductBopStructureTree'"
+        },
+        "isSearchPanelOpenInEpProductBopStructureTreeViewWithSelection":{
+            "expression":"conditions.isSearchPanelOpenInEpProductBopStructureTreeView && props.subPanelContext.treeSelectionData.selected.length>0"
+        },
+        "isSearchPanelOpenInEpProductBopStructureTreeViewWithNoSelection":{
+            "expression":"conditions.isSearchPanelOpenInEpProductBopStructureTreeView && props.subPanelContext.treeSelectionData.selected.length===0"
+        },
+        "isSearchPanelOpenInEpProductBopStructureTreeViewWithTopOrLeafNodeSelected":{
+            "expression":"conditions.epIsSearchPanelOpenCondition && conditions.isTopOrLeafNodeSelectedFromSameTree"
+        },
+        "isProductBopExist": {
+            "expression": "ctx.epPageContext.functionalPlan.uid"
+        },
+         "isTopOrLeafNodeSelectedFromSameTree": {
+            "expression": "props.subPanelContext.occContext.viewKey==='EpProductBopStructureTree' && (props.subPanelContext.treeSelectionData.selected.length === 0 || ( props.subPanelContext.treeSelectionData.selected.length === 1 && (props.subPanelContext.treeSelectionData.selected[0].uid === ctx.ep.scopeObject.uid || props.subPanelContext.treeSelectionData.selected[0].isLeaf == true)))"
+        },
+        "epIsSearchPanelOpenCondition": {
+            "expression": "ctx.sidenavCommandId === 'Awb0AceUnifiedInContextSearch' && ctx.locationContext['ActiveWorkspace:Location'] === 'easyplan'"
+        },
+        "isNodeSelectedInSearchPanel": {
+            "expression": "props.subPanelContext.occContext.pwaSelection.length > 0 && props.subPanelContext.occContext.selectionsToModify.elementsToSelect.length === 0 && conditions.isSearchPanelOpenInEpProductBopStructureTreeView"
+        },
+        "hasReleaseStatus": {
+            "expression": "ctx.activeToolsAndInfoCommand.commandId === 'Awb0ReleaseStatusEffectivity'"
+        },
+        "isSharingEnabled":
+        {
+            "expression": "ctx.preferences.EP_AllowBOPSharing[0]==='true'"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initProductBopStructureContent",
+        "onUpdate": [
+            {
+                "action":"getBomlineOfSelectedObjectsAndSyncToTreeTable",
+                "observers":[
+                    "props.subPanelContext.occContext.selectionsToModify.elementsToSelect"
+                ]
+            },
+            {
+                "action": "updateSelectedModelObjectInOccContextBatchAction",
+                "observers": [
+                    "props.subPanelContext.treeSelectionData.selected"
+                ]
+            },
+            {
+                "action": "updateTopElementInCommandContext",
+                "observers": [
+                    "viewModel.ctx.ep.scopeObject"
+                ]
+            }
+        ]
+    },
+    "i18n": {
+        "search": [
+            "FunctionalPlanMessages"
+        ],
+        "GraphicVisibilityColumnName": [
+            "BvrGraphicsMessages"
+        ],
+        "ChangeIndicationColumnName": [
+            "changeIndicationMessages"
+        ],
+        "releaseStatusFlagColumnName": [
+            "AssemblyMessages"
+        ]
+    }
+}

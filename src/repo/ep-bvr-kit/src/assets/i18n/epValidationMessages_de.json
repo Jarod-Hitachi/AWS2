@@ -1,0 +1,20 @@
+{
+    "openValidationsPanelCommandTitle": "Gültigkeitsprüfungen anzeigen",
+    "closeValidationsPanelCommandTitle": "Gültigkeitsprüfungen ausblenden",
+    "runValidationsCommandTitle": "Gültigkeitsprüfungen ausführen",
+    "runValidationsMessage": "Wählen Sie einen Umfang aus und führen Sie Gültigkeitsprüfungen mithilfe des folgenden Symbols aus:",
+    "resultTableTitle": "Prüfergebnisse",
+    "detailTableTitle": "Details",
+    "messageTitle": "Gültigkeitsprüfungen",
+    "validationDetailNameColumn": "Gültigkeitsprüfung - Name",
+    "validationDetailResultColumn": "Ergebnis",
+    "validationDetailMessageColumn": "Gültigkeitsprüfung - Meldung",
+    "validationResultBomlineColumn": "Stücklisteneintrag",
+    "validationResultSummaryColumn": "Gesamtergebnis",
+    "filterPanelMessage": "Ergebnisse filtern",
+    "clear": "Löschen",
+    "noFilteredDataMessage": "Keine Ergebnisse basierend auf den angewendeten Filtern gefunden.",
+    "error": "Fehler",
+    "warning": "Warnung",
+    "pass": "Bestanden"
+}

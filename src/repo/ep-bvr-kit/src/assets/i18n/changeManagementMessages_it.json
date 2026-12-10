@@ -1,0 +1,14 @@
+{
+    "showChangeSummaryCommandTitle": "Mostra riepilogo delle modifiche",
+    "hideChangeSummaryCommandTitle": "Nascondi riepilogo delle modifiche",
+    "epShowAssociateCnWpPopupTitle": "Tieni traccia del lavoro",
+    "epShowAssociateCnWpPopupDesc": "Selezionare un avviso di modifica per tenere traccia delle modifiche apportate a \"{0}\".",
+    "epWpTrackOptionText": "Traccia con l'avviso di modifica:",
+    "epWpWithoutTrackOptionText": "Lavora senza tenere traccia delle modifiche",
+    "epCMImplementsMissingInfoMessage": "Questo MCN è un avviso di modifica di produzione autonomo, in quanto non è collegato ad un avviso di modifica tecnica.",
+    "epContinue": "Continua",
+    "epCancel": "Annulla",
+    "epReadOnlyChangeNotice": "L'avviso di modifica selezionato è di sola lettura. Non si terrà traccia delle modifiche apportate alla MBOM.",
+    "epContinueWithoutTrackingButtonTitle": "Continua senza traccia",
+    "activeMcnNotExist": "Impossibile utilizzare l'avviso di modifica \"{0}\" per il tracciamento delle modifiche, poiché la relativa relazione \"Implementa\" non è stata specificata."
+}

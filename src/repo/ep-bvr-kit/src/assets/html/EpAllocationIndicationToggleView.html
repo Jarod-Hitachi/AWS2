@@ -1,0 +1,10 @@
+<aw-togglebutton class="aw-ep-indicationToggle" prop="data.allocationIndicationToggleCommand"
+    action="toggleAllocationIndicator" enable-when="conditions.isToggleButtonEnabled"></aw-togglebutton>
+
+<div exist-when="conditions.isAllocationIndicationModeOn" class="aw-ep-assignmentIndicationCount h-12">
+    <div aw-repeat="chipConfig : data.allocationChips" class="aw-mfeChip-container"
+        title="{{chipConfig.tooltip}}">
+        <aw-icon class="aw-mfeChip-icon" icon-id="{{chipConfig.icon}}"></aw-icon>
+        <div class="aw-mfeChip-value">{{chipConfig.value}}</div>
+    </div>
+</div>

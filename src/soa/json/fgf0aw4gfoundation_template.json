@@ -1,0 +1,659 @@
+{
+  "BusinessObjectInterface": [
+    {
+      "createRelease": "Awp04.0.0",
+      "description": "Interface Name for Business Object Awb0Element",
+      "libraryName": "Fgf0aw4gfoundation",
+      "name": "Awb0Element",
+      "namespace": "fgf0::Teamcenter::Fgf0aw4gfoundation",
+      "primaryInterface": "false",
+      "typeName": "Awb0Element"
+    },
+    {
+      "createRelease": "Awp04.0.0",
+      "description": "Interface Name for Business Object Fgf0BaselineRevProvider",
+      "libraryName": "Fgf0aw4gfoundation",
+      "name": "Fgf0BaselineRevProvider",
+      "namespace": "Teamcenter::Fgf0aw4gfoundation",
+      "primaryInterface": "true",
+      "typeName": "Fgf0BaselineRevProvider"
+    },
+    {
+      "createRelease": "Awp04.1.0",
+      "description": "Interface Name for Business Object Fgf0SourceContextProvider",
+      "libraryName": "Fgf0aw4gfoundation",
+      "name": "Fgf0SourceContextProvider",
+      "namespace": "Teamcenter::Fgf0aw4gfoundation",
+      "primaryInterface": "true",
+      "typeName": "Fgf0SourceContextProvider"
+    },
+    {
+      "createRelease": "Awp03.1.0",
+      "description": "Interface Name for Business Object Fgf0BookmarkData",
+      "libraryName": "Fgf0aw4gfoundation",
+      "name": "Fgf0BookmarkData",
+      "namespace": "Teamcenter::Fgf0aw4gfoundation",
+      "primaryInterface": "true",
+      "typeName": "Fgf0BookmarkData"
+    },
+    {
+      "createRelease": "Awp03.1.0",
+      "description": "Interface Name for Business Object Fgf0ConfiguredAttrGroupProvider",
+      "libraryName": "Fgf0aw4gfoundation",
+      "name": "Fgf0ConfiguredAttrGroupProvider",
+      "namespace": "Teamcenter::Fgf0aw4gfoundation",
+      "primaryInterface": "true",
+      "typeName": "Fgf0ConfiguredAttrGroupProvider"
+    },
+    {
+      "createRelease": "Awp03.1.0",
+      "description": "Interface Name for Business Object Fgf0MappedPartitionsProvider",
+      "libraryName": "Fgf0aw4gfoundation",
+      "name": "Fgf0MappedPartitionsProvider",
+      "namespace": "Teamcenter::Fgf0aw4gfoundation",
+      "primaryInterface": "true",
+      "typeName": "Fgf0MappedPartitionsProvider"
+    },
+    {
+      "createRelease": "Awp03.1.0",
+      "description": "Interface Name for Business Object Fgf0ParentPartitionsProvider",
+      "libraryName": "Fgf0aw4gfoundation",
+      "name": "Fgf0ParentPartitionsProvider",
+      "namespace": "Teamcenter::Fgf0aw4gfoundation",
+      "primaryInterface": "true",
+      "typeName": "Fgf0ParentPartitionsProvider"
+    },
+    {
+      "createRelease": "Awp03.1.0",
+      "description": "Interface Name for Business Object Fgf0PartitionSchemeProvider",
+      "libraryName": "Fgf0aw4gfoundation",
+      "name": "Fgf0PartitionSchemeProvider",
+      "namespace": "Teamcenter::Fgf0aw4gfoundation",
+      "primaryInterface": "true",
+      "typeName": "Fgf0PartitionSchemeProvider"
+    },
+    {
+      "createRelease": "Awp03.1.0",
+      "description": "Interface Name for Business Object Fgf0PtnMapSrcPtnsProvider",
+      "libraryName": "Fgf0aw4gfoundation",
+      "name": "Fgf0PtnMapSrcPtnsProvider",
+      "namespace": "Teamcenter::Fgf0aw4gfoundation",
+      "primaryInterface": "true",
+      "typeName": "Fgf0PtnMapSrcPtnsProvider"
+    },
+    {
+      "createRelease": "Awp04.2.0",
+      "description": "Interface Name for Business Object Fgf0PtnSchemeTypeProvider",
+      "libraryName": "Fgf0aw4gfoundation",
+      "name": "Fgf0PtnSchemeTypeProvider",
+      "namespace": "Teamcenter::Fgf0aw4gfoundation",
+      "primaryInterface": "true",
+      "typeName": "Fgf0PtnSchemeTypeProvider"
+    },
+    {
+      "createRelease": "Awp03.1.0",
+      "description": "Interface Name for Business Object Fgf0RealizedPartitionsProvider",
+      "libraryName": "Fgf0aw4gfoundation",
+      "name": "Fgf0RealizedPartitionsProvider",
+      "namespace": "Teamcenter::Fgf0aw4gfoundation",
+      "primaryInterface": "true",
+      "typeName": "Fgf0RealizedPartitionsProvider"
+    }
+  ],
+  "Date": "Tue Jul 11 11:11:13 AM 2023",
+  "Library": [
+    {
+      "createRelease": "tc11000.2.1",
+      "description": "SOA Service Library for Active Worspace 4GFoundation Template.",
+      "isThirdParty": "false",
+      "name": "Fgf0SoaAW4GFoundation",
+      "namespace": "Fgf0::Soa::AW4GFoundation",
+      "serviceLibrary": "true"
+    },
+    {
+      "DependentOn": [
+        {
+          "name": "metaframework"
+        },
+        {
+          "name": "tccore"
+        },
+        {
+          "name": "tc"
+        },
+        {
+          "name": "cxpom"
+        },
+        {
+          "name": "awb0occmgmt"
+        },
+        {
+          "name": "awp0aws2"
+        },
+        {
+          "name": "mdl0model"
+        },
+        {
+          "name": "ptn0partition"
+        }
+      ],
+      "createRelease": "tc10000.1.2",
+      "description": "Active Workspace library for 4G foundation template.",
+      "isThirdParty": "false",
+      "name": "Fgf0aw4gfoundation",
+      "namespace": "",
+      "serviceLibrary": "false"
+    }
+  ],
+  "Operation": [
+    {
+      "ParameterInfo": [
+        {
+          "description": "contentsToBeDetached List of variant configurable elements from which build condition expression needs to be removed and updated.",
+          "parameterName": "contentsToBeDetached"
+        }
+      ],
+      "canOverride": "false",
+      "component": "Awb0ActiveWorkspaceBOM",
+      "createRelease": "tc11000.2.1",
+      "dependencies": "",
+      "description": "This operation removes the build condition expression and updates the expression on input <b>Awb0Element</b>.",
+      "exceptionCondition": "",
+      "id": "detachBuildCondition#const,Fgf0::Soa::Internal::AW4GFoundation::_2016_04::BuildConditionManagement::DetachBuildConditionDataInput,&",
+      "interface": "Fgf0::Soa::AW4GFoundation::BuildConditionManagement",
+      "isPostActionAllowed": "false",
+      "isPreActionAllowed": "false",
+      "isPreConditionAllowed": "false",
+      "isPublished": "false",
+      "name": "detachBuildCondition",
+      "opTemplate": "Fgf0::Soa::Internal::AW4GFoundation::_2016_04::BuildConditionManagement::DetachBuildConditionResponse#Fgf0::Soa::AW4GFoundation::BuildConditionManagement::detachBuildCondition#const,Fgf0::Soa::Internal::AW4GFoundation::_2016_04::BuildConditionManagement::DetachBuildConditionDataInput,&",
+      "returnDescription": "The contents from which build condition expressions are removed and updated.The following partial errors may be returned.<br />174005 - Detach build condition action failed. Please report this error to your system administrator.",
+      "useCase": ""
+    },
+    {
+      "ParameterInfo": [
+        {
+          "description": "Can delete an Awb0Element",
+          "parameterName": "verdict"
+        }
+      ],
+      "canOverride": "false",
+      "component": "",
+      "createRelease": "tc14000.0.0",
+      "dependencies": "",
+      "description": "Determines if the object can be deleted.",
+      "exceptionCondition": "",
+      "id": "fgf0CanDelete#bool,*",
+      "interface": "fgf0::Teamcenter::Fgf0aw4gfoundation::Awb0Element",
+      "isPostActionAllowed": "false",
+      "isPreActionAllowed": "false",
+      "isPreConditionAllowed": "false",
+      "isPublished": "false",
+      "name": "fgf0CanDelete",
+      "opTemplate": "int#fgf0::Teamcenter::Fgf0aw4gfoundation::Awb0Element::fgf0CanDelete#bool,*",
+      "returnDescription": "",
+      "useCase": ""
+    },
+    {
+      "ParameterInfo": [
+        {
+          "description": "Determines if the element can be unassigned from its parent partition element.",
+          "parameterName": "verdict"
+        }
+      ],
+      "canOverride": "false",
+      "component": "",
+      "createRelease": "tc14000.0.0",
+      "dependencies": "",
+      "description": "Checks if the object be unassigned from the parent partition object.",
+      "exceptionCondition": "",
+      "id": "fgf0CanUnassignPtnMember#bool,*",
+      "interface": "fgf0::Teamcenter::Fgf0aw4gfoundation::Awb0Element",
+      "isPostActionAllowed": "false",
+      "isPreActionAllowed": "false",
+      "isPreConditionAllowed": "false",
+      "isPublished": "false",
+      "name": "fgf0CanUnassignPtnMember",
+      "opTemplate": "int#fgf0::Teamcenter::Fgf0aw4gfoundation::Awb0Element::fgf0CanUnassignPtnMember#bool,*",
+      "returnDescription": "",
+      "useCase": ""
+    },
+    {
+      "ParameterInfo": [
+        {
+          "description": "This is the verdict if the Organization command is visible or not.",
+          "parameterName": "verdict"
+        }
+      ],
+      "canOverride": "false",
+      "component": "",
+      "createRelease": "Awp04.3.0",
+      "dependencies": "",
+      "description": "Check if Organization command is visible for input Business Object.",
+      "exceptionCondition": "",
+      "id": "fgf0IsOrganizationCmdVisible#bool,*",
+      "interface": "fgf0::Teamcenter::Fgf0aw4gfoundation::Awb0Element",
+      "isPostActionAllowed": "false",
+      "isPreActionAllowed": "false",
+      "isPreConditionAllowed": "false",
+      "isPublished": "false",
+      "name": "fgf0IsOrganizationCmdVisible",
+      "opTemplate": "int#fgf0::Teamcenter::Fgf0aw4gfoundation::Awb0Element::fgf0IsOrganizationCmdVisible#bool,*",
+      "returnDescription": "",
+      "useCase": ""
+    },
+    {
+      "ParameterInfo": [
+        {
+          "description": "List of input data containing recipe container, product configuration and list of recipes to be saved.",
+          "parameterName": "input"
+        }
+      ],
+      "canOverride": "false",
+      "component": "Fgf0AW4GFoundation",
+      "createRelease": "tc11000.2.1",
+      "dependencies": "",
+      "description": "This operation saves the recipe on recipe container.",
+      "exceptionCondition": "",
+      "id": "saveRecipe#const,std::vector<Fgf0::Soa::Internal::AW4GFoundation::_2016_04::SubsetManagement::SaveRecipeDataInput>,&",
+      "interface": "Fgf0::Soa::AW4GFoundation::SubsetManagement",
+      "isPostActionAllowed": "false",
+      "isPreActionAllowed": "false",
+      "isPreConditionAllowed": "false",
+      "isPublished": "false",
+      "name": "saveRecipe",
+      "opTemplate": "Teamcenter::Soa::Server::ServiceData#Fgf0::Soa::AW4GFoundation::SubsetManagement::saveRecipe#const,std::vector<Fgf0::Soa::Internal::AW4GFoundation::_2016_04::SubsetManagement::SaveRecipeDataInput>,&",
+      "returnDescription": "The updated recipeContainer.The following partial errors may be returned.<br />174002 : Failed to save recipe on selected recipe container.",
+      "useCase": ""
+    }
+  ],
+  "OperationTemplate": [
+    {
+      "OperationParameter": [
+        {
+          "OperationParameterDataTypeRef": [
+            {
+              "dataType": "Fgf0::Soa::Internal::AW4GFoundation::_2016_04::BuildConditionManagement::DetachBuildConditionDataInput",
+              "qualifier": "&"
+            }
+          ],
+          "const": "true",
+          "defaultValue": "",
+          "description": "contentsToBeDetached List of variant configurable elements from which build condition expression needs to be removed and updated.",
+          "freeOutputMemory": "false",
+          "inputOutput": "Input",
+          "name": "contentsToBeDetached"
+        }
+      ],
+      "OperationReturnDataTypeRef": [
+        {
+          "dataType": "Fgf0::Soa::Internal::AW4GFoundation::_2016_04::BuildConditionManagement::DetachBuildConditionResponse",
+          "qualifier": ""
+        }
+      ],
+      "accessControl": "false",
+      "const": "false",
+      "createRelease": "tc11000.2.1",
+      "description": "This operation removes the build condition expression and updates the expression on input <b>Awb0Element</b>.",
+      "id": "Fgf0::Soa::Internal::AW4GFoundation::_2016_04::BuildConditionManagement::DetachBuildConditionResponse#Fgf0::Soa::AW4GFoundation::BuildConditionManagement::detachBuildCondition#const,Fgf0::Soa::Internal::AW4GFoundation::_2016_04::BuildConditionManagement::DetachBuildConditionDataInput,&",
+      "name": "Fgf0::Soa::AW4GFoundation::BuildConditionManagement::detachBuildCondition",
+      "returnConst": "false",
+      "returnDescription": "The contents from which build condition expressions are removed and updated.The following partial errors may be returned.<br />174005 - Detach build condition action failed. Please report this error to your system administrator.",
+      "returnFreeMemory": "false",
+      "static": "false"
+    },
+    {
+      "OperationParameter": [
+        {
+          "OperationParameterDataTypeRef": [
+            {
+              "DataTypeRefParam": [
+                {
+                  "dataType": "Fgf0::Soa::Internal::AW4GFoundation::_2016_04::SubsetManagement::SaveRecipeDataInput",
+                  "qualifier": ""
+                }
+              ],
+              "dataType": "std::vector",
+              "qualifier": "&"
+            }
+          ],
+          "const": "true",
+          "defaultValue": "",
+          "description": "List of input data containing recipe container, product configuration and list of recipes to be saved.",
+          "freeOutputMemory": "false",
+          "inputOutput": "Input",
+          "name": "input"
+        }
+      ],
+      "OperationReturnDataTypeRef": [
+        {
+          "dataType": "Teamcenter::Soa::Server::ServiceData",
+          "qualifier": ""
+        }
+      ],
+      "accessControl": "false",
+      "const": "false",
+      "createRelease": "tc11000.2.1",
+      "description": "This operation saves the recipe on recipe container.",
+      "id": "Teamcenter::Soa::Server::ServiceData#Fgf0::Soa::AW4GFoundation::SubsetManagement::saveRecipe#const,std::vector<Fgf0::Soa::Internal::AW4GFoundation::_2016_04::SubsetManagement::SaveRecipeDataInput>,&",
+      "name": "Fgf0::Soa::AW4GFoundation::SubsetManagement::saveRecipe",
+      "returnConst": "false",
+      "returnDescription": "The updated recipeContainer.The following partial errors may be returned.<br />174002 : Failed to save recipe on selected recipe container.",
+      "returnFreeMemory": "false",
+      "static": "false"
+    },
+    {
+      "OperationParameter": [
+        {
+          "OperationParameterDataTypeRef": [
+            {
+              "dataType": "bool",
+              "qualifier": "*"
+            }
+          ],
+          "const": "false",
+          "defaultValue": "",
+          "description": "Can delete an Awb0Element",
+          "freeOutputMemory": "false",
+          "inputOutput": "Output",
+          "name": "verdict"
+        }
+      ],
+      "OperationReturnDataTypeRef": [
+        {
+          "dataType": "int",
+          "qualifier": ""
+        }
+      ],
+      "accessControl": "false",
+      "const": "false",
+      "createRelease": "tc14000.0.0",
+      "description": "Determines if the object can be deleted.",
+      "id": "int#fgf0::Teamcenter::Fgf0aw4gfoundation::Awb0Element::fgf0CanDelete#bool,*",
+      "name": "fgf0::Teamcenter::Fgf0aw4gfoundation::Awb0Element::fgf0CanDelete",
+      "returnConst": "false",
+      "returnDescription": "",
+      "returnFreeMemory": "false",
+      "static": "false"
+    },
+    {
+      "OperationParameter": [
+        {
+          "OperationParameterDataTypeRef": [
+            {
+              "dataType": "bool",
+              "qualifier": "*"
+            }
+          ],
+          "const": "false",
+          "defaultValue": "",
+          "description": "Determines if the element can be unassigned from its parent partition element.",
+          "freeOutputMemory": "false",
+          "inputOutput": "Output",
+          "name": "verdict"
+        }
+      ],
+      "OperationReturnDataTypeRef": [
+        {
+          "dataType": "int",
+          "qualifier": ""
+        }
+      ],
+      "accessControl": "false",
+      "const": "false",
+      "createRelease": "tc14000.0.0",
+      "description": "Checks if the object be unassigned from the parent partition object.",
+      "id": "int#fgf0::Teamcenter::Fgf0aw4gfoundation::Awb0Element::fgf0CanUnassignPtnMember#bool,*",
+      "name": "fgf0::Teamcenter::Fgf0aw4gfoundation::Awb0Element::fgf0CanUnassignPtnMember",
+      "returnConst": "false",
+      "returnDescription": "",
+      "returnFreeMemory": "false",
+      "static": "false"
+    },
+    {
+      "OperationParameter": [
+        {
+          "OperationParameterDataTypeRef": [
+            {
+              "dataType": "bool",
+              "qualifier": "*"
+            }
+          ],
+          "const": "false",
+          "defaultValue": "",
+          "description": "This is the verdict if the Organization command is visible or not.",
+          "freeOutputMemory": "false",
+          "inputOutput": "Output",
+          "name": "verdict"
+        }
+      ],
+      "OperationReturnDataTypeRef": [
+        {
+          "dataType": "int",
+          "qualifier": ""
+        }
+      ],
+      "accessControl": "false",
+      "const": "false",
+      "createRelease": "Awp04.3.0",
+      "description": "Check if Organization command is visible for input Business Object.",
+      "id": "int#fgf0::Teamcenter::Fgf0aw4gfoundation::Awb0Element::fgf0IsOrganizationCmdVisible#bool,*",
+      "name": "fgf0::Teamcenter::Fgf0aw4gfoundation::Awb0Element::fgf0IsOrganizationCmdVisible",
+      "returnConst": "false",
+      "returnDescription": "",
+      "returnFreeMemory": "false",
+      "static": "false"
+    }
+  ],
+  "ServiceInterface": [
+    {
+      "createRelease": "tc11000.2.1",
+      "dependencies": "",
+      "description": "<i>BuildConditionManagement</i> provides the capability to manipulate build condition expression on the content that it is associated with. This service is applicable for the contents of 4G structures that support variant expressions.",
+      "libraryName": "Fgf0SoaAW4GFoundation",
+      "name": "BuildConditionManagement",
+      "namespace": "Fgf0::Soa::AW4GFoundation",
+      "serviceLibraryRef": ""
+    },
+    {
+      "createRelease": "tc11000.2.1",
+      "dependencies": "",
+      "description": "SubsetManagement service provides the capability to save recipe on recipe container for Active Workspace. This service is available for 4G structures which uses subsets.",
+      "libraryName": "Fgf0SoaAW4GFoundation",
+      "name": "SubsetManagement",
+      "namespace": "Fgf0::Soa::AW4GFoundation",
+      "serviceLibraryRef": ""
+    }
+  ],
+  "Struct": [
+    {
+      "StructElement": [
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "std::string"
+            }
+          ],
+          "description": "The type of search criteria represented in this structure. The list of valid values are: <br /><ul><ul><li type=\"disc\"><b>Attribute</b>: Indicates a property based search term</li><li type=\"disc\"><b>BoxZone</b>: Indicates a type of spatial search term</li><li type=\"disc\"><b>PlaneZone</b>: Indicates a type of spatial search term</li><li type=\"disc\"><b>Proximity</b>: Indicates a type spatial search term</li><li type=\"disc\"><b>ClosureRule</b>: Indicates a closure rule search term</li><li type=\"disc\"><b>Group</b>: Indicates a groups of multiple search terms</li><li type=\"disc\"><b>Partition</b>: Indicates a partition based search term</li></ul></ul>",
+          "name": "criteriaType"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "DataTypeRefParam": [
+                {
+                  "dataType": "std::string"
+                }
+              ],
+              "dataType": "std::vector"
+            }
+          ],
+          "description": "A list of internal values used within this search term.",
+          "name": "criteriaValues"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "std::string"
+            }
+          ],
+          "description": "A user-friendly string representation of this search term.",
+          "name": "criteriaDisplayValue"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "std::string"
+            }
+          ],
+          "description": "The search term operator indicating the logic for combining this search term. The list of valid values are:<br /><ul><ul><li type=\"disc\"><b>Include</b> (OR)</li><li type=\"disc\"><b>Filter</b> (AND)</li><li type=\"disc\"><b>Exclude</b> (NOT)</li></ul></ul>",
+          "name": "criteriaOperatorType"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "DataTypeRefParam": [
+                {
+                  "dataType": "Fgf0::Soa::Internal::AW4GFoundation::_2016_04::SubsetManagement::Criteria"
+                }
+              ],
+              "dataType": "std::vector"
+            }
+          ],
+          "description": "A grouping of multiple search terms. This will be empty if the recipe contains no groups.",
+          "name": "subCriteria"
+        }
+      ],
+      "createRelease": "tc11000.2.1",
+      "description": "Criteria provide information about recipe to search occurrences in a product.",
+      "isPublished": "false",
+      "name": "Criteria",
+      "namespace": "Fgf0::Soa::Internal::AW4GFoundation::_2016_04::SubsetManagement",
+      "scope": "Fgf0::Soa::AW4GFoundation::SubsetManagement"
+    },
+    {
+      "StructElement": [
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "Teamcenter::Awb0ProductContextInfo"
+            }
+          ],
+          "description": "<b>Awb0ProductContextInfo</b> object containing the product with its configuration information.",
+          "name": "productInfo"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "DataTypeRefParam": [
+                {
+                  "dataType": "Teamcenter::Awb0Element"
+                }
+              ],
+              "dataType": "std::vector"
+            }
+          ],
+          "description": "List of variant configurable elements to be detached from build condition.",
+          "name": "contentsToDetach"
+        }
+      ],
+      "createRelease": "tc11000.2.1",
+      "description": "DetachBuildConditionDataInput List of contents variant configurable elements from which build condition expression needs to be detached.",
+      "isPublished": "false",
+      "name": "DetachBuildConditionDataInput",
+      "namespace": "Fgf0::Soa::Internal::AW4GFoundation::_2016_04::BuildConditionManagement",
+      "scope": "Fgf0::Soa::AW4GFoundation::BuildConditionManagement"
+    },
+    {
+      "StructElement": [
+        {
+          "DataTypeRefParam": [
+            {
+              "DataTypeRefParam": [
+                {
+                  "dataType": "Teamcenter::Awb0Element"
+                }
+              ],
+              "dataType": "std::vector"
+            }
+          ],
+          "description": "List of variant configurable elements detached from their respective build conditions.",
+          "name": "detachedContents"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "DataTypeRefParam": [
+                {
+                  "dataType": "Teamcenter::Awb0Element"
+                }
+              ],
+              "dataType": "std::vector"
+            }
+          ],
+          "description": "List of build conditions not associated with any content.",
+          "name": "buildConditions"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "Teamcenter::Soa::Server::ServiceData"
+            }
+          ],
+          "description": "Contains the list of all Business Objects that make up the output, as well as any errors that might have occurred as part of the service invocation.",
+          "name": "serviceData"
+        }
+      ],
+      "createRelease": "tc11000.2.1",
+      "description": "DetachBuildConditionResponse contain variant configurable elements from which input expressions are removed and build conditions those are not associated with any other content.",
+      "isPublished": "false",
+      "name": "DetachBuildConditionResponse",
+      "namespace": "Fgf0::Soa::Internal::AW4GFoundation::_2016_04::BuildConditionManagement",
+      "scope": "Fgf0::Soa::AW4GFoundation::BuildConditionManagement"
+    },
+    {
+      "StructElement": [
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "Teamcenter::Awb0ProductContextInfo"
+            }
+          ],
+          "description": "Awb0ProductContextInfo object containing the product and configuration.",
+          "name": "productInfo"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "Teamcenter::WorkspaceObject"
+            }
+          ],
+          "description": "Recipe container on which recipe to be saved. Valid business object types are Mdl0SubsetDefinition and Cpd0Workset.",
+          "name": "recipeContainer"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "DataTypeRefParam": [
+                {
+                  "dataType": "Fgf0::Soa::Internal::AW4GFoundation::_2016_04::SubsetManagement::Criteria"
+                }
+              ],
+              "dataType": "std::vector"
+            }
+          ],
+          "description": "List of search criteria which are to be saved and set on recipe container recipeContainer.",
+          "name": "recipe"
+        }
+      ],
+      "createRelease": "tc11000.2.1",
+      "description": "SaveRecipeDataInput contains recipe container on which recipe to be saved, product configuration and list of recipe.",
+      "isPublished": "false",
+      "name": "SaveRecipeDataInput",
+      "namespace": "Fgf0::Soa::Internal::AW4GFoundation::_2016_04::SubsetManagement",
+      "scope": "Fgf0::Soa::AW4GFoundation::SubsetManagement"
+    }
+  ],
+  "TcVersion": "tc2312.0000",
+  "xmlns": "http://teamcenter.com/BusinessModel/TcBusinessData"
+}

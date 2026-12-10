@@ -1,0 +1,109 @@
+    {
+    "schemaVersion": "1.0.0",
+
+    "data":
+    {
+        "mdl0model_object":
+        {
+            "type": "STRING",
+            "isEditable": true,
+            "dbValue": ""
+        },
+        "ptn0partition_scheme_type":
+        {
+            "type": "STRING",
+            "isEditable": true,
+            "dbValue": ""
+        },
+        "ptn0SourceObject":
+        {
+            "type": "STRING",
+            "isEditable": true,
+            "dbValue": ""
+        }
+    },
+    "actions":{
+        "initializeDataForAddPartition": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "initializePartitionScheme"
+                },
+                {
+                    "action": "loadModelObject",
+                    "condition":"conditions.isProductApplicationModel"
+                },
+                {
+                    "action": "loadPartitionSourceObject" ,
+                    "condition":"conditions.isProductItemRevision"
+
+                },
+                {
+                    "action": "updateDataSource"
+                }
+            ]
+        },
+        "updateDataSource": {
+            "actionType": "JSFunction",
+            "method": "addHtmlPanelInDataSource",
+            "inputData": {
+                "data": "{{data}}",
+                "type": "{{data.subPanelContext.xrtType}}",
+                "panelID": "Fgf0SetConditionalElementInfo"
+            },
+            "deps": "js/addObjectUtils"
+        },
+        "initializePartitionScheme" :{
+            "actionType": "JSFunction",
+            "method" : "getObject",
+            "inputData":
+            {
+                "data":"{{subPanelContext.occContext.productContextInfo.props.fgf0PartitionScheme.dbValues[0]}}"
+            },
+             "outputData":
+            {
+                "ptn0partition_scheme_type.dbValue": "modelType.uid"
+            },
+            "deps": "soa/kernel/clientDataModel"
+        },
+        "loadModelObject" :{
+            "actionType": "JSFunction",
+            "method" : "getObject",
+            "inputData":
+            {
+                "data":"{{subPanelContext.occContext.productContextInfo.props.awb0Product.dbValues[0]}}"
+            },
+             "outputData":
+            {
+                "mdl0model_object.dbValue": "uid"
+            },
+            "deps": "soa/kernel/clientDataModel"
+        },
+        "loadPartitionSourceObject" :{
+            "actionType": "JSFunction",
+            "method" : "getObject",
+            "inputData":
+            {
+                "data":"{{subPanelContext.occContext.productContextInfo.props.fgf0PartitionScheme.dbValues[0]}}"
+            },
+             "outputData":
+            {
+                "ptn0SourceObject.dbValue": "uid"
+            },
+            "deps": "soa/kernel/clientDataModel"
+        }
+    },
+
+    "conditions":{
+        "isProductApplicationModel": {
+            "expression": "subPanelContext.occContext.supportedFeatures.Fgf0EnableConfigurationPanelFeature !=undefined && subPanelContext.occContext.supportedFeatures.Fgf0EnableConfigurationPanelFeature === true"
+        },
+        "isProductItemRevision": {
+            "expression": "subPanelContext.occContext.supportedFeatures.Awb0EnableConfigurationPanelFeature !=undefined && subPanelContext.occContext.supportedFeatures.Awb0EnableConfigurationPanelFeature === true"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initializeDataForAddPartition"
+    },
+    "onEvent": []
+}

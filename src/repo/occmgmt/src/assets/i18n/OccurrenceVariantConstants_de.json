@@ -1,0 +1,8 @@
+{
+    "awb0_variantCommands": "Variantenbefehle",
+    "showExcludedByVariants": "Ausgeschlossen durch Varianten anzeigen",
+    "Awb0AddNewVariantRuleCmdDesc": "Weitere Variantenregel zum Konfigurieren der Struktur hinzufügen.",
+    "Awb0ShowUnconfiguredByVariantsDesc": "Anzeigen oder Ausblenden von Positionen, die durch die aktuell angewendete Variantenkonfiguration ausgeschlossen werden.",
+    "Awb0SaveVariantRuleDesc": "Änderungen an der Variantenregel speichern.",
+    "configure":"Konfigurieren"
+}

@@ -1,0 +1,8 @@
+<aw-row>
+    <aw-command-panel-section class="arrangeAvailableColumnsSection" caption="i18n.availableColumnsTitle" name="arrangeAvailableColumnsSection" collapsed="disabled">
+        <aw-list-filter dataprovider="subPanelContext.dataProviderAvailableColumnConfigs" prop="subPanelContext.filterAvailableBox">
+            <span class="columnName" title="{{item.tooltipDescription}}">{{item.displayName}}</span>
+        </aw-list-filter>
+        <aw-link prop="loadMoreColumnsTitle" action="loadMoreColumnsAction" visible-when="!subPanelContext.arrangeData.isLoadingAdditionalColumns && subPanelContext.arrangeData.columnConfigId"></aw-link>
+    </aw-command-panel-section>
+</aw-row>

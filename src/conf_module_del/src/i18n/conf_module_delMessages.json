@@ -1,0 +1,5 @@
+{
+    "helloText": "!! Hello World !!",
+	"deleteSingleFailureMessage": "\"{0}\" was not deleted. {1}",
+    "deleteMultipleFailureMessage":"{0} of {1} were not deleted. Would you like to cut instead?"
+}

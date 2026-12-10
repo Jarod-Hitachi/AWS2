@@ -1,0 +1,177 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "provider": {
+            "label": "{{i18n.highLevelPlanningTaskTitle}}",
+            "priority": 3,
+            "name": "highLevelPlanning",
+            "clientScopeURI": "highLevelPlanning",
+            "nameToken": "highLevelPlanning",
+            "unifiedInContextSearchTitle": ""
+        },
+        "awSubLocationPref": {
+            "hideRightWall": true
+        },
+        "occContext": {
+            "initialValues": {
+                "viewKey": "",
+                "productContextInfo": null,
+                "elementToPCIMapCount": null,
+                "unifiedInContextSearchTitle": "",
+                "supportedFeatures": {
+                    "Awb0ScopedFindInStructure": true
+                },
+                "skipReloadOnConfigParamChange": true,
+                "unifiedInContextSearchConfig": {
+                    "disableSearchScope": false,
+                    "selectSearchScopeCheckbox": true
+                },
+                "currentState": {
+                    "c_uid": null
+                }
+            },
+            "meta": {}
+        },
+        "sharedSelectionData": {
+            "initialValues": {
+                "isPertModeActive": false,
+                "isPRIModeActive": false
+            },
+            "meta": {}
+        },
+        "configurationChipsData": {
+            "initialValues": {},
+            "meta": {}
+        },
+        "sourceSelectionData": {
+            "initialValues": {
+                "selected": []
+            },
+            "meta": {}
+        },
+        "targetSelectionData": {
+            "initialValues": {
+                "selected": []
+            },
+            "meta": {}
+        }
+    },
+    "actions": {
+        "resetHiddenContentPanelVisibility": {
+            "actionType": "JSFunction",
+            "method": "unRegisterCtx",
+            "inputData": {
+                "path": "mfeHiddenPanels"
+            },
+            "deps": "js/appCtxService"
+        },
+        "customDialogAction":{
+            "actionType": "dialog",
+            "inputData": {
+                "options": {}
+            }
+        },
+        "handleCompleteEvent": {
+            "actionType": "JSFunction",
+            "method": "handleCompleteEvent",
+            "inputData": {
+                "provider": "{{parameters.eventData}}"
+            },
+            "deps": "js/AwBaseSublocationService"
+        },
+        "initialize": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "initializeEPPage"
+                },
+                {
+                    "action": "initialiseConfigurationChips"
+                }
+            ]
+        },
+        "initializeEPPage": {
+            "actionType": "JSFunctionAsync",
+            "method": "initializeEPPage",
+            "inputData": {
+                "provider": "{{data.provider}}"
+            },
+            "outputData": {
+                "stateContext": "stateContext",
+                "propertyPolicyId": "propertyPolicyId"
+            },
+            "deps": "js/epInitializationService"
+        },
+        "initialiseConfigurationChips": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetContext": "{{fields.configurationChipsData}}",
+                "updatedValues": {
+                    "ebomStructure": "{{ctx.epPageContext.ebomStructure}}",
+                    "ebomPCI": "{{ctx.epTaskPageContext.ebomPCI}}",
+                    "ebomStructureConfigFlags": "{{ctx.epTaskPageContext.ebomStructureConfigFlags}}",
+                    "mbomStructure": "{{ctx.epPageContext.mbomStructure}}",
+                    "mbomPCI": "{{ctx.epTaskPageContext.mbomPCI}}",
+                    "mbomStructureConfigFlags": "{{ctx.epTaskPageContext.mbomStructureConfigFlags}}",
+                    "processStructure": "{{ctx.epPageContext.processStructure}}",
+                    "processPCI": "{{ctx.epTaskPageContext.processPCI}}",
+                    "processStructureConfigFlags": "{{ctx.epTaskPageContext.processStructureConfigFlags}}",
+                    "rootPlant": "{{ctx.epPageContext.rootPlant}}",
+                    "plantPCI": "{{ctx.epTaskPageContext.plantPCI}}",
+                    "rootPlantConfigFlags": "{{ctx.epTaskPageContext.rootPlantConfigFlags}}",
+                    "functionalPlan": "{{ctx.epPageContext.functionalPlan}}",
+                    "functionalPlanPCI": "{{ctx.epTaskPageContext.functionalPlanPCI}}",
+                    "functionalPlanConfigFlags": "{{ctx.epTaskPageContext.functionalPlanConfigFlags}}"
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "updateSearchCommandTitleInProvider": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "unifiedInContextSearchTitle": "{{data.occContext.unifiedInContextSearchTitle}}"
+            },
+            "outputData": {
+                "provider.unifiedInContextSearchTitle": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initialize",
+        "onUnmount": "resetHiddenContentPanelVisibility",
+        "onUpdate": [
+            {
+                "action": "updateSearchCommandTitleInProvider",
+                "observers": [
+                    "viewModel.atomicData.occContext.unifiedInContextSearchTitle"
+                ]
+            }
+        ]
+    },
+    "onEvent": [
+        {
+            "eventId": "ep.pageContext.changed",
+            "action": "initialiseConfigurationChips"
+        },
+        {
+            "eventId": "complete",
+            "action": "handleCompleteEvent",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        }
+    ],
+    "conditions": {
+        "isVariantConfigurationMode": {
+            "expression": {
+                "$source": "ctx.epPageContext.showVariantConfigurationPanel",
+                "$query": {
+                    "$eq": true
+                }
+            }
+        }
+    }
+}

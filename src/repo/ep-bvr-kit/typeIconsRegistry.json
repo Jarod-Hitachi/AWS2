@@ -1,0 +1,73 @@
+{
+  "$schema": "declarativeTypeIconsRegistrySchema-1.0.0",
+  "typeIconsRegistry": {
+    "BOMLine": {
+      "type": {
+        "names": [
+          "BOMLine"
+        ],
+        "prop": {
+          "names": [
+            "bl_revision"
+          ],
+          "type": {
+            "names": [
+              "BusinessObject"
+            ]
+          }
+        }
+      }
+    },
+    "Mfg0BvrProcess_typeFunctionalGroupRevision48": {
+      "type": {
+        "names": [
+          "Mfg0BvrProcess"
+        ],
+        "prop": {
+          "names": [
+            "mbc0BopQualifier"
+          ],
+          "condition": "(localContext.vmo.props.mbc0BopQualifier.dbValue !== undefined && localContext.vmo.props.mbc0BopQualifier.dbValue === 'FunctionalGroup' || localContext.vmo.props.mbc0BopQualifier.dbValues !== undefined && localContext.vmo.props.mbc0BopQualifier.dbValues[0] === 'FunctionalGroup')"
+        }
+      },
+      "iconId": "typeFunctionalGroupRevision48"
+    },
+    "Mfg0BvrPart_typeDocumentRevision48": {
+      "type": {
+        "names": [
+          "Mfg0BvrPart"
+        ],
+        "prop": {
+          "names": [
+            "bl_rev_object_type"
+          ],
+          "condition": "(localContext.vmo.props.bl_rev_object_type.dbValue !== undefined && localContext.vmo.props.bl_rev_object_type.dbValue === 'DocumentRevision' || localContext.vmo.props.bl_rev_object_type.dbValues !== undefined && localContext.vmo.props.bl_rev_object_type.dbValues[0] === 'DocumentRevision')"
+        }
+      },
+      "iconId": "typeDocumentRevision48"
+    },
+    "Mfg0BvrDynamicIPA_typeDIPA48": {
+      "type": {
+        "names": [
+          "Mfg0BvrDynamicIPA"
+        ]
+      },
+      "iconId": "typeDIPA48"
+    },
+    "Mfg0BvrProcess_typeFolder48": {
+      "type": {
+        "names": [
+          "Mfg0BvrProcess"
+        ],
+        "prop": {
+          "names": [
+            "mbc0BopQualifier"
+          ],
+          "condition": "(localContext.vmo.props.mbc0BopQualifier.dbValue !== undefined && localContext.vmo.props.mbc0BopQualifier.dbValue === 'BOPFolder' || localContext.vmo.props.mbc0BopQualifier.dbValues !== undefined && localContext.vmo.props.mbc0BopQualifier.dbValues[0] === 'BOPFolder')"
+        }
+      },
+      "priority": 2,
+      "iconId": "typeFolder48"
+    }
+  }
+}

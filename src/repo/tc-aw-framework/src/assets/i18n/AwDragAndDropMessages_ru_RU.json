@@ -1,0 +1,4 @@
+{
+    "dropFailed": "Не удалось загрузить \"{0}\". Эта ошибка может быть вызвана использованием файла другим приложением или проблемой сетевого подключения.",
+    "dropFailureDefaultRelation": "Drag attempts to relate with a default relation that would not be displayed. Try using the Add command to choose a relation type that would display."
+}

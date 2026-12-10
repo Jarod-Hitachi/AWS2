@@ -1,0 +1,9 @@
+{
+  "name": "hosted-configurator",
+  "description": "",
+  "modules": [
+    "hosted-configurator"
+  ],
+  "version": "7.1.7",
+  "OOTB": true
+}

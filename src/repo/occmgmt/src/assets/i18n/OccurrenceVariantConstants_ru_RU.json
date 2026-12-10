@@ -1,0 +1,8 @@
+{
+    "awb0_variantCommands": "Вариантные команды",
+    "showExcludedByVariants": "Show Excluded by Variants",
+    "Awb0AddNewVariantRuleCmdDesc": "Добавьте другое вариантное правило, чтобы сконфигурировать структуру.",
+    "Awb0ShowUnconfiguredByVariantsDesc": "Переключайте, чтобы отображать или скрывать вхождения, исключенные текущей вариантной конфигурацией.",
+    "Awb0SaveVariantRuleDesc": "Сохраните изменения вариантного правила.",
+    "configure":"Сконфигурировать"
+}

@@ -1,0 +1,34 @@
+<!-- <aw-native-sublocation  
+    controller="izVariantmatrixController"
+    provider="data._sublocation" 
+    base-selection="subPanelContext.modelObject" > 
+</aw-native-sublocation> -->
+
+<!-- <aw-show-object-page key="{{subPanelContext.openedObject.uid}}"
+    header-title="subPanelContext.showObjectContext && subPanelContext.showObjectContext.displayName ? subPanelContext.showObjectContext.displayName : data.displayName"
+    browser-sub-title="subPanelContext.showObjectContext && subPanelContext.showObjectContext.displayName ? subPanelContext.showObjectContext.displayName : data.displayName"
+    exist-when="subPanelContext.showObjectContext.displayName || data.displayName">
+    <aw-show-object-header
+        sub-panel-context="{...subPanelContext,occContext:subPanelContext.occContext ? subPanelContext.occContext : data.occContext,  provider: subPanelContext.provider ? subPanelContext.provider : data._sublocation, contextKey: subPanelContext.provider && subPanelContext.provider.contextKey ? subPanelContext.provider.contextKey : data._sublocation.contextKey}"
+        headerVMO="subPanelContext.openedObject" header-data="subPanelContext.headerData"
+        header-props="subPanelContext.showObjectContext.xrtViewModel.data._headers">
+        <h1 data-locator='aw-layout-locationTitle' class='aw-layout-locationTitle aw-layout-flexRow'>
+            {{subPanelContext.showObjectContext.displayName}}</h1>
+        <aw-global-search exist-when="!subPanelContext.provider.headerPreference.hideGlobalSearch"></aw-global-search>
+        <aw-logo exist-when="!subPanelContext.provider.headerPreference.hideLogo"></aw-logo>
+    </aw-show-object-header>
+    <aw-tab-container tab-container-model="subPanelContext.showObjectContext.subLocationTabs"
+        callback="subPanelContext.showObjectContext.api" tab-set-id="primary">
+    </aw-tab-container> -->
+    <!-- <aw-standard-sublocation
+        sub-panel-context="{...props.subPanelContext,occContext: subPanelContext.occContext ? subPanelContext.occContext : data.occContext}"
+        search-state="data.searchState" provider="data._sublocation" base-selection="subPanelContext.openedObject"
+        selection-model="selectionModels.VMSelectionModel">
+    </aw-standard-sublocation>  -->
+    <!-- <variant-matrix-sublocation-table></variant-matrix-sublocation-table> -->
+<!-- </aw-show-object-page> -->
+<aw-flex-column width="fill">
+    <aw-full-screen include-component-name="variantMatrixSublocationTable" header-title="Variant Matrix"
+        header-context-title="Variant Matrix" context='subPanelContext'>
+    </aw-full-screen>
+</aw-flex-column>

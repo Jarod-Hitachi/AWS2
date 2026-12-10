@@ -1,0 +1,16 @@
+{
+    "deleteFlowCommand": "Eliminar flujo",
+    "deleteFlowConfirmation": "¿Eliminar el flujo seleccionado? Esto puede actualizar el tiempo de ciclo.",
+    "updatingPRI": "Actualizando la secuencia de operaciones...",
+    "noStationSelected": "Seleccione una estación para ver la secuencia de operaciones.",
+    "noProcessResourceInStation": "No hay ningún recurso de proceso en la estación.",
+    "noTaktTimeInTheLine": "El tiempo Takt no está definido en el ámbito de equilibrio.",
+    "remove": "Quitar",
+    "cancel" : "Cancelar",
+    "operatorTime": "Tiempo {0} del operador:",
+    "time": "Tiempo",
+    "exceedingTime": "Tiempo excedido:",
+    "availableTime": "Tiempo disponible:",
+    "stationTaktTime": "Tiempo Takt en la estación:",
+    "cycleTime": "Tiempo de ciclo:"
+}

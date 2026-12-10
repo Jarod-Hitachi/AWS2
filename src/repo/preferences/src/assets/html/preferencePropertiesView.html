@@ -1,0 +1,42 @@
+
+        <aw-panel>
+            <aw-panel-body>
+                    <!-- Beginning of Definition Panel Section -->
+                    <aw-panel-section caption="i18n.definitionPropSectionHdr" collapsed="false">
+                        <aw-break></aw-break>
+                        <!-- Name, Product Area, Description-->
+                        <aw-widget prop="data.preferenceInfo.props.fnd0PreferenceName"> </aw-widget>
+                        <aw-widget prop="data.preferenceInfo.props.fnd0ProductArea"> </aw-widget>
+                        <aw-widget prop="data.preferenceInfo.props.fnd0Description"> </aw-widget>
+                        <aw-break></aw-break>
+
+                        <!-- Protection Scope,> Environment Enabled, Preference location, type, MultiValued -->
+                        <aw-widget prop="data.preferenceInfo.props.fnd0ProtectionScope"> </aw-widget>
+                        <aw-widget exist-when="!ctx.tcadmconsole.preferences.editInProgress" prop="data.preferenceInfo.props.fnd0Environment"></aw-widget>
+                        <aw-property-label exist-when="ctx.tcadmconsole.preferences.editInProgress" prop="data.fnd0EnvironmentLabelProp"></aw-property-label>
+                        <aw-widget exist-when="ctx.tcadmconsole.preferences.editInProgress" prop="data.preferenceInfo.props.fnd0EditEnvironment"></aw-widget>
+                        <aw-widget prop="data.preferenceInfo.props.fnd0Location"> </aw-widget>
+                        <aw-widget prop="data.preferenceInfo.props.fnd0ValueType"> </aw-widget>
+                        <aw-widget exist-when="!ctx.tcadmconsole.preferences.editInProgress" prop="data.preferenceInfo.props.fnd0IsMultiValue"></aw-widget>
+                        <aw-property-label exist-when="ctx.tcadmconsole.preferences.editInProgress" prop="data.fnd0IsMultiValueLabelProp"></aw-property-label>
+                        <aw-widget
+                            exist-when="ctx.tcadmconsole.preferences.editInProgress"
+                            prop="data.preferenceInfo.props.fnd0EditMultiValue"
+                            action="updateValuesTypeArray">
+                        </aw-widget>
+                    </aw-panel-section>
+                    <!-- Beginning of Values Panel Section -->
+                   <aw-panel-section caption="i18n.Values" collapsed="false" class="aw-preferences-properties">
+                     <aw-property-label exist-when="!ctx.tcadmconsole.preferences.editInProgress" prop="data.valuesTitleLabel">
+                        </aw-property-label>
+                        <div class="aw-widgets-propertyNonEditValue">
+                            <div class="aw-jswidgets-arrayValueCellListItem aw-preferences-value"
+                                exist-when="!ctx.tcadmconsole.preferences.editInProgress"
+                                aw-repeat="val : data.preferenceInfo.props.fnd0PreferenceValues.displayValues ">{{val}}
+                            </div>
+                        </div>
+                      <aw-widget exist-when="ctx.tcadmconsole.preferences.editInProgress"
+                            prop="data.preferenceInfo.props.fnd0PreferenceValues"> </aw-widget>
+                    </aw-panel-section>
+                </aw-panel-body>
+        </aw-panel>

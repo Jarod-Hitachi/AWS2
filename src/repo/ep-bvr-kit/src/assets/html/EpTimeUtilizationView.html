@@ -1,0 +1,7 @@
+<mfe-loading-message exist-when="!conditions.stationExist"></mfe-loading-message>
+<div class="sw-column w-12 aw-epBalancing-stationTileList" exist-when="conditions.stationExist">
+    <aw-scrollpanel class="sw-column">
+        <ep-balancing-station-tile anchor="TimeStudy_StationTile" vmo="data.stations[0]" balancing-data="data.balancingData">
+        </ep-balancing-station-tile>
+    </aw-scrollpanel>
+</div>

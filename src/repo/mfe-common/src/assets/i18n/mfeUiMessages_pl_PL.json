@@ -1,0 +1,12 @@
+{
+    "showActions": "Pokaż menu",
+    "switchToToolbar":"Przypnij menu jako pasek narzędzi",
+    "switchToMenu": "Wypnij pasek narzędzi",
+    "mfeMaximizeVerticallyCmdTitle" : "Maksymalizuj w pionie",
+    "mfeRestoreVerticallyCmdTitle" : "Przywróć w pionie",
+    "remove": "Usuń",
+    "add": "Dodaj",
+    "hideContentPanel": "Ukryj",
+    "showHiddenContentPanels": "Pokaż wszystkie ukryte panele",
+    "restoreLayout": "Przywróć układ"
+}

@@ -1,0 +1,56 @@
+{
+    "schemaVersion": "1.0.0",
+    "imports": [
+        "js/aw-include.directive",
+        "js/aw-command-panel.directive",
+        "js/aw-i18n.directive"
+    ],
+    "actions": {
+        "closeSaveVariantPanel": {
+            "actionType": "JSFunction",
+            "method": "closeDialog",
+            "inputData": {
+                "editContext": "INFO_PANEL_CONTEXT",
+                "popupId": "{{subPanelContext.popupOptions.popupId}}"
+            },
+
+            "deps": "js/dialogService"
+        },
+        "initSaveOrSaveAsPanel": {
+            "actionType": "JSFunction",
+            "method": "initSaveOrSaveAsPanel",
+            "inputData": {
+                "data": "{{data.panelTitle}}",
+                "i18n": "{{i18n}}"
+            },
+            "outputData": {
+                "panelTitle": "title"
+            },
+            "deps": "js/fullScreenConfigurationService"
+        }
+    },
+    "functions": {},
+    "data": {
+        "variantContext": "fscContext",
+        "panelTitle": "{{subPanelContext.panelTitle}}",
+        "variantRuleData": "{{subPanelContext.variantRuleData}}",
+        "configCtx": "{{subPanelContext.configCtx}}",
+        "isHostedPCAMode": "{{subPanelContext.isHostedPCAMode}}",
+        "showAttachmentChoice": "{{subPanelContext.showAttachmentChoice}}"
+    },
+    "onEvent": [ {
+        "eventId": "Pca0SaveVariant.closePanel",
+        "action": "closeSaveVariantPanel"
+    } ],
+    "i18n": {
+        "saveCmd": [
+            "ConfiguratorMessages"
+        ],
+        "saveAsCmd": [
+            "ConfiguratorMessages"
+        ]
+    },
+    "lifecycleHooks": {
+        "onInit": "initSaveOrSaveAsPanel"
+    }
+}

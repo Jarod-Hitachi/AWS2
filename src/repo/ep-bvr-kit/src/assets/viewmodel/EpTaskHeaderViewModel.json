@@ -1,0 +1,134 @@
+{
+    "schemaVersion": "1.0.0",
+    "ports": {
+        "EpTaskHeader_pageContextload": {
+            "syncObject": {}
+        }
+    },
+    "actions": {
+        "initializeData": {
+            "actionType": "JSFunction",
+            "method": "init",
+            "deps": "js/epInitializationService"
+        },
+        "loadDataAndUpdateHeader": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "initializeData"
+                },
+                {
+                    "action": "initReadOnlyMode"
+                },
+                {
+                    "action": "resetEpContext"
+                },
+                {
+                    "action": "loadModel"
+                },
+                {
+                    "action": "getDisplayName"
+                },
+                {
+                    "action": "updateHeaderTitle"
+                },
+                {
+                    "action": "loadAndSaveStateLicenses"
+                },
+                {
+                    "action": "loadAndSaveCurrentStateDeployedTemplateInfo"
+                },
+                {
+                    "action": "updatePortOnPageContextLoaded",
+                    "inputArg": {
+                        "isPageContextLoaded":true
+                    }
+                }
+            ]
+        },
+        "loadAndSaveStateLicenses":{
+            "actionType":"JSFunction",
+            "method":"loadAndSaveCurrentStateLicenses",
+            "inputData":{
+                "ctxLicensePath":"ep.licenses"
+            },
+            "deps":"js/mfeLicenseManager"
+        },
+        "initReadOnlyMode": {
+            "actionType": "JSFunction",
+            "method": "setReadOnlyMode",
+            "inputData": {
+                "readOnly": false,
+                "message": ""
+            },
+            "deps": "js/mfeReadOnlyService"
+        },
+        "loadAndSaveCurrentStateDeployedTemplateInfo":{
+            "actionType":"JSFunctionAsync",
+            "method":"loadAndSaveCurrentStateDeployedTemplateInfo",
+            "inputData":{
+                "ctxDeplyedTemplatePath":"ep.deployedTemplates"
+            },
+            "deps":"js/mfeDeployedTemplateManager"
+        },
+        "resetEpContext": {
+            "actionType": "JSFunction",
+            "method": "resetEpContext",
+            "deps": "js/epInitializationService"
+        },
+        "loadModel": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadModel",
+            "deps": "js/epInitializationService",
+            "outputData": {
+                "readOnlyEffectivityModeData": ""
+            }
+        },
+        "updatePortOnPageContextLoaded": {
+            "actionType": "Sync",
+            "inputData": {
+                "port": "EpTaskHeader_pageContextload",
+                "syncObject": "{{parameters.isPageContextLoaded}}"
+            }
+        },
+        "destroy": {
+            "actionType": "JSFunction",
+            "method": "destroy",
+            "deps": "js/epInitializationService"
+        },
+        "getDisplayName": {
+            "actionType": "JSFunction",
+            "method": "getDisplayName",
+            "deps": "js/typeDisplayName.service",
+            "inputData": {
+                "modelObject": "{{ctx.ep.scopeObject}}"
+            },
+            "outputData": {
+                "epScopeObjectHeaderTitle": ""
+            }
+        },
+        "updateHeaderTitle": {
+            "actionType": "JSFunction",
+            "method": "updatePartialCtx",
+            "deps": "js/appCtxService",
+            "inputData": {
+                "path": "location.titles.headerTitle",
+                "value": "{{data.epScopeObjectHeaderTitle}}"
+            }
+        }
+    },
+    "conditions": {
+        "isEpPageContextAvailable":{
+            "expression":"ctx.epPageContext"
+        }
+    },
+    "messages": {},
+    "preferences": [
+        "EP_EffectivityMode"
+    ],
+    "i18n": {},
+    "lifecycleHooks": {
+        "onMount": "loadDataAndUpdateHeader",
+        "onUnmount": "destroy"
+    }
+}

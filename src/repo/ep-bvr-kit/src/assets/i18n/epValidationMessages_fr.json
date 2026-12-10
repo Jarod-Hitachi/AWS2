@@ -1,0 +1,20 @@
+{
+    "openValidationsPanelCommandTitle": "Afficher les contrôles de validation",
+    "closeValidationsPanelCommandTitle": "Masquer les contrôles de validation",
+    "runValidationsCommandTitle": "Exécuter les contrôles de validation",
+    "runValidationsMessage": "Sélectionner un domaine et exécuter les contrôles de validation en utilisant l'icône:",
+    "resultTableTitle": "Résultats de validation",
+    "detailTableTitle": "Détails",
+    "messageTitle": "Contrôles de validation",
+    "validationDetailNameColumn": "Nom de validation",
+    "validationDetailResultColumn": "Résultat",
+    "validationDetailMessageColumn": "Message de validation",
+    "validationResultBomlineColumn": "Ligne de Nomenclature",
+    "validationResultSummaryColumn": "Résultat global",
+    "filterPanelMessage": "Filtrer les résultats",
+    "clear": "Effacer",
+    "noFilteredDataMessage": "Aucun résultat trouvé avec les filtres appliqués.",
+    "error": "Erreur",
+    "warning": "Avertissement",
+    "pass": "Réussite"
+}

@@ -1,0 +1,19 @@
+{
+    "name": "erp_prop_edit",
+    "description": "This is the erp_prop_edit module",
+    "type": [
+        "native"
+    ],
+    "skipTest": true,
+    "typeProperties": {
+        "typeProperties": {
+            "UserSession": {
+                "additionalProperties": [
+                    {
+                        "name": "fnd0bypassflag"
+                    }
+                ]
+            }
+        }
+    }
+}

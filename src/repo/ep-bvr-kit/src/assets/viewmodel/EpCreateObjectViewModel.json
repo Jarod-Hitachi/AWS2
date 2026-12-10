@@ -1,0 +1,390 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "data": {
+        "hideCreateAndAddMoreButton": "{{subPanelContext.hideCreateAndAddMoreButton}}",
+        "resetXRT": {
+            "type": "BOOLEAN",
+            "dbValue": false
+        },
+        "addPanelState": {
+            "initialValues": {
+                "creationType": "",
+                "createdObject": "",
+                "sourceObjects": "",
+                "selectedTab": ""
+            },
+            "meta": {}
+        },
+        "baseType": {
+            "type": "STRING",
+            "dbValue": "{{subPanelContext.objectBaseType}}"
+        },
+        "showCreateButton": {
+            "dbValue": false,
+            "type": "BOOLEAN"
+        },
+        "policyId": {
+            "type": "STRING",
+            "dbValue": ""
+        },
+        "xrtState": {
+            "initialValues": {
+                "xrtTypeLoaded": ""
+            },
+            "meta": {
+                "xrtVMO": {
+                    "field": "true",
+                    "type": "viewModelObject"
+                }
+            }
+        },
+        "activeView": "AddObjectPrimarySub",
+        "activeState": {
+            "initialValues": {
+                "activeView": "AddObjectPrimarySub",
+                "context": {}
+            },
+            "meta": {}
+        },
+        "projectState": {
+            "initialValues": {
+                "selectedProjects": [],
+                "triggerAssign": false
+            },
+            "meta": {
+                "selectedProjects": {
+                    "field": "true",
+                    "type": "OBJECT"
+                },
+                "triggerAssign": {
+                    "field": "true",
+                    "type": "BOOLEAN"
+                }
+            }
+        },
+        "isCreationInProgress": false
+    },
+    "editHandlers": {
+        "addPanelEditHandler": {
+            "context": "CREATE_PANEL_CONTEXT",
+            "dataSource": {
+                "xrtVMO": "{{data.xrtState}}"
+            }
+        }
+    },
+    "actions": {
+        "setActiveView": {
+            "actionType": "JSFunction",
+            "method": "resetActiveView",
+            "inputData": {
+                "stateName": "activeState",
+                "destPanelId": "AddObjectPrimarySub"
+            },
+            "outputData": {
+                "activeState": ""
+            },
+            "deps": "js/addObjectUtils"
+        },
+        "ensureCreateObjectTypesLoaded": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "ensureTypesLoaded"
+                },
+                {
+                    "action": "convertToString",
+                    "condition": "data.createTypes.length > 0"
+                },
+                {
+                    "action": "closePopupWindow",
+                    "condition": "data.createTypes.length === 0"
+                }
+            ]
+        },
+        "ensureTypesLoaded": {
+            "actionType": "JSFunctionAsync",
+            "method": "ensureCreateObjectTypesLoadedJs",
+            "inputData": {
+                "objectBaseType": "{{subPanelContext.objectBaseType}}",
+                "subTypeExclusionList": "{{subPanelContext.subTypeExclusionList}}",
+                "preferenceName": "{{subPanelContext.preferenceName}}",
+                "errorMessage": "{{i18n.preferenceError}}"
+            },
+            "outputData": {
+                "createTypes": ""
+            },
+            "deps": "js/epCreateObjectService"
+        },
+        "convertToString": {
+            "actionType": "JSFunction",
+            "method": "convertToString",
+            "inputData": {
+                "results": "{{data.createTypes}}"
+            },
+            "outputData": {
+                "convertedTypeString": ""
+            },
+            "deps": "js/epCreateObjectService"
+        },
+        "disableCreateButton": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "value": true
+            },
+            "outputData": {
+                "isCreationInProgress": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "enableCreateButton": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "value": false
+            },
+            "outputData": {
+                "isCreationInProgress": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "createObject": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "disableCreateButton"
+                },
+                {
+                    "action": "generateObjectID"
+                },
+                {
+                    "action": "registerReloadForNewId"
+                },
+                {
+                    "action": "createObj"
+                },
+                {
+                    "action": "assignProjectsToCreatedObject",
+                    "condition":"conditions.isProjectsAndObjectsAvailable"
+                },
+                {
+                    "action": "unregisterReloadForNewId"
+                },
+                {
+                    "action": "closePopupWindow"
+                }
+            ]
+        },
+        "createAndAddMoreObject": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "disableCreateButton"
+                },
+                {
+                    "action": "generateObjectID"
+                },
+                {
+                    "action": "registerReloadForNewId"
+                },
+                {
+                    "action": "createObj"
+                },
+                {
+                    "action": "assignProjectsToCreatedObject",
+                    "condition":"conditions.isProjectsAndObjectsAvailable"
+                },
+                {
+                    "action": "unregisterReloadForNewId"
+                },
+                {
+                    "action": "generateNextValues"
+                },
+                {
+                    "action": "showObjectCreatedMessage",
+                    "condition": "data.saveSuccessful"
+                },
+                {
+                    "action": "focusObjectName",
+                    "condition": "data.saveSuccessful"
+                },
+                {
+                    "action": "enableCreateButton"
+                }
+            ]
+        },
+        "closePopupWindow": {
+            "actionType": "JSFunctionAsync",
+            "method": "close",
+            "inputData": {
+                "popupId": "{{data.popupId}}"
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "EpCreateObjectPopupCancel"
+                    }
+                ]
+            },
+            "deps": "js/declpopupService"
+        },
+        "generateNextValues": {
+            "actionType": "JSFunctionAsync",
+            "method": "autoAssignAllProperties",
+            "inputData": {
+                "data": "{{data}}",
+                "operationType": "CREATE",
+                "createType": "{{addPanelState.creationType.props.type_name.dbValues[0]}}",
+                "editHandler": "{{editHandlers.addPanelEditHandler}}"
+            },
+            "outputData": {},
+            "events": {
+                "success": [
+                    {
+                        "name": "addObject.enableAddBtnForPinnedPanel"
+                    }
+                ]
+            },
+            "deps": "js/autoAssignService"
+        },
+        "createObj": {
+            "actionType": "JSFunctionAsync",
+            "method": "createObject",
+            "inputData": {
+                "data": "{{data}}",
+                "connectedTo": "{{subPanelContext.scopeObject}}",
+                "policyId": "{{data.policyId}}",
+                "workPackage": "{{subPanelContext.workPackage}}",
+                "newObjectId": "{{data.newObjectID}}",
+                "selectedObject": "{{subPanelContext.selectedObject}}",
+                "isResequenceNeeded": "{{subPanelContext.isResequenceNeeded}}",
+                "targetAssembly": "{{subPanelContext.targetAssembly}}",
+                "creationType": "{{addPanelState.creationType}}"
+            },
+            "outputData": {
+                "saveSuccessful": "saveSuccessful",
+                "createdObjectItem": "createdObjectItem"
+            },
+            "deps": "js/epCreateObjectService"
+        },
+        "assignProjectsToCreatedObject": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2007-09-ProjectLevelSecurity",
+            "method": "assignOrRemoveObjects",
+            "inputData": {
+                "assignedOrRemovedobjects": [ {
+                    "projects": "{{fields.projectState.selectedProjects}}",
+                    "objectToAssign": [
+                        "{{data.createdObjectItem}}"
+                    ],
+                    "objectToRemove": []
+                } ]
+            }
+        },
+        "registerReloadForNewId": {
+            "actionType": "JSFunction",
+            "method": "registerReloadSectionForCreate",
+            "inputData": {
+                "name": "epCreate",
+                "type": "{{subPanelContext.reloadType}}",
+                "object": "{{data.newObjectID}}",
+                "additionalLoadParams": [
+                    {
+                        "tagName": "currentScope",
+                        "attributeName": "objectUid",
+                        "attributeValue": "{{ctx.epPageContext.loadedObject.uid}}"
+                    }
+                ]
+            },
+            "deps": "js/epCreateObjectService"
+        },
+        "generateObjectID": {
+            "actionType": "JSFunction",
+            "method": "generateUniqueId",
+            "inputData": {
+                "id": "new_object_id"
+            },
+            "outputData": {
+                "newObjectID": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "unregisterReloadForNewId": {
+            "actionType": "JSFunction",
+            "method": "unregisterReloadInput",
+            "inputData": {
+                "name": "epCreate"
+            },
+            "deps": "js/epReloadService"
+        },
+        "focusObjectName": {
+            "actionType": "JSFunction",
+            "method": "focusObjectName",
+            "deps": "js/epCreateObjectService"
+        },
+        "showObjectCreatedMessage": {
+            "actionType": "JSFunction",
+            "method": "showInfo",
+            "inputData": {
+                "message": "{{i18n.objectCreatedSuccessfully}}"
+            },
+            "deps": "js/messagingService"
+        }
+    },
+    "ctx": {
+        "panelContext": {
+            "type": "object"
+        },
+        "selected": {
+            "type": "object"
+        }
+    },
+    "conditions": {
+        "isProjectsAndObjectsAvailable":{
+            "expression":"fields.projectState.selectedProjects.length > 0 && data.createdObjectItem && (data.createdObjectItem.uid || data.createdObjectItem[0].uid)"
+        },
+        "enableCreate": {
+            "expression": {
+                "$and": [
+                    {
+                        "$source": "data.isCreationInProgress",
+                        "$query": {
+                            "$eq": false
+                        }
+                    },
+                    {
+                        "$source": "data.addPanelState.creationType",
+                        "$query": {
+                            "$ne": ""
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "ensureCreateObjectTypesLoaded"
+    },
+    "i18n": {
+        "CreateButtonTitle": [
+            "CreateObjectMessages"
+        ],
+        "CreateAndAddMoreObjectButtonTitle": [
+            "CreateObjectMessages"
+        ],
+        "CancelButtonTitle": [
+            "CreateObjectMessages"
+        ],
+        "preferenceError": [
+            "CreateObjectMessages"
+        ],
+        "objectCreatedSuccessfully": [
+            "CreateObjectMessages"
+        ]
+    }
+}

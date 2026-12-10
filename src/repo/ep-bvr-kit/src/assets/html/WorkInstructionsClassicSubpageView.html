@@ -1,0 +1,92 @@
+<ep-configuration-chip-area
+    exist-when="ctx.epTaskPageContext.loadedObject.uid && ctx.ep.scopeObject.uid && !data.hidePage"
+    configuration-chips-data="data.configurationChipsData"></ep-configuration-chip-area>
+<div exist-when="data.cspContext.showReloadCSPBanner === true && conditions.epShowChangeSummaryPanel">
+    <aw-guidance-message message="cspReloadInfo" closable="false" class="w-12" banner-style="true">
+        <aw-button action="reloadCSPForBOMBOPBatchAction">{{i18n.refresh}}</aw-button>
+    </aw-guidance-message>
+</div>
+<aw-sublocation sub-location-preference="data.awSubLocationPref"
+    sub-panel-context="{provider : data.provider, occContext:fields.occContext, sharedSelectionData:data.sharedSelectionData}">
+    <mfe-loading-message
+        exist-when="!ctx.epPageContext.loadedObject.uid || !ctx.ep.scopeObject.uid"></mfe-loading-message>
+    <mfe-content-container container-direction="HORIZONTAL" container-name="WorkInstructionsAuthorPage" class="h-12"
+        exist-when="ctx.epPageContext.loadedObject.uid && ctx.ep.scopeObject.uid">
+        <!--Change Summary Panel start-->
+        <mfe-content-container container-direction="VERTICAL" container-name="WorkInstructionsCSPArea" class="w-3"
+            exist-when="conditions.epShowChangeSummaryPanel"
+            show-when="conditions.showChangeSummaryPanel">
+            <ep-change-summary-panel change-notice="data.changeNotice" csp-context="data.cspContext">
+            </ep-change-summary-panel>
+        </mfe-content-container>
+        <!--Change Summary Panel end-->
+        <mfe-content-container container-direction="VERTICAL" container-name="WorkInstructionsAuthorPageLeftArea"
+            class="w-3">
+            <ep-navigation-area exist-when="conditions.isPlantBOPScope"
+                sub-panel-context="{sharedSelectionData:data.sharedSelectionData, treeSelectionData:fields.sourceSelectionData}"
+                missing-in-source-tabs-config="data.missingInSourceTableContext"
+                assembly-tabs-config="data.epNavigationTabsConfigForPlantBOP"
+                occ-context="{...fields.occContext,  customDialogAction: actions.customDialogAction}"></ep-navigation-area>
+            <ep-navigation-area exist-when="!conditions.isPlantBOPScope"
+                sub-panel-context="{sharedSelectionData:data.sharedSelectionData, treeSelectionData:fields.sourceSelectionData}"
+                missing-in-source-tabs-config="data.missingInSourceTableContext"
+                assembly-tabs-config="data.epNavigationTabsConfigForClassicBOP"
+                occ-context="{...fields.occContext,  customDialogAction: actions.customDialogAction}"></ep-navigation-area>
+        </mfe-content-container>
+
+        <mfe-content-container container-direction="VERTICAL" container-name="WorkInstructionsAuthorPageMiddleArea"
+            aw-class="[
+            { 'w-3' : conditions.showChangeSummaryPanel},
+            { 'w-4' : !conditions.showChangeSummaryPanel},
+            { 'aw-ep-wiEditorArea' : !conditions.isSyncedWithEditor},
+            { 'aw-ep-wiEditorArea aw-mfe-activeContentPanel' : conditions.isSyncedWithEditor}
+            ]">
+            <mfe-content-container container-direction="HORIZONTAL"
+                container-name="WorkInstructionsAuthorPageMiddleTopArea" class="h-7">
+                <wi-editor-area
+                    sub-panel-context="{sharedSelectionData:data.sharedSelectionData, isPlantBOPScope: conditions.isPlantBOPScope}"
+                    occ-context="fields.occContext"></wi-editor-area>
+            </mfe-content-container>
+            <mfe-content-container container-direction="HORIZONTAL"
+                container-name="WorkInstructionsAuthorPageMiddleButtomArea" class="h-5">
+                <ep-details-area sub-panel-context="{sharedSelectionData:data.sharedSelectionData}"
+                    csp-context="fields.cspContext" details-tabs-config="data.detailsTabsConfig"
+                    occ-context="fields.occContext"></ep-details-area>
+            </mfe-content-container>
+        </mfe-content-container>
+
+        <mfe-content-container container-direction="VERTICAL" container-name="WorkInstructionsAuthorPageRightArea"
+            aw-class="[conditions.showChangeSummaryPanel ? 'w-3' : 'flex-auto']"    
+            show-when="conditions.showWorkInstructionsAuthorPageRightArea">
+            <mfe-content-container container-direction="HORIZONTAL"
+                container-name="WorkInstructionsAuthorPageActivitiesArea" class="h-12"
+                exist-when="conditions.isActivitiesOpen">
+                <ep-activities-area></ep-activities-area>
+            </mfe-content-container>
+            <mfe-content-container container-direction="HORIZONTAL"
+                container-name="WorkInstructionsAuthorPageValidationArea" class="h-12"
+                exist-when="conditions.isValidationMode">
+                <ep-validation></ep-validation>
+            </mfe-content-container>
+            <mfe-content-container container-direction="HORIZONTAL"
+                container-name="WorkInstructionsAuthorPageGraphicsArea" class="aw-epBvrGraphics-minHeight flex-auto"
+                aw-class="[conditions.isSyncedWithViewer ? 'aw-ep-epGraphicsArea aw-mfe-activeContentPanel' : 'aw-ep-epGraphicsArea']"
+                show-when="!conditions.shouldShowActivitiesOrValidationPanel">
+                <ep-graphics-area content-panel-name="WorkInstructionsAuthorPageGraphicsArea"></ep-graphics-area>
+            </mfe-content-container>
+            <mfe-content-container container-direction="HORIZONTAL"
+                container-name="WorkInstructionsAuthorPageVisualsArea" class="aw-epImageViewer-minHeight"
+                show-when="!conditions.shouldShowActivitiesOrValidationPanel">
+                <ep-visuals-area sub-panel-context="{sharedSelectionData:data.sharedSelectionData}"
+                    occ-context="fields.occContext"></ep-visuals-area>
+            </mfe-content-container>
+        </mfe-content-container>
+    </mfe-content-container>
+    <mfe-sync-manager view-id="epAssemblyTreeSelectionManager"></mfe-sync-manager>
+    <mfe-sync-manager view-id="epSelectedProcessInWIPageSyncManager"></mfe-sync-manager>
+    <aw-layout-slot exist-when="data.pageIntializeComplete" context="{sharedSelectionData:data.sharedSelectionData}"
+        name="ep_singleVisGraphicsViewer"></aw-layout-slot>
+    <aw-dialog action="actions.customDialogAction"
+        sub-panel-context="{provider : data.provider, occContext:fields.occContext, customDialogAction: actions.customDialogAction}">
+    </aw-dialog>
+</aw-sublocation>

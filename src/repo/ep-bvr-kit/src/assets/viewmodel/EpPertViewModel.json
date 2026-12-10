@@ -1,0 +1,684 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "view-path": {
+            "type": "object"
+        },
+        "view-id": {
+            "type": "string"
+        },
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "ports": {
+        "EpPert_singleSelection": {
+            "syncObject": {}
+        }
+    },
+    "ctx": {
+        "graph": {
+            "type": "object"
+        }
+    },
+    "data": {
+        "graphModel": {
+            "graphDataProvider": {
+                "name": "epPertGraphDataProvider",
+                "dataParser": {
+                    "nodes": "nodes",
+                    "edges": "edges",
+                    "node": {
+                        "id": "uid"
+                    },
+                    "edge": {
+                        "id": "id",
+                        "sourceNodeId": "puid",
+                        "targetNodeId": "suid"
+                    }
+                },
+                "groupRelationCategory": "",
+                "graphRenderInterface": "js/epPertGraphRenderService"
+            },
+            "uid": "EpPert",
+            "config": {
+                "enableEdit": true,
+                "minZoom": 0,
+                "maxZoom": 1,
+                "autoEdgeRoutingType": "HV_SEGMENT3",
+                "fitViewPosition": "CENTER",
+                "movableItems": [
+                    "Node"
+                ],
+                "selectableItems": [
+                    "Node",
+                    "Edge"
+                ],
+                "layout": {
+                    "layoutMode": "IncUpdateLayout",
+                    "defaultOption": "LeftToRight"
+                },
+                "nodeToNodeDistance": {
+                    "x": 40,
+                    "y": 40
+                },
+                "edgeToEdgeDistance": {
+                    "x": 20,
+                    "y": 20
+                },
+                "minNodeSize": {
+                    "width": 80,
+                    "height": 40
+                },
+                "inputMode": "viewInputMode",
+                "graphEditHandler": "js/epPertEditService",
+                "moveWithoutSelection": true,
+                "enableAutoPan": true,
+                "enableMarqueeSelection": false,
+                "showOverview": true,
+                "enableObjectArrangement": true,
+                "snapToGridByAnchorPoint": false,
+                "showGrid": false,
+                "enableAlignment": false,
+                "isNetworkMode": false,
+                "dragAndDropHandler": "js/epPertGraphDragAndDropHandler",
+                "defaults": {
+                    "nodeSize": {
+                        "width": 250,
+                        "height": 106
+                    },
+                    "nodeStyle": {
+                        "templateId": "epPertNodeTemplate"
+                    },
+                    "edgeStyle": {
+                        "color": "rgb(46,46,46)",
+                        "dashStyle": "SOLID",
+                        "isHotSpotEdge": true,
+                        "targetArrow": {
+                            "arrowShape": "TRIANGLE",
+                            "fillInterior": true,
+                            "arrowScale": 1
+                        },
+                        "thickness": 1
+                    }
+                }
+            },
+            "inputModes": {
+                "editingMode": {
+                    "editMode": true,
+                    "creatableItem": "Edge",
+                    "defaultCursor": "default"
+                },
+                "viewInputMode": {
+                    "editMode": false,
+                    "enableManualEdgeRouting": true,
+                    "enableNodeResize": false,
+                    "enableLabelEdit": false,
+                    "dragableCursorUrl": "cursor/openhand.cur",
+                    "draggingCursorUrl": "cursor/closedhand.cur"
+                }
+            }
+        },
+        "messages": {
+            "missingProcessElements": [
+                {
+                    "text": "{{i18n.missingProcessElements}}"
+                }
+            ],
+            "missingOperationsUnderStation": [
+                {
+                    "text": "{{i18n.missingOperationsUnderStation}}",
+                    "iconId": "cmdAdd"
+                }
+            ],
+            "missingStationsUnderLine": [
+                {
+                    "text": "{{i18n.missingStationsUnderLine}}",
+                    "iconId": "cmdAdd"
+                }
+            ],
+            "missingLinesAndStationsUnderArea": [
+                {
+                    "text": "{{i18n.missingLinesAndStationsUnderArea}}",
+                    "iconId": "cmdAdd"
+                }
+            ],
+            "missingExecutionStepsUnderCompoundOperation": [
+                {
+                    "text": "{{i18n.missingExecutionStepsUnderCompoundOperation}}",
+                    "iconId": "cmdAdd"
+                }
+            ],
+            "missingOperationsUnderProcess": [
+                {
+                    "text": "{{i18n.missingOperationsUnderProcess}}",
+                    "iconId": "cmdAdd"
+                }
+            ],
+            "missingProcessesAndFoldersUnderProcess": [
+                {
+                    "text": "{{i18n.missingProcessesAndFoldersUnderProcess}}"
+                }
+            ],
+            "missingProcessAreasLinesAndStationsUnderPlantBOP": [
+                {
+                    "text": "{{i18n.missingProcessAreasLinesAndStationsUnderPlantBOP}}",
+                    "iconId": "cmdAdd"
+                }
+            ]
+        },
+        "mfePertToggleModePopupId":""
+    },
+    "actions": {
+        "loadPertData": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadPertData",
+            "inputData": {
+                "contextObject": "{{subPanelContext.sharedSelectionData.selected[0]}}"
+            },
+            "outputData": {
+                "pertLoadResponse": "response",
+                "pertContent": "pertContent"
+            },
+            "deps": "js/epPertGraphDataProviderService"
+        },
+        "loadGraphData": {
+            "actionType": "JSFunction",
+            "method": "loadGraphData",
+            "inputData": {
+                "graphModel": "{{data.graphModel}}",
+                "subPanelContext": "{{subPanelContext}}"
+            },
+            "deps": "js/epPertGraphDataProviderService"
+        },
+        "createPublishPertData": {
+            "actionType": "JSFunctionAsync",
+            "method": "createPublishPertData",
+            "inputData": {
+                "eventData": "{{parameters.eventData}}",
+                "graphModel": "{{data.graphModel}}",
+                "subPanelContext": "{{subPanelContext}}"
+            },
+            "outputData": {
+                "newlyAddedNodes": ""
+            },
+            "deps": "js/epPertEditService"
+        },
+        "loadAndCreatePublishPertData": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "loadPertData",
+                    "condition": "data.pertContent.length === 0"
+                },
+                {
+                    "action": "updateSharedSelectionDataWithPertContent",
+                    "condition": "data.pertContent.length > 0"
+                },
+                {
+                    "action": "createPublishPertData"
+                },
+                {
+                    "action": "selectRecentPertNode"
+                }
+            ]
+        },
+        "unRegisterReloadAndResetSelectionPort": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "unRegisterReload"
+                },
+                {
+                    "action": "resetSelectionPort"
+                }
+            ]
+        },
+        "updateSharedSelectionDataWithPertContent": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetAtomicData": "{{subPanelContext.sharedSelectionData}}",
+                "updatedValues":{
+                    "pertContent": "{{data.pertContent}}"
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "selectRecentPertNode": {
+            "actionType": "JSFunction",
+            "method": "selectRecentPertNode",
+            "inputData": {
+                "data": "{{parameters.eventData}}",
+                "graphModel": "{{data.graphModel}}",
+                "newlyAddedNodes": "{{data.newlyAddedNodes}}"
+            },
+            "deps": "js/epPertEditService"
+        },
+        "reDrawGraph": {
+            "actionType": "JSFunction",
+            "method": "removeNodes",
+            "inputData": {
+                "eventData": "{{parameters.eventData.deleteSaveEvents}}",
+                "graphModel": "{{data.graphModel}}",
+                "tabContext": "{{subPanelContext}}"
+            },
+            "deps": "js/epPertEditService"
+        },
+        "updateSelectionInCommandContext": {
+            "actionType": "JSFunction",
+            "method": "setPertNodesSelection",
+            "inputData": {
+                "graphModel": "{{data.graphModel}}",
+                "tabContext": "{{subPanelContext}}"
+            },
+            "outputData": {
+                "selectedPertNodes": ""
+            },
+            "deps": "js/epPertEditService"
+        },
+        "showOpenCommandOnHover": {
+            "actionType": "JSFunction",
+            "method": "showOpenCommandOnHover",
+            "inputData": {
+                "hoveredItem": "{{parameters.eventData.hoveredItem}}",
+                "unHoveredItem": "{{parameters.eventData.unHoveredItem}}",
+                "graphModel": "{{data.graphModel}}"
+            },
+            "deps": "js/epPertGraphDataProviderService"
+        },
+        "updateSelectionPort": {
+            "actionType": "Sync",
+            "parameters": {
+                "selectedNodeForFilesTab": "{{actionData.selectedNodeForFilesTab}}"
+            },
+            "inputData": {
+                "port": "EpPert_singleSelection",
+                "syncObject": "{{parameters.selectedNodeForFilesTab}}"
+            }
+        },
+        "updateSelectionInContextAndPortAndUpdateContextObjectForPert": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "updateSelectionInCommandContext",
+                    "outputArg": [
+                        "selectedNodeForFilesTab"
+                    ]
+                },
+                {
+                    "action": "updateSelectionPort",
+                    "inputArg": {
+                        "selectedNodeForFilesTab": "{{actionData.selectedNodeForFilesTab}}"
+                    }
+                },
+                {
+                    "action": "updateSharedSelectionData"
+                },
+                {
+                    "action": "loadPertData"
+                },
+                {
+                    "action": "updateSharedSelectionDataWithPertContent"
+                }
+            ]
+        },
+        "updateSelectionInContextAndPort": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "updateSelectionInCommandContext",
+                    "outputArg": [
+                        "selectedNodeForFilesTab"
+                    ]
+                },
+                {
+                    "action": "updateSelectionPort",
+                    "inputArg": {
+                        "selectedNodeForFilesTab": "{{actionData.selectedNodeForFilesTab}}"
+                    }
+                },
+                {
+                    "action": "updateSharedSelectionData"
+                }
+            ]
+        },
+        "moveGraphItems": {
+            "actionType": "JSFunction",
+            "method": "moveGraphItems",
+            "inputData": {
+                "items": "{{parameters.eventData.items}}",
+                "graphModel": "{{data.graphModel}}"
+            },
+            "deps": "js/epPertEditService"
+        },
+        "updateNodeBindData": {
+            "actionType": "JSFunction",
+            "method": "updateNodeBindData",
+            "inputData": {
+                "modelObjects": "{{parameters.eventData.modelObjects}}",
+                "graphModel": "{{data.graphModel}}"
+            },
+            "deps": "js/epPertEditService"
+        },
+        "updateNodeBindDataForSaveEvents": {
+            "actionType": "JSFunction",
+            "method": "updateNodeBindDataForSaveEvents",
+            "inputData": {
+                "modelObjects": "{{parameters.eventDataForUpdateNodeBindData}}",
+                "graphModel": "{{data.graphModel}}"
+            },
+            "deps": "js/epPertEditService"
+        },
+        "removeNodesInGraphDataModel": {
+            "actionType": "JSFunction",
+            "method": "removeNodesAfterSync",
+            "inputData": {
+                "graphModel": "{{data.graphModel}}"
+            },
+            "deps": "js/epPertEditService"
+        },
+        "updateGrapghAfterSync": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "removeNodesInGraphDataModel",
+                    "condition": "conditions.isRemoveObsoleteOnSyncTwin"
+                },
+                {
+                    "action": "loadPertData"
+                },
+                {
+                    "action": "setSelection"
+                }
+            ]
+        },
+        "showMfePertToggleModePopup": {
+            "actionType": "popup",
+            "inputData": {
+                "options": {
+                    "view": "PertToggle",
+                    "reference": ".aw-epPert-toolbarBelowTab",
+                    "innerClassName": "aw-mfePert-togglePopupMargin",
+                    "isModal": false,
+                    "height": 32,
+                    "width": 64,
+                    "disableClose": true,
+                    "clickOutsideToClose": false,
+                    "placement": "bottom-start",
+                    "forceCloseOthers": false,
+                    "subPanelContext": {
+                        "graphModel": "{{data.graphModel}}"
+                    }
+                }
+            },
+            "outputData": {
+                "mfePertToggleModePopupId": "id"
+            }
+        },
+        "updateMfePertToggleModePopup": {
+            "actionType": "JSFunction",
+            "method": "update",
+            "inputData": {
+                "popupElement":{"id": "{{data.mfePertToggleModePopupId}}"}
+            },
+            "deps": "js/popupService"
+        },
+        "registerReload": {
+            "actionType": "JSFunction",
+            "method": "registerReloadInput",
+            "inputData": {
+                "name": "EpPert",
+                "type": {
+                    "reloadTypeName": "Pert",
+                    "object": "{{subPanelContext.sharedSelectionData.selected[0]}}",
+                    "propertiesToLoad": [
+                        "bl_rev_fnd0InProcess",
+                        "bl_rev_last_release_status",
+                        "bl_rev_fnd0AllWorkflows",
+                        "awb0RevisionRelStatusList"
+                    ]
+                }
+            },
+            "deps": "js/epReloadService"
+        },
+        "unRegisterReload": {
+            "actionType": "JSFunction",
+            "method": "unregisterReloadInput",
+            "inputData": {
+                "name": "EpPert"
+            },
+            "deps": "js/epReloadService"
+        },
+        "setContextObjectToData": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "value": {
+                    "contextObject": "{{subPanelContext.sharedSelectionData.selected[0]}}",
+                    "pertContent": "{{subPanelContext.sharedSelectionData.pertContent}}"
+                }
+            },
+            "outputData": {
+                "contextObject": "contextObject",
+                "pertContent": "pertContent"
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "handleInit": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "setContextObjectToData"
+                },
+                {
+                    "action": "resetSelectionPort"
+                },
+                {
+                    "action":"registerReload"
+                }
+            ]
+        },
+        "resetSelectionPort": {
+            "actionType": "Sync",
+            "inputData": {
+                "port": "EpPert_singleSelection",
+                "syncObject": {}
+            }
+        },
+        "setSelection": {
+            "actionType": "JSFunction",
+            "method": "updateCtx",
+            "inputData": {
+                "path": "syncObject",
+                "value": "{{data.eventMap['ep.syncSuccess'].objectsToSync}}"
+            },
+            "deps": "js/appCtxService"
+        },
+        "setSeletionInPert": {
+            "actionType": "JSFunction",
+            "method": "setSeletionInPert",
+            "inputData": {
+                "modelObjects": "{{ctx.syncObject}}",
+                "graphModel": "{{data.graphModel}}"
+            },
+            "deps": "js/epPertEditService"
+        },
+        "registerStorageEventForScopeFlows": {
+            "actionType": "JSFunction",
+            "method": "registerStorageEventForScopeFlows",
+            "deps": "js/pertLocalStorageService"
+        },
+        "updateSharedSelectionData": {
+            "actionType": "JSFunction",
+            "method": "updateSharedSelectionData",
+            "inputData": {
+                "targetObj": "{{subPanelContext.sharedSelectionData}}",
+                "sourceObj": "{{subPanelContext}}"
+            },
+            "deps": "js/epPertGraphDataProviderService"
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "awGraph.initialized",
+            "action": "loadGraphData"
+        },
+        {
+            "eventId": "ep.saveEvents",
+            "action": "loadAndCreatePublishPertData",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId":"aw-splitter-update",
+            "action":"updateMfePertToggleModePopup",
+            "condition":"data.mfePertToggleModePopupId"
+        },
+        {
+            "eventId": "ep.deleteEvents",
+            "action": "reDrawGraph",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "awGraph.hoverChanged",
+            "action": "showOpenCommandOnHover",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "awGraph.selectionChanged",
+            "action": "updateSelectionInContextAndPort"
+        },
+        {
+            "eventId": "awGraph.graphItemsMoved",
+            "action": "moveGraphItems",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "awGraph.itemsAdded",
+            "action": "selectRecentPertNode",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "mfe.updated",
+            "action": "updateNodeBindData",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "ep.saveEvents",
+            "action": "updateNodeBindDataForSaveEvents",
+            "inputArgs": {
+                "eventDataForUpdateNodeBindData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "awGraph.itemsRemoved",
+            "action": "updateSelectionInContextAndPortAndUpdateContextObjectForPert"
+        },
+        {
+            "eventId": "awGraph.initialized",
+            "action": "showMfePertToggleModePopup",
+            "condition": "!(ctx.mfgReadOnlyMode && ctx.mfgReadOnlyMode.readOnlyMode)"
+        },
+        {
+            "eventId": "ep.syncSuccess",
+            "action": "updateGrapghAfterSync",
+            "cacheEventData": true
+        },
+        {
+            "eventId": "epPertGraphDataProvider.graphDataRenderComplete",
+            "action": "setSeletionInPert"
+        },
+        {
+            "eventId": "awGraph.initialized",
+            "action": "registerStorageEventForScopeFlows"
+        }
+    ],
+    "i18n": {
+        "missingProcessElements": [
+            "PertMessages"
+        ],
+        "scopeTitle": [
+            "PertMessages"
+        ],
+        "missingOperationsUnderStation": [
+            "PertMessages"
+        ],
+        "missingStationsUnderLine": [
+            "PertMessages"
+        ],
+        "missingLinesAndStationsUnderArea": [
+            "PertMessages"
+        ],
+        "missingExecutionStepsUnderCompoundOperation": [
+            "PertMessages"
+        ],
+        "missingOperationsUnderProcess": [
+            "PertMessages"
+        ],
+        "missingProcessesAndFoldersUnderProcess": [
+            "PertMessages"
+        ],
+        "missingProcessAreasLinesAndStationsUnderPlantBOP": [
+            "PertMessages"
+        ]
+    },
+    "conditions": {
+        "noPertContent": {
+            "expression": "data.pertContent === undefined || data.pertContent.length === 0"
+        },
+        "processAreaAvailable":{
+            "expression": "data.contextObject.props"
+        },
+        "isContextObjectPlantBOP": {
+            "expression": "data.contextObject.modelType.typeHierarchyArray.includes('Mfg0BvrPlantBOP')"
+        },
+        "isContextObjectProcessArea": {
+            "expression": "data.contextObject.modelType.typeHierarchyArray.includes('Mfg0BvrProcessArea')"
+        },
+        "isContextObjectProcessLine": {
+            "expression": "data.contextObject.modelType.typeHierarchyArray.includes('Mfg0BvrProcessLine')"
+        },
+        "isContextObjectProcessStation": {
+            "expression": "data.contextObject.modelType.typeHierarchyArray.includes('Mfg0BvrProcessStation')"
+        },
+        "isContextObjectProcess": {
+            "expression": "data.contextObject.modelType.typeHierarchyArray.includes('Mfg0BvrProcess')"
+        },
+        "isContextObjectCompoundOperation": {
+            "expression": "data.contextObject.modelType.typeHierarchyArray.includes('Mfg0BvrCompOP')"
+        },
+        "isContextObjectProcessAreaAndNotLineOrStation": {
+            "expression": "conditions.isContextObjectProcessArea && !conditions.isContextObjectProcessLine && !conditions.isContextObjectProcessStation"
+        },
+        "isContextObjectProcessLineAndNotStation": {
+            "expression": "conditions.isContextObjectProcessLine && !conditions.isContextObjectProcessStation"
+        },
+        "isPPOrWIAPageSelected": {
+            "expression": "ctx.sublocation.nameToken === 'assemblyPlanning' || ctx.sublocation.nameToken === 'workInstructions'"
+        },
+        "isRemoveObsoleteOnSyncTwin": {
+            "expression": {
+                "$source": "ctx.preferences.EP_RemoveObsoleteOnSyncTwin",
+                "$query": {
+                    "$eq": true
+                }
+            }
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "handleInit",
+        "onUnmount": "unRegisterReloadAndResetSelectionPort"
+    }
+}

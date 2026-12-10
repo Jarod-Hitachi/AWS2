@@ -1,0 +1,31 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "focusOffTooltipTitle": "{{i18n.mbmFocusOffCommandTitle}}",
+        "focusOffTooltipDescription": "{{i18n.focusOffTooltipDescription}}",
+        "focusOffTooltipInfo": "{{i18n.focusOffTooltipInfo}}",
+        "focusOnTooltipTitle": "{{i18n.mbmFocusOnCommandTitle}}",
+        "focusOnTooltipDescription": "{{i18n.focusOnTooltipDescription}}",
+        "focusOnTooltipInfo": "{{i18n.focusOnTooltipInfo}}"
+    },
+    "i18n": {
+        "mbmFocusOffCommandTitle": [
+            "mbmMessages"
+        ],
+        "mbmFocusOnCommandTitle": [
+            "mbmMessages"
+        ],
+        "focusOffTooltipDescription": [
+            "mbmMessages"
+        ],
+        "focusOffTooltipInfo": [
+            "mbmMessages"
+        ],
+        "focusOnTooltipDescription": [
+            "mbmMessages"
+        ],
+        "focusOnTooltipInfo": [
+            "mbmMessages"
+        ]
+    }
+}

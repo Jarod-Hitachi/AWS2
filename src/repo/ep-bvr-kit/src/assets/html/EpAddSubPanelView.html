@@ -1,0 +1,24 @@
+<div class="self-align-shrink" exist-when="subPanelContext.showRulesInput">
+    <ep-revision-rule-list-widget></ep-revision-rule-list-widget>
+    <aw-listbox prop="data.cloningRuleListBox" exist-when="subPanelContext.cloningRulePreference"
+        list="data.cloningRuleList" action="updateSelectedCloningRule">
+    </aw-listbox>
+</div>
+<div exist-when="props.subPanelContext.selectedObjects.length > 0">
+    <aw-command-panel-section caption="i18n.selectedObjects" collapsed="false">
+        <aw-flex-row height="15f">
+          <aw-scrollpanel>
+            <aw-list dataprovider="data.dataProviders.epSelectedObjectsListDataProvider">
+                <div class="sw-row align-center">
+                    <aw-default-cell vmo="item">{{item.vmo.props.bl_rev_object_name.uiValues[0] || item.displayName}}</aw-default-cell>
+                </div>
+            </aw-list>
+         </aw-scrollpanel>
+      </aw-flex-row>
+    </aw-command-panel-section>
+</div>
+<div exist-when="props.activeState.activeView==='EpAddSubPanel' && subPanelContext.isNameDescModifiable">
+    <aw-textbox prop="subPanelContext.subPanelState.name"  exist-when="subPanelContext.subPanelState.name !==''"></aw-textbox>
+    <aw-textbox prop="subPanelContext.subPanelState.description" exist-when="subPanelContext.subPanelState.description"></aw-textbox>
+</div>
+<aw-guidance-message message="guidanceMessage" closable="false" banner-style="true" show-icon="true" show-type="false" exist-when="subPanelContext.guidanceMessage"></aw-guidance-message>

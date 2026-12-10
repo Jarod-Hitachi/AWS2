@@ -1,0 +1,7 @@
+{
+    "plant":"Planta",
+    "emptyPlant":"Nenhuma planta selecionada",
+    "navigateManageWP":"Ir para Gerenciar Pacote de Trabalho",
+    "plantBomNoPlantSelectedMessage": "A tarefa Gerenciar BOM da Planta está disponível apenas quando uma planta é selecionada.\nSe o local for alterado para 'Nenhuma Planta Selecionada', a tarefa Gerenciar BOM da Planta não estará disponível.\n\nDeseja abrir a página Gerenciar Pacote de Trabalho?",
+    "cancel": "Cancelar"
+}

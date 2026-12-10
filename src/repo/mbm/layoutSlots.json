@@ -1,0 +1,23 @@
+{
+  "slots": {
+    "mbmPrimaryWorkAreaCommandBarSlot": {
+      "name": "aw_pwaCommandBar",
+      "view": "MbmPrimaryWorkAreaToolbar",
+      "activeWhen": {
+        "condition": "conditions.isOnAlignEbomMbomPage"
+      }
+    },
+    "mbmEpIndicationbarSlot": {
+      "name": "mfe_taskbarLeftSlot",
+      "view": "MbmTaskBar",
+      "activeWhen": {
+        "condition": "conditions.isOnAlignEbomMbomPage"
+      }
+    }
+  },
+  "conditions": {
+    "isOnAlignEbomMbomPage": {
+      "expression": "ctx.sublocation.nameToken==='multiBOMManager:ebomContextSublocation' || ctx.sublocation.nameToken==='multiBOMManager:mbomContextSublocation' || ctx.locationContext['ActiveWorkspace:SubLocation'] === 'multiBOMManager:ebomContextSublocation' || ctx.locationContext['ActiveWorkspace:SubLocation'] === 'multiBOMManager:mbomContextSublocation'"
+    }
+  }
+}

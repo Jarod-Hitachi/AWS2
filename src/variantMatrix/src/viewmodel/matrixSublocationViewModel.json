@@ -1,0 +1,167 @@
+{
+  "schemaVersion": "1.0.0",
+  "data": {
+    "_sublocation": {
+      "name": "matrixSublocation",
+      "label": {
+        "source": "/i18n/variantMatrixMessages",
+        "key": "VMVariantMatrix"
+      },
+      "clientScopeURI": "Awb0OccurrenceManagement",
+      "nameToken": "matrixSublocation",
+      "policy": "/policies/variantMgmtPropertyPolicy.json",
+      "context": {
+        "commandContextParameters": ["filter", "recipe"],
+        "search": {
+          "hideInContentSearchBox": true
+        }
+      },
+      "viewBase": "variantMatrixSublocation",
+      "selectionQueryParamKey": "c_uid",
+      "defaultDisplayMode": "MatrixView",
+      "viewModes": {
+        "MatrixView": {
+          "primaryWorkArea": "table",
+          "secondaryWorkArea": false
+        },
+        "MatrixSummaryView": {
+          "primaryWorkArea": "table",
+          "secondaryWorkArea": true
+        }
+      }
+    },
+    "searchState": {
+      "initialValues": {},
+      "meta": {}
+    },
+    "propPolicyId": ""
+  },
+  "selectionModels": {
+    "VMSelectionModel": {
+      "selectionMode": "multiple"
+    }
+  },
+  "i18n": {
+    "VMVariantMatrix": ["variantMatrixMessages"]
+  },
+  "lifecycleHooks": {
+    "onMount": "initializeBatchAction",
+    "onUnmount": "unRegisterPolicy"
+    
+  },
+  "actions": {
+    "initializeBatchAction": {
+      "actionType": "batchJob",
+      "steps": [
+        {
+          "action": "registerPolicy"
+        },
+        {
+          "action": "checkVMLicense"
+        },
+        {
+          "action": "initializeContext"
+        }
+      ]
+    },
+    "registerPolicy": {
+        "actionType": "JSFunctionAsync",
+        "method": "registerPropertyPolicyForVariantMatrix",
+        "inputData": {
+          "propertyPolicy": "/policies/variantMgmtPropertyPolicy.json"
+        },
+        "outputData": {
+          "propPolicyId":""
+        },
+        "deps": "js/variantMatrixTableDataService"
+      },
+      "unRegisterPolicy":  {
+        "actionType": "JSFunction",
+        "method": "unregister",
+        "inputData": {
+          "propPolicyId":"{{data.propPolicyId}}"
+        },
+        "deps": "soa/kernel/propertyPolicyService"
+      },
+    "initializeContext": {
+      "actionType": "JSFunction",
+      "method": "initializeContext",
+      "inputData": {
+        "data": "{{data}}"
+      },
+      "deps": "js/variantMatrixPrepareDataService"
+    },
+    "refreshSelectedObjectInPWA": {
+      "actionType": "JSFunction",
+      "method": "updatePartialCtx",
+      "inputData": {
+        "path": "aceActiveContext.context.refreshSelectedObjectInPWA",
+        "value": false
+      },
+      "events": {
+        "success": [
+          {
+            "name": "cdm.relatedModified",
+            "eventData": {
+              "relations": "",
+              "refreshLocationFlag": true,
+              "relatedModified": ["{{ctx.selected}}"]
+            }
+          }
+        ]
+      },
+      "deps": "js/appCtxService"
+    },
+    "changeViewModeInitializeContext": {
+      "actionType": "JSFunction",
+      "method": "changeViewModeInitializeContext",
+      "inputData": {
+        "data": "{{data}}"
+      },
+      "deps": "js/variantMatrixPrepareDataService"
+    },
+    "checkVMLicense": {
+      "actionType": "JSFunction",
+      "method": "checkVMLicense",
+      "deps": "js/variantMatrixPrepareDataService",
+      "events": {
+        "success": [
+            {
+                "name": "cancelCoulmnArrangement"
+            }    
+        ]
+      }
+    }
+  },
+  "onEvent": [
+    {
+      "eventId": "occDataLoadedEvent",
+      "action": "refreshSelectedObjectInPWA",
+      "condition": "conditions.isRefreshSelectedObjectInPWA"
+    },
+    {
+      "eventId": "matrixSublocation.viewModeChanged",
+      "action": "changeViewModeInitializeContext"
+    }
+  ],
+  "conditions": {
+    "isStructureFilterSupported": {
+      "expression": "ctx.aceActiveContext.context.supportedFeatures.Awb0StructureFilterFeature === true"
+    },
+    "isNavigationSupportedInWorkingContext": {
+      "expression": "ctx.aceActiveContext.context.isOpenedUnderAContext && (ctx.aceActiveContext.context.supportedFeaturesInWC.Awb0FullTextSearchFeature === true || ctx.aceActiveContext.context.supportedFeaturesInWC.Awb0FindInStructure === true)"
+    },
+    "isNavigationSupportedInProduct": {
+      "expression": "!ctx.aceActiveContext.context.isOpenedUnderAContext && (ctx.aceActiveContext.context.supportedFeatures.Awb0FullTextSearchFeature === true || ctx.aceActiveContext.context.supportedFeatures.Awb0FindInStructure === true)"
+    },
+    "isNavigationSupported": {
+      "expression": "conditions.isNavigationSupportedInWorkingContext || conditions.isNavigationSupportedInProduct"
+    },
+    "isColorFilterSuported": {
+      "expression": "ctx.aceActiveContext.context.supportedFeatures.Awb0EnableColorFilterFeature === true && (conditions.isNavigationSupported || conditions.isStructureFilterSupported)"
+    },
+    "isRefreshSelectedObjectInPWA": {
+      "expression": "ctx.aceActiveContext.context.refreshSelectedObjectInPWA === true"
+    }
+  }
+}

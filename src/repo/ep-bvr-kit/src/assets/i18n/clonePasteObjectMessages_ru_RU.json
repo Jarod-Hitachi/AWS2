@@ -1,0 +1,10 @@
+{
+    "cancel": "Отмена",
+    "clone": "Клонировать",
+    "pasteSuccessMessage": "\"{0}\" добавлен в {1}",
+    "pasteMultipleSuccessMessage": "{0} выбранных объектов добавлено в \"{1}\"",
+    "pasteBeforeSuccessMessage": "\"{0}\" добавлен до {1}",
+    "pasteAfterSuccessMessage": "\"{0}\" добавлен  после {1}",
+    "pasteAfterMultipleSuccessMessage": "{0} выбранные объекты добавлены после \"{1}\"",
+    "pasteBeforeMultipleSuccessMessage": "{0} выбранные объекты добавлены до \"{1}\""
+}

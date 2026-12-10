@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0.0",
+  "pasteHandlers": {
+    "defaultPasteHandlerForFgf0PartitionElement": {
+      "action": "aceDefaultPasteAction",
+      "activeWhen": {
+        "condition": "conditions.isPasteHandlerActiveForFgf0PartitionElementACE"
+      }
+    },
+    "defaultPasteHandlerActiveForFgf0PartitionElementToTopLineOfBVR": {
+      "action": "aceDefaultPasteAction",
+      "activeWhen": {
+        "condition": "conditions.isPasteHandlerActiveOnAwb0DesignElementForFgf0PartitionElement"
+      }
+    },
+    "defaultPasteHandlerActiveForFgf0PartitionElementToTopLineOfEBOM": {
+      "action": "aceDefaultPasteAction",
+      "activeWhen": {
+        "condition": "conditions.isPasteHandlerActiveOnPartElementForFgf0PartitionElement"
+      }
+    }
+  },
+  "actions": {},
+  "conditions": {
+    "isPasteHandlerActiveForFgf0PartitionElementACE": {
+      "expression": {
+        "$and": [
+          {
+            "$source": "pasteContext.targetObject",
+            "$query": {
+              "$typeOf": "Fgf0PartitionElement"
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "pasteContext.sourceObject",
+                "$query": {
+                  "$typeOf": "Awb0Element"
+                }
+              },
+              {
+                "$source": "pasteContext.sourceObject",
+                "$query": {
+                  "$typeOf": "ItemRevision"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "isPasteHandlerActiveOnAwb0DesignElementForFgf0PartitionElement": {
+      "expression": {
+        "$and": [
+          {
+            "$source": "pasteContext.targetObject",
+            "$query": {
+              "$typeOf": "Awb0PositionedElement"
+            }
+          },
+          {
+            "$source": "pasteContext.sourceObject",
+            "$query": {
+              "$typeOf": "Fgf0PartitionElement"
+            }
+          }
+        ]
+      }
+    },
+    "isPasteHandlerActiveOnPartElementForFgf0PartitionElement": {
+      "expression": {
+        "$and": [
+          {
+            "$source": "pasteContext.targetObject",
+            "$query": {
+              "$typeOf": "Awb0PartElement"
+            }
+          },
+          {
+            "$source": "pasteContext.sourceObject",
+            "$query": {
+              "$typeOf": "Fgf0PartitionElement"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

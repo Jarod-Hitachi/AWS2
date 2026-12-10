@@ -1,0 +1,5 @@
+<ep-cn-indication sub-panel-context="data" exist-when="conditions.isTrackingCnPresent"></ep-cn-indication>
+<aw-separator exist-when="conditions.isTrackingCnPresent" class="aw-theme-separator aw-vertical-separator aw-epHeader-separator" is-vertical="true"></aw-separator>
+<ep-balancing-accountability-check-settings-selector exist-when = "conditions.isAllocationIndicationAllowed"></ep-balancing-accountability-check-settings-selector>
+<aw-separator class="aw-theme-separator aw-vertical-separator aw-epHeader-separator" exist-when = "conditions.isAllocationIndicationAllowed" is-vertical="true"></aw-separator>
+<ep-allocation-indication-toggle view-id="EpAllocationIndicationToggle" selected-dataset-key = "ProductBOP-PlantBOP" exist-when="conditions.isAllocationIndicationAllowed"></ep-allocation-indication-toggle>

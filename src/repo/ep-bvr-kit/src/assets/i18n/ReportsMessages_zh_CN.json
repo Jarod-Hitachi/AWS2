@@ -1,0 +1,10 @@
+{
+    "createReportCommandTitle": "报告",
+    "cancelReportBtn": "取消",
+    "createReportBtn": "创建",
+    "selectReportTypeLabel": "选择报告类型",
+    "createReportPopupTitle": "创建报告",
+    "reportCommandSelectionBasedDesc": "为选定节点生成报告。",
+    "reportCommandDesc": "为范围生成报告。",
+    "runInBackGroundActionBox": "在后台创建"
+}

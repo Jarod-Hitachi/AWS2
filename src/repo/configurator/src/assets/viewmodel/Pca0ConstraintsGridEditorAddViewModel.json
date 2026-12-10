@@ -1,0 +1,141 @@
+{
+    "schemaVersion": "1.0.0",
+    "actions": {
+        "createConstraint": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-Core-2012-10-DataManagement",
+            "method": "createRelateAndSubmitObjects",
+            "policy": {
+                "types": "{{function:getConstraintGridEditorPolicyTypes}}"
+            },
+            "inputData": {
+                "inputs": "{{function:getConstraintCreateInput}}"
+            },
+            "outputData": {
+                "constraint": "{{function:getCreatedConstraint}}",
+                "createConstraintResponse": ""
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "Pca0ConstraintsGridEditor.generateNextValues"
+                    },
+                    {
+                        "name": "Pca0ConstraintsGridEditor.constraintCreated",
+                        "eventData": {
+                            "constraint": "{{data.constraint}}",
+                            "popupId": "{{subPanelContext.popupOptions.popupId}}",
+                            "isPanelPinned": "{{subPanelContext.panelPinned}}"
+                        }
+                    }
+                ],
+                "failure": [
+                    {
+                        "name": "Pca0ConstraintsGridEditor.processPartialErrors",
+                        "eventData": {
+                            "ServiceData": "{{data.createConstraintResponse.ServiceData}}"
+                        }
+                    }
+                ]
+            },
+            "deps": "js/pca0ConstraintsGridService"
+        },
+        "processPartialErrors": {
+            "actionType": "JSFunction",
+            "method": "processPartialErrors",
+            "inputData": {
+                "eventData": "{{parameters.eventData.ServiceData}}"
+            },
+            "deps": "js/pca0CommonUtils"
+        },
+        "generateNextValues": {
+            "actionType": "JSFunction",
+            "method": "autoAssignAllProperties",
+            "inputData": {
+                "data": "{{data}}",
+                "operationType": "CREATE",
+                "createType": "data.selectedConstraintType.dbValue",
+                "editHandler": "{{editHandlers.addPanelEditHandler}}"
+            },
+            "deps": "js/autoAssignService"
+        },
+        "setActiveView": {
+            "actionType": "JSFunction",
+            "method": "resetActiveView",
+            "inputData": {
+                "stateName": "{{data.activeState}}",
+                "destPanelId": "AddObjectPrimarySub"
+            },
+            "outputData": {
+                "activeState": ""
+            },
+            "deps": "js/addObjectUtils"
+        }
+    },
+    "editHandlers": {
+        "addPanelEditHandler": {
+            "context": "CREATE_PANEL_CONTEXT",
+            "dataSource": {
+                "xrtVMO": "{{data.xrtState}}"
+            }
+        }
+    },
+    "functions": {
+        "getConstraintCreateInput": {
+            "functionName": "getConstraintCreateInput",
+            "parameters": [
+                "{{data.data}}",
+                "{{props.subPanelContext}}",
+                "{{editHandlers.addPanelEditHandler}}",
+                "{{atomicData.xrtState.xrtTypeLoaded}}"
+            ]
+        },
+        "getConstraintGridEditorPolicyTypes": {
+            "functionName": "getConstraintGridEditorPolicyTypes",
+            "parameters": [
+                "{{atomicData.xrtState.xrtTypeLoaded}}",
+                "{{props.subPanelContext.variabilityTreeData}}"
+            ]
+        },
+        "getCreatedConstraint": {
+            "functionName": "getCreatedConstraint"
+        }
+    },
+    "data": {
+        "xrtState": {
+            "initialValues": {},
+            "meta": {
+                "xrtVMO": {
+                    "field": "true",
+                    "type": "viewModelObject"
+                }
+            }
+        },
+        "activeState": {
+            "initialValues": {
+                "activeView": "AddObjectPrimarySub"
+            },
+            "meta": {}
+        },
+        "ruleTypes": ""
+    },
+    "i18n": {
+        "addConstraint": [
+            "ConfiguratorExplorerMessages"
+        ],
+        "type": [
+            "ConfiguratorExplorerMessages"
+        ],
+        "addCmd": [
+            "ConfiguratorExplorerMessages"
+        ]
+    },
+    "lifecycleHooks": { },
+    "onEvent": [{
+            "eventId": "Pca0ConstraintsGridEditor.generateNextValues",
+            "action": "generateNextValues",
+            "condition": "props.subPanelContext.panelPinned === true"
+        }
+    ],
+    "conditions": { }
+}

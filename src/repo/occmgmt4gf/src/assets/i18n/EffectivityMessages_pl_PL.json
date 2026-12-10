@@ -1,0 +1,10 @@
+{
+    "INVALID_SYNTAX" : "Nieprawidłowa składnia",
+    "dateOption": "Data",
+    "up":"UP - wszystkie daty przyszłe",
+    "so":"SO - Naddatek",
+    "startDateName": "Rozpocznij",
+    "endDateName": "Koniec",
+    "configure": "Konfiguruj",
+    "dateEffectivitySubPanelTitle": "Daty obowiązywania"
+}

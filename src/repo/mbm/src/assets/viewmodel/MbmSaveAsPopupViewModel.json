@@ -1,0 +1,537 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "actions": {
+        "toggleOffAssignmentIndicationState": {
+            "actionType": "JSFunctionAsync",
+            "method": "toggleAssignmentIndicationState",
+            "inputData": {
+                "mbmTaskBarContext": "{{subPanelContext.mbmTaskBarContext}}",
+                "toggleState": false
+            },
+            "deps": "js/mbmTaskBarService"
+        },
+        "createBasedOnObject": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "setSkipCompare"
+                },
+                {
+                    "action": "setCreateBasedOnProgress"
+                },
+                {
+                    "action": "saveas"
+                },
+                {
+                    "action": "getObjectToTreeInput"
+                },
+                {
+                    "action": "addObjectToTree"
+                },
+                {
+                    "action": "updateTree"
+                },
+                {
+                    "action": "assignProjectsToCreatedObject",
+                    "condition": "data.dataProviders.getAssignedProjectsProvider.viewModelCollection.loadedVMObjects.length > 0"
+                },
+                {
+                    "action": "alignObjects"
+                },
+                {
+                    "action": "closeSaveAsPopup",
+                    "condition": "conditions.mbmNoBOMFilteringOrFocusModeOff && !conditions.isAssignmentIndicationToggleOn"
+                }
+            ]
+        },
+        "performCompareAndCloseBatchAction": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "mbmperformCompare"
+                },
+                {
+                    "action": "closeSaveAsPopup"
+                }
+            ]
+        },
+        "mbmperformCompare": {
+            "actionType": "JSFunctionAsync",
+            "method": "performCompare",
+            "inputData": {
+                "mbmContext": "{{subPanelContext.mbmContext}}",
+                "isOpenWithCsp": "{{subPanelContext.mbmContext.isOpenWithCsp}}",
+                "changeNoticeInfo": "{{subPanelContext.cspContext.changeNoticeInfo}}",
+                "mode": "DoFreshCompare",
+                "contextKey": "mbomContext"
+            },
+            "deps": "js/mbmCompareService"
+        },
+        "setSkipCompare": {
+            "actionType": "JSFunction",
+            "method": "updateValueToContext",
+            "inputData": {
+                "mbmContext": "{{subPanelContext.mbmContext}}",
+                "objToUpdate": {
+                    "skipCompareFlag":{
+                        "ebomContext": true,
+                        "mbomContext": true
+                    }
+                }
+            },
+            "deps": "js/mbmUtils"
+        },
+        "alignObjects": {
+            "actionType": "JSFunctionAsync",
+            "method": "alignElements",
+            "inputData": {
+                "mbmContext": "{{subPanelContext.mbmContext}}",
+                "sourceObject": "{{subPanelContext.mbmContext.selectedObjects.mbomContext}}",
+                "targetObject": "{{data.addElementResponse.selectedNewElementInfo.newElements}}",
+                "mode": "AlignDashRolledMFgAssemblies"
+            },
+            "actionMessages": {
+                "success": [
+                    {
+                        "message": "mbmConfirmMessageforCompareEBOMandMBOMAfterCreateBasedOn",
+                        "condition": "conditions.mbmNoBOMFilteringOrFocusModeOff && conditions.isAssignmentIndicationToggleOn"
+
+                    }
+                ]
+            },
+            "deps": "js/mbmAlignService"
+        },
+        "updateTree": {
+            "actionType": "JSFunction",
+            "method": "updateTree",
+            "inputData": {
+                "newElements": "{{data.addElementResponse}}",
+                "addObjInput": "{{data.addObjInput}}",
+                "occContext": "{{subPanelContext.occContext}}"
+            },
+            "outputData": {
+                "addElementData": ""
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "addElement.elementsAdded",
+                        "eventData": {
+                            "objectsToSelect": "{{data.addElementData.objectsToSelect}}",
+                            "addElementResponse": "{{data.addElementData.addElementResponse}}",
+                            "viewToReact": "{{data.addElementData.viewToReact}}",
+                            "addElementInput": "{{data.addElementData.addElementInput}}"
+                        }
+                    }
+                ]
+            },
+            "deps": "js/mbmSaveAsService"
+        },
+        "getObjectToTreeInput": {
+            "actionType": "JSFunction",
+            "method": "getParentElement",
+            "inputData": {
+                "selectedObject": "{{subPanelContext.selectedObject}}"
+            },
+            "outputData": {
+                "addObjInput": ""
+            },
+            "deps": "js/mbmSaveAsService"
+        },
+        "addObjectToTree": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-ActiveWorkspaceBom-2021-06-OccurrenceManagement",
+            "method": "addObject3",
+            "inputData": {
+                "input": {
+                    "objectsToBeAdded": "{{function:getElementsToAdd}}",
+                    "parentElement": "{{data.addObjInput.parentElement}}",
+                    "siblingElement": null,
+                    "inputCtxt": {
+                        "productContext": "{{subPanelContext.occContext.productContextInfo}}"
+                    },
+                    "sortCriteria": {
+                        "propertyName": "",
+                        "sortingOrder": ""
+                    },
+                    "addObjectIntent": "",
+                    "fetchPagedOccurrences": null,
+                    "requestPref": {
+                        "displayMode": [
+                            "Tree"
+                        ]
+                    },
+                    "numberOfElements": 1
+                }
+            },
+            "outputData": {
+                "addElementResponse": ""
+            },
+            "deps": "js/aceAddElementService"
+        },
+        "assignProjectsToCreatedObject": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2007-09-ProjectLevelSecurity",
+            "method": "assignOrRemoveObjects",
+            "inputData": {
+                "assignedOrRemovedobjects": [
+                    {
+                        "projects": "{{data.dataProviders.getAssignedProjectsProvider.viewModelCollection.loadedVMObjects}}",
+                        "objectToAssign": [
+                            "{{data.createdObject}}"
+                        ],
+                        "objectToRemove": []
+                    }
+                ]
+            }
+        },
+        "setCreateBasedOnProgress": {
+            "actionType": "JSFunction",
+            "method": "setValueInViewModel",
+            "inputData": {
+                "data": "{{data}}",
+                "key": "isCreateBasedOnInProgress",
+                "value": true
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "saveas": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2012-09-DataManagement",
+            "method": "saveAsObjectAndRelate",
+            "inputData": {
+                "saveAsInput": "{{function:getSaveAsInput}}",
+                "relateInfo": [
+                    {
+                        "relate": true
+                    }
+                ]
+            },
+            "outputData": {
+                "createdObject": "{{dataParseDefinitions:convertSavedAsObject}}"
+            },
+            "deps": "js/Awp0ShowSaveAsService"
+        },
+        "closeSaveAsPopup": {
+            "actionType": "JSFunction",
+            "method": "hide",
+            "inputData": {
+                "popupId": "{{data.popupId}}"
+            },
+            "deps": "js/popupService"
+        },
+        "gotoPreviousPageAction": {
+            "actionType": "JSFunction",
+            "method": "updateCtx",
+            "inputData": {
+                "name": "showAddProjectSection",
+                "value": false
+            },
+            "deps": "js/appCtxService"
+        },
+        "initializeCreateBasedOnData": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "initializeDesc"
+                },
+                {
+                    "action": "updateCtxForSaveAsOnReveal"
+                }
+            ]
+        },
+        "initializeDesc": {
+            "actionType": "JSFunction",
+            "method": "getMessage",
+            "inputData": {
+                "resource": "mbmMessages",
+                "key": "mbmCreateBasedOnPopupDescription",
+                "params": [
+                    "{{subPanelContext.selectedObject.props.object_string.uiValues[0]}}"
+                ]
+            },
+            "outputData": {
+                "saveAsPopupDescription": ""
+            },
+            "deps": "js/mbmUtils"
+        },
+        "updateCtxForSaveAsOnReveal": {
+            "actionType": "JSFunctionAsync",
+            "method": "updateSaveAsContext",
+            "inputData": {
+                "selectedObject": "{{ctx.selected}}"
+            },
+            "outputData": {
+                "saveAsContext": "saveAsContext"
+            },
+            "deps": "js/aceAddElementService"
+        },
+        "assignUserProjectsJob": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "updateAssignedProjectsProvider",
+                    "condition": "conditions.isAssignUserProject"
+                },
+                {
+                    "action": "gotoPreviousPageAction",
+                    "condition": "conditions.isAssignUserProject"
+                },
+                {
+                    "action": "updateAssignTrigger",
+                    "condition": "conditions.isAssignUserProject"
+                }
+            ]
+        },
+        "updateAssignedProjectsProvider": {
+            "actionType": "JSFunction",
+            "method": "updateAssignedProjectsProvider",
+            "inputData": {
+                "data": "{{data}}",
+                "selectedObjects": "{{data.projectState.selectedProjects}}",
+                "removeOnly": "{{data.projectState.triggerRemove}}"
+            },
+            "deps": "js/addObjectUtils"
+        },
+        "removeUserProjectsJob": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "updateAssignedProjectsProvider",
+                    "condition": "conditions.isRemoveUserProject"
+                },
+                {
+                    "action": "updateRemoveTrigger",
+                    "condition": "conditions.isRemoveUserProject"
+                }
+            ]
+        },
+        "updateRemoveTrigger": {
+            "actionType": "JSFunction",
+            "method": "updateAtomicDataValue",
+            "inputData": {
+                "AtomicObj": "{{fields.projectState}}",
+                "value": {
+                    "triggerRemove": false
+                }
+            },
+            "deps": "js/addObjectUtils"
+        },
+        "updateAssignTrigger": {
+            "actionType": "JSFunction",
+            "method": "updateAtomicDataValue",
+            "inputData": {
+                "AtomicObj": "{{fields.projectState}}",
+                "value": {
+                    "triggerAssign": false
+                }
+            },
+            "deps": "js/addObjectUtils"
+        },
+        "performPostProcessingAfterXRTLoaded": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "prePopulateNameField",
+                    "condition": "conditions.isXRTTypeLoaded"
+                }
+            ]
+        },
+        "prePopulateNameField": {
+            "actionType": "JSFunction",
+            "method": "prePopulateNameField",
+            "inputData": {
+                "createType": "{{subPanelContext.occContext.topElement.modelType.name}}",
+                "containerName": "{{subPanelContext.selectedObject.props.object_string.uiValues[0]}}",
+                "xrtType ": "SAVEAS",
+                "editHandler": "{{editHandlers.saveAsNewEditHandler}}",
+                "occContext": "{{subPanelContext.occContext}}"
+            },
+            "deps": "js/createWorksetService"
+        }
+    },
+    "functions": {
+        "getSaveAsInput": {
+            "functionName": "getSaveAsInput",
+            "parameters": [
+                "{{data}}",
+                "{{data.saveAsContext}}",
+                "{{xrtState.deepCopyDatas}}",
+                "{{editHandlers.saveAsNewEditHandler}}",
+                "{{data.xrtState}}"
+            ]
+        },
+        "getElementsToAdd": {
+            "functionName": "getElementsToAdd",
+            "parameters": [
+                "{{data}}",
+                "{{data.createdObject}}"
+            ]
+        }
+    },
+    "dataParseDefinitions": {
+        "convertSavedAsObject": {
+            "outputFormatType": "ViewModelObject",
+            "dataInput": "saveAsTrees[0].objectCopy.uid",
+            "operationType": "CREATE"
+        }
+    },
+    "dataProviders": {
+        "getAssignedProjectsProvider": {
+            "response": "{{data.projectState.selectedProjects}}",
+            "totalFound": "{{data.projectState.selectedProjects.length}}",
+            "commandsAnchor": "aw_removeProjectCellCommandAction"
+        }
+    },
+    "conditions": {
+        "isCreateBasedOnInProgress": {
+            "expression": "data.isCreateBasedOnInProgress"
+        },
+        "isAssignUserProject": {
+            "expression": "data.projectState.triggerAssign == true"
+        },
+        "isRemoveUserProject": {
+            "expression": "data.projectState.triggerRemove == true"
+        },
+        "isXRTTypeLoaded": {
+            "expression": "xrtState.xrtTypeLoaded"
+        },
+        "mbmNoBOMFilteringOrFocusModeOff":{
+            "expression": "(!ctx.preferences.MBMEnableBOMFiltering || ctx.preferences.MBMEnableBOMFiltering[0] === 'false' || subPanelContext.mbmContext.mbmFocusModeSelected === false)"
+        },
+        "isAssignmentIndicationToggleOn":{
+            "expression": "subPanelContext.mbmTaskBarContext.mbmOnDemandCompareInfo.OnDemandCompareSelected === true"
+        }
+
+    },
+    "onEvent": [
+        {
+            "eventId": "aw.closePopup",
+            "action": "closeSaveAsPopup"
+        }
+    ],
+    "editHandlers": {
+        "saveAsNewEditHandler": {
+            "context": "SAVEAS_PANEL_CONTEXT",
+            "dataSource": {
+                "xrtVMO": "{{data.xrtState}}"
+            }
+        }
+    },
+    "data": {
+        "gotoPreviousPageCmd": {
+            "action": "gotoPreviousPageAction",
+            "iconName": "Back",
+            "tooltip": "{{i18n.gotoPreviousPageCmdTitle}}"
+        },
+        "xrtState": {
+            "initialValues": {
+                "xrtTypeLoaded": "",
+                "deepCopyDatas": ""
+            },
+            "meta": {
+                "xrtVMO": {
+                    "field": "true",
+                    "type": "viewModelObject"
+                }
+            }
+        },
+        "projectState": {
+            "initialValues": {
+                "selectedProjects": [],
+                "triggerAssign": false,
+                "triggerRemove": false
+            },
+            "meta": {}
+        },
+        "activeState": {
+            "initialValues": {
+                "activeView": "AddObjectPrimarySub",
+                "context": {}
+            },
+            "meta": {}
+        },
+        "saveAsContext": {}
+    },
+    "lifecycleHooks": {
+        "onMount": "initializeCreateBasedOnData",
+        "onUpdate": [
+            {
+                "action": "performPostProcessingAfterXRTLoaded",
+                "observers": [
+                    "viewModel.xrtState.xrtTypeLoaded"
+                ]
+            },
+            {
+                "action": "assignUserProjectsJob",
+                "observers": [
+                    "viewModel.projectState.triggerAssign"
+                ]
+            },
+            {
+                "action": "removeUserProjectsJob",
+                "observers": [
+                    "viewModel.projectState.triggerRemove"
+                ]
+            }
+        ]
+    },
+    "messages": {
+        "mbmConfirmMessageforCompareEBOMandMBOMAfterCreateBasedOn": {
+                "messageType": "WARNING",
+                "messageText": "{{i18n.mbmUpdateAssignmentIndicationsConfirmMessage}}",
+                "navigationOptions": [
+                    {
+                        "option": "Toggleoff",
+                        "text": "{{i18n.mbmSwitchOffAssignmentIndications}}",
+                        "action": "toggleOffAssignmentIndicationState"
+                    },
+                    {
+                        "option": "updateAssignmentIndications",
+                        "text": "{{i18n.mbmUpdateIndications}}",
+                        "action": "performCompareAndCloseBatchAction"
+                    }
+                ]
+            }
+    },
+    "i18n": {
+        "mbmUpdateIndications": [
+            "mbmMessages"
+        ],
+        "mbmSwitchOffAssignmentIndications": [
+            "mbmMessages"
+        ],
+        "mbmUpdateAssignmentIndicationsConfirmMessage": [
+            "mbmMessages"
+        ],
+        "addProjectHeaderTitle": [
+            "CreateObjectMessages"
+        ],
+        "projectsPanelCaption": [
+            "CreateObjectMessages"
+        ],
+        "mbmCreate": [
+            "mbmMessages"
+        ],
+        "mbmCreateBasedOnPopupDescription": [
+            "mbmMessages"
+        ],
+        "mbmProperties": [
+            "mbmMessages"
+        ],
+        "mbmCancel": [
+            "mbmMessages"
+        ],
+        "mbmUpdateAssignmentIndications": [
+            "mbmMessages"
+        ],
+        "mbmClose": [
+            "mbmMessages"
+        ]
+    }
+}

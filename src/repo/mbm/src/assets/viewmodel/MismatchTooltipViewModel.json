@@ -1,0 +1,163 @@
+{
+    "schemaVersion": "1.0.0",
+    "data":{
+        "2":{
+            "title":"{{i18n.mismatchTitle}}",
+            "description":{
+                "text":"{{i18n.mismatchDesc}}"
+            }
+        },
+        "6":{
+            "title":"{{i18n.mismatchTitle}}",
+            "description":{
+                "text":"{{i18n.mismatchDesc}}"
+            }
+        },
+        "8":{
+            "title":"{{i18n.mismatchTitle}}",
+            "description":{
+                "text":"{{i18n.mismatchDesc}}"
+            }
+        },
+        "52":{
+            "title":"{{i18n.containsMismatchesEbomTitle}}",
+            "description":{
+                "text":"{{i18n.containsMismatchesEbomDesc}}"
+            }
+        },
+        "54":{
+            "title":"{{i18n.containsMismatchesEbomTitle}}",
+            "description":{
+                "text":"{{i18n.containsMismatchesEbomDesc}}"
+            }
+        },
+        "58":{
+            "title":"{{i18n.mismatchTitle}}",
+            "description":{
+                "text":"{{i18n.mismatchDesc}}"
+            }
+        },
+        "59":{
+            "title":"{{i18n.mbmPackMismatchOccTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPackMismatchOccDesc}}"
+            }
+        },
+        "61":{
+            "title":"{{i18n.mbmPackMismatchOccTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPackMismatchOccDesc}}"
+            }
+        },
+        "62":{
+            "title":"{{i18n.mbmPackMismatchOccTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPackMismatchOccDesc}}"
+            }
+        },
+        "63":{
+            "title":"{{i18n.mbmPackMismatchOccTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPackMismatchOccDesc}}"
+            }
+        },
+        "70":{
+            "title":"{{i18n.mbmPackMismatchOccTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPackMismatchOccDesc}}"
+            }
+        },
+        "74":{
+            "title":"{{i18n.mbmPackOutOfScopeMismatchOccTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPackOutOfScopeMismatchOccDesc}}"
+            }
+        },
+        "75":{
+            "title":"{{i18n.mbmPackOutOfScopeMismatchOccTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPackOutOfScopeMismatchOccDesc}}"
+            }
+        },
+        "76":{
+            "title":"{{i18n.mbmPackOutOfScopeMismatchOccTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPackOutOfScopeMismatchOccDesc}}"
+            }
+        },
+        "78":{
+            "title":"{{i18n.mbmPackOutOfScopeMismatchOccTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPackOutOfScopeMismatchOccDesc}}"
+            }
+        },
+        "101":{
+            "title":"{{i18n.mbmMismatchOutOfScopeTitle}}",
+            "description":{
+                "text":"{{i18n.mbmMismatchOutOfScopeDesc}}"
+            }
+        },
+        "104":{
+            "title":"{{i18n.mbmMismatchOutOfScopeTitle}}",
+            "description":{
+                "text":"{{i18n.mbmMismatchOutOfScopeDesc}}"
+            }
+        },
+        "106":{
+            "title":"{{i18n.mbmMismatchOutOfScopeTitle}}",
+            "description":{
+                "text":"{{i18n.mbmMismatchOutOfScopeDesc}}"
+            }
+        },
+        "109":{
+            "title":"{{i18n.mbmContainMismatchOutOfScopeTitle}}",
+            "description":{
+                "text":"{{i18n.mbmContainMismatchOutOfScopeDesc}}"
+            }
+        },
+        "110":{
+            "title":"{{i18n.mbmContainMismatchOutOfScopeTitle}}",
+            "description":{
+                "text":"{{i18n.mbmContainMismatchOutOfScopeDesc}}"
+            }
+        },
+        "115":{
+            "title":"{{i18n.containsMismatchesEbomTitle}}",
+            "description":{
+                "text":"{{i18n.containsMismatchesEbomDesc}}"
+            }
+        },
+        "116":{
+            "title":"{{i18n.containsMismatchesEbomTitle}}",
+            "description":{
+                "text":"{{i18n.containsMismatchesEbomDesc}}"
+            }
+        },
+        "117":{
+            "title":"{{i18n.mbmContainMismatchOutOfScopeTitle}}",
+            "description":{
+                "text":"{{i18n.mbmContainMismatchOutOfScopeDesc}}"
+            }
+        },
+        "118":{
+            "title":"{{i18n.mbmContainMismatchOutOfScopeTitle}}",
+            "description":{
+                "text":"{{i18n.mbmContainMismatchOutOfScopeDesc}}"
+            }
+        }
+    },
+    "i18n": {
+        "mismatchTitle": ["mbmMessages"],
+        "mismatchDesc": ["mbmMessages"],
+        "containsMismatchesEbomTitle": ["mbmMessages"],
+        "containsMismatchesEbomDesc": ["mbmMessages"],
+        "mbmPackMismatchOccTitle": ["mbmMessages"],
+        "mbmPackMismatchOccDesc": ["mbmMessages"],
+        "mbmMismatchOutOfScopeTitle": ["mbmMessages"],
+        "mbmMismatchOutOfScopeDesc": ["mbmMessages"],
+        "mbmContainMismatchOutOfScopeTitle": ["mbmMessages"],
+        "mbmContainMismatchOutOfScopeDesc": ["mbmMessages"],
+        "mbmPackOutOfScopeMismatchOccTitle": ["mbmMessages"],
+        "mbmPackOutOfScopeMismatchOccDesc": ["mbmMessages"]
+    }
+}

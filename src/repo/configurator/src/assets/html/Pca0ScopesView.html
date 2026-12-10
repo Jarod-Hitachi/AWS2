@@ -1,0 +1,9 @@
+<aw-panel-body scrollable="false" exist-when="!conditions.showTabAsGroup">
+    <aw-list-filter exist-when="conditions.isfilterBoxVisible" prop="data.filterBox" dataprovider="data.dataProviders.scopesListDataProvider" show-decorators="false">
+        <aw-default-cell vmo="item"></aw-default-cell>
+    </aw-list-filter>
+    <aw-list exist-when="!conditions.isfilterBoxVisible" dataprovider="data.dataProviders.scopesListDataProvider">
+        <aw-default-cell vmo="item"></aw-default-cell>
+    </aw-list>
+</aw-panel-body>
+<aw-tab-set tabs="data.scopeInfo.scopesList" exist-when="conditions.showTabAsGroup"></aw-tab-set>

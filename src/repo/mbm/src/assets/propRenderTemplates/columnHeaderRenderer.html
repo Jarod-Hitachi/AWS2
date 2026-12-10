@@ -1,0 +1,23 @@
+<%
+    let imagePath =  basePath + '/image/';
+    let columnName = _.get( column, 'field' );
+    let displayName = _.get( column, 'displayName' );
+
+    let cellImg;
+     switch ( columnName ) {
+        case 'assignmentIndication':
+            cellImg = imagePath + 'indicatorHeaderCompletion16.svg';
+            break;
+        case 'mismatchIndication':
+            cellImg = imagePath + 'indicatorHeaderMismatch16.svg' ;
+            break;
+        case 'mismatchOrMissingIndication':
+            cellImg = imagePath + 'indicatorHeaderMismatch16.svg' ;
+            break;
+        case 'mfgRepresentation':
+            cellImg = imagePath + 'indicatorHasManufacturingRepresentation16.svg' ;
+            break
+        }
+    %>
+
+<img class="aw-visual-indicator" src="<%=cellImg%>" title="<%=displayName%>">

@@ -1,0 +1,39 @@
+{
+    "props": {
+        "view-id": {
+            "type": "string"
+        },
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+
+    "data":{
+        "selectionData": {
+            "initialValues": {},
+            "meta": {}
+        }
+    },
+    "actions":{
+        "updateSelectionChange":{
+            "actionType": "JSFunction",
+            "method": "updateSelection",
+            "inputData": {
+                "selection": "{{fields.selectionData.selected}}",
+                "relationInfo":"{{fields.selectionData.relationInfo}}",
+                "occContext": "{{subPanelContext.occContext}}"
+            },
+            "deps": "js/mbmDetailContentPanelService"
+        }
+    },
+
+    "lifecycleHooks": {
+        "onUpdate": [ {
+                "action": "updateSelectionChange",
+                "observers": [
+                    "viewModel.atomicData.selectionData.selected"
+                ]
+            }
+        ]
+    }
+}

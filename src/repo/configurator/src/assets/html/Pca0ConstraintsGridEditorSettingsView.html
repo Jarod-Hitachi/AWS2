@@ -1,0 +1,31 @@
+<aw-command-panel name="Pca0ConstraintsGridEditorSettingsPanel" caption="i18n.settings" context="subPanelContext">
+    <aw-panel-body>
+        <aw-panel-section caption="i18n.tableColumnHeaderWidthTitle">
+            <aw-label prop="data.resizeColumnWidthLabel"></aw-label>
+            <aw-slider prop="data.columnWidth"></aw-slider>
+            <aw-togglebutton prop="data.useCompactColumnWidth"></aw-togglebutton>
+            <aw-togglebutton prop="data.useVerticalColumnHeader" action="updateCompactModeState"></aw-togglebutton>
+        </aw-panel-section>
+        <aw-panel-section caption="i18n.sectionTitle">
+            <aw-label prop="data.resizeTopSectionHeightLabel"></aw-label>
+            <aw-slider prop="data.headerHeight"></aw-slider>
+            <!-- Toggle to flip Subject/Condition sections is hidden for SnO matrix view-->
+            <aw-togglebutton prop="data.showSubjectInTopGrid" exist-when="!data.isSnOMatrixGridEditor"></aw-togglebutton>
+        </aw-panel-section>
+        <aw-panel-section caption="i18n.properties">
+            <aw-togglebutton prop="data.showPropsInfoInGrid"></aw-togglebutton>
+        </aw-panel-section>
+        <aw-panel-section caption="i18n.variabilityContent">
+            <aw-togglebutton prop="data.useAllVariabilityInGridEditor"></aw-togglebutton>
+        </aw-panel-section>
+        <!-- Toggle to show/hide legend for Feature Dispositions LOVs is visible for SnO matrix view only-->
+        <aw-panel-section caption="i18n.legend" exist-when="data.isSnOMatrixGridEditor">
+            <aw-togglebutton prop="data.showLegend"></aw-togglebutton>
+        </aw-panel-section>
+    </aw-panel-body>
+    <aw-panel-footer class=" aw-cfg-settingsFooter">
+        <aw-button action="applySettings" visible-when="conditions.settingsChanged">
+            <aw-i18n>i18n.applyCmd</aw-i18n>
+        </aw-button>
+    </aw-panel-footer>
+</aw-command-panel>

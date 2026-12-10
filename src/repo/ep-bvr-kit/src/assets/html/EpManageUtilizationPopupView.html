@@ -1,0 +1,23 @@
+<aw-panel>
+    <aw-panel-body>
+        <span class="aw-epBalancing-utilizationPopupTitle">{{props.subPanelContext.scopeObj.props.bl_rev_object_name.uiValues[0]}}</span>
+        <aw-panel-section caption="i18n.humanUtilization">
+            <div class="sw-row">
+                <aw-numeric prop="data.humanLower"></aw-numeric>
+                <aw-numeric prop="data.humanUpper"></aw-numeric>
+            </div>
+        </aw-panel-section>
+        <aw-panel-section caption="i18n.machineUtilization" class="sw-row">
+            <div class="sw-row">
+                <aw-numeric prop="data.machineLower"></aw-numeric>
+                <aw-numeric prop="data.machineUpper"></aw-numeric>
+            </div>
+        </aw-panel-section>
+    </aw-panel-body>
+    <aw-panel-footer>
+        <aw-button button-type="base" action="closePopupWindow" size="auto">{{conditions.isReadOnlyMode? i18n.close : i18n.cancel}}</aw-button>
+        <aw-button exist-when="conditions.showResetBtn" button-type="base" action="reset" size="auto">{{i18n.resetUtilization}}</aw-button>
+        <aw-button exist-when="!conditions.isReadOnlyMode" aw-class="{'disabled': !conditions.isSaveActive}" action="save" size="auto">{{i18n.save}}
+        </aw-button>
+    </aw-panel-footer>
+</aw-panel>

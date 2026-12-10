@@ -1,0 +1,10 @@
+{
+    "cancel": "取消",
+    "clone": "複製",
+    "pasteSuccessMessage": "「{0}」已新增到 {1}",
+    "pasteMultipleSuccessMessage": "{0} 個選定物件已新增到「{1}」",
+    "pasteBeforeSuccessMessage": "\"{0}\" 已新增於 {1} 之前",
+    "pasteAfterSuccessMessage": "\"{0}\" 已新增於 {1} 之後",
+    "pasteAfterMultipleSuccessMessage": "{0} 個選定物件已新增於 \"{1}\" 之後",
+    "pasteBeforeMultipleSuccessMessage": "{0} 個選定物件已新增於 \"{1}\" 之前"
+}

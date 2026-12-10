@@ -1,0 +1,12 @@
+{
+  "name": "ps",
+  "description": "",
+  "modules": [
+    "ps"
+  ],
+  "version": "7.1.7",
+  "OOTB": true,
+  "soaDeps": [
+    "Teamcenter.Soa.Core"
+  ]
+}

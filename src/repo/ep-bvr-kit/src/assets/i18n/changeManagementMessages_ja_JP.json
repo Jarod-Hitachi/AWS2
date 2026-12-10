@@ -1,0 +1,14 @@
+{
+    "showChangeSummaryCommandTitle": "変更サマリを表示",
+    "hideChangeSummaryCommandTitle": "変更サマリを非表示",
+    "epShowAssociateCnWpPopupTitle": "作業内容を追跡",
+    "epShowAssociateCnWpPopupDesc": "\"{0}\"に加えた変更を追跡する変更通知を選択します。",
+    "epWpTrackOptionText": "この変更通知を用いた追跡:",
+    "epWpWithoutTrackOptionText": "変更をトラッキングせずに作業",
+    "epCMImplementsMissingInfoMessage": "このMCNは、エンジニアリング変更通知にリンクされていないため、スタンドアロンの製造変更通知です。",
+    "epContinue": "継続",
+    "epCancel": "キャンセル",
+    "epReadOnlyChangeNotice": "選択した変更通知は読取り専用です。 MBOMへの変更内容はトラッキングされません。",
+    "epContinueWithoutTrackingButtonTitle": "トラッキングなしで継続",
+    "activeMcnNotExist": "変更通知\"{0}\"の「実装」リレーションが指定されていないため、変更追跡のために使用することはできません。"
+}

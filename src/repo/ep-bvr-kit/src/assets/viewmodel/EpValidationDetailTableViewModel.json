@@ -1,0 +1,90 @@
+{
+    "schemaVersion": "1.0.0",
+    "props":{
+        "input-object": {
+            "type": "object"
+        }
+     },
+    "actions": {
+        "createColumns": {
+            "actionType": "JSFunction",
+            "method": "createDetailColumns",
+            "inputData": {
+                "dataProvider": "{{data.dataProviders.epValidationDetailDataProvider}}",
+                "columns": "{{data.columns}}"
+            },
+            "deps": "js/epValidationTableService"
+        },
+         "doDataProvider": {
+            "actionType": "dataProvider",
+            "method": "epValidationDetailDataProvider"
+        },
+        "loadDataForTree": {
+            "actionType": "JSFunction",
+            "method": "getDetailColumnsData",
+            "inputData": {
+                "selectedObject": "{{props.selection}}",
+                "dataProvider": "{{data.dataProviders.epValidationDetailDataProvider}}"
+            },
+            "outputData": {
+                "totalFound": "totalFound",
+                "searchResults": "searchResults"
+            },
+            "deps": "js/epValidationTableService"
+        }
+    },
+    "data": {
+        "columns": [{
+            "name": "{{i18n.validationDetailNameColumn}}",
+            "cellRenderer": false
+        },{
+            "name": "{{i18n.validationDetailResultColumn}}",
+            "cellRenderer": true
+        },
+        {
+            "name": "{{i18n.validationDetailMessageColumn}}",
+            "cellRenderer": false,
+            "width": 1300
+        }
+    ]
+
+    },
+    "dataProviders": {
+        "epValidationDetailDataProvider": {
+            "action": "loadDataForTree",
+            "response": "{{data.searchResults}}",
+            "totalFound": "{{data.totalFound}}",
+            "selectionModelMode": "single"
+        }
+    },
+    "columnProviders": {
+        "epValidationDetailColumnProvider": {
+            "loadColumnAction": "createColumns"
+        }
+    },
+    "i18n": {
+        "validationDetailNameColumn": [ "epValidationMessages" ],
+        "validationDetailResultColumn": [ "epValidationMessages" ],
+        "validationDetailMessageColumn": [ "epValidationMessages" ]
+    },
+    "grids": {
+        "EpValidationDetailTable": {
+            "dataProvider": "epValidationDetailDataProvider",
+            "columnProvider": "epValidationDetailColumnProvider",
+            "addIconColumn": false,
+            "gridOptions": {
+                "enablePinning": true,
+                "enableSorting": false,
+                "enableDynamicRowHeight": false,
+                "maxRowsToShow": 25
+            }
+        }
+    },
+    "lifecycleHooks": {
+        "onUpdate":[{
+             "action":"doDataProvider",
+             "observers":["props.selection[0].uid"]
+        }]
+    }
+
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "declarativeSecondaryWorkareaTabsSchema-1.0.0.json",
+  "tabs": {
+    "HelpTabTitlehelpMessage": {
+      "name": {
+        "source": "/i18n/preferenceInfoMessages",
+        "key": "HelpTabTitle"
+      },
+      "priority": 20,
+      "view": "helpMessage",
+      "visibleWhen": "selection.length === 0  && ctx.sublocation.clientScopeURI === 'Prf1PreferenceResults'"
+    },
+    "OverviewTabTitlepreferenceProperties": {
+      "name": {
+        "source": "/i18n/preferenceInfoMessages",
+        "key": "OverviewTabTitle"
+      },
+      "priority": 20,
+      "view": "preferenceProperties",
+      "visibleWhen": "selection.length === 1 && ctx.sublocation.clientScopeURI === 'Prf1PreferenceResults'"
+    }
+  }
+}

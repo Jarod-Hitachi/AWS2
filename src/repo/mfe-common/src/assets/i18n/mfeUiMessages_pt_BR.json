@@ -1,0 +1,12 @@
+{
+    "showActions": "Mostrar Menu",
+    "switchToToolbar":"Afixar Menu como Barra de Ferramentas",
+    "switchToMenu": "Desafixar Barra de Ferramentas",
+    "mfeMaximizeVerticallyCmdTitle" : "Maximizar verticalmente",
+    "mfeRestoreVerticallyCmdTitle" : "Restaurar verticalmente",
+    "remove": "Remover",
+    "add": "Adicionar",
+    "hideContentPanel": "Ocultar",
+    "showHiddenContentPanels": "Mostrar todos os painéis ocultos",
+    "restoreLayout": "Restaurar o Layout"
+}

@@ -1,0 +1,133 @@
+{
+    "schemaVersion": "1.0.0",
+    "ports": {
+        "MfeBomPanel_updateConfigurationObject": {
+            "onChangeAction": "reloadStructureAndCloseConfigPanel",
+            "syncObject": {}
+        },
+        "MfeBomPanel_updateCustomVariantRuleConfigurationObject": {
+            "onChangeAction": "reloadStructureAccordingToNewCustomVariantRuleConfig",
+            "syncObject": {}
+        }
+    },
+    "data": {},
+    "actions": {
+        "mbmInitializeMfeBomPanel": {
+            "actionType": "JSFunction",
+            "method": "initializeMfeBomPanel",
+            "inputData": {
+                "data": "{{subPanelContext}}"
+            },
+            "outputData": {
+                "bomPanelInfo": {}
+            },
+            "deps": "js/mfeBomPanelService"
+        },
+        "mbmDestroyMfeBomPanel": {
+            "actionType": "JSFunction",
+            "method": "destroyMfeBomPanel",
+            "inputData": {
+                "subPanelContext": "{{subPanelContext}}",
+                "eventSubs": "{{data.bomPanelInfo.eventSubs}}"
+            },
+            "deps": "js/mfeBomPanelService"
+        },
+        "mbmRemoveTreestate": {
+            "actionType": "JSFunction",
+            "method": "removeTreeState",
+            "inputData": {
+                "data": "{{subPanelContext}}"
+            },
+            "deps": "js/mfeBomPanelService"
+        },
+        "reloadStructureAndCloseConfigPanel": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "reloadStructureAccordingToNewConfig",
+                    "condition": "ports.MfeBomPanel_updateConfigurationObject.syncObject.appliedConfig"
+                },
+                {
+                    "action": "setIsConfigurationChangedFlag"
+                },
+                {
+                    "action": "closeConfigPanel",
+                    "condition": "ports.MfeBomPanel_updateConfigurationObject.syncObject.appliedConfig"
+                }
+
+            ]
+        },
+        "setIsConfigurationChangedFlag": {
+            "actionType": "JSFunction",
+            "method": "getValueToUpdateInContext",
+            "inputData": {
+                "mbmContext": "{{subPanelContext.mbmContext}}",
+                "value": true,
+                "contextKey": "{{ctx.aceActiveContext.key}}"
+            },
+            "deps": "js/mbmUtils"
+        },
+        "reloadStructureAccordingToNewConfig": {
+            "actionType": "JSFunction",
+            "method": "reloadStructure",
+            "inputData": {
+                "appliedConfigdata": "{{ports.MfeBomPanel_updateConfigurationObject.syncObject.appliedConfig}}",
+                "mbmContext": "{{subPanelContext.mbmContext}}",
+                "cspContext": "{{subPanelContext.cspContext}}",
+                "occContext": "{{subPanelContext.occContext}}",
+                "chipsObj": "{{props.configurationChipsData}}",
+                "updatedConfigurationFlag": "{{ports.MfeBomPanel_updateConfigurationObject.syncObject.updatedConfigurationFlag}}"
+            },
+            "deps": "js/mbmStructureConfigurationService"
+        },
+        "closeConfigPanel": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [{
+                    "name": "awsidenav.openClose",
+                    "eventData": {
+                        "id": "aw_navigation",
+                        "commandId": "{{ctx.sidenavCommandId}}"
+                    }
+                }]
+            }
+        },
+        "reloadStructureAccordingToNewCustomVariantRuleConfig": {
+            "actionType": "JSFunction",
+            "method": "reloadStructure",
+            "inputData": {
+                "appliedConfigdata": "{{ports.MfeBomPanel_updateCustomVariantRuleConfigurationObject.syncObject.appliedConfig}}",
+                "mbmContext": "{{subPanelContext.mbmContext}}",
+                "cspContext": "{{subPanelContext.cspContext}}",
+                "occContext": "{{subPanelContext.occContext}}",
+                "chipsObj": "{{props.configurationChipsData}}",
+                "updatedConfigurationFlag": "{{ports.MfeBomPanel_updateCustomVariantRuleConfigurationObject.syncObject.updatedConfigurationFlag}}"
+            },
+            "deps": "js/mbmStructureConfigurationService"
+        }
+    },
+    "props": {
+        "configuration-chips-data": {
+            "type": "object"
+        },
+        "sub-panel-context": {
+            "type": "object"
+        },
+        "view-path": {
+            "type": "object"
+        },
+        "view-id": {
+            "type": "string"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "mbmInitializeMfeBomPanel",
+        "onUnmount": "mbmDestroyMfeBomPanel"
+    },
+    "onEvent": [{
+            "eventId": "session.signOut",
+            "action": "mbmRemoveTreestate"
+        }
+    ]
+}

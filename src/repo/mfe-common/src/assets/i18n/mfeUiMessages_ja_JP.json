@@ -1,0 +1,12 @@
+{
+    "showActions": "メニューを表示",
+    "switchToToolbar":"ツールバーとしてメニューを固定",
+    "switchToMenu": "ツールバーを固定解除",
+    "mfeMaximizeVerticallyCmdTitle" : "垂直に最大化",
+    "mfeRestoreVerticallyCmdTitle" : "垂直にリストア",
+    "remove": "除去",
+    "add": "追加",
+    "hideContentPanel": "非表示",
+    "showHiddenContentPanels": "すべての非表示パネルを表示",
+    "restoreLayout": "レイアウトを復元"
+}

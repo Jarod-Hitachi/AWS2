@@ -1,0 +1,786 @@
+{
+    "schemaVersion": "1.0.0",
+    "actions": {
+
+        "saveUpdatedPartitionRecipeWithPWARefresh": {
+            "actionType": "JSFunction",
+            "method": "saveUpdatedPartitionRecipeWithPWARefresh",
+            "inputData": {
+                "appliedFilters": "{{data.eventData.appliedFilters}}",
+                "updatedRecipe": "{{data.eventData.updatedRecipe}}",
+                "updateAtomicData": "{{data.updateAtomicData}}",
+                "recipeState": "{{data.recipeState}}",
+                "searchState": "{{data.searchState}}",
+                "occContext": "{{props.subPanelContext.occContext}}"
+            },
+            "deps": "js/subsetPanelService"
+        },
+
+        "saveUpdatedPartitionRecipeWithoutPWARefresh": {
+            "actionType": "JSFunction",
+            "method": "saveUpdatedPartitionRecipeWithoutPWARefresh",
+            "inputData": {
+                "appliedFilters": "{{data.eventData.appliedFilters}}",
+                "updatedRecipe": "{{data.eventData.updatedRecipe}}",
+                "updateAtomicData": "{{data.updateAtomicData}}",
+                "recipeState": "{{data.recipeState}}",
+                "searchState": "{{data.searchState}}",
+                "occContext": "{{props.subPanelContext.occContext}}"
+            },
+            "deps": "js/subsetPanelService"
+        },
+
+        "modifySearchAndRecipeStateWithUpdatedFilters": {
+            "actionType": "JSFunction",
+            "method": "modifySearchAndRecipeStateWithUpdatedFilters",
+            "inputData": {
+                "searchState" : "{{data.searchState}}",
+                "recipeState" : "{{data.recipeState}}",
+                "soaFilterCategories": "{{props.subPanelContext.occContext.searchFilterCategories}}",
+                "soaFilterMap": "{{props.subPanelContext.occContext.searchFilterMap}}",
+                "recipe": "{{props.subPanelContext.occContext.recipe}}",
+                "updateAtomicData": "{{data.updateAtomicData}}"
+            },
+            "deps": "js/subsetPanelService"
+        },
+        "modifySearchAndRecipeStateWithUpdatedFiltersInDelayMode": {
+            "actionType": "JSFunction",
+            "method": "modifySearchAndRecipeStateWithUpdatedFilters",
+            "inputData": {
+                "searchState" : "{{data.searchState}}",
+                "recipeState" : "{{data.recipeState}}",
+                "soaFilterCategories": "{{data.eventData.searchFilterCategories}}",
+                "soaFilterMap": "{{data.eventData.searchFilterMap}}",
+                "recipe": "{{data.eventData.recipe}}",
+                "updateAtomicData": "{{data.updateAtomicData}}"
+            },
+            "deps": "js/subsetPanelService"
+        },
+        "clearRecipeAll": {
+            "actionType": "JSFunction",
+            "method": "clearRecipe",
+            "inputData": {
+                "inputSearchState": "{{data.searchState}}",
+                "inputRecipeState": "{{data.recipeState}}",
+                "updateAtomicData": "{{data.updateAtomicData}}",
+                "occContext":"{{props.subPanelContext.occContext}}"
+            },
+            "deps": "js/subsetPanelService"
+        },
+        "render":{
+            "method": "fgfSubsetPanelRenderFunction",
+            "deps": "js/fgfSubsetPanelService"
+        },
+        "selectionChangeEvent": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "updateSelectionForProximityAction"
+                },
+                {
+                    "action": "reloadSubsetPanelContent"
+                }
+            ]
+        },
+        "initializeAndReveal": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "initialize"
+                },
+                {
+                    "action": "getSubsetFilters"
+                },
+                {
+                    "action": "updateSharedActiveViewBasedOnPCI"
+                }
+            ]
+        },
+
+        "initialize":
+        {
+            "actionType": "JSFunction",
+            "method": "initialize",
+            "inputData": {
+            },
+            "deps": "js/subsetPanelService"
+        },
+        "getSubsetFilters":
+        {
+            "actionType": "JSFunction",
+            "method": "updateSearchStateOnSubsetPanelLoad",
+            "inputData": {
+                "searchState": "{{data.searchState}}",
+                "recipeState": "{{data.recipeState}}"
+            },
+            "outputData": {
+                "searchState": "searchState",
+                "recipeState": "recipeState"
+            },
+            "deps": "js/subsetPanelService"
+        },
+        "updateSharedActiveViewBasedOnPCI": {
+            "actionType": "JSFunction",
+            "method": "updateSharedActiveViewBasedOnPCI",
+            "inputData": {
+                "activeViewSharedData": "{{data.activeViewSharedData}}",
+                "occContext": "{{props.subPanelContext.occContext}}"
+            },
+            "outputData":{
+                "activeViewSharedData" : ""
+            },
+            "deps": "js/subsetPanelService"
+        },
+        "updateSubsetSharedDataForPanelNavigation": {
+            "actionType": "JSFunction",
+            "method": "updateSharedDataWithRecipeBeforeNavigate",
+            "inputData": {
+                "activeViewSharedData": "{{data.activeViewSharedData}}",
+                "sharedData": "{{data.sharedData}}",
+                "recipeTerm": "{{data.eventData.recipeTerm}}",
+                "proximityRecipeIndexToUpdate": "{{data.eventData.proximityRecipeIndexToUpdate}}",
+                "nextActiveView": "{{data.eventData.nextActiveView}}",
+                "recipeOperator": "{{data.eventData.recipeOperator}}"
+            },
+            "outputData":{
+                "activeViewSharedData" : "newViewSharedData",
+                "sharedData": "sharedData"
+            },
+            "deps": "js/subsetPanelUtils"
+        },
+        "reloadSubsetPanelContent": {
+            "actionType": "JSFunction",
+            "method": "reloadSubsetPanelContent",
+            "inputData": {
+                "searchState": "{{data.searchState}}",
+                "recipeState": "{{data.recipeState}}"            },
+            "deps": "js/subsetPanelService"
+        },
+        "saveUpdatedRecipeWithPWARefresh": {
+            "actionType": "JSFunction",
+            "method": "saveUpdatedRecipeWithPWARefresh",
+            "inputData": {
+                "updateAtomicData": "{{data.updateAtomicData}}",
+                "searchState": "{{data.searchState}}",
+                "appliedFilters":"{{data.appliedFilters}}",
+                "occContext": "{{props.subPanelContext.occContext}}"
+            },
+            "outputData": {
+                "appliedFilters": "appliedFilters"
+            },
+            "deps": "js/subsetPanelService"
+        },
+        "saveUpdatedRecipeWithoutPWARefresh": {
+            "actionType": "JSFunction",
+            "method": "saveUpdatedRecipeWithoutPWARefresh",
+            "inputData": {
+                "updateAtomicData": "{{data.updateAtomicData}}",
+                "recipeState": "{{data.recipeState}}",
+                "searchState": "{{data.searchState}}",
+                "appliedFilters":"{{data.appliedFilters}}",
+                "occContext": "{{props.subPanelContext.occContext}}"
+            },
+            "outputData": {
+                "appliedFilters": "appliedFilters"
+            },
+            "deps": "js/subsetPanelService"
+        },
+        "updateSearchStateAfterFilterAction": {
+            "actionType": "JSFunction",
+            "method": "createInputFilters",
+            "inputData": {
+                "category": "{{category}}",
+                "filter": "{{filter}}",
+                "appliedInputFilters" : "{{data.appliedFilters}}"
+            },
+             "outputData": {
+                "appliedFilters":""
+            },
+            "deps": "js/subsetPanelService"
+        },
+        "selectCategory": {
+            "actionType": "JSFunction",
+            "method": "selectCategory",
+            "inputData": {
+                "category": "{{category}}"
+            },
+            "outputData": {
+                "categories": ""
+            },
+            "deps": "js/subsetPanelService"
+        },
+        "updateSelectionForProximityAction": {
+            "actionType": "JSFunction",
+            "method": "updateSelectionForProximity",
+            "inputData": {
+                "validTargetsForProximity": "{{data.validTargetsForProximity}}",
+                "searchState": "{{data.searchState}}"
+            },
+            "outputData": {
+                "searchState": "searchState",
+                "validTargetsForProximity": "validTargetsForProximity"
+            },
+            "deps": "js/subsetPanelService"
+        },
+        "refreshSublocation": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [ {
+                    "name": "acePwa.reset",
+                     "eventData": {
+                            "retainTreeExpansionStates": true
+                        }
+                } ]
+            }
+        },
+        "performPostProcessingOnLoad": {
+            "actionType": "JSFunction",
+            "method": "performPostProcessingOnLoad",
+            "inputData": {
+                "occContext": "{{props.subPanelContext.occContext}}",
+                "recipeState":"{{data.recipeState}}",
+                "stateUpdater":"{{data.updateAtomicData}}"
+            },
+            "deps": "js/subsetPanelService"
+        },
+        "findMatchingFilters": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-ActiveWorkspaceBom-2019-12-OccurrenceManagement",
+            "method": "findMatchingFilters2",
+            "inputData": {
+                "input": [ {
+
+                    "appliedCriteria": [],
+                    "productInfo": {
+                        "type": "Awb0ProductContextInfo",
+                        "uid": "{{props.subPanelContext.occContext.productContextInfo.uid}}"
+                    },
+                    "searchCriteria": {
+                        "categoryInternalName": "{{data.searchCriteria.categoryInternalName}}",
+                        "categoryType": "{{data.searchCriteria.categoryType}}",
+                        "searchString": "{{data.searchCriteria.searchString}}",
+                        "endIndex": "{{data.searchCriteria.endIndex}}",
+                        "pageSize": 100
+                    }
+                } ]
+            },
+            "outputData": {
+                "matchedFiltersMap": "filterOut[0].searchFilterMap",
+                "endIndex": "filterOut[0].endIndex",
+                "endReached": "filterOut[0].endReached"
+            },
+            "events": {
+                "success": [ {
+
+                    "name": "occmgmt4gf.filterRequestSuccessful"
+                } ]
+            }
+        },
+        "fetchSubsetInfo": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-ActiveWorkspaceBom-2019-12-OccurrenceManagement",
+            "method": "getSubsetInfo3",
+            "inputData": {
+                "subsetInputs": [ {
+                    "productInfo": {
+                        "type": "Awb0ProductContextInfo",
+                        "uid": "{{props.subPanelContext.occContext.productContextInfo.uid}}"
+                    },
+                    "recipe": [],
+                        "requestPref": {
+                            "populateFilters": [ "true" ],
+                            "attributeCategoryPageSize": [ "100" ]
+                        },
+                    "searchFilterFieldSortType": "",
+                    "searchSortCriteria": []
+                } ]
+            },
+            "outputData": {
+                "searchState": "{{function:processGetSubsetInfoSoaResponse}}",
+                "recipeState": "{{function:getRecipeStateFromSoa}}"
+            },
+            "deps": "js/subsetPanelService"
+
+
+        },
+        "updateContextOnRecipeUpdate": {
+            "actionType": "JSFunction",
+            "method": "updateContextOnRecipeUpdate",
+            "inputData": {
+                "data": "{{data.eventData.updatedRecipe.updatedRecipes}}",
+                "occContext": "{{props.subPanelContext.occContext}}",
+                "recipeState":"{{data.recipeState}}",
+                "searchState":"{{data.searchState}}",
+                "stateUpdater":"{{data.updateAtomicData}}",
+                "isDelayedFilterSupport": "{{conditions.isSubset}}"
+            },
+            "deps": "js/subsetPanelService"
+        },
+        "updateAceResetFlag": {
+            "actionType": "JSFunction",
+            "method": "updateAceResetFlag",
+            "inputData": {
+            },
+            "deps": "js/subsetPanelService"
+        },
+        "updateRecipeOnDelete":{
+            "actionType": "JSFunction",
+            "method": "updateRecipeCriteriaList",
+            "inputData": {
+                "recipe": "{{data.recipe}}",
+                "recipeItem": "{{data.eventData.recipeItem}}",
+                "recipeIndex": "{{data.eventData.recipeIndex}}",
+                "selectedValue": "{{data.eventData.selectedValue}}"
+            },
+            "outputData" : {
+                "deleteRecipeInfo":""
+            },
+            "events": {
+                "success": [ {
+                    "name": "occmgmt.recipeUpdated",
+                    "eventData": {
+                        "updatedRecipe": "{{data.deleteRecipeInfo.updatedRecipes}}"
+                    }
+                } ]
+            },
+            "deps": "js/filterRecipeValidationService"
+        },
+        "updateRecipeOnProximityValueUpdate":{
+            "actionType": "JSFunction",
+            "method": "setProximityValueToRecipe",
+            "inputData": {
+                "recipe": "{{data.recipe}}",
+                "recipeIndex": "{{data.eventData.recipeIndex}}",
+                "newProximityValue": "{{data.eventData.newProximityValue}}"
+            },
+            "outputData" : {
+                "updatedRecipe": ""
+            },
+            "events": {
+                "success": [ {
+                    "name": "occmgmt.recipeUpdated",
+                    "eventData": {
+                        "updatedRecipe": "{{data.updatedRecipe}}"
+                    }
+                } ]
+            },
+            "deps": "js/filterRecipeValidationService"
+        },
+        "updateRecipeOnOperatorModification": {
+            "actionType": "JSFunction",
+            "method": "updateRecipeTermOperator",
+            "inputData": {
+                "recipe": "{{data.recipeState.recipe}}",
+                "recipeIndex": "{{data.eventData.recipeIndex}}",
+                "criteriaOperatorType": "{{data.eventData.criteriaOperatorType}}"
+            },
+            "outputData" : {
+                "updatedRecipe.updatedRecipes": ""
+            },
+            "events": {
+                "success": [ {
+                    "name": "occmgmt.recipeUpdated",
+                    "eventData": {
+                        "updatedRecipe": "{{data.updatedRecipe}}"
+                    }
+                } ]
+            },
+            "deps": "js/filterRecipeValidationService"
+        },
+        "toggleShowMore":{
+            "actionType": "JSFunction",
+            "method": "toggleShowMore",
+            "inputData": {
+                "value": "{{data.showMoreLink.dbValue}}"
+            },
+            "outputData": {
+                "showMoreLink.dbValue":""
+            },
+            "deps": "js/subsetPanelService"
+        },
+        "performFacetSearch": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-ActiveWorkspaceBom-2019-12-OccurrenceManagement",
+            "method": "findMatchingFilters2",
+            "inputData": {
+                "input": [ {
+                    "appliedCriteria": [],
+                    "productInfo": {
+                        "type": "Awb0ProductContextInfo",
+                        "uid": "{{props.subPanelContext.occContext.productContextInfo.uid}}"
+                    },
+                    "searchCriteria": {
+                        "categoryInternalName": "{{data.facetCategorySearchInput.name}}",
+                        "categoryType": "{{data.facetCategory.categoryType}}",
+                        "searchString": "{{data.facetCategorySearchInput.facetSearchString}}",
+                        "endIndex": "{{data.categoryForFacetSearchInput.endIndex}}",
+                        "pageSize": 100
+                    }
+                } ]
+            },
+            "outputData": {
+                "categories": "{{function:updateCategoriesAfterFacetSearch}}"
+            },
+            "events": {
+                "success": [ {
+                    "name": "updateFilterPanel"
+                }]
+            },
+            "deps": "js/subsetPanelService"
+        },
+        "navigateBackTo4GSubsetPanel": {
+            "actionType": "JSFunction",
+            "method": "navigateBackTo4GSubsetPanel",
+            "inputData": {
+                "activeViewSharedData": "{{data.activeViewSharedData}}",
+                "sharedData": "{{data.sharedData}}",
+                "nextActiveView": "FgfSubset"
+            },
+            "outputData":{
+                "activeViewSharedData" : "newViewSharedData",
+                "sharedData": "sharedData"
+            },
+            "deps": "js/subsetPanelService"
+        },
+        "openPartitionHierarchyPopup": {
+            "actionType": "JSFunction",
+            "method": "show",
+            "deps": "js/popupService",
+            "inputData": {
+                "data": {
+                    "declView": "Fgf0PartitionHierarchyPopup",
+                    "locals": {
+                        "anchor": "closePartitionPopupAnchor",
+                        "caption": "{{data.eventData.popupTitle}}"
+                    },
+                    "options": {
+                        "isModal": true,
+                        "preset": "modal",
+                        "placement": "left-end",
+                        "width": 1000,
+                        "height": 700,
+                        "draggable": true,
+                        "enableResize": true,
+                        "preventExceedBoundary": true,
+                        "handle": ".drag-me",
+                        "detachMode": true
+                    },
+                    "subPanelContext": {
+                        "partitionScheme": "{{data.eventData.partitionScheme}}",
+                        "recipe" : "{{data.recipeState.recipe}}",
+                        "searchState" : "{{data.searchState}}",
+                        "updateAtomicData":"{{data.updateAtomicData}}",
+                        "viewKey": "{{props.subPanelContext.occContext.viewKey}}",
+                        "rootElement": "{{props.subPanelContext.occContext.rootElement}}",
+                        "topElement": "{{props.subPanelContext.occContext.topElement}}",
+                        "productContextInfo": "{{props.subPanelContext.occContext.productContextInfo}}",
+                        "currentState": "{{props.subPanelContext.occContext.currentState}}"
+                    }
+                }
+            },
+            "outputData": {
+                "popupId": "id"
+            }
+        },
+        "closePopup": {
+            "actionType": "JSFunction",
+            "method": "hide",
+            "inputData": {
+                "popupId": "{{data.popupId}}"
+            },
+            "deps": "js/popupService"
+        },
+        "updatePartitionSchemeFacet": {
+            "actionType": "JSFunction",
+            "method": "updatePartitionSchemeFacet",
+            "inputData": {
+                "searchState":"{{data.searchState}}",
+                "searchStateUpdater":"{{data.updateAtomicData}}",
+                "categoryForFacetSearchInput":"{{data.facetCategorySearchInput}}",
+                "category":"{{data.facetCategory}}"
+            },
+            "deps": "js/subsetPanelService"
+        },
+        "closePanelBatchJob": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "closePanel",
+                    "condition": "props.subPanelContext.occContext.supportedFeatures.Awb0SubsetFeature === undefined || props.subPanelContext.occContext.supportedFeatures.Awb0SubsetFeature === false"
+                }
+            ]
+        },
+        "closePanel": {
+            "actionType": "JSFunction",
+            "method": "closeDialog",
+            "inputData": {
+                "editContext": "",
+                "popupId": "{{subPanelContext.popupOptions.popupId}}"
+            },
+            "deps": "js/dialogService"
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "modifySearchAndRecipeStateWithUpdatedFiltersInDelayMode",
+            "action": "modifySearchAndRecipeStateWithUpdatedFiltersInDelayMode",
+            "cacheEventData": true
+        },
+        {
+            "eventId": "saveUpdatedPartitionRecipeWithPWARefresh",
+            "action": "saveUpdatedPartitionRecipeWithPWARefresh",
+            "cacheEventData": true
+        },
+        {
+            "eventId": "saveUpdatedPartitionRecipeWithoutPWARefresh",
+            "action": "saveUpdatedPartitionRecipeWithoutPWARefresh",
+            "cacheEventData": true
+        },
+        {
+            "eventId": "occDataLoadedEvent",
+            "action": "performPostProcessingOnLoad"
+        },
+        {
+            "eventId": "occmgmt4gf.fetchSubsetInfo",
+            "action": "fetchSubsetInfo"
+        },
+        {
+            "eventId": "occmgmt4gf.findMatchingFilters",
+            "action": "findMatchingFilters"
+        },
+        {
+            "eventId": "occmgmt4gf.recipeUpdated",
+            "action": "refreshSublocation"
+
+        },
+        {
+            "eventId": "occmgmt.recipeUpdated",
+            "action": "updateContextOnRecipeUpdate",
+            "cacheEventData": true
+        },
+        {
+            "eventId": "ace.elementsRemoved",
+            "action": "fetchSubsetInfo"
+        },
+        {
+            "eventId": "ace.resetStructure",
+            "action": "updateAceResetFlag"
+        },
+        {
+            "eventId": "proximityValueUpdated",
+            "action": "updateRecipeOnProximityValueUpdate",
+            "cacheEventData": true
+        },
+        {
+            "eventId": "operatorModified",
+            "action": "updateRecipeOnOperatorModification",
+            "cacheEventData": true
+        },
+        {
+            "eventId": "recipeDeleted",
+            "action": "updateRecipeOnDelete",
+            "cacheEventData": true
+        },
+        {
+            "eventId": "occmgmt4gf.updateSubsetSharedDataForPanelNavigation",
+            "action": "updateSubsetSharedDataForPanelNavigation",
+            "cacheEventData": true
+        },
+        {
+            "eventId":"occmgmt4gf.selectionChangeEvent",
+            "action": "selectionChangeEvent"
+        },
+        {
+            "eventId": "openPartitionHierarchyPopupEvent",
+            "action": "openPartitionHierarchyPopup",
+            "cacheEventData": true
+        },
+        {
+            "eventId": "showcaseApp.closePopup",
+            "action": "closePopup",
+            "cacheEventData": true
+        }
+    ],
+    "data":
+    {
+        "sharedData": {
+            "initialValues": {},
+            "meta": {
+            }
+        },
+        "activeViewSharedData": {
+            "initialValues": {
+                "activeView": ""
+            },
+            "meta": {
+
+            }
+        },
+        "searchState": {
+            "initialValues": {},
+            "meta": {
+                "categories": [ {
+                    "filterValues": [ {
+                        "selected": {
+                            "field": "true",
+                            "type": "ViewModelProperty"
+                        }
+                    } ]
+                } ],
+                "partitionCategories":{
+                    "filterValues": [ {
+                        "selected": {
+                            "field": "true",
+                            "type": "BOOLEAN"
+                        }
+                    } ]
+                }
+            }
+        },
+        "excludeByFilteringTooltip": {
+            "view": "extendedTooltipDefault"
+        },
+        "excludeByFilteringTooltipContext": {
+            "title": "{{i18n.exclude}}",
+            "description": "{{i18n.excludeByFilteringDesc}}"
+        },
+        "recipeState" :
+        {
+            "meta": {
+                "recipe": {
+                    "type": "OBJECTARRAY"
+                },
+                "isClearAll":{
+                    "type" :"BOOLEAN"
+                }
+            },
+            "initialValues": {
+                "recipe": []
+            }
+        },
+        "autoApply": false,
+        "validTargetsForProximity" :
+        {
+            "isArray": "true",
+            "dbValue": [ ]
+        },
+        "showMore":
+        {
+            "displayName": "{{i18n.MORE_LINK_TEXT}}",
+            "type": "STRING",
+            "dbValue": "",
+            "dispValue": ""
+        },
+        "showLess":
+        {
+            "displayName": "{{i18n.LESS_LINK_TEXT}}",
+            "type": "STRING",
+            "dbValue": "",
+            "dispValue": ""
+        },
+        "showFilterOperator":
+        {
+            "dbValue": true,
+            "type": "BOOLEAN"
+        },
+        "showMoreLink": {
+            "type": "BOOLEAN",
+            "isEditable": "true",
+            "dbValue": true
+        }
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "ctx": {
+        "searchFilterCategories":{
+            "type": "object"
+        },
+        "searchFilterMap":{
+            "type": "object"
+        },
+        "recipe":{
+            "type": "object"
+        },
+        "updatedRecipe":{
+            "type": "object"
+        },
+        "recipeOperator":{
+            "type": "object"
+        },
+        "contentRemoved":{
+            "type": "object"
+        },
+        "appliedFilters":{
+            "type": "object"
+        }
+    },
+
+    "lifecycleHooks": {
+        "onMount": "initializeAndReveal",
+        "render": "render",
+        "onUpdate": [
+            {
+                "action": "clearRecipeAll",
+                "observers": [ "viewModel.atomicData.recipeState.isClearAll"]
+            },
+            {
+                "action":"selectionChangeEvent",
+                "observers":["props.viewModel.ctx['mselected']"]
+            },
+            {
+                "action": "closePanelBatchJob",
+                "observers": ["props.subPanelContext.occContext.pwaSelection"]
+            },
+            {
+                "action": "modifySearchAndRecipeStateWithUpdatedFilters",
+                "observers": [ "props.subPanelContext.occContext.searchFilterMap" ]
+            }
+        ]
+    },
+
+    "functions": {
+        "getSubsetInfoSoaInput": {
+            "functionName": "getSubsetInfoSoaInput",
+            "parameters": [
+                "{{props.subPanelContext.occContext}}"
+            ]
+        },
+        "processGetSubsetInfoSoaResponse": {
+            "functionName": "processGetSubsetInfoSoaResponse",
+            "parameters": [
+                "{{data.searchState}}", "{{response}}"]
+        },
+        "getRecipeStateFromSoa":{
+            "functionName": "getRecipeStateFromSoa",
+            "parameters": [
+                "{{data.recipeState}}", "{{response}}"]
+        },
+        "updateCategoriesAfterFacetSearch": {
+            "functionName": "updateCategoriesAfterFacetSearch",
+            "parameters": [
+                "{{data.searchState}}",
+                "{{data.updateAtomicData}}",
+                "{{data.facetCategorySearchInput}}",
+                "{{data.facetCategory}}"
+            ]
+        }
+    },
+
+    "messages": {},
+    "conditions": {
+        "isSubset": {
+            "expression": "props.subPanelContext.occContext.rootElement.type === 'Fgd0DesignSubsetElement'"
+        }
+    },
+    "i18n": {
+        "subsetPanelName": [ "Occmgmt4GFMessages" ],
+        "MORE_LINK_TEXT": [ "BaseMessages" ],
+        "LESS_LINK_TEXT": [ "BaseMessages" ],
+        "filterButtonTitle" : ["Occmgmt4GFMessages"],
+        "EditProximitySubPanel": ["OccurrenceManagementSubsetConstants"],
+        "ProximitySubPanel": ["OccurrenceManagementSubsetConstants"],
+        "updateRecipeButtonTitle" : ["Occmgmt4GFMessages"]
+    }
+}

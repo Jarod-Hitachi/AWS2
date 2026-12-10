@@ -1,0 +1,447 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "change-notice": {
+            "type": "object"
+        },
+        "csp-context": {
+            "type": "object"
+        },
+        "balancing-data":{
+            "type":"object"
+        },
+        "shared-selection-data":{
+            "type":"object"
+        }
+    },
+    "ports": {
+        "EpProductBOPPlantBOPCompare_selectedSubtileObject": {
+            "syncObject": {}
+        }
+    },
+    "actions": {
+        "searchInNewlyAddedOperations":{
+            "actionType": "JSFunction",
+            "method": "searchInNewlyAddedOperations",
+            "inputData": {
+                "search": "{{data.newlyAddedOperationsSearchBox.dbValue}}",
+                "cspContext":"{{props.cspContext}}"
+            },
+            "deps": "js/epChangeSummaryPanelService"
+        },
+        "initializeCSP": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "registerCtxForCspPanel"
+                },
+                {
+                    "action":"clearContextOfProductBopPlantBopCompare"
+                },
+                {
+                    "action": "resetNoImpactForSelectedFilter"
+                },
+                {
+                    "action": "getAccountabilityMissmatchForProductBopPlantBop"
+                },
+                {
+                    "action":"updateCSPScopeList"
+                }
+            ]
+        },
+        "resetNoImpactForSelectedFilter": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetContext": "{{props.cspContext}}",
+                "updatedValues": {
+                    "noImpactForSelectedFilter": false
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "epProductBopPlantBopComparePanelUnmountAction": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "unregisterCtxForCspPanel"
+                },
+                {
+                    "action": "clearContextOfProductBopPlantBopCompare"
+                }
+            ]
+        },
+        "getAccountabilityMissmatchForProductBopPlantBop":{
+            "actionType": "JSFunctionAsync",
+            "method": "getAccountabilityMissmatchForProductBopPlantBop",
+            "inputData": {
+                "cspContext": "{{props.cspContext}}",
+                "configData": "{{data.configData}}",
+                "structTypesToFilterCSPByOwningUsers": "BOP-BOP"
+            },
+            "deps": "js/epChangeSummaryPanelService"
+        },
+        "updateCSPScopeList": {
+            "actionType": "JSFunction",
+            "method": "loadScopeList",
+            "inputData": {
+                "filterScopeList": "{{data.filterScopeList}}",
+                "cspContext": "{{props.cspContext}}"
+            },
+            "outputData": {
+                "scopeList": ""
+            },
+            "deps": "js/epChangeSummaryPanelService"
+        },
+        "setScopesInCSP": {
+            "actionType": "JSFunction",
+            "method": "updateFilterInCSP",
+            "inputData": {
+                "filterScopeList": "{{data.filterScopeList}}",
+                "cspContext":"{{props.cspContext}}",
+                "structTypesToFilterCSPByOwningUsers": "BOP-BOP"
+            },
+            "deps": "js/epChangeSummaryPanelService"
+        },
+        "updateSelectionToPortBatchAction":{
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action":"getVMOToSync",
+                    "outputArg": [
+                        "VMOToSync"
+                    ],
+                    "condition":"parameters.eventData.contextData.plantBopOperation"
+                },
+                {
+                    "action": "syncVMOsToPort",
+                    "inputArg": {
+                        "VMOsToSync": ["{{actionData.VMOToSync}}"]
+                    },
+                    "condition":"parameters.eventData.contextData.plantBopOperation !== undefined"
+                },
+                {
+                    "action": "updateSelectionInTrees"
+                }
+            ]
+        },
+        "updateSelectionInTrees":{
+            "actionType": "JSFunction",
+            "method": "updateSelectionInTrees",
+            "inputData": {
+                "contextData":"{{parameters.eventData.contextData}}"
+            },
+            "deps": "js/epChangeSummaryPanelService"
+        },
+        "getVMOToSync":{
+            "actionType": "JSFunction",
+            "method": "getObject",
+            "inputData": {
+                "cnObjectUid": "{{parameters.eventData.contextData.plantBopOperation}}"
+            },
+            "outputData": {
+                "VMOToSync": ""
+            },
+            "deps": "soa/kernel/clientDataModel"
+        },
+        "syncVMOsToPort": {
+            "actionType": "Sync",
+            "inputData": {
+                "port": "EpProductBOPPlantBOPCompare_selectedSubtileObject",
+                "syncObject": "{{parameters.VMOsToSync}}"
+            }
+        },
+        "updateProductBopPlantBopCompareTiles":{
+            "actionType": "JSFunctionAsync",
+            "method": "updateProductBopPlantBopCompareTiles",
+            "inputData": {
+                "updatedTileInfo":"{{fields.tileContext.tilesToUpdate}}",
+                "cspContext":"{{props.cspContext}}",
+                "status":"{{fields.tileContext.updatedStatus}}"
+            },
+            "deps": "js/epChangeSummaryPanelService"
+        },
+        "clearContextOfProductBopPlantBopCompare":{
+            "actionType": "JSFunctionAsync",
+            "method":"clearProductBopPlantBopCompareData",
+            "inputData": {
+                "cspContext":"{{props.cspContext}}"
+            },
+            "deps": "js/epChangeSummaryPanelService"
+        },
+        "unregisterCtxForCspPanel": {
+            "actionType": "JSFunction",
+            "method": "unRegisterCtx",
+            "inputData": {
+                "name": "showChangeSummaryPanel"
+            },
+            "deps": "js/appCtxService"
+        },
+        "registerCtxForCspPanel": {
+            "actionType": "JSFunction",
+            "method": "registerPartialCtx",
+            "inputData": {
+                "name": "showChangeSummaryPanel",
+                "value": "true"
+            },
+            "deps": "js/appCtxService"
+        }
+    },
+    "dataProviders": {
+        "filterScopeListProvider": {
+            "response": "{{data.scopeList}}",
+            "moreValuesExist": false
+        }
+    },
+    "data": {
+        "bulkSelect": {
+            "showBulkSelection": true
+        },
+        "newlyAddedOperationsSearchBox":{
+            "displayName":  "{{i18n.searchByFunctionalGroup}}",
+            "type": "STRING"
+        },
+        "filterScopeList": {
+            "displayName": "{{i18n.epCSPFilterListTitle}}",
+            "type": "STRINGARRAY",
+            "isArray": true,
+            "renderingHint": "checkboxoptionlov",
+            "dataProvider": "filterScopeListProvider"
+        },
+        "configData": {
+            "changeTypeTitle": {
+                "EP_CHANGE_TYPE_ADDED": "{{i18n.changeTypeAdded}}",
+                "ELEMENT_IS_PARTIAL_MATCH": "{{i18n.changeTypeUpdated}}",
+                "ELEMENT_MISSING_IN_TARGET": "{{i18n.missingInTarget}}",
+                "ELEMENT_IS_MULTIPLE_PARTIAL_MISMATCH": "{{i18n.changeTypeUpdated}}",
+                "Propagated":"{{i18n.propagated}}",
+                "Ignored":"{{i18n.ignored}}",
+                "Removed": "{{i18n.removed}}",
+                "ELEMENT_IS_MISSING_IN_SOURCE":"{{i18n.removed}}",
+                "PREDECESSOR_MISMATCH": "{{i18n.predecessorMismatch}}",
+                "ACTIVITY_MISMATCH": "{{i18n.activityMismatch}}",
+                "ATTACHMENT_MISMATCH": "{{i18n.attachmentMismatch}}",
+                "VARIANTSROLLUP_MISMATCH": "{{i18n.variantsRollupMismatch}}"
+            },
+            "indication": {
+                "icon": {
+                    "EP_CHANGE_TYPE_ADDED": "indicatorNonAssignedSummaryWhite16.svg",
+                    "ELEMENT_IS_MISSING_IN_SOURCE": "indicatorMissingInSourceWhite16.svg",
+                    "ELEMENT_MISSING_IN_TARGET":"indicatorMissingInSourceWhite16.svg",
+                    "ELEMENT_IS_PARTIAL_MATCH": "indicatorMismatchWhite16.svg",
+                    "ELEMENT_IS_MULTIPLE_PARTIAL_MISMATCH": "indicatorMismatchWhite16.svg",
+                    "PREDECESSOR_MISMATCH": "indicatorMismatchWhite16.svg",
+                    "ACTIVITY_MISMATCH": "indicatorMismatchWhite16.svg",
+                    "ATTACHMENT_MISMATCH": "indicatorMismatchWhite16.svg",
+                    "VARIANTSROLLUP_MISMATCH": "indicatorMismatchWhite16.svg"
+                },
+                "style": {
+                    "bar": {
+                        "EP_CHANGE_TYPE_ADDED": "aw-ep-changeIndicationAdd",
+                        "ELEMENT_IS_MISSING_IN_SOURCE": "aw-ep-changeIndicationMissing",
+                        "ELEMENT_IS_PARTIAL_MATCH": "aw-ep-changeIndicationMismatch",
+                        "ELEMENT_MISSING_IN_TARGET": "aw-ep-changeIndicationMissing",
+                        "ELEMENT_IS_MULTIPLE_PARTIAL_MISMATCH": "aw-ep-changeIndicationMismatch",
+                        "PREDECESSOR_MISMATCH": "aw-ep-changeIndicationMismatch",
+                        "ACTIVITY_MISMATCH": "aw-ep-changeIndicationMismatch",
+                        "ATTACHMENT_MISMATCH": "aw-ep-changeIndicationMismatch",
+                        "VARIANTSROLLUP_MISMATCH": "aw-ep-changeIndicationMismatch"
+                    },
+                    "triangle": {
+                        "EP_CHANGE_TYPE_ADDED": "aw-ep-changeTriangleIndicationAdd",
+                        "ELEMENT_IS_MISSING_IN_SOURCE": "aw-ep-changeTriangleIndicationMissing",
+                        "ELEMENT_IS_PARTIAL_MATCH": "aw-ep-changeTriangleIndicationMismatch",
+                        "ELEMENT_MISSING_IN_TARGET": "aw-ep-changeTriangleIndicationMissing",
+                        "ELEMENT_IS_MULTIPLE_PARTIAL_MISMATCH": "aw-ep-changeTriangleIndicationMismatch",
+                        "PREDECESSOR_MISMATCH": "aw-ep-changeTriangleIndicationMismatch",
+                        "ACTIVITY_MISMATCH": "aw-ep-changeTriangleIndicationMismatch",
+                        "ATTACHMENT_MISMATCH": "aw-ep-changeTriangleIndicationMismatch",
+                        "VARIANTSROLLUP_MISMATCH": "aw-ep-changeTriangleIndicationMismatch"
+                    }
+                }
+            },
+            "subTileIndicator": {
+                "EP_CHANGE_TYPE_ADDED": {
+                    "3": "indicatorNonAssignedSummary16.svg",
+                    "56": "indicatorNonAssignedSummary16.svg"
+                },
+                "EP_CHANGE_TYPE_UPDATED": {
+                    "2": "indicatorMismatch16.svg",
+                    "6": "indicatorMismatch16.svg",
+                    "58": "indicatorMismatch16.svg"
+                },
+                "ELEMENT_IS_PARTIAL_MATCH": {
+                    "2": "indicatorMismatch16.svg",
+                    "6": "indicatorMismatch16.svg",
+                    "58": "indicatorMismatch16.svg"
+                },
+                "ELEMENT_IS_MISSING_IN_SOURCE": {
+                    "1": "indicatorMissingInSource16.svg",
+                    "55": "indicatorMissingInSource16.svg"
+                },
+                "ELEMENT_MISSING_IN_TARGET": {
+                    "2": "indicatorMismatch16.svg",
+                    "6": "indicatorMismatch16.svg",
+                    "58": "indicatorMismatch16.svg"
+                }
+            },
+            "subTileStatus": {
+                "notAssigned": "{{i18n.notAssigned}}"
+            },
+            "subTileViewName": "EpChangeSummarySubtileTooltip",
+            "showSubtileCommandBar":false,
+            "limitEvents":true
+        },
+        "tileContext":{
+            "initialValues": {
+                "tilesToUpdate":[],
+                "updatedStatus":""
+            },
+            "meta": {}
+        }
+    },
+    "conditions": {
+        "isProductBopOperationAvailableToSync":{
+            "expression":"parameters.eventData.contextData.productBopOperation"
+        },
+        "isChangeTypeMisMatch":{
+            "expression":"parameters.eventData.contextData.changeType === 'ELEMENT_IS_PARTIAL_MATCH'"
+        },
+        "isChangeTypeAddedAndNotAssigned":{
+            "expression":"parameters.eventData.contextData.changeType === 'EP_CHANGE_TYPE_ADDED' && parameters.eventData.contextData.plantBopOperation === undefined"
+        },
+        "isMessageLoading": {
+            "expression": "!(props.cspContext && props.cspContext.isProductBopCompareLoadingComplete)"
+        },
+        "showConfirmationCSPRefresh": {
+            "expression": "props.cspContext.showConfirmationCSPRefresh"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initializeCSP",
+        "onUpdate": [
+            {
+                "action": "updateProductBopPlantBopCompareTiles",
+                "observers": [
+                    "fields.tileContext.tilesToUpdate"
+                ]
+            }
+        ],
+        "onUnmount":"epProductBopPlantBopComparePanelUnmountAction"
+    },
+    "onEvent": [
+        {
+            "eventId":"ep.explicitToggleOffAndOnAssignmentOrAllocationIndicationEvent",
+            "action":"initializeCSP"
+        },
+        {
+            "eventId": "epObjectPropertyCache.accountabilityMismatchResponseUpdated",
+            "action": "initializeCSP"
+        },
+        {
+            "eventId": "ep.subTileClickEvent",
+            "action": "updateSelectionToPortBatchAction",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        }
+    ],
+    "i18n": {
+        "epChangeSummaryHeaderTitle": [
+            "changeIndicationMessages"
+        ],
+        "epChangeSummaryHeaderSubTitle": [
+            "changeIndicationMessages"
+        ],
+        "epNoImpactedItemsTitle": [
+            "changeIndicationMessages"
+        ],
+        "epNoNewPartsTitle": [
+            "changeIndicationMessages"
+        ],
+        "epNoNewParts":[
+            "changeIndicationMessages"
+        ],
+        "changeTypeAdded": [
+            "changeIndicationMessages"
+        ],
+        "changeTypeRemoved": [
+            "changeIndicationMessages"
+        ],
+        "changeTypeUpdated": [
+            "changeIndicationMessages"
+        ],
+        "changeTypeReplaced": [
+            "changeIndicationMessages"
+        ],
+        "newAdditionsTitle": [
+            "changeIndicationMessages"
+        ],
+        "changesTitle": [
+            "changeIndicationMessages"
+        ],
+        "addedPartsTitle": [
+            "changeIndicationMessages"
+        ],
+        "epCSPFilterListTitle": [
+            "changeIndicationMessages"
+        ],
+        "epCSPFilterScopeButton": [
+            "changeIndicationMessages"
+        ],
+        "changeTypeImpactHandled": [
+            "changeIndicationMessages"
+        ],
+        "changeTypeAddedAndImpactHandled": [
+            "changeIndicationMessages"
+        ],
+        "changeTypeAddedAndAssigned":[
+            "changeIndicationMessages"
+        ],
+        "missingInTarget":[
+            "changeIndicationMessages"
+        ],
+        "propagated":[
+            "changeIndicationMessages"
+        ],
+        "ignored":[
+            "changeIndicationMessages"
+        ],
+        "removed": [
+            "changeIndicationMessages"
+        ],
+        "addedOperations":[
+            "changeIndicationMessages"
+        ],
+        "missingInSource":[
+            "changeIndicationMessages"
+        ],
+        "noNewAddedOperations":[
+            "changeIndicationMessages"
+        ],
+        "searchByFunctionalGroup":[
+            "changeIndicationMessages"
+        ],
+        "predecessorMismatch": [
+            "changeIndicationMessages"
+        ],
+        "activityMismatch": [
+            "changeIndicationMessages"
+        ],
+        "attachmentMismatch": [
+            "changeIndicationMessages"
+        ],
+        "variantsRollupMismatch": [
+            "changeIndicationMessages"
+        ],
+        "epNoImpactedItemsForBOPCompare":[
+            "changeIndicationMessages"
+        ],
+        "epNoNewOperations":[
+            "changeIndicationMessages"
+        ],
+        "missingInTargetTitle":[
+            "changeIndicationMessages"
+        ]
+    }
+}

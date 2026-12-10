@@ -1,0 +1,8 @@
+{
+    "compareLabel": "Porównaj",
+    "refreshButton": "Odśwież",
+    "cancelButton": "Anuluj",
+    "refreshNotificationMsg": "Aby wyświetlić wprowadzone zmiany, odśwież stan zużycia i wpływu. Uwaga: Aktualizacja stanu zużycia i wpływu może zająć dużo czasu. Możesz odświeżyć stan zużycia i wpływu później, wyłączając i włączając wskaźniki.",
+    "defaultPreferenceDescription" : "Ustawienie domyślne Easy Plan",
+    "defaultPreferenceDisplayName" : "Domyślnie Easy Plan"
+}

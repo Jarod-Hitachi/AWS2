@@ -1,0 +1,7 @@
+{
+    "occMgmtDuplicateActionValidationMessage" : "일부 요소의 복제 작업은 숨겨져 있지만 해당 자식 요소가 사전 정의된 조건으로 인해 다른 작업을 수행할 수 있습니다. 저장되는 구조를 보려면 복제 전에 유효성을 검사할 수준을 확장하십시오.",
+    "occMgmtDuplicateConfirmation": "구조는 복제되지 않습니다. 구조에 설정된 복제 작업은 취소됩니다.",
+    "occMgmtDuplicateSyncSuccessMessage": "변경 내용으로부터 생성된 \"{0}\"이(가) \"{1}\"에 저장되었습니다.",
+    "occMgmtDuplicateTitleAsyncSuccessMessage": "복제 구조가 생성되는 중입니다. 준비가 되면 경고에 알림이 표시됩니다.",
+    "occMgmtDuplicateOccLevelReusedAssmInfo":"\"{0}\"은(는) 최신 작업에 따라 업데이트됩니다. 작업 열에서 이전에 변경된 이 어셈블리의 다른 인스턴스는 최신 작업에 의해 재정의됩니다."
+}

@@ -1,0 +1,156 @@
+{
+    "schemaVersion": "1.0.0",
+
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "grids":{
+        "impactedWpTable":{
+            "dataProvider":"impactedWpTableDataProvider",
+            "columnProvider":"impactedWpTableColumnProvider",
+            "addIconColumn":false,
+            "gridOptions":{
+                "enablePinning": true,
+                "enableSorting": false
+            }
+        }
+    },
+
+    "dataProviders":{
+       "impactedWpTableDataProvider" :{
+           "initializeAction":"initialLoadData",
+            "response":"{{data.response.workPackages}}",
+            "totalFound":"{{data.response.totalFound}}"
+       }
+    },
+
+    "columnProviders":{
+        "impactedWpTableColumnProvider":{
+            "frozenColumnIndex":-1,
+            "columns":[
+                {
+                    "name":"cnStatusIndication",
+                    "displayName":"",
+                    "minWidth":30,
+                    "width":30,
+                    "maxWidth":30,
+                    "enableColumnMenu":false,
+                    "enableColumnMoving":false
+                },
+                {
+                    "name":"object_string",
+                    "displayName":"{{i18n.mbmWorkPackage}}",
+                    "width":400,
+                    "enableColumnMenu":false,
+                    "enableColumnMoving":false
+                },
+                {
+                    "name":"owning_user",
+                    "displayName":"{{i18n.mbmOwner}}",
+                    "width":250,
+                    "enableColumnMenu":false,
+                    "enableColumnMoving":false
+                },
+                {
+                    "name":"mbm0EBOM",
+                    "displayName":"{{i18n.mbmEbom}}",
+                    "width":300,
+                    "enableColumnMenu":false,
+                    "enableColumnMoving":false
+                },
+                {
+                    "name":"mbm0MBOM",
+                    "displayName":"{{i18n.mbmMbom}}",
+                    "width":300,
+                    "enableColumnMenu":false,
+                    "enableColumnMoving":false
+                },
+                {
+                    "name":"mbm0AssociatedActiveCNs",
+                    "displayName":"{{i18n.mbmAssociatedActiveCNs}}",
+                    "width":300,
+                    "enableColumnMenu":false,
+                    "enableColumnMoving":false
+                }
+
+            ]
+        }
+    },
+    "actions":{
+        "mbmChangeNoticeSelectionUpdate":{
+            "actionType": "JSFunction",
+            "method": "updateSelection",
+            "inputData": {
+                "selectedObjects": "{{data.dataProviders.impactedWpTableDataProvider.selectedObjects}}",
+                "parentSelection":"{{subPanelContext.contextObject}}"
+            },
+            "deps": "js/mbmChangeNoticeService"
+        },
+        "mbmImpactedWorkpackagePopupClose":{
+            "actionType": "JSFunction",
+            "method": "hideManufacturingChangePopup",
+            "inputData": {
+                "popupElement": "{{data.mbmCNPopupRef}}"
+            },
+            "deps": "js/mbmChangeNoticePopupUtils"
+        },
+        "initialLoadData":{
+            "actionType": "JSFunctionAsync",
+            "method": "initialLoadData",
+            "inputData": {
+                "activeECN":"{{subPanelContext.contextObject}}",
+                "workPackages" : "{{subPanelContext.mbmImpactedWorkPackages}}"
+            },
+            "outputData": {
+                "response":""
+            },
+            "deps": "js/mbmChangeNoticeService"
+        },
+        "mbmUpdateAdditionalPropertiesInVmo":{
+            "actionType": "JSFunctionAsync",
+            "method": "mbmUpdateAdditionalPropertiesInVmo",
+            "inputData": {
+                "activeECN":"{{subPanelContext.contextObject}}",
+                "workPackages" : "{{parameters.eventData.viewModelObjects}}"
+            },
+            "outputData": {
+                "response":""
+            },
+            "events": {
+                "success": [ {
+                    "name": "impactedWpTable.plTable.clientRefresh"
+                } ]
+            },
+            "deps": "js/mbmChangeNoticeService"
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "impactedWpTableDataProvider.modelObjectsUpdated",
+            "action": "mbmUpdateAdditionalPropertiesInVmo",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "impactedWpTableDataProvider.selectionChangeEvent",
+            "action": "mbmChangeNoticeSelectionUpdate"
+        },
+        {
+            "eventId": "locationChangeSuccess",
+            "action": "mbmImpactedWorkpackagePopupClose"
+        }
+    ],
+    "i18n": {
+        "mbmCnPopupHeaderTitle": [ "mbmMessages" ],
+        "mbmCnPopupSubHeaderTitle": [ "mbmMessages" ],
+        "mbmCnPopupToolbarTitle": [ "mbmMessages" ],
+        "mbmWorkPackage":["mbmMessages"],
+        "mbmOwner":["mbmMessages"],
+        "mbmEbom":["mbmMessages"],
+        "mbmMbom":["mbmMessages"],
+        "mbmAssociatedActiveCNs":["mbmMessages"]
+    }
+}

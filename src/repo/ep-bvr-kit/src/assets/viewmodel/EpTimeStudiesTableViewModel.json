@@ -1,0 +1,329 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        },
+        "view-id": {
+            "type": "string"
+        },
+        "view-path": {
+            "type": "object"
+        }
+    },
+    "ports": {
+        "EpTimeStudiesTable_inputObject": {
+            "onChangeAction": "handleInput",
+            "syncObject": {}
+        }
+    },
+    "data": {
+        "isLoading": true,
+        "columnsData": {
+            "initialValues": {
+                "value": false
+            },
+            "meta": {}
+        },
+        "messages": {
+            "noStudiesInStation": [
+                {
+                    "text": "{{i18n.noStudiesInStation}}"
+                }
+            ],
+            "noProcessStationSelected": [
+                {
+                    "text": "{{i18n.selectStation}}"
+                }
+            ]
+        },
+        "customColumns": [
+            {
+                "clientColumn": true,
+                "name": "releaseStatusFlag",
+                "propertyDisplayName": "{{i18n.releaseStatusFlagColumnName}}"
+            }
+        ],
+        "policy": {
+            "types": [{
+                    "name": "ImanItemBOPLine",
+                    "properties": [
+                        {
+                            "name": "bl_rev_last_release_status"
+                        },
+                        {
+                            "name": "awb0RevisionLastModifiedUser"
+                        },
+                        {
+                            "name": "awb0RevisionLastModifiedDate"
+                        },
+                        {
+                            "name": "bl_occ_effectivity"
+                        },
+                        {
+                            "name": "bl_revision_effectivity"
+                        }
+                ]
+                }
+            ]
+        }
+
+    },
+    "actions": {
+        "handleInput": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "getValidInput"
+                },
+                {
+                    "action": "clearTableList"
+                },
+                {
+                    "action": "doGridDataProvider"
+                },
+                {
+                    "action": "setCommandContext"
+                }
+            ]
+        },
+        "setCommandContext": {
+            "actionType": "JSFunction",
+            "method": "setCommandContext",
+            "inputData": {
+                "tabModel": "{{subPanelContext}}",
+                "commandContext": {
+                    "inputObject": "{{data.inputObject}}"
+                }
+            },
+            "deps": "js/mfeContentPanelUtil"
+        },
+        "getValidInput": {
+            "actionType": "JSFunction",
+            "method": "getValidInputType",
+            "inputData": {
+                "portsInputObject": "{{ports.EpTimeStudiesTable_inputObject.syncObject}}",
+                "validInputTypes": [
+                    "Mfg0BvrProcessStation"
+                ]
+            },
+            "outputData": {
+                "inputObject": ""
+            },
+            "deps": "js/mfeSyncUtils"
+        },
+        "clearTableList": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "value": {}
+            },
+            "outputData": {
+                "timeStudiesList": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "showLoadingMessage": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "value": true
+            },
+            "outputData": {
+                "isLoading": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "hideLoadingMessage": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "value": false
+            },
+            "outputData": {
+                "isLoading": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "doGridDataProvider": {
+            "actionType": "dataProvider",
+            "method": "epTimeStudiesTableDataProvider"
+        },
+        "loadColumns": {
+            "actionType": "JSFunction",
+            "method": "createColumns",
+            "inputData": {
+                "createColumnsInput":{
+                    "preferenceName": "EP_TimeStudiesTableColumnConfiguration",
+                    "dataProvider": "{{data.dataProviders.epTimeStudiesTableDataProvider}}",
+                    "columnProvider": {
+                        "enableSorting": true,
+                        "isFilteringEnabled": true,
+                        "clientColumns": "{{data.customColumns}}"
+                    },
+                    "tableCmdColumnPropName": "object_string"
+                }
+            },
+            "deps": "js/mfeColumnService"
+        },
+        "loadTimeStudiesBatchAction": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "showLoadingMessage"
+                },
+                {
+                    "action": "registerPolicy"
+                },
+                {
+                    "action": "loadTimeStudies"
+                },
+
+                {
+                    "action": "hideLoadingMessage"
+                }
+            ]
+        },
+        "loadTimeStudies": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadTimeStudies",
+            "deps": "js/epTimeStudiesService",
+            "inputData": {
+                "contextProcess": "{{ports.EpTimeStudiesTable_inputObject.syncObject}}",
+                "sortCriteria": "{{data.columnProviders.epTimeStudiesTableColumnProvider.sortCriteria}}",
+                "columnFilters": "{{data.columnProviders.epTimeStudiesTableColumnProvider.columnFilters}}"
+            },
+            "outputData": {
+                "timeStudiesList": ""
+            }
+        },
+        "registerPolicy": {
+            "actionType": "JSFunction",
+            "method": "register",
+            "inputData": {
+                "name": "epTimeStudiesTable",
+                "policyObj": "{{data.dataProviders.epTimeStudiesTableDataProvider.policy}}"
+            },
+            "deps": "js/mfePolicyService"
+        },
+        "unregisterPolicy": {
+            "actionType": "JSFunction",
+            "method": "unregister",
+            "inputData": {
+                "name": "epTimeStudiesTable"
+            },
+            "deps": "js/mfePolicyService"
+        },
+        "saveAndArrangeColumns": {
+            "actionType": "JSFunction",
+            "method": "saveModifiedColumns",
+            "inputData": {
+                "preferenceName": "EP_TimeStudiesTableColumnConfiguration",
+                "columns": "{{fields.columnsData.columns}}",
+                "dataProvider": "{{data.dataProviders.epTimeStudiesTableDataProvider}}"
+            },
+            "outputData": {
+                "dataProviders.epTimeStudiesTableDataProvider.columnConfig.columns": ""
+            },
+            "deps": "js/mfeColumnService"
+        },
+        "handleCreateStudyEvent": {
+            "actionType": "JSFunction",
+            "method": "handleCreateStudyEvent",
+            "inputData": {
+                "result": "{{parameters.eventData}}",
+                "dataProvider": "{{data.dataProviders.epTimeStudiesTableDataProvider}}"
+            },
+            "deps": "js/epTimeStudiesService"
+        }
+    },
+    "conditions": {
+        "noTimeStudies": {
+            "expression": "data.dataProviders.epTimeStudiesTableDataProvider.viewModelCollection.loadedVMObjects.length === 0"
+        },
+        "hasInput": {
+            "expression": "ports.EpTimeStudiesTable_inputObject.syncObject && ports.EpTimeStudiesTable_inputObject.syncObject.uid"
+        },
+        "showNoTimeStudiesMsg": {
+            "expression": "conditions.hasInput && conditions.noTimeStudies "
+        },
+        "isProcessStationSelected": {
+            "expression": {
+                "$source": "ports.EpTimeStudiesTable_inputObject.syncObject",
+                "$query": {
+                    "$source": "modelType.typeHierarchyArray",
+                    "$query": {
+                        "$in": [
+                            "Mfg0BvrProcessStation"
+                        ]
+                    }
+                }
+            }
+        },
+        "areTimeStudiesLoaded": {
+            "expression": "data.dataProviders.epTimeStudiesTableDataProvider.viewModelCollection.loadedVMObjects.length > 0"
+        },
+        "isLoading": {
+            "expression": "data.isLoading === true"
+        }
+    },
+    "grids": {
+        "EpTimeStudiesTable": {
+            "dataProvider": "epTimeStudiesTableDataProvider",
+            "columnProvider": "epTimeStudiesTableColumnProvider",
+            "addIconColumn": false,
+            "gridOptions": {
+                "enableSorting": true,
+                "isFilteringEnabled": true,
+                "enableSaveSortCriteria": false
+            }
+        }
+    },
+    "dataProviders": {
+        "epTimeStudiesTableDataProvider": {
+            "action": "loadTimeStudiesBatchAction",
+            "editContext": "",
+            "response": "{{data.timeStudiesList}}",
+            "totalFound": "{{data.timeStudiesList.length}}",
+            "selectionModelMode": "multiple",
+            "commandsAnchor": "epTimeStudiesTable_cellCommands"
+        }
+    },
+    "columnProviders": {
+        "epTimeStudiesTableColumnProvider": {
+            "frozenColumnIndex": -1,
+            "resetColumnAction": "saveAndArrangeColumns",
+            "saveColumnAndLoadAction": "saveAndArrangeColumns",
+            "loadColumnAction": "loadColumns"
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "ep.addRemoveEvents",
+            "action": "handleCreateStudyEvent",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        }
+    ],
+    "lifecycleHooks": {
+        "onUnmount": "unregisterPolicy",
+        "onUpdate": [
+            {
+                "action": "saveAndArrangeColumns",
+                "observers": [ "fields.columnsData.columns" ]
+            }
+        ]
+    },
+    "i18n": {
+        "noStudiesInStation": [
+            "TimeStudiesMessages"
+        ],
+        "selectStation": [
+            "TimeStudiesMessages"
+        ],
+        "releaseStatusFlagColumnName": [
+            "AssemblyMessages"
+        ]
+    }
+}

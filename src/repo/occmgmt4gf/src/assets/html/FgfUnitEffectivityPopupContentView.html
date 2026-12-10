@@ -1,0 +1,9 @@
+<aw-link-with-popup prop="data.currentEffectivity" class="aw-occmgmt4gf-unitEffectivityLink" visible-when="!data.isEffectivityReadOnly.dbValue">
+    <div class="aw-4gf-mainScrollPanel aw-base-scrollPanel">
+        <div class="aw-4gf-popupScrollPanel">
+            <aw-textbox prop="data.unitRangeText" aw-enter-key="validateInput"></aw-textbox>
+        </div>
+    </div>
+</aw-link-with-popup>
+<aw-property-non-edit-val prop="data.currentEffectivity" visible-when="data.isEffectivityReadOnly.dbValue">
+</aw-property-non-edit-val>

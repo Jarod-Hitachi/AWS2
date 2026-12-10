@@ -1,0 +1,1636 @@
+{
+	"data": {
+		"top": [
+			{
+				"displayName": "Model Series Code",
+				"uid": "mod_series",
+				"isLeaf": true,
+				"parentUid": "top",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "1st&2nd Digits",
+						"uiValue": "1st&2nd Digits"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "Model Series Code",
+						"uiValue": "Model Series Code"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value": "Refer TN",
+						"uiValue": "Refer TN",
+						"isEnabled": true,
+						"propertyName": "Refer TN",
+						"displayValues": [
+							"Refer TN"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "Drive",
+				"uid": "drive",
+				"isLeaf": false,
+				"parentUid": "top",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "3rd Digits",
+						"uiValue": "3rd Digits"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "Drive",
+						"uiValue": "Drive"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value": "Expand to view",
+						"uiValue": "Expand to view",
+						"isEnabled": true,
+						"propertyName": "Expand to view",
+						"displayValues": [
+							"Expand to view"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "Motor/Engine Code",
+				"uid": "mot_eng_code",
+				"isLeaf": true,
+				"parentUid": "top",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "4th Digits",
+						"uiValue": "4th Digits"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "Motor/Engine Code",
+						"uiValue": "Motor/Engine Code"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value": "Refer TN",
+						"uiValue": "Refer TN",
+						"isEnabled": true,
+						"propertyName": "Refer TN",
+						"displayValues": [
+							"Refer TN"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "Handle",
+				"uid": "handle",
+				"isLeaf": false,
+				"parentUid": "top",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "5th Digits",
+						"uiValue": "5th Digits"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "Handle",
+						"uiValue": "Handle"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value": "Expand to view",
+						"uiValue": "Expand to view",
+						"isEnabled": true,
+						"propertyName": "Expand to view",
+						"displayValues": [
+							"Expand to view"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "Body Type",
+				"uid": "body_type",
+				"isLeaf": false,
+				"parentUid": "top",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "6th Digits",
+						"uiValue": "6th Digits"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "Body Type",
+						"uiValue": "Body Type"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value": "Expand to view",
+						"uiValue": "Expand to view",
+						"isEnabled": true,
+						"propertyName": "Expand to view",
+						"displayValues": [
+							"Expand to view"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "Door",
+				"uid": "door",
+				"isLeaf": false,
+				"parentUid": "top",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "7th Digits",
+						"uiValue": "7th Digits"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "Door",
+						"uiValue": "Door"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value": "Expand to view",
+						"uiValue": "Expand to view",
+						"isEnabled": true,
+						"propertyName": "Expand to view",
+						"displayValues": [
+							"Expand to view"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "Transmission",
+				"uid": "transmission",
+				"isLeaf": false,
+				"parentUid": "top",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "8th Digits",
+						"uiValue": "8th Digits"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "Transmission",
+						"uiValue": "Transmission"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value": "Expand to view",
+						"uiValue": "Expand to view",
+						"isEnabled": true,
+						"propertyName": "Expand to view",
+						"displayValues": [
+							"Expand to view"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "Grade",
+				"uid": "grade",
+				"isLeaf": false,
+				"parentUid": "top",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "9th Digits",
+						"uiValue": "9th Digits"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "Grade",
+						"uiValue": "Grade"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value": "Expand to view",
+						"uiValue": "Expand to view",
+						"isEnabled": true,
+						"propertyName": "Expand to view",
+						"displayValues": [
+							"Expand to view"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "Motor/Engine Type",
+				"uid": "mot_eng_type",
+				"isLeaf": false,
+				"parentUid": "top",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "10th Digits",
+						"uiValue": "10th Digits"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "Motor/Engine Type",
+						"uiValue": "Motor/Engine Type"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value": "Expand to view",
+						"uiValue": "Expand to view",
+						"isEnabled": true,
+						"propertyName": "Expand to view",
+						"displayValues": [
+							"Expand to view"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "Plant",
+				"uid": "plant",
+				"isLeaf": false,
+				"parentUid": "top",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "11th Digits",
+						"uiValue": "11th Digits"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "Plant",
+						"uiValue": "Plant"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value": "Expand to view",
+						"uiValue": "Expand to view",
+						"isEnabled": true,
+						"propertyName": "Expand to view",
+						"displayValues": [
+							"Expand to view"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "Export (Optional)",
+				"uid": "export",
+				"isLeaf": false,
+				"parentUid": "top",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "12th Digits",
+						"uiValue": "12th Digits"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "Export (Optional)",
+						"uiValue": "Export (Optional)"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value": "Expand to view",
+						"uiValue": "Expand to view",
+						"isEnabled": true,
+						"propertyName": "Expand to view",
+						"displayValues": [
+							"Expand to view"
+						]
+					}
+				}
+			}
+		],
+		"drive": [
+			{
+				"displayName": "0",
+				"uid": "dr0",
+				"isLeaf": true,
+				"parentUid": "drive",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "3rd",
+						"uiValue": "3rd"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "0",
+						"uiValue": "0"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value": "2 WD (FF)",
+						"uiValue": "2 WD (FF)",
+						"isEnabled": true,
+						"propertyName": "2 WD (FF)",
+						"displayValues": [
+							"2 WD (FF)"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "1",
+				"uid": "dr1",
+				"isLeaf": true,
+				"parentUid": "drive",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "3rd",
+						"uiValue": "3rd"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "1",
+						"uiValue": "1"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value": "2 WD (FR)",
+						"uiValue": "2 WD (FR)",
+						"isEnabled": true,
+						"propertyName": "2 WD (FR)",
+						"displayValues": [
+							"2 WD (FR)"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "2",
+				"uid": "dr2",
+				"isLeaf": true,
+				"parentUid": "drive",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "3rd",
+						"uiValue": "3rd"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "2",
+						"uiValue": "2"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value": "4 WD",
+						"uiValue": "4 WD",
+						"isEnabled": true,
+						"propertyName": "4 WD",
+						"displayValues": [
+							"4 WD"
+						]
+					}
+				}
+			}
+		],
+		"handle": [
+			{
+				"displayName": "R",
+				"uid": "handR",
+				"isLeaf": true,
+				"parentUid": "handle",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "5th",
+						"uiValue": "5th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "R",
+						"uiValue": "R"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"RHD",
+						"uiValue":"RHD",
+						"isEnabled": true,
+						"propertyName":"RHD",
+						"displayValues": [
+							"RHD"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "L",
+				"uid": "handL",
+				"isLeaf": true,
+				"parentUid": "handle",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "5th",
+						"uiValue": "5th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "L",
+						"uiValue": "L"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"LHD",
+						"uiValue":"LHD",
+						"isEnabled": true,
+						"propertyName":"LHD",
+						"displayValues": [
+							"LHD"
+						]
+					}
+				}
+			}
+		],
+		"body_type": [
+			{
+				"displayName": "H",
+				"uid": "btH",
+				"isLeaf": true,
+				"parentUid": "body_type",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "6th",
+						"uiValue": "6th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "H",
+						"uiValue": "H"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"Hatchback",
+						"uiValue":"Hatchback",
+						"isEnabled": true,
+						"propertyName":"Hatchback",
+						"displayValues": [
+							"Hatchback"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "S",
+				"uid": "btS",
+				"isLeaf": true,
+				"parentUid": "body_type",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "6th",
+						"uiValue": "6th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "S",
+						"uiValue": "S"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"Sedan",
+						"uiValue":"Sedan",
+						"isEnabled": true,
+						"propertyName":"Sedan",
+						"displayValues": [
+							"Sedan"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "G",
+				"uid": "btG",
+				"isLeaf": true,
+				"parentUid": "body_type",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "6th",
+						"uiValue": "6th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "G",
+						"uiValue": "G"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"Wagon",
+						"uiValue":"Wagon",
+						"isEnabled": true,
+						"propertyName":"Wagon",
+						"displayValues": [
+							"Wagon"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "M",
+				"uid": "btM",
+				"isLeaf": true,
+				"parentUid": "body_type",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "6th",
+						"uiValue": "6th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "M",
+						"uiValue": "M"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"MPV",
+						"uiValue":"MPV",
+						"isEnabled": true,
+						"propertyName":"MPV",
+						"displayValues": [
+							"MPV"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "U",
+				"uid": "btU",
+				"isLeaf": true,
+				"parentUid": "body_type",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "6th",
+						"uiValue": "6th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "U",
+						"uiValue": "U"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"SUV",
+						"uiValue":"SUV",
+						"isEnabled": true,
+						"propertyName":"SUV",
+						"displayValues": [
+							"SUV"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "K",
+				"uid": "btK",
+				"isLeaf": true,
+				"parentUid": "body_type",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "6th",
+						"uiValue": "6th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "K",
+						"uiValue": "K"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"Open Car",
+						"uiValue":"Open Car",
+						"isEnabled": true,
+						"propertyName":"Open Car",
+						"displayValues": [
+							"Open Car"
+						]
+					}
+				}
+			}
+		],
+		"door": [
+			{
+				"displayName": "5",
+				"uid": "door5",
+				"isLeaf": true,
+				"parentUid": "door",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "7th",
+						"uiValue": "7th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "5",
+						"uiValue": "5"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"5-Door",
+						"uiValue":"5-Door",
+						"isEnabled": true,
+						"propertyName":"5-Door",
+						"displayValues": [
+							"5-Door"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "4",
+				"uid": "door4",
+				"isLeaf": true,
+				"parentUid": "door",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "7th",
+						"uiValue": "7th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "4",
+						"uiValue": "4"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"4-Door",
+						"uiValue":"4-Door",
+						"isEnabled": true,
+						"propertyName":"4-Door",
+						"displayValues": [
+							"4-Door"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "3",
+				"uid": "door3",
+				"isLeaf": true,
+				"parentUid": "door",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "6th",
+						"uiValue": "6th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "3",
+						"uiValue": "3"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"3-Door",
+						"uiValue":"3-Door",
+						"isEnabled": true,
+						"propertyName":"3-Door",
+						"displayValues": [
+							"3-Door"
+						]
+					}
+				}
+			}
+		],
+		"transmission": [
+			{
+				"displayName": "A",
+				"uid": "transA",
+				"isLeaf": true,
+				"parentUid": "transmission",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "8th",
+						"uiValue": "8th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "A",
+						"uiValue": "A"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"1 Speed Automatic",
+						"uiValue":"1 Speed Automatic",
+						"isEnabled": true,
+						"propertyName":"1 Speed Automatic",
+						"displayValues": [
+							"1 Speed Automatic"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "B",
+				"uid": "transB",
+				"isLeaf": true,
+				"parentUid": "transmission",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "8th",
+						"uiValue": "8th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "B",
+						"uiValue": "B"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"CVT",
+						"uiValue":"CVT",
+						"isEnabled": true,
+						"propertyName":"CVT",
+						"displayValues": [
+							"CVT"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "C",
+				"uid": "transC",
+				"isLeaf": true,
+				"parentUid": "transmission",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "6th",
+						"uiValue": "6th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "C",
+						"uiValue": "C"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"Manual",
+						"uiValue":"Manual",
+						"isEnabled": true,
+						"propertyName":"Manual",
+						"displayValues": [
+							"Manual"
+						]
+					}
+				}
+			}
+		],
+		"grade": [
+			{
+				"displayName": "L",
+				"uid": "grL",
+				"isLeaf": true,
+				"parentUid": "grade",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "9th",
+						"uiValue": "9th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "L",
+						"uiValue": "L"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"Limited",
+						"uiValue":"Limited",
+						"isEnabled": true,
+						"propertyName":"Limited",
+						"displayValues": [
+							"Limited"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "F",
+				"uid": "grF",
+				"isLeaf": true,
+				"parentUid": "grade",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "9th",
+						"uiValue": "9th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "F",
+						"uiValue": "F"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"Flagship",
+						"uiValue":"Flagship",
+						"isEnabled": true,
+						"propertyName":"Flagship",
+						"displayValues": [
+							"Flagship"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "P",
+				"uid": "grP",
+				"isLeaf": true,
+				"parentUid": "grade",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "9th",
+						"uiValue": "9th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "P",
+						"uiValue": "P"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"Premium",
+						"uiValue":"Premium",
+						"isEnabled": true,
+						"propertyName":"Premium",
+						"displayValues": [
+							"Premium"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "V",
+				"uid": "grV",
+				"isLeaf": true,
+				"parentUid": "grade",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "9th",
+						"uiValue": "9th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "V",
+						"uiValue": "V"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"Advance",
+						"uiValue":"Advance",
+						"isEnabled": true,
+						"propertyName":"Advance",
+						"displayValues": [
+							"Advance"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "S",
+				"uid": "grS",
+				"isLeaf": true,
+				"parentUid": "grade",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "9th",
+						"uiValue": "9th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "S",
+						"uiValue": "S"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"Sport",
+						"uiValue":"Sport",
+						"isEnabled": true,
+						"propertyName":"Sport",
+						"displayValues": [
+							"Sport"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "H",
+				"uid": "grH",
+				"isLeaf": true,
+				"parentUid": "grade",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "9th",
+						"uiValue": "9th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "H",
+						"uiValue": "H"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"High",
+						"uiValue":"High",
+						"isEnabled": true,
+						"propertyName":"High",
+						"displayValues": [
+							"High"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "G",
+				"uid": "grG",
+				"isLeaf": true,
+				"parentUid": "grade",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "9th",
+						"uiValue": "9th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "G",
+						"uiValue": "G"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"Standard",
+						"uiValue":"Standard",
+						"isEnabled": true,
+						"propertyName":"Standard",
+						"displayValues": [
+							"Standard"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "E",
+				"uid": "grE",
+				"isLeaf": true,
+				"parentUid": "grade",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "9th",
+						"uiValue": "9th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "E",
+						"uiValue": "E"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"Low",
+						"uiValue":"Low",
+						"isEnabled": true,
+						"propertyName":"Low",
+						"displayValues": [
+							"Low"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "B",
+				"uid": "grB",
+				"isLeaf": true,
+				"parentUid": "grade",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "9th",
+						"uiValue": "9th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "B",
+						"uiValue": "B"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"Base",
+						"uiValue":"Base",
+						"isEnabled": true,
+						"propertyName":"Base",
+						"displayValues": [
+							"Base"
+						]
+					}
+				}
+			}
+		],
+		"mot_eng_type": [
+			{
+				"displayName": "P",
+				"uid": "motengP",
+				"isLeaf": true,
+				"parentUid": "mot_eng_type",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "10th",
+						"uiValue": "10th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "P",
+						"uiValue": "P"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"Permanent Magnet Synchronous Motor",
+						"uiValue":"Permanent Magnet Synchronous Motor",
+						"isEnabled": true,
+						"propertyName":"Permanent Magnet Synchronous Motor",
+						"displayValues": [
+							"Permanent Magnet Synchronous Motor"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "D",
+				"uid": "motengD",
+				"isLeaf": true,
+				"parentUid": "mot_eng_type",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "10th",
+						"uiValue": "10th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "D",
+						"uiValue": "D"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"DC Series Motor",
+						"uiValue":"DC Series Motor",
+						"isEnabled": true,
+						"propertyName":"DC Series Motor",
+						"displayValues": [
+							"DC Series Motor"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "B",
+				"uid": "motengB",
+				"isLeaf": true,
+				"parentUid": "mot_eng_type",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "10th",
+						"uiValue": "10th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "P",
+						"uiValue": "P"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"Brushless DC",
+						"uiValue":"Brushless DC",
+						"isEnabled": true,
+						"propertyName":"Brushless DC",
+						"displayValues": [
+							"Brushless DC"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "T",
+				"uid": "motengT",
+				"isLeaf": true,
+				"parentUid": "mot_eng_type",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "10th",
+						"uiValue": "10th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "T",
+						"uiValue": "T"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"Three Phase AC Induction Motors",
+						"uiValue":"Three Phase AC Induction Motors",
+						"isEnabled": true,
+						"propertyName":"Three Phase AC Induction Motors",
+						"displayValues": [
+							"Three Phase AC Induction Motors"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "S",
+				"uid": "motengS",
+				"isLeaf": true,
+				"parentUid": "mot_eng_type",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "10th",
+						"uiValue": "10th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "S",
+						"uiValue": "S"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"Switched Reluctance Motors",
+						"uiValue":"Switched Reluctance Motors",
+						"isEnabled": true,
+						"propertyName":"Switched Reluctance Motors",
+						"displayValues": [
+							"Switched Reluctance Motors"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "N",
+				"uid": "motengN",
+				"isLeaf": true,
+				"parentUid": "mot_eng_type",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "10th",
+						"uiValue": "10th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "N",
+						"uiValue": "N"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"Naturally Aspirated",
+						"uiValue":"Naturally Aspirated",
+						"isEnabled": true,
+						"propertyName":"Naturally Aspirated",
+						"displayValues": [
+							"Naturally Aspirated"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "R",
+				"uid": "motengR",
+				"isLeaf": true,
+				"parentUid": "mot_eng_type",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "10th",
+						"uiValue": "10th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "R",
+						"uiValue": "R"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"Turbo Charged",
+						"uiValue":"Turbo Charged",
+						"isEnabled": true,
+						"propertyName":"Turbo Charged",
+						"displayValues": [
+							"Turbo Charged"
+						]
+					}
+				}
+			}
+		],		
+		"plant": [
+			{
+				"displayName": "M",
+				"uid": "plantM",
+				"isLeaf": true,
+				"parentUid": "plant",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "11th",
+						"uiValue": "11th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "M",
+						"uiValue": "M"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"Malaysia",
+						"uiValue":"Malaysia",
+						"isEnabled": true,
+						"propertyName":"Malaysia",
+						"displayValues": [
+							"Malaysia"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "C",
+				"uid": "plantC",
+				"isLeaf": true,
+				"parentUid": "plant",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "11th",
+						"uiValue": "11th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "C",
+						"uiValue": "C"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"China",
+						"uiValue":"China",
+						"isEnabled": true,
+						"propertyName":"China",
+						"displayValues": [
+							"China"
+						]
+					}
+				}
+			}
+		],
+		"export": [
+			{
+				"displayName": "B",
+				"uid": "expB",
+				"isLeaf": true,
+				"parentUid": "export",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "12th",
+						"uiValue": "12th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "B",
+						"uiValue": "B"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"Bangladesh",
+						"uiValue":"Bangladesh",
+						"isEnabled": true,
+						"propertyName":"Bangladesh",
+						"displayValues": [
+							"Bangladesh"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "S",
+				"uid": "expS",
+				"isLeaf": true,
+				"parentUid": "export",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "12th",
+						"uiValue": "12th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "S",
+						"uiValue": "S"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"Singapore",
+						"uiValue":"Singapore",
+						"isEnabled": true,
+						"propertyName":"Singapore",
+						"displayValues": [
+							"Singapore"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "L",
+				"uid": "expL",
+				"isLeaf": true,
+				"parentUid": "export",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "12th",
+						"uiValue": "12th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "L",
+						"uiValue": "L"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"Sri Lanka",
+						"uiValue":"Sri Lanka",
+						"isEnabled": true,
+						"propertyName":"Sri Lanka",
+						"displayValues": [
+							"Sri Lanka"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "F",
+				"uid": "expF",
+				"isLeaf": true,
+				"parentUid": "export",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "12th",
+						"uiValue": "12th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "F",
+						"uiValue": "F"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"Fiji",
+						"uiValue":"Fiji",
+						"isEnabled": true,
+						"propertyName":"Fiji",
+						"displayValues": [
+							"Fiji"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "M",
+				"uid": "expM",
+				"isLeaf": true,
+				"parentUid": "export",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "12th",
+						"uiValue": "12th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "M",
+						"uiValue": "M"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"Mauritius",
+						"uiValue":"Mauritius",
+						"isEnabled": true,
+						"propertyName":"Mauritius",
+						"displayValues": [
+							"Mauritius"
+						]
+					}
+				}
+			},
+			{
+				"displayName": "R",
+				"uid": "expR",
+				"isLeaf": true,
+				"parentUid": "export",
+				"props": {
+					"digit": {
+						"name": "digit",
+						"type": "STRING",
+						"value": "12th",
+						"uiValue": "12th"
+					},
+					"object_name": {
+						"name": "object_name",
+						"type": "STRING",
+						"value": "R",
+						"uiValue": "R"
+					},
+					"description": {
+						"name": "description",
+						"type": "STRING",
+						"value":"Brunei",
+						"uiValue":"Brunei",
+						"isEnabled": true,
+						"propertyName":"Brunei",
+						"displayValues": [
+							"Brunei"
+						]
+					}
+				}
+			}
+		]
+	}
+}

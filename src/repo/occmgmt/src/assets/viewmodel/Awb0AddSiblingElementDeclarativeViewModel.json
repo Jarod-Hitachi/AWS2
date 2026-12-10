@@ -1,0 +1,92 @@
+{
+    "schemaVersion" : "1.0.0",
+    "lifecycleHooks": {
+        "onMount": "updateCtxForAceAddSiblingPanelAction",
+        "onUpdate":{
+            "action": "closePanelOnSelectionChange",
+            "observers": [ "props.subPanelContext.occContext.pwaSelection" ]
+        }
+    },
+    "data":
+    {
+        "activeView":"{{ctx.aceActiveContext.context.siblingPanelId}}",
+        "addElementState":{
+            "initialValues":{
+                "AddOccurrencePropertiesOnCreate" : false,
+                "parentElement" : null,
+                "parentToLoadAllowedTypes" : null,
+                "siblingElement" : null,
+                "elementCreateInput" : null,
+                "fetchPagedOccurrences" : null,
+                "isCopyButtonEnabled" : null,
+                "previousSelectionUid" : "",
+                "Awb0ElementCreateSubView" : false,
+                "numberOfElements" : 1,
+                "occurrenceTypeName": "PSOccurrence"
+            },
+            "meta": {
+            }
+        }
+    },
+    "actions":
+    {
+        "updateCtxForAceAddSiblingPanelAction":
+        {
+            "actionType": "JSFunction",
+            "method": "updateStateForAceAddSiblingPanel",
+            "inputData":
+            {
+                "subPanelContext" : "{{subPanelContext}}",
+                "data" : "{{data}}"
+            },
+            "outputData": {
+                "addElementState" : ""
+            },
+
+            "deps": "js/aceAddElementService"
+        },
+        "closePanelOnSelectionChange": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "closeDialogPanel",
+                    "condition": "conditions.isPwaSelectionChanged"
+                }
+            ]
+        },
+        "closeDialogPanel": {
+            "actionType": "JSFunction",
+            "method": "closeDialog",
+            "inputData": {
+                "editContext": "CREATE_PANEL_CONTEXT",
+                "popupId": "{{subPanelContext.popupOptions.popupId}}"
+            },
+            "deps": "js/dialogService"
+        }
+    },
+    "conditions" :{
+        "isParentValid" : {
+            "expression" : "addElementState.parentElement"
+        },
+        "isPwaSelectionChanged": {
+            "expression": "(subPanelContext.occContext.pwaSelection !== undefined && addElementState.previousSelectionUid !== '' && addElementState.previousSelectionUid !== subPanelContext.occContext.pwaSelection[0].uid) || subPanelContext.occContext.pwaSelection.length > 1"
+        }
+    },
+    "onEvent":
+    [
+        {
+            "eventId": "ace.activateWindow",
+            "action": "closeDialogPanel",
+            "condition": "!subPanelContext.panelPinned"
+        },
+        {
+            "eventId": "addElement.closePanel",
+            "action": "closeDialogPanel",
+            "condition": "!subPanelContext.panelPinned"
+        }
+    ],
+    "i18n":
+    {
+       "addSiblingTitle": ["OccurrenceManagementConstants"]
+    }
+}

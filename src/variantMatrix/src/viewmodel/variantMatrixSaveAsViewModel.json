@@ -1,0 +1,433 @@
+{
+    "schemaVersion" : "1.0.0",
+    "imports": 
+    [
+        "js/aw-command-panel.directive",
+        "js/aw-form.directive",
+        "js/aw-panel-body.directive",
+        "js/aw-panel-footer.directive",
+        "js/aw-tab-set.directive",
+        "js/aw-button.directive",
+        "js/aw-i18n.directive",
+        "js/visible-when.directive"
+    ],
+
+    "actions": 
+    {
+        "reveal": 
+        {
+            "actionType": "JSFunction",
+            "method": "createListModelObjectsFromStrings",
+            "inputData": 
+            {
+                "input": "{{data.preferences.Baseline_release_procedures}}"
+            },
+
+            "outputData": 
+            {
+                "baselineTemplateList": ""
+            },
+            
+             "deps": "js/listBoxService"
+        },
+    
+        "revise": 
+        {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2013-05-DataManagement",
+            "method": "reviseObjects",
+            "inputData": 
+            {
+                "reviseIn": 
+                [
+                    {
+                        "targetObject": "{{ctx['SaveAsReviseWorkSpace'].SelectedObjects[0]}}",
+                        "reviseInputs": "{{function:getReviseInputs}}",
+                        "deepCopyDatas": "{{data.deepCopyDatas.dbValue}}"
+                    }
+                ]
+            },
+
+            "outputData": 
+            {
+                "newObject": "{{dataParseDefinitions:convertRevisedObject}}",
+                "partialErorrs": "partialErrors"
+            },
+
+            "events": {
+                "success": [{
+                        "name": "revise.refresh"
+                    },
+                    {
+                        "name": "complete",
+                        "eventData": {
+                            "source": "toolAndInfoPanel"
+                        }
+                    }
+                ]
+            },
+            "actionMessages": 
+            {
+                "failure": 
+                [
+                    {
+                        "message": "reviseFailureMsg",
+                        "condition": "errorCode.code===48071 || errorCode.code===51003 || errorCode.code===48020"
+                    }
+                ]
+            },
+            "deps": "js/Awp0ShowSaveAsService"
+        },
+
+        "saveas": 
+        {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2012-09-DataManagement",
+            "method": "saveAsObjectAndRelate",
+            "inputData": 
+            {
+                "saveAsInput": "{{function:getSaveAsInput}}",
+                "relateInfo": 
+                [
+                    {
+                        "relate": true
+                    }
+                ]
+            },
+
+            "outputData": 
+            {
+                "newObject": "{{dataParseDefinitions:convertSavedAsObject}}"
+            },
+
+            "events": 
+            {
+                "success": 
+                [
+                    {
+                        "name": "saveAs.refresh"
+                    }, {
+                        "name": "complete",
+                        "eventData": {
+                            "source": "toolAndInfoPanel"
+                        }
+                    }
+                ]
+            },
+
+            "actionMessages": 
+            {
+                "success": 
+                [
+                    {
+                        "message": "createSuccessMsg"
+                    }
+                ]
+            },
+
+            "deps": "js/Awp0ShowSaveAsService"
+        },
+
+        "saveAsBaseline": 
+        {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2017-06-RequirementsManagement",
+            "method": "createBaseline",
+            "inputData": 
+            {
+                "input": 
+                [
+                    {
+                        "objectToBaseline":   {
+                            "uid" : "{{ctx.selected.uid}}",
+                            "type" : "{{ctx.selected.type}}"
+                        },
+                        "baselineRevisionId": "",
+                        "baselineDescription": "{{function:getDescription}}",
+                        "baselineReleaseProcedureName": "{{data.baselineTemplate.dbValue}}",
+                        "baselineJobName": "BaselineJobName",
+                        "baselineLabelName": "",
+                        "baselineJobDescription": "baselineJobDescription",
+                        "isDryRun": false,
+                        "isPreciseBaseline": true
+                    }
+                ]
+            },
+
+           "events": 
+            {
+                "success": 
+                [
+                    {
+                        "name": "complete",
+                        "eventData": 
+                        {
+                            "source": "toolAndInfoPanel"
+                        }
+                    }
+                ]
+            },
+
+            "actionMessages": 
+            {
+                "success": 
+                [
+                    {
+                        "message": "notificationForBaselineCreationMsg"
+                    }
+                ]
+               
+            },
+
+            "deps": "js/Awp0ShowSaveAsService"
+        },
+        "saveAsComplete": {
+            "actionType": "JSFunction",
+            "method": "saveAsComplete",
+            "deps": "js/Awp0ShowSaveAsService",
+            "inputData": {
+                "commandId": "Awp0ShowObject",
+                "commandArgs": {
+                    "edit": true
+                },
+                "commandContext": {
+                    "vmo": "{{data.newObject}}"
+                }              
+            },
+            "events":{  
+                "success":[
+                    {
+                        "name": "complete",
+                        "eventData": {
+                            "source": "toolAndInfoPanel"
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "dataParseDefinitions": 
+    {
+        "convertRevisedObject": 
+        {
+            "outputFormatType": "ViewModelObject",
+            "dataInput": "reviseTrees[0].objectCopy.uid",
+            "operationType": "CREATE"
+        },
+
+        "convertSavedAsObject": 
+        {
+            "outputFormatType": "ViewModelObject",
+            "dataInput": "saveAsTrees[0].objectCopy.uid",
+            "operationType": "CREATE"
+        }
+    },
+
+    "preferences": 
+    [
+        "Baseline_release_procedures"
+    ],
+
+    "functions": 
+    {
+        "getReviseInputs": 
+        {
+            "functionName": "getReviseInputs",
+            "parameters": 
+            [
+                "{{data}}"
+            ]
+        },
+
+        "getSaveAsInput": 
+        {
+            "functionName": "getSaveAsInput",
+            "parameters": 
+            [
+                "{{data}}",
+                "{{ctx['SaveAsReviseWorkSpace']}}"
+            ]
+        },
+        
+        "getDescription": 
+        {
+            "functionName": "getDescription",
+            "parameters": 
+            [
+                "{{data}}"
+            ]
+        }
+    },
+
+    "data": 
+    {
+        "tabsModel": 
+        {
+            "isArray": "true",
+            "dbValue": 
+            [
+                {
+                    "panelId": "saveAsRevision",
+                    "name": "{{i18n.revision}}",
+                    "recreatePanel": true,
+                    "visibleWhen": "ctx['SaveAsReviseWorkSpace'].ReviseHidden!='true'"
+                },
+
+                {
+                    "panelId": "saveAsNew",
+                    "name": "{{i18n.new}}",
+                    "recreatePanel": true,
+                    "visibleWhen": "ctx['SaveAsReviseWorkSpace'].SaveAsHidden!='true'"
+                }
+            ]
+        },
+
+        "saveAsBaseline": 
+        {
+            "displayName": "{{i18n.saveAsBaseline}}",
+            "type": "BOOLEAN",
+            "isRequired": "false",
+            "labelPosition": "PROPERTY_LABEL_AT_RIGHT"
+        },
+        
+        "baselineTemplate":
+        {
+            "displayName": "{{i18n.baselineTemplate}}",
+            "type": "STRING",
+            "isRequired": "false",
+            "hasLov": true
+        },
+              
+        "baselineDescription":
+        {
+            "type": "STRING",
+            "displayName" : "{{i18n.description}}"
+        }        
+    },
+    "onEvent": 
+    [
+        {
+            "eventId": "Awp0ShowSaveAs.saveAsComplete",
+            "action": "saveAsComplete"
+        }
+    ],
+    "messages": 
+    {
+        "createSuccessMsg": 
+        {
+            "messageType": "INFO",
+            "messageText": "{{i18n.saveAsOperationSuccessful}}",
+            "messageTextParams": 
+            [
+               "{{data.newObject.props.object_string.uiValue}}"
+            ]
+        },
+
+        "createFailureMsg": 
+        {
+            "messageType": "INFO",
+            "messageText": "{{i18n.saveAsOperationFailed}}",
+            "messageTextParams":
+            [
+                 "{{ctx['SaveAsReviseWorkSpace'].SelectedObjects[0].modelType.displayName}}"
+            ]
+        },
+        
+        "reviseFailureMsg": 
+        {
+            "messageType": "ERROR",
+            "messageText": "{{i18n.reviseFailureMessage}}",
+            "messageTextParams":
+            [
+                 "{{ctx.mselected[0].props.object_string.uiValues}}"
+            ]
+        },
+        
+        "notificationForBaselineCreationMsg": 
+        {
+            "messageType": "INFO",
+            "messageText": "{{i18n.notificationForBaselineCreation}}",
+            "messageTextParams": 
+            [
+                "{{ctx.selected.props.object_string.uiValues[0]}}"
+            ]
+        }
+    },
+    
+    
+    "conditions": 
+    {    
+        "isReviseVisible":
+        {
+            "expression": "!data.saveAsBaseline.dbValue  &&  data.selectedTab.panelId=='saveAsRevision' "
+        },
+        
+        "isSaveVisible":
+        {
+            "expression": "data.saveAsBaseline.dbValue  &&  data.selectedTab.panelId=='saveAsRevision' && data.baselineTemplate.dbValue.length>0 "
+        }
+    },
+
+    "i18n": 
+    {
+        "saveas": 
+        [
+            "TCUICommandPanelsMessages"
+        ],
+
+        "revision": 
+        [
+            "TCUICommandPanelsMessages"
+        ],
+
+        "new": 
+        [
+            "TCUICommandPanelsMessages"
+        ],
+        
+        "save": 
+        [
+            "TCUICommandPanelsMessages"
+        ],
+
+        "saveAsOperationSuccessful": 
+        [
+            "TCUICommandPanelsMessages"
+        ],
+
+        "reviseOperationFailed": 
+        [
+            "TCUICommandPanelsMessages"
+        ],
+
+        "reviseFailureMessage": 
+        [
+            "TCUICommandPanelsMessages"
+        ],
+
+        "saveAsOperationFailed": 
+        [
+            "TCUICommandPanelsMessages"
+        ],
+        
+        "saveAsBaseline": 
+        [
+            "TCUICommandPanelsMessages"
+        ],
+               
+        "baselineTemplate":
+        [
+            "TCUICommandPanelsMessages"
+        ],
+      
+        "description":
+        [
+            "TCUICommandPanelsMessages"
+        ],
+        
+        "notificationForBaselineCreation":
+        [
+            "TCUICommandPanelsMessages"
+        ]
+    }
+}

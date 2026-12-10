@@ -1,0 +1,10 @@
+{
+    "createReportCommandTitle": "Výpisy",
+    "cancelReportBtn": "Zrušit",
+    "createReportBtn": "Vytvořit",
+    "selectReportTypeLabel": "Vyberte typ výpisu",
+    "createReportPopupTitle": "Vytvořit výpis",
+    "reportCommandSelectionBasedDesc": "Generujte výpis pro vybraný uzel.",
+    "reportCommandDesc": "Generujte výpis pro rozsah.",
+    "runInBackGroundActionBox": "Vytvořit na pozadí"
+}

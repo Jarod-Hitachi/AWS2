@@ -1,0 +1,9 @@
+{
+    "commandPlacements": {
+        "OpenGroupCommandOneStepDelegate": {
+            "id": "Awp0OpenGroup",
+            "uiAnchor": "aw_contextMenu2",
+            "priority": 20
+        }
+    }
+}

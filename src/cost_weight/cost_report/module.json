@@ -1,0 +1,5 @@
+{
+  "name": "cost_report",
+  "description": "P99 single-Form costing export/import with native Audit",
+  "version": "1.0.0"
+}

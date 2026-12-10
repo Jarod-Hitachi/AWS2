@@ -1,0 +1,16 @@
+<!--If host decides to apply any style (border,padding) then host should apply it and then embed this view -->
+<aw-progress-indicator></aw-progress-indicator>
+<aw-panel class="afx-content-background " visible-when="data.configCtx.uid.length > 0">
+    <!-- To hide/disable any command on VCA or VCV command bar pass list of commands to hide/disable through subPanelContext to respective view and make changes in the commandsViewModel of configurator visibility conditions for each command-->
+    <aw-tab-set tabs="data.tabModels">
+        <aw-panel-body visible-when="conditions.showVcaPage ">
+            <div style="margin-top: 5%;" visible-when="data.selection.length === 0">
+                <aw-empty-workarea image="graEmptyGenericSummary128" title="i18n.nothingSelected" hint="i18n.variantConditionsGridLoadingInfoMessage"></aw-empty-workarea>
+            </div>
+            <pca0-variant-condition-authoring-grid sub-panel-context="{configPerspective:data.configPerspective, isHostedPCAMode: data.isHostedPCAMode, selection: data.selection}" visible-when="data.selection.length >0"></pca0-variant-condition-authoring-grid>
+        </aw-panel-body>
+        <aw-panel-body visible-when="conditions.showVcvPage" id="fscPanelBody">
+            <pca0-full-screen-configuration sub-panel-context="{configCtx: data.configCtx, isHostedPCAMode: data.isHostedPCAMode,showAttachmentChoice: data.showAttachmentChoice}"></pca0-full-screen-configuration>
+        </aw-panel-body>
+    </aw-tab-set>
+</aw-panel>

@@ -1,0 +1,65 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "contentPanelData": {
+            "tabs": [ {
+                "name": "{{i18n.timeStudiesTitle}}",
+                "tabKey": "EpTimeStudiesTable"
+                }
+            ]
+        }
+    },
+    "actions": {
+        "closePanel": {
+            "actionType": "JSFunction",
+            "method": "updatePartialCtx",
+            "inputData": {
+                "path": "epPageContext.showTimeStudies",
+                "value": false
+            },
+            "deps": "js/appCtxService"
+        },
+        "cleanUpTimeStudiesData": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "closePanel"
+                },
+                {
+                    "action": "clearTimeStudiesContext"
+                },
+                {
+                    "action": "closeEpAddPanelIfOpened",
+                    "condition":"ctx.activeToolsAndInfoCommand.commandId === 'EpAddPanel'"
+                }
+            ]
+        },
+        "clearTimeStudiesContext": {
+            "actionType": "JSFunction",
+            "method": "unRegisterCtx",
+            "inputData":{
+                "name": "epPageContext.showTimeStudies"
+            },
+            "deps": "js/appCtxService"
+        },
+        "closeEpAddPanelIfOpened":{
+            "actionType":"Event",
+            "method":"Event",
+            "inputData":{
+                "events":[{
+                    "name":"awsidenav.openClose",
+                    "eventData":{
+                        "commandId":"EpAddPanel",
+                        "id": "toolAndInfoPanel"
+                    }
+                } ]
+            }
+        }
+    },
+    "i18n": {
+        "timeStudiesTitle": [ "TimeStudiesMessages" ]
+    },
+    "lifecycleHooks": {
+        "onUnmount": "cleanUpTimeStudiesData"
+    }
+}

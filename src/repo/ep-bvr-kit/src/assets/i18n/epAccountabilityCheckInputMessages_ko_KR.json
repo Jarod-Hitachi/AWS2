@@ -1,0 +1,8 @@
+{
+    "compareLabel": "비교",
+    "refreshButton": "새로 고침",
+    "cancelButton": "취소",
+    "refreshNotificationMsg": "변경 내용을 보려면 소비 및 영향 상태를 새로 고침합니다. 참고: 소비 및 영향 상태를 업데이트하는 데 상당한 시간이 걸릴 수 있습니다. 나중에 소비 및 영향 상태를 새로 고치려면 표시를 껐다가 다시 켤 수 있습니다.",
+    "defaultPreferenceDescription" : "Easy Plan 기본 설정",
+    "defaultPreferenceDisplayName" : "Easy Plan 기본값"
+}

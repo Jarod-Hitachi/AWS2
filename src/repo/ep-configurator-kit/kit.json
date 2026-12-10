@@ -1,0 +1,9 @@
+{
+  "name": "ep-configurator-kit",
+  "description": "",
+  "modules": [
+    "ep-configurator-kit"
+  ],
+  "version": "7.1.7",
+  "OOTB": true
+}

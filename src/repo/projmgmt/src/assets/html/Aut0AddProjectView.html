@@ -1,0 +1,21 @@
+<aw-command-panel caption="i18n.AddProjectLabel" context="subPanelContext">
+    <aw-panel-body>
+        <aw-panel-section caption="i18n.propertiesSection">
+			<aw-listbox prop="data.ProjectClass" action="listProjectClass"></aw-listbox>
+<!-- 			<aw-label prop="data.ProjClassSelected"> </aw-label> -->
+            <aw-listbox prop="data.ProjectCounter" action="listProjectCounter"></aw-listbox>
+			<aw-listbox prop="data.ProjectBody" action="listProjectBody"></aw-listbox>
+<!-- 			<aw-label prop="data.ProjBodySelected"> </aw-label> -->
+			<aw-label prop="data.projIDNameDesc"> </aw-label>
+			<aw-togglebutton prop="data.showIdName"></aw-togglebutton>
+			<aw-textbox prop="data.ProjectId" visible-when="condition.toggleOn"></aw-textbox>
+			<aw-textbox prop="data.ProjectName" visible-when="condition.toggleOn"></aw-textbox>
+            <aw-widget prop="data.ProjectDesc"></aw-widget>
+            <aw-widget prop="data.ProjectCategory"></aw-widget>
+            <aw-radiobutton class="sw-column" prop="data.useProgramSecurity"> </aw-radiobutton>
+        </aw-panel-section>
+    </aw-panel-body>
+    <aw-panel-footer>
+        <aw-button action="createProject" enable-when="awPanelBody.$valid"><aw-i18n>i18n.addButton</aw-i18n></aw-button>
+    </aw-panel-footer>
+</aw-command-panel>

@@ -1,0 +1,54 @@
+// @<COPYRIGHT>@
+// ==================================================
+// Copyright 2020.
+// Siemens Product Lifecycle Management Software Inc.
+// All Rights Reserved.
+// ==================================================
+// @<COPYRIGHT>@
+
+@mixin ellipsis {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.aw-epValidation-title {
+    label.sw-property.sw-row {
+        @include ellipsis;
+        margin-bottom: 0;
+        width: 100%;
+
+        .sw-property-name {
+            width: auto;
+            min-width: unset;
+        }
+    }
+}
+
+.aw-epValidation-line {
+    box-sizing: border-box;
+    font: 12px Segoe UI Semibold;
+    padding-bottom: rem-calc(2);
+}
+
+.aw-epValidation-tableCell {
+    align-self: center;
+}
+
+.aw-epValidation-guidanceMessage {
+    .sw-guidanceMsg-container{
+        .aw-widgets-chipList{
+            width: 90%;
+        }
+        .aw-link{
+            width: 10%;
+            justify-content: center;
+        }
+    }
+
+    .flex-shrink{
+        display: flex;
+        width: 80%;
+    }
+
+}

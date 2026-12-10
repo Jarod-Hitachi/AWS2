@@ -1,0 +1,4 @@
+{
+    "dropFailed": "\"{0}\" nebylo možné odeslat. Může to být kvůli jiné aplikaci, která používá soubor, nebo kvůli síťovému problému.",
+    "dropFailureDefaultRelation": "Přetažení se pokouší vytvořit vztah s výchozí relací, která by nebyla zobrazena. Zkuste pomocí příkazu Přidat vybrat typ relace, která by se zobrazila."
+}

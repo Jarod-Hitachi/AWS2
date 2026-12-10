@@ -1,0 +1,20 @@
+{
+    "openValidationsPanelCommandTitle": "Mostrar las verificaciones de validación",
+    "closeValidationsPanelCommandTitle": "Ocultar las verificaciones de validación",
+    "runValidationsCommandTitle": "Ejecutar las verificaciones de la validación",
+    "runValidationsMessage": "Seleccione un ámbito y ejecute las Verificaciones de la validación usando el icono siguiente:",
+    "resultTableTitle": "Resultados de validación",
+    "detailTableTitle": "Detalles",
+    "messageTitle": "Verificaciones de la validación",
+    "validationDetailNameColumn": "Nombre de la validación",
+    "validationDetailResultColumn": "Resultado",
+    "validationDetailMessageColumn": "Mensaje de validación",
+    "validationResultBomlineColumn": "Línea de BOM",
+    "validationResultSummaryColumn": "Resultado general",
+    "filterPanelMessage": "Resultados del filtro",
+    "clear": "Borrar",
+    "noFilteredDataMessage": "No se encontró ningún resultado basado en los filtros aplicados.",
+    "error": "Error",
+    "warning": "Aviso",
+    "pass": "Pasado"
+}

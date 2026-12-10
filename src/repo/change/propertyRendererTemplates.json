@@ -1,0 +1,45 @@
+{
+  "changeSummaryColumnHeaderRenderer": {
+    "grids": [
+      "changeSummaryGrid"
+    ],
+    "columns": [],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "",
+    "renderFunction": "",
+    "deps": "js/Cm1ChangeSummaryService",
+    "dependentServices": [],
+    "headerTemplate": "",
+    "headerTemplateUrl": "",
+    "headerRenderFunction": "changeSummaryTableHeaderRender"
+  },
+  "changeRelationValuesRenderer": {
+    "grids": [
+      "affectedItemsTable"
+    ],
+    "columns": [
+      "CMRelation.type_string"
+    ],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "/propRenderTemplates/changeRelationIconsRenderer.html",
+    "renderFunction": "",
+    "deps": "",
+    "dependentServices": []
+  },
+  "partUsagesIconsRenderer": {
+    "grids": [
+      "probableImpactedGrid"
+    ],
+    "columns": [
+      "cm0UsageRevision"
+    ],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "/propRenderTemplates/partUsagesIconRenderer.html",
+    "renderFunction": "",
+    "deps": "",
+    "dependentServices": []
+  }
+}

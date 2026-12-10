@@ -1,0 +1,94 @@
+{
+    "schemaVersion": "1.0.0",
+    "actions": {
+        "getValuesFromPreferences" : {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action" : "getValuesFromDefaultPreferences"
+                },
+                {
+                    "action" : "getValuesFromPreferencesBomProductBop"
+                },
+                {
+                    "action" : "setAccountabilityCheckSettingsValueProductBop"
+                }
+            ]
+        },
+        "getValuesFromDefaultPreferences": {
+            "actionType": "JSFunctionAsync",
+            "method": "getValuesFromDefaultPreferences",
+            "inputData": {
+                "defaultPreference": "EP_ProductPlantBopAccountabilityCheckDataset"
+            },
+            "outputData": {
+                "defaultPreferenceValue": "",
+                "description": ""
+            },
+            "deps": "js/epAccountabilityCheckInputViewService"
+        },
+        "getValuesFromPreferencesBomProductBop": {
+            "actionType": "JSFunctionAsync",
+            "method": "getValuesFromPreferences",
+            "inputData": {
+                "defaultPreference": "{{data.defaultPreferenceValue.preferenceName}}",
+                "description": "{{data.defaultPreferenceValue.description}}",
+                "userDefinedPreference": "MEAccountabilityCheckSettings.BOM.PBOP"
+            },
+            "outputData": {
+                "accountabilityCheckDatasetlist": ""
+            },
+            "deps": "js/epAccountabilityCheckInputViewService"
+        },
+        "setAccountabilityCheckSettingsValueProductBop": {
+            "actionType": "JSFunctionAsync",
+            "method": "setAccountabilityCheckSettingsDefaultValue",
+            "inputData": {
+                "selectedDatasetKey": "BOM-ProductBOP",
+                "defaultPreference": "{{data.defaultPreferenceValue}}",
+                "userDefinedPreference": "{{data.accountabilityCheckDatasetlist}}"
+            },
+             "outputData": {
+                "dataSet.propertyDisplayName": "defaultPreferenceDisplayName",
+                "dataSet.extendedTooltipContent": "description"
+            },
+            "deps": "js/epAccountabilityCheckInputViewService"
+        },
+        "datasetSelectionChangeEventBomProductBop": {
+            "actionType": "JSFunctionAsync",
+            "method": "dataSetSelectionChange",
+            "inputData": {
+                "data" : {
+                    "prefValueWithUid": "{{parameters.eventData.property.dbValue.prefValue}}",
+                    "sourceObj": "{{ctx.epPageContext.productStructure.uid}}",
+                    "targetObj": "{{ctx.epPageContext.loadedObject.uid}}",
+                    "key": "BOM-ProductBOP",
+                    "defaultPreference": "EP_ProductPlantBopAccountabilityCheckDataset",
+                    "description": "{{parameters.eventData.property.dbValue.description}}",
+                    "event": "{{parameters.eventData}}"
+                }
+            },
+            "outputData": {
+                "dataSet.propertyDisplayName": "defaultPreferenceDisplayName",
+                "dataSet.extendedTooltipContent": "description"
+            },
+            "deps": "js/epAccountabilityCheckInputViewService"
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "awlinkPopup.selected",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            },
+            "action": "datasetSelectionChangeEventBomProductBop"
+        }
+    ],
+    "lifecycleHooks": {
+        "onMount" : "getValuesFromPreferences",
+        "onUpdate": [ {
+        "action": "getValuesFromPreferences",
+        "observers": [ "viewModel.ctx.ep.scopeObject" ]
+    }]
+ }
+}

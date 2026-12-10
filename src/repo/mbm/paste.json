@@ -1,0 +1,243 @@
+{
+  "schemaVersion": "1.0.0",
+  "pasteHandlers": {
+    "mbmpasteHandler": {
+      "action": "mbmDefaultPasteBatchJob",
+      "activeWhen": {
+        "condition": "conditions.isPasteHandlerActiveFormbm"
+      }
+    }
+  },
+  "actions": {
+    "mbmDefaultPasteBatchJob": {
+      "actionType": "batchJob",
+      "steps": [
+        {
+          "action": "mbmDragDropOrPasteOnGreyLineShowErrorMsg",
+          "condition": "pasteContext.targetObject.isGreyedOutElement"
+        },
+        {
+          "action": "mbmDefaultPasteAction",
+          "condition": "!pasteContext.targetObject.isGreyedOutElement"
+        }
+      ]
+    },
+    "mbmDragDropOrPasteOnGreyLineShowErrorMsg": {
+      "actionType": "Event",
+      "method": "Event",
+      "inputData": {
+        "events": [
+          {}
+        ]
+      },
+      "actionMessages": {
+        "success": [
+          {
+            "message": "dragDropOrPasteOnGreyLineShowErrorMessage"
+          }
+        ]
+      }
+    },
+    "mbmDefaultPasteAction": {
+      "actionType": "JSFunctionAsync",
+      "method": "moveMbomParts",
+      "deps": "js/mbmAssignPartsHandler",
+      "inputData": {
+        "contextKey": "{{pasteContext.subPanelContext.provider.occContext.viewKey}}",
+        "mbmcontext": "{{pasteContext.subPanelContext.provider.mbmContext}}",
+        "sourceObject": "{{pasteContext.sourceObject}}",
+        "targetObject": "{{pasteContext.targetObject}}",
+        "actionType": "Move",
+        "taskBarContext": "{{pasteContext.subPanelContext.provider.mbmTaskBarContext}}"
+      }
+    }
+  },
+  "messages": {
+    "dragDropOrPasteOnGreyLineShowErrorMessage": {
+      "messageType": "ERROR",
+      "messageText": "{{i18n.mbmMoveOnGreyedOutLine}}",
+      "messageTextParams": [
+        "{{pasteContext.targetObject.props.object_string.uiValues[0]}}"
+      ],
+      "navigationOptions": [
+        {
+          "option": "close",
+          "text": "{{i18n.mbmClose}}"
+        }
+      ]
+    }
+  },
+  "conditions": {
+    "isPasteHandlerActiveFormbm": {
+      "expression": {
+        "$and": [
+          {
+            "$source": "ctx.splitView.viewKeys",
+            "$query": {
+              "$in": [
+                "ebomContext"
+              ]
+            }
+          },
+          {
+            "$source": "ctx.splitView.viewKeys",
+            "$query": {
+              "$in": [
+                "mbomContext"
+              ]
+            }
+          },
+          {
+            "$source": "pasteContext.targetObject.modelType.typeHierarchyArray",
+            "$query": {
+              "$in": [
+                "Awb0PositionedElement"
+              ]
+            }
+          },
+          {
+            "$source": "pasteContext.sourceObject",
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$in": [
+                    "Awb0ConditionalElement"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "$source": "pasteContext.subPanelContext.provider.contextKey",
+            "$query": {
+              "$eq": [
+                "mbomContext"
+              ]
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "ctx.sublocation.nameToken",
+                "$query": {
+                  "$eq": "multiBOMManager:ebomContextSublocation"
+                }
+              },
+              {
+                "$source": "ctx.sublocation.nameToken",
+                "$query": {
+                  "$eq": "multiBOMManager:mbomContextSublocation"
+                }
+              }
+            ]
+          },
+          {
+            "$source": "ctx.sublocation.clientScopeURI",
+            "$query": {
+              "$eq": "Mbm0MbomManagement"
+            }
+          },
+          {
+            "$source": "ctx.workspace.availablePages",
+            "$query": {
+              "$in": "multiBOMManager"
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "ctx.locationContext['ActiveWorkspace:SubLocation']",
+                "$query": {
+                  "$eq": "multiBOMManager:ebomContextSublocation"
+                }
+              },
+              {
+                "$source": "ctx.locationContext['ActiveWorkspace:SubLocation']",
+                "$query": {
+                  "$eq": "multiBOMManager:mbomContextSublocation"
+                }
+              }
+            ]
+          },
+          {
+            "$or": [
+              {
+                "$and": [
+                  {
+                    "$source": "pasteContext.targetObject",
+                    "$query": {
+                      "$typeOf": "Awb0PositionedElement"
+                    }
+                  },
+                  {
+                    "$or": [
+                      {
+                        "$source": "pasteContext.sourceObject",
+                        "$query": {
+                          "$typeOf": "Awb0PartElement"
+                        }
+                      },
+                      {
+                        "$source": "pasteContext.sourceObject",
+                        "$query": {
+                          "$typeOf": "Ase0LogicalElement"
+                        }
+                      },
+                      {
+                        "$source": "pasteContext.sourceObject",
+                        "$query": {
+                          "$typeOf": "Awb0PositionedElement"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "$and": [
+                  {
+                    "$source": "pasteContext.targetObject",
+                    "$query": {
+                      "$typeOf": "Awb0PartElement"
+                    }
+                  },
+                  {
+                    "$or": [
+                      {
+                        "$source": "pasteContext.sourceObject",
+                        "$query": {
+                          "$typeOf": "Awb0PartElement"
+                        }
+                      },
+                      {
+                        "$source": "pasteContext.sourceObject",
+                        "$query": {
+                          "$typeOf": "Ase0LogicalElement"
+                        }
+                      },
+                      {
+                        "$source": "pasteContext.sourceObject",
+                        "$query": {
+                          "$typeOf": "Awb0PositionedElement"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "i18n": {
+    "mbmMoveOnGreyedOutLine": [
+      "mbmMessages"
+    ],
+    "mbmClose": [
+      "mbmMessages"
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "commands": {
+    "epEditVariantFormulaFromTable": {
+      "iconId": "cmdVariantFormula",
+      "title": "{{i18n.openVariantFormula}}"
+    }
+  },
+  "commandHandlers": {
+    "epEditVariantFormulaFromTableCommandHandler": {
+      "id": "epEditVariantFormulaFromTable",
+      "action": "showVariantFormulaPopup",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isEpEditVariantFormulaFromTableAllowed"
+      }
+    }
+  },
+  "conditions": {
+    "isProductConfiguratorEnabled": {
+      "expression": {
+        "$and": [
+          {
+            "$source": "ctx.preferences.PSM_enable_product_configurator",
+            "$query": {
+              "$notNull": "true"
+            }
+          },
+          {
+            "$source": "ctx.preferences",
+            "$query": {
+              "$source": "PSM_enable_product_configurator.0",
+              "$query": {
+                "$eq": [
+                  "true"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "isOperationPage": {
+      "expression": {
+        "$and": [
+          {
+            "$source": "ctx.epPageContext",
+            "$query": {
+              "$notNull": "true"
+            }
+          },
+          {
+            "$source": "ctx.epPageContext.loadedObject",
+            "$query": {
+              "$notNull": "true"
+            }
+          },
+          {
+            "$source": "ctx.epPageContext.loadedObject.modelType.typeHierarchyArray",
+            "$query": {
+              "$in": [
+                "Mfg0BvrOperation"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "epViewEditVariantFormulaCmd": {
+      "expression": {
+        "$and": [
+          {
+            "$source": "conditions.isProductConfiguratorEnabled",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$source": "conditions.isOperationPage",
+            "$query": {
+              "$eq": true
+            }
+          }
+        ]
+      }
+    },
+    "isEpEditVariantFormulaFromTableAllowed": {
+      "expression": {
+        "$and": [
+          {
+            "$source": "conditions.isProductConfiguratorEnabled",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$source": "conditions.isChangeOnSelectionAllowed",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$source": "commandContext.selection",
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": [
+                    "Mfg0BvrProcessResource",
+                    "Mfg0BvrProductBOP"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "commandPlacements": {
+    "epOperationsTableEditVariantFormulaFromTableDisplay": {
+      "id": "epEditVariantFormulaFromTable",
+      "uiAnchor": "EpOperationPlanningOperationsTable_uiAnchor",
+      "priority": 3
+    },
+    "assemblyEditVariantFormulaFromTableDisplay": {
+      "id": "epEditVariantFormulaFromTable",
+      "uiAnchor": "ApProcessTree_uiAnchor",
+      "priority": 13
+    },
+    "timeStudyEditVariantFormulaFromTableDisplay": {
+      "id": "epEditVariantFormulaFromTable",
+      "uiAnchor": "EpTimeStudyTree_uiAnchor",
+      "priority": 13
+    },
+    "wiEditVariantFormulaFromTableDisplay": {
+      "id": "epEditVariantFormulaFromTable",
+      "uiAnchor": "WiProcessTree_uiAnchor",
+      "priority": 5
+    },
+    "productBopEditVariantFormulaFromTableDisplay": {
+      "id": "epEditVariantFormulaFromTable",
+      "uiAnchor": "EpProductBopStructureTree_uiAnchor",
+      "priority": 800
+    },
+    "epEditVariantFormulaFromLineBalancingOperationsTableDisplay": {
+      "id": "epEditVariantFormulaFromTable",
+      "uiAnchor": "EpBalancingOperationsTable_uiAnchor",
+      "priority": 50
+    }
+  },
+  "actions": {
+    "showVariantFormulaPopup": {
+      "actionType": "JSFunction",
+      "method": "showLargePopup",
+      "inputData": {
+        "params": {
+          "declView": "EditVariantFormulaPopup",
+          "subPanelContext": {
+            "input": "{{commandContext.selection}}"
+          }
+        }
+      },
+      "deps": "js/mfeLargePopupUtils"
+    }
+  },
+  "i18n": {
+    "openVariantFormula": [
+      "VariantsMessages"
+    ]
+  }
+}

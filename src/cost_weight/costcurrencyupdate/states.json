@@ -1,0 +1,8 @@
+{
+    "costcurrencyupdate": {
+        "url": "/costcurrencyupdate",
+        "data": {},
+        "view": "costcurrencyupdate",
+        "dependencies": []
+    }
+}

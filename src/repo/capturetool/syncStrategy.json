@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "syncStrategies": {
+    "awPvwClearanceSummaryObject": {
+      "source": {
+        "view": "AwPvwClearanceResults",
+        "port": "clearanceSummaryOutput"
+      },
+      "target": {
+        "view": "AwPvwClearanceSummary",
+        "port": "clearanceSummaryInput"
+      }
+    }
+  },
+  "syncStrategyHandlers": {
+    "awPvwClearanceSummaryObjectHandler": {
+      "id": "awPvwClearanceSummaryObject",
+      "activeWhen": true
+    }
+  }
+}

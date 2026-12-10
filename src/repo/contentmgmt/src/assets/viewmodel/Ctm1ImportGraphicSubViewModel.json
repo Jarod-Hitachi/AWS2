@@ -1,0 +1,941 @@
+{
+    "schemaVersion" : "1.0.0",
+    "imports":
+        [
+            "js/aw-panel-body.directive",
+            "js/aw-panel-footer.directive",
+            "js/aw-panel-section.directive",
+            "js/visible-when.directive",
+            "js/aw-listbox.directive",
+            "js/aw-list.directive",
+            "js/aw-radiobutton.directive",
+            "js/aw-checkbox.directive",
+            "js/aw-button.directive",
+            "js/aw-i18n.directive"
+        ],
+    "actions":
+    {
+        "initializeView": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "reveal"
+                },
+                {
+                    "action":"Ctm1GetLanguages"
+                },
+                {
+                    "action":"Ctm1GetGraphicUsages"
+                },
+                {
+                    "action": "prePopulateImportContentPanel"
+                }
+            ]
+        },
+        "reveal": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "ctm1.typeFilter"
+                    },
+                    {
+                        "name": "ctm1.dataprovider"
+                    },
+                    {
+                        "name": "ctm1.getGraphicClassname"
+                    },
+                    {
+                        "name": "ctm1.getGraphicAttributeMapping"
+                    }
+                ]
+            }
+        },
+
+        "prePopulateImportContentPanel":
+        {
+            "actionType": "JSFunction",
+            "method": "prePopulateImportContentPanel",
+            "inputData": {
+                "isPreviewReportImport": "{{subPanelContext.popupOptions.isPreviewReportImport}}",
+                "data": "{{data}}"
+            },
+            "outputData": {
+                "overwriteMode.dbValue": "overwriteModeValue",
+                "overwriteOptions.dbValue": "overwriteOptionsValue",
+                "overwriteOptions.isEnabled": "overwriteOptionsEnabled",
+                "graphicAttributeMapping": "graphicAttributeMappingValue",
+                "selectedLanArray": "selectedLanArrayValue",
+                "selectedUseArray": "selectedUseArrayValue",
+                "lanArray": "lanArray",
+                "useArray": "useArray",
+                "useArrayList": "graphicUsageValue",
+                "lanArrayList": "languageUsageValue",
+                "filePreviewList": "filePreviewList"
+            },
+            "actionMessages": {
+                "success": [ {
+                    "message": "previewFiles",
+                    "condition": "subPanelContext.popupOptions.isPreviewReportImport"
+                } ]
+            },
+            "deps": "js/Ctm1ContentMgmtImportService"
+        },
+
+        "updateListChanges": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "observeGraphicsListChanges"
+                },
+                {
+                    "action": "observeLanguageListChanges"
+                },
+                {
+                    "action": "checkLanguageAndUsageArrays"
+                }
+            ]
+        },
+
+        "Ctm1LanguagesDataProvider": {
+            "actionType": "dataProvider",
+            "method": "languageProvider"
+        },
+
+        "Ctm1GraphicUsagesDataProvider": {
+            "actionType": "dataProvider",
+            "method": "graphicUsagesProvider"
+        },
+
+        "Ctm1GetLanguages":
+        {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2023-06-Finder",
+            "method": "performSearchViewModel5",
+            "inputData": {
+                "columnConfigInput": {
+                    "clientName": "AWClient",
+                    "clientScopeURI": ""
+                },
+                "inflateProperties": false,
+                "saveColumnConfigData": {},
+                "searchInput": {
+                    "maxToLoad": 250,
+                    "maxToReturn": 250,
+                    "providerName": "Awp0SavedQuerySearchProvider",
+                    "searchCriteria": {
+                        "queryName": "__ctm0_Language_Query",
+                        "searchID": "LANGUAGE_QUERY",
+                        "typeOfSearch": "ADVANCED_SEARCH",
+                        "utcOffset": "0",
+                        "lastEndIndex": "0",
+                        "languageName": "*",
+                        "startIndex": "0"
+                    },
+                    "searchSortCriteria": [ {
+                        "fieldName": "languageName",
+                        "sortDirection": "ASC"
+                    } ]
+                }
+            },
+
+            "policy": {
+                "types": [ {
+                    "name": "DCt_Language",
+                    "properties": [ {
+                        "name": "languageName"
+                    } ]
+                } ]
+            },
+
+            "outputData":
+            {
+                "languagesList": "{{function:getLovFromQueryAndGetCheckBoxData}}"
+            },
+
+            "deps": "js/Ctm1ContentMgmtService"
+        },
+
+        "Ctm1GetGraphicUsages": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2013-05-LOV",
+            "method": "getInitialLOVValues",
+            "inputData": {
+                "initialData": {
+                    "propertyName": "graphicUsages",
+                    "lovInput": {
+                        "operationName": "Create",
+                        "boName": "GraphicOptionRevision"
+                    }
+                }
+            },
+            "outputData": {
+                "graphicUsagesList": "{{function:getLovFromQueryAndGetCheckBoxData}}"
+            },
+
+            "deps": "js/Ctm1ContentMgmtService"
+        },
+
+        "Ctm1GetGraphicAttributeMapping":
+        {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2023-06-Finder",
+            "method": "performSearchViewModel5",
+            "inputData": {
+                "columnConfigInput": {
+                    "clientName": "AWClient",
+                    "clientScopeURI": ""
+                },
+                "inflateProperties": false,
+                "saveColumnConfigData": {},
+                "searchInput": {
+                    "maxToLoad": 250,
+                    "maxToReturn": 250,
+                    "providerName": "Awp0SavedQuerySearchProvider",
+                    "searchCriteria": {
+                        "queryName": "__ctm0_Graphic_Attr_Map_Query",
+                        "searchID": "GRAPHIC_ATTRIBUTE_MAP_QUERY",
+                        "typeOfSearch": "ADVANCED_SEARCH",
+                        "utcOffset": "0",
+                        "lastEndIndex": "0",
+                        "object_name": "*",
+                        "startIndex": "0"
+                    },
+                    "searchSortCriteria": [ {
+                        "fieldName": "object_name",
+                        "sortDirection": "ASC"
+                    } ]
+                }
+            },
+
+            "events":
+            {
+                "success":
+                [
+                    {
+                        "name": "ctm1.restoreLocal"
+                    }
+                ],
+                "failure":
+                [
+                    {
+                        "name": "ctm1.restoreLocal"
+                    }
+                ]
+            },
+
+            "outputData":
+            {
+                "graphicAttributeMappingList": "{{function:getLovFromQuery}}"
+            },
+
+            "deps": "js/Ctm1ContentMgmtService"
+        },
+
+        "Ctm1GetGraphicClassname": {
+            "actionType": "JSFunction",
+            "method": "getLovFromPref",
+            "inputData": {
+                "data": "{{ctx.preferences.ctm0GraphicClassPref}}"
+            },
+            "outputData":
+            {
+                "graphicClassnameList": ""
+            },
+            "deps": "js/Ctm1ContentMgmtService"
+        },
+
+        "runImportGraphicOption":{
+            "actionType": "JSFunction",
+            "method": "setImportGraphicOption",
+            "outputData":{
+                "importGraphicType": "importGraphicType"
+            },
+            "events": {
+                "success": [ {
+                    "name": "ctm1.transientFileTicketsForUpload"
+                } ]
+            },
+            "deps": "js/Ctm1ContentMgmtImportService"
+        },
+
+        "runImpactPreview":{
+            "actionType": "JSFunction",
+            "method": "setImpactPreview",
+            "outputData":{
+                "importGraphicType": "importGraphicType"
+            },
+            "events": {
+                "success": [ {
+                    "name": "ctm1.transientFileTicketsForUpload"
+                } ]
+            },
+            "deps": "js/Ctm1ContentMgmtImportService"
+        },
+
+        "updateSelectedFileInfoAction":
+        {
+            "actionType": "JSFunction",
+            "method": "handleFileChangeResponse",
+            "inputData": {
+                "data": "{{data}}"
+            },
+            "outputData": {
+                "files": "files",
+                "fileNames": "fileNames"
+            },
+            "deps": "js/Ctm1ContentMgmtImportService"
+        },
+
+        "Ctm1TransientFileTicketsForUpload":
+        {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2007-01-FileManagement",
+            "method": "getTransientFileTicketsForUpload",
+            "inputData":
+            {
+                "transientFileInfos": "{{function:getTransientFileInfos}}"
+            },
+            "outputData": {
+                "fmsTickets": "transientFileTicketInfos"
+            },
+            "actionMessages": {
+                "failure": [ {
+                    "message": "SOAErrorMessage"
+                } ]
+            },
+            "events": {
+                "success": [ {
+                    "name": "ctm1.fmsTicketGenerated"
+                } ],
+                "failure": [ {
+                    "name": "complete",
+                    "eventData": {
+                        "source": "toolAndInfoPanel"
+                    }
+                } ]
+            },
+            "deps": "js/Ctm1ContentMgmtImportService"
+        },
+
+        "Ctm1UpdateFormData": {
+            "actionType": "JSFunction",
+            "method": "updateFormData",
+            "inputData": {
+                "data": "{{data}}"
+            },
+            "outputData": {
+                "formData": "formData"
+            },
+            "events": {
+                "success": [ {
+                    "name": "ctm1.fileTicketCreated"
+                } ]
+            },
+            "deps": "js/Ctm1ContentMgmtImportService"
+        },
+
+        "Ctm1UploadFile":
+        {
+            "actionType": "RESTService",
+            "serviceName": "",
+            "method": "POST",
+            "inputData": {
+                "request": {
+                    "method": "POST",
+                    "url": "{{Constants.fmsUrl}}",
+                    "headers": {
+                        "Content-type": "undefined"
+                    },
+                    "data": "{{data.formData}}"
+                }
+            },
+            "actionMessages": {
+                "failure": [ {
+                    "message": "UploadFailedMessage"
+                } ]
+            },
+            "events": {
+                "success": [ {
+                    "name": "ctm1.fileUploaded"
+                } ],
+                "failure": [ {
+                    "name": "complete",
+                    "eventData": {
+                        "source": "toolAndInfoPanel"
+                    }
+                } ]
+            }
+        },
+
+        "Ctm1CheckUploadsComplete": {
+            "actionType": "JSFunction",
+            "method": "checkUploadsComplete",
+            "inputData": {
+                "data": "{{data}}"
+            },
+            "deps": "js/Ctm1ContentMgmtImportService"
+        },
+
+        "Ctm1ImportGraphicOption": {
+            "actionType": "TcSoaService",
+            "serviceName": "ContMgmtBase-2011-06-ContentManagement",
+            "method": "importGraphicOption",
+            "inputData": {
+                "inputs": "{{function:getImportGraphicOptionInputs}}"
+            },
+            "outputData": {
+                "importData": "",
+                "objectName": "{{function:getImportedGraphicsName}}"
+            },
+            "actionMessages": {
+                "success": [ {
+                    "message": "importSuccess"
+                } ],
+                "failure": [ {
+                    "message": "SOAErrorMessage"
+                } ]
+            },
+            "events": {
+                "success": [ {
+                    "name": "ctm1.importComplete",
+                    "eventData": {
+                        "importData": "{{data.importData}}"
+                    }
+                } ],
+                "failure": [ {
+                    "name": "complete",
+                    "eventData": {
+                        "source": "toolAndInfoPanel"
+                    }
+                } ]
+            },
+            "deps": "js/Ctm1ContentMgmtImportService"
+        },
+
+        "Ctm1ImpactPreview":{
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-ContMgmtBase-2024-06-ContentManagement",
+            "method": "getImportImpactReport",
+            "inputData": {
+                "inputs": "{{function:getImpactReportInputs}}"
+            },
+            "outputData": {
+                "objectName": "{{function:getImportImpactMessage}}"
+            },
+            "actionMessages": {
+                "success": [ {
+                    "message": "importSuccess"
+                } ],
+                "failure": [ {
+                    "message": "SOAErrorMessage"
+                } ]
+            },
+            "events": {
+                "success": [
+                    {
+                    "name": "ctm1.closePopup"
+                    }
+                ]
+            },
+            "deps": "js/Ctm1ContentMgmtImportService"
+        },
+
+        "Ctm1UpdateTypeFilter": {
+            "actionType": "JSFunction",
+            "method": "getTypeFilters",
+            "inputData": {
+                "array": "{{ctx.preferences.ctm0GraphicExtPref}}"
+            },
+            "outputData": {
+                "typeFilter": ""
+            },
+            "deps": "js/Ctm1ContentMgmtImportService"
+        },
+
+        "Ctm1SetGraphicUsagesFromMapping":{
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [ {
+                    "name": "ctm1.setGraphicUsagesFromMapping",
+                    "eventData": {
+                        "fileName": "{{parameters.fileName}}",
+                        "fileNameNoExt": "{{parameters.fileNameNoExt}}",
+                        "fileExt": "{{parameters.fileExt}}",
+                        "formData": "{{parameters.formData}}"
+                    }
+                } ]
+            }
+        },
+
+        "setGraphicUsagesFromMapping":{
+            "actionType": "JSFunction",
+            "method": "setGraphicUsagesFromMapping",
+            "inputData": {
+                "data": "{{data}}"
+            },
+            "outputData": {
+                "files": "files",
+                "fileNames": "fileNames"
+            },
+            "deps": "js/Ctm1ContentMgmtImportService"
+        },
+
+        "checkLanguageAndUsageArrays":{
+            "actionType": "JSFunction",
+            "method": "checkLanguageAndUsageArrays",
+            "inputData": {
+                "data": "{{data}}"
+            },
+            "outputData": {
+                "lanArray": "lanArray",
+                "useArray": "useArray"
+            },
+            "deps": "js/Ctm1ContentMgmtImportService"
+        },
+
+        "observeLanguageListChanges": {
+            "actionType": "JSFunction",
+            "method": "updatePropertyValArr",
+            "inputData": {
+                "input": "{{data.selectedLanArray}}",
+                "selected": "{{data.lanArrayList}}"
+            },
+            "outputData": {
+                "selectedLanArray": ""
+            },
+            "deps": "js/Ctm1ContentMgmtImportService"
+        },
+
+        "observeGraphicsListChanges": {
+            "actionType": "JSFunction",
+            "method": "updatePropertyValArr",
+            "inputData": {
+                "input": "{{data.selectedUseArray}}",
+                "selected": "{{data.useArrayList}}"
+            },
+            "outputData": {
+                "selectedUseArray": ""
+            },
+            "deps": "js/Ctm1ContentMgmtImportService"
+        },
+
+        "Ctm1CheckMode":{
+            "actionType": "JSFunction",
+            "method": "checkImportGraphicOverwriteMode",
+            "inputData": {
+                "data": "{{data}}"
+            },
+            "outputData": {
+                "overwriteOptions.isEnabled": "overwriteOptions.isEnabled"
+            },
+            "deps": "js/Ctm1ContentMgmtImportService"
+        },
+
+        "pasteGraphics": {
+            "actionType": "JSFunction",
+            "method": "pasteGraphics",
+            "inputData": {
+                "user": "{{ctx.user}}",
+                "data": "{{data}}"
+            },
+            "events": {
+                "success": [ {
+                    "name": "complete",
+                    "eventData": {
+                        "source": "toolAndInfoPanel"
+                    }
+                },
+                {
+                    "name": "ctm1.closePopup"
+                } ]
+            },
+            "deps": "js/Ctm1ContentMgmtImportService"
+        },
+
+        "resetLocal": {
+            "actionType": "JSFunction",
+            "method": "resetLocal",
+            "events": {
+                "success": [ {
+                    "name": "ctm1.getGraphicAttributeMapping"
+                } ],
+                "failure": [ {
+                    "name": "ctm1.getGraphicAttributeMapping"
+                } ]
+            },
+            "deps": "js/Ctm1ContentMgmtCreateTopicTypeService"
+        },
+
+        "restoreLocal": {
+            "actionType": "JSFunction",
+            "method": "restoreLocal",
+            "deps": "js/Ctm1ContentMgmtCreateTopicTypeService"
+        },
+
+        "closePopupWindow": {
+            "actionType": "JSFunction",
+            "method": "hide",
+            "inputData": {
+                "popupId": "{{subPanelContext.popupOptions.popupId}}"
+            },
+            "deps": "js/popupService"
+        }
+
+    },
+    "functions": {
+        "getLovFromQuery": {
+            "functionName": "getLovFromQuery",
+            "parameters": [
+                "{{data}}"
+            ]
+        },
+        "getLovFromQueryAndGetCheckBoxData": {
+            "functionName": "getLovFromQueryAndGetCheckBoxData",
+            "parameters": [
+                "{{data}}"
+            ]
+        },
+        "getImportGraphicOptionInputs": {
+            "functionName": "getImportGraphicOptionInputs",
+            "parameters": [
+                "{{data}}"
+            ]
+        },
+        "getImpactReportInputs": {
+            "functionName": "getImpactReportInputs",
+            "parameters": [
+                "{{data}}"
+            ]
+        },
+        "getTransientFileInfos": {
+            "functionName": "getTransientFileInfos",
+            "parameters": [
+                "{{data}}"
+            ]
+        },
+        "getImportedGraphicsName": {
+            "functionName": "getImportedGraphicsName",
+            "parameters": [
+                "{{data}}",
+                "{{ctx}}"
+            ]
+        },
+        "getImportImpactMessage": {
+            "functionName": "getImportImpactMessage",
+            "parameters": [
+                "{{data}}",
+                "{{ctx}}"
+            ]
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initializeView",
+        "onUpdate": [
+            {
+                "action": "updateListChanges",
+                "observers": [
+                    "viewModel.lanArrayList",
+                    "viewModel.useArrayList"
+                ]
+            }
+        ]
+    },
+    "onEvent": [
+        {
+            "eventId": "ctm1.typeFilter",
+            "action": "Ctm1UpdateTypeFilter"
+        },
+        {
+            "eventId": "ctm1.dataprovider",
+            "action": "Ctm1LanguagesDataProvider",
+            "cacheEventData": true
+        },
+        {
+            "eventId": "ctm1.dataprovider",
+            "action": "Ctm1GraphicUsagesDataProvider",
+            "cacheEventData": true
+        },
+        {
+            "eventId": "ctm1.getGraphicAttributeMapping",
+            "action": "Ctm1GetGraphicAttributeMapping",
+            "cacheEventData": true
+        },
+        {
+            "eventId": "ctm1.setGraphicUsagesFromMapping",
+            "action": "setGraphicUsagesFromMapping",
+            "cacheEventData": true
+        },
+        {
+            "eventId": "ctm1.getGraphicClassname",
+            "action": "Ctm1GetGraphicClassname",
+            "cacheEventData": true
+        },
+        {
+            "eventId" : "ctm1.fmsTicketGenerated",
+            "action" : "Ctm1UpdateFormData"
+        },
+        {
+            "eventId": "ctm1.fileTicketCreated",
+            "action": "Ctm1UploadFile"
+        },
+        {
+            "eventId": "ctm1.fileUploaded",
+            "action": "Ctm1CheckUploadsComplete"
+        },
+        {
+            "eventId": "ctm1.fileUploadedComplete",
+            "action": "Ctm1ImportGraphicOption"
+        },
+        {
+            "eventId": "ctm1.fileUploadedCompletePreview",
+            "action": "Ctm1ImpactPreview"
+        },
+        {
+            "eventId": "ctm1.importComplete",
+            "action": "pasteGraphics",
+            "cacheEventData": true
+        },
+        {
+            "eventId": "awPanel.reveal",
+            "criteria": {
+                "panelId": "Ctm1ImportGraphicSub"
+            },
+            "action": "reveal"
+        },
+        {
+            "eventId": "awPanel.reveal",
+            "criteria": {
+                "panelId": "Ctm1ImportAnalysisGraphicSub"
+            },
+            "action": "reveal"
+        },
+        {
+            "eventId": "ctm1.resetLocal",
+            "action": "resetLocal"
+        },
+        {
+            "eventId": "ctm1.restoreLocal",
+            "action": "restoreLocal"
+        },
+        {
+            "eventId": "ctm1.closePopup",
+            "action": "closePopupWindow"
+        },
+        {
+            "eventId": "ctm1.transientFileTicketsForUpload",
+            "action": "Ctm1TransientFileTicketsForUpload"
+        }
+    ],
+    "dataProviders":
+    {
+        "languageProvider": {
+            "dataProviderType": "Action",
+            "action": "Ctm1GetLanguages",
+            "response": "{{data.languagesList}}",
+            "totalFound": "{{data.languagesList.length}}",
+            "moreValuesExist": false
+        },
+        "graphicUsagesProvider": {
+            "dataProviderType": "Action",
+            "action": "Ctm1GetGraphicUsages",
+            "response": "{{data.graphicUsagesList}}",
+            "totalFound": "{{data.graphicUsagesList.length}}",
+            "moreValuesExist": false
+        }
+    },
+    "data": {
+        "className": "GraphicOptionRevision",
+        "importGraphicType": "",
+        "typeFilter": ".png, .gif, .jpg, .jpeg",
+        "graphicUsageCheckbox": {
+            "displayName": "{{i18n.graphicUsages}}",
+            "type": "BOOLEAN",
+            "isRequired": "true",
+            "isEditable": "true",
+            "dbValue": false,
+            "labelPosition": "PROPERTY_LABEL_AT_RIGHT"
+        },
+        "languages": {
+            "displayName": "{{i18n.language}}",
+            "type": "STRING",
+            "isRequired": "true",
+            "hasLov": "true",
+            "dbValue": "",
+            "dispValue": ""
+        },
+        "languagesList": [ ],
+        "graphicUsages": {
+            "displayName": "{{i18n.graphicUsages}}",
+            "type": "STRING",
+            "isRequired": "true",
+            "hasLov": "true",
+            "dbValue": "",
+            "dispValue": ""
+        },
+        "graphicUsagesList": [ ],
+        "graphicAttributeMapping": {
+            "displayName": "{{i18n.graphicAttributeMapping}}",
+            "type": "STRING",
+            "isRequired": "true",
+            "hasLov": "true",
+            "dbValue": "",
+            "dispValue": ""
+        },
+        "graphicAttributeMappingList": {
+            "type": "STRING",
+            "dbValue": [ ]
+        },
+        "lanArrayList": {
+            "displayName": "{{i18n.supportedLanguages}}",
+            "isRequired": "true",
+            "type": "STRINGARRAY",
+            "isArray": true,
+            "dataProvider": "languageProvider",
+            "renderingHint": "checkboxoptionlov"
+        },
+        "useArrayList": {
+            "displayName": "{{i18n.supportedGraphics}}",
+            "isRequired": "true",
+            "type": "STRINGARRAY",
+            "isArray": true,
+            "dataProvider": "graphicUsagesProvider",
+            "renderingHint": "checkboxoptionlov"
+        },
+        "selectedLanArray": {
+            "displayName": "{{i18n.selectedLanguages}}"
+        },
+        "selectedUseArray": {
+            "displayName": "{{i18n.selectedGraphics}}"
+        },
+        "graphicClassname": {
+            "displayName": "{{i18n.graphicClassname}}",
+            "type": "STRING",
+            "isRequired": "true",
+            "hasLov": "true",
+            "dbValue": "",
+            "dispValue": ""
+        },
+        "graphicClassnameList": {
+            "type": "STRING",
+            "dbValue": []
+        },
+        "overwriteMode": {
+            "displayName": "",
+            "type": "STRING",
+            "isRequired": "false",
+            "isEditable": "true",
+            "dbValue": "Skip",
+            "vertical": true,
+            "labelPosition": "PROPERTY_LABEL_AT_RIGHT"
+        },
+        "overwriteModeValues": {
+            "type": "STRING",
+            "dbValue": [
+                {
+                    "propDisplayValue": "{{i18n.skipExisting}}",
+                    "propInternalValue": "Skip"
+                },
+                {
+                    "propDisplayValue": "{{i18n.overwriteExisting}}",
+                    "propInternalValue": "overwrite"
+                }
+            ]
+        },
+        "overwriteOptions": {
+            "displayName": "",
+            "type": "STRING",
+            "isRequired": "false",
+            "isEditable": "true",
+            "isEnabled": "false",
+            "dbValue": "overwrite",
+            "vertical": true,
+            "labelPosition": "PROPERTY_LABEL_AT_RIGHT"
+        },
+        "overwriteOptionsValues": {
+            "type": "STRING",
+            "dbValue": [
+                {
+                    "propDisplayValue": "{{i18n.keep}}",
+                    "propInternalValue": "keep"
+                },
+                {
+                    "propDisplayValue": "{{i18n.merge}}",
+                    "propInternalValue": "merge"
+                },
+                {
+                    "propDisplayValue": "{{i18n.overwrite}}",
+                    "propInternalValue": "overwrite"
+                }
+            ]
+        }
+    },
+
+    "conditions":
+    {
+        "hasGraphicUsagePref": {
+            "expression": "ctx.preferences.ctm0GraphicUsagePref.length > 0"
+        },
+        "importValid": {
+            "expression": "data.files && data.files.length > 0 && data.lanArray.length > 0 && ( data.useArray.length > 0 || data.graphicUsageCheckbox.dbValue === true ) && !data.formData"
+        },
+        "isGraphicClassnameDita": {
+            "expression": "data.graphicClassname.dbValue === 'Graphic'"
+        },
+        "isGraphicAttributeMappingDita": {
+            "expression": "data.graphicAttributeMapping.uiValue.indexOf('S1000D') === -1"
+        },
+        "showUsageList": {
+            "expression": "data.graphicUsageCheckbox.dbValue !== true"
+        },
+        "overwriteOptions": {
+            "expression": "data.overwriteOptions.isEnabled === true"
+        }
+    },
+    "messages": {
+        "importSuccess": {
+            "messageType": "INFO",
+            "messageText": "{{data.objectName}}"
+        },
+        "previewFiles": {
+            "messageType": "INFO",
+            "messageText": "{{data.filePreviewList}}"
+        },
+        "SOAErrorMessage": {
+            "messageType": "ERROR",
+            "messageText": "{{errorCode}}"
+        },
+        "UploadFailedMessage": {
+            "messageType": "ERROR",
+            "messageText": "{{i18n.uploadFailure}}"
+        }
+    },
+    "i18n": {
+        "importGraphic": ["ContentMgmtMessages"],
+        "graphicUsage": ["ContentMgmtMessages"],
+        "graphicUsages": ["ContentMgmtMessages"],
+        "language": ["ContentMgmtMessages"],
+        "graphicAttributeMapping": ["ContentMgmtMessages"],
+        "graphicClassname": ["ContentMgmtMessages"],
+        "overwriteMode": ["ContentMgmtMessages"],
+        "skipExisting": ["ContentMgmtMessages"],
+        "overwriteExisting": ["ContentMgmtMessages"],
+        "keep": ["ContentMgmtMessages"],
+        "merge": ["ContentMgmtMessages"],
+        "overwrite": ["ContentMgmtMessages"],
+        "files": ["ContentMgmtMessages"],
+        "ditaMapFilename": ["ContentMgmtMessages"],
+        "uploadFailure": ["ContentMgmtMessages"],
+        "import": ["ContentMgmtMessages"],
+        "impactPreview": ["ContentMgmtMessages"],
+        "selectedGraphics": ["ContentMgmtMessages"],
+        "selectedLanguages": ["ContentMgmtMessages"],
+        "supportedGraphics": ["ContentMgmtMessages"],
+        "supportedLanguages": ["ContentMgmtMessages"],
+        "importedSelections": ["ContentMgmtMessages"],
+        "importedSelection": ["ContentMgmtMessages"],
+        "filePreviewNotificationList": ["ContentMgmtMessages"],
+        "importImpactPreviewSelection": ["ContentMgmtMessages"],
+        "importImpactPreviewSelections": ["ContentMgmtMessages"]
+    }
+}

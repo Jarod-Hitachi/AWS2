@@ -1,0 +1,544 @@
+{
+    "schemaVersion" : "1.0.0",
+    "actions":
+    {
+        "getFilters":
+        {
+            "actionType": "JSFunction",
+            "method": "updateSearchStateOnPanelLoad",
+            "inputData": {
+                "searchState": "{{data.searchState}}",
+                "recipeState":"{{data.recipeState}}",
+                "sharedData": "{{props.subPanelContext.sharedData}}",
+                "occContext": "{{props.subPanelContext.occContext}}"
+            },
+            "outputData": {
+                "searchState": "searchState",
+                "recipeState": "recipeState"
+            },
+            "deps": "js/discoveryFilterService"
+        },
+        "getFiltersFromSoa": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-ActiveWorkspaceBom-2019-12-OccurrenceManagement",
+            "method": "getSubsetInfo3",
+            "inputData": {
+                "subsetInputs": "{{function:getSubsetInfoSoaInput}}"
+            },
+            "outputData": {
+                "searchState": "{{function:processGetSubsetInfoSoaResponse}}",
+                "recipeState": "{{function:getRecipeStateFromSoa}}"
+            },
+            "deps": "js/discoveryFilterService"
+        },
+        "updateSearchStateAfterFilterAction": {
+            "actionType": "JSFunction",
+            "method": "updateSearchStateAfterFilterAction",
+            "inputData": {
+                "filter": "{{data.appliedFilter.appliedFilterValue}}",
+                "category": "{{data.appliedFilter.appliedFilterCategory}}",
+                "updateAtomicData": "{{data.updateAtomicData}}",
+                "searchState": "{{data.searchState}}",
+                "recipeState":"{{data.recipeState}}",
+                "sharedData": "{{props.subPanelContext.sharedData}}",
+                "occContext": "{{props.subPanelContext.occContext}}"
+            },
+            "deps": "js/discoveryFilterService"
+        },
+        "initialize":
+        {
+            "actionType": "JSFunction",
+            "method": "initialize",
+            "inputData": {
+               "sharedData": "{{props.subPanelContext.sharedData}}"
+            },
+            "deps": "js/discoveryFilterService"
+        },
+        "initializeAndReveal": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "initialize"
+                },
+                {
+                    "action": "getFilters"
+                }
+            ]
+        },
+        "processRecipeOnUpdate":{
+            "actionType": "JSFunction",
+            "method": "processRecipeOnUpdate",
+            "inputData": {
+                "updatedRecipes": "{{parameters.eventData.updatedRecipe.updatedRecipes}}",
+                "deletedRecipe": "{{parameters.eventData.updatedRecipe.deletedRecipe}}",
+                "updateAtomicData": "{{data.updateAtomicData}}",
+                "searchState": "{{data.searchState}}",
+                "recipeState":"{{data.recipeState}}",
+                "sharedData": "{{props.subPanelContext.sharedData}}",
+                "occContext": "{{props.subPanelContext.occContext}}"
+            },
+            "deps": "js/discoveryFilterService"
+       },
+       "toggleCategoryLogic":{
+        "actionType": "JSFunction",
+        "method": "toggleCategoryLogic",
+        "inputData": {
+            "toggleCategory": "{{data.toggleCategoryInput.excludeCategory}}",
+            "excludeCategoryToggleValue": "{{data.toggleCategoryInput.excludeCategoryToggleValue}}",
+            "updateAtomicData": "{{data.updateAtomicData}}",
+            "searchState": "{{data.searchState}}",
+            "recipeState":"{{data.recipeState}}",
+            "sharedData": "{{props.subPanelContext.sharedData}}",
+            "occContext": "{{props.subPanelContext.occContext}}"
+        },
+        "deps": "js/discoveryFilterService"
+       },
+        "updatePartitionSchemeFacet": {
+            "actionType": "JSFunction",
+            "method": "updatePartitionSchemeFacet",
+            "inputData": {
+                "searchState":"{{data.searchState}}",
+                "searchStateUpdater":"{{data.updateAtomicData}}",
+                "categoryForFacetSearchInput":"{{data.facetCategoryInput.categorySearchInput}}",
+                "category":"{{data.facetCategoryInput.facetCategory}}",
+                "pciUid": "{{props.subPanelContext.occContext.productContextInfo.uid}}"
+            },
+            "deps": "js/discoveryFilterService"
+        },
+        "performFacetSearch": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2018-05-Finder",
+            "method": "performFacetSearch",
+            "inputData": {
+                "facetSearchInput": {
+                    "maxToReturn": 100,
+                    "providerName": "Awb0FullTextSearchProvider",
+                    "searchCriteria": {
+                        "categoryForFacetSearch": "{{data.facetCategoryInput.categorySearchInput.name}}",
+                        "facetSearchString": "{{data.facetCategoryInput.categorySearchInput.facetSearchString}}",
+                        "forceThreshhold": false,
+                        "searchString": "$DefaultSearchProvider_STD$*",
+                        "productContextUids": "{{props.subPanelContext.occContext.productContextInfo.uid}}"
+                    },
+                    "searchFilterMap": {},
+                    "startIndex": "{{data.facetCategoryInput.categorySearchInput.startIndex}}"
+                }
+            },
+            "outputData": {
+                "categories": "{{function:updateCategoriesAfterFacetSearch}}"
+            },
+            "events": {
+                "success": [ {
+                    "name": "updateFilterPanel"
+                }]
+            },
+            "deps": "js/discoveryFilterService"
+        },
+        "applyFilter": {
+            "actionType": "JSFunction",
+            "method": "applyFilterInBulkMode",
+            "inputData": {
+                "updateAtomicData": "{{data.updateAtomicData}}",
+                "occContext": "{{props.subPanelContext.occContext}}",
+                "searchState":"{{data.searchState}}"
+            },
+            "deps": "js/discoveryFilterService"
+        },
+        "applyFilterForHostedPanel": {
+            "actionType": "JSFunction",
+            "method": "applyFilterForHosted",
+            "inputData": {
+                "updateAtomicData": "{{data.updateAtomicData}}",
+                "sharedData": "{{props.subPanelContext.sharedData}}",
+                "occContext": "{{props.subPanelContext.occContext}}"
+            },
+            "deps": "js/hostedDiscoveryFilterService"
+        },
+        "preInitializationAction": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "getFilterSettingsPreferences",
+                    "condition": "!props.subPanelContext.sharedData.autoApplyPrefSet"
+                },
+                {
+                    "action": "addIncludeExcludeTerm",
+                    "condition": "(props.subPanelContext.operation === 'Include' || props.subPanelContext.operation === 'Exclude' || props.subPanelContext.operation === 'Filter' )"
+                },
+                {
+                    "action":  "initializeAndReveal"
+                },
+                {
+                    "action": "createFiltersDisabledMessage"
+                }
+            ]
+        },
+        "getFilterSettingsPreferences":
+        {
+            "actionType": "TcSoaService",
+            "serviceName": "Administration-2012-09-PreferenceManagement",
+            "method": "getPreferences",
+            "inputData":
+            {
+                "preferenceNames": [ "AWC_Discovery_Delayed_Filter_Apply", "AWS_Enable_Partition_Hierarchy_On_Filter_Panel", "AWS_SelectElement_IncludeChildren" ],
+                "includePreferenceDescriptions": false
+            },
+            "outputData":
+            {
+                "preference":"{{function:processInitialFilterSettingsPreferences}}"
+            },
+            "events": {
+                "success": [ {
+                    "name": "filterPanel.initializeAndReveal"
+                } ]
+            },
+            "deps":"js/discoveryFilterService"
+        },
+        "createFiltersDisabledMessage":{
+            "actionType": "JSFunction",
+            "method": "createFiltersDisabledMessage",
+            "inputData": {
+                "occContext":"{{props.subPanelContext.occContext}}",
+                "message": "{{i18n.filtersDisabledMessage}}",
+                "showFiltersDisabledMessage" : "{{data.showFiltersDisabledMessage}}"
+            },
+            "outputData":
+            {
+                "showFiltersDisabledMessage": ""
+            },
+            "deps": "js/discoveryFilterService"
+        },
+        "clearRecipeAll": {
+            "actionType": "JSFunction",
+            "method": "clearRecipe",
+            "inputData": {
+                "searchState": "{{data.searchState}}",
+                "recipeState": "{{data.recipeState}}",
+                "searchStateUpdater" : "{{data.updateAtomicData}}",
+                "occContext":"{{props.subPanelContext.occContext}}",
+                "sharedData": "{{props.subPanelContext.sharedData}}"
+            },
+            "deps": "js/discoveryFilterService"
+        },
+        "addIncludeExcludeTerm": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "includeExcludeSelectedWhenPanelIsClosed"
+                },
+                {
+                    "action": "updateSharedDataWithSelectedTerm"
+
+                }
+            ]
+        },
+        "performIncludeExcludeOperationWhenPanelIsOpen": {
+            "actionType": "batchJob",
+            "steps": [ {
+                "action": "includeSelected",
+                "condition": "parameters.eventData.operation === 'Include'"
+            },
+            {
+                "action": "filterSelected",
+                "condition": "parameters.eventData.operation === 'Filter'"
+            },
+            {
+                "action": "excludeSelected",
+                "condition": "parameters.eventData.operation === 'Exclude'"
+            },
+            {
+                "action": "updateSharedDataWithSelectedTerm"
+
+            },
+            {
+                "action": "performIncludeExcludeOperation"
+
+            }
+
+            ]
+        },
+        "includeSelected":{
+            "actionType": "JSFunction",
+            "method": "applySelectedElementFilterInRecipe",
+            "inputData": {
+                "occContext": "{{props.subPanelContext.occContext}}",
+                "operationType": "Include",
+                "customDialogAction": "{{props.subPanelContext.customDialogAction}}"
+            },
+            "outputData":{
+                "selectedTermToAdd":""
+            },
+            "deps":"js/includeExcludeFilterService"
+        },
+        "filterSelected":{
+            "actionType": "JSFunction",
+            "method": "applySelectedElementFilterInRecipe",
+            "inputData": {
+                "occContext": "{{props.subPanelContext.occContext}}",
+                "operationType": "Filter",
+                "customDialogAction": "{{props.subPanelContext.customDialogAction}}"
+            },
+            "outputData":{
+                "selectedTermToAdd":""
+            },
+            "deps":"js/includeExcludeFilterService"
+        },
+        "excludeSelected":{
+            "actionType": "JSFunction",
+            "method": "applySelectedElementFilterInRecipe",
+            "inputData": {
+                "occContext": "{{props.subPanelContext.occContext}}",
+                "operationType": "Exclude",
+                "customDialogAction": "{{props.subPanelContext.customDialogAction}}"
+            },
+            "outputData":{
+                "selectedTermToAdd":""
+            },
+            "deps":"js/includeExcludeFilterService"
+        },
+        "includeExcludeSelectedWhenPanelIsClosed":{
+            "actionType": "JSFunction",
+            "method": "applySelectedElementFilterInRecipe",
+            "inputData": {
+                "occContext": "{{props.subPanelContext.occContext}}",
+                "operationType": "{{props.subPanelContext.operation}}",
+                "customDialogAction": "{{props.subPanelContext.customDialogAction}}"
+            },
+            "outputData":{
+                "selectedTermToAdd":""
+            },
+            "deps":"js/includeExcludeFilterService"
+        },
+        "updateSharedDataWithSelectedTerm": {
+            "actionType": "JSFunction",
+            "method": "updateSharedDataWithRecipeBeforeNavigate",
+            "inputData": {
+                "activeViewSharedData": "{{props.subPanelContext.activeViewSharedData}}",
+                "sharedData": "{{props.subPanelContext.sharedData}}",
+                "recipeTerm": "{{data.selectedTermToAdd}}"
+            },
+            "deps": "js/occmgmtSubsetUtils"
+        },
+        "performIncludeExcludeOperation":{
+            "actionType": "JSFunction",
+            "method": "updateSearchStateOnPanelLoad",
+            "inputData": {
+                "searchState": "{{data.searchState}}",
+                "recipeState":"{{data.recipeState}}",
+                "sharedData": "{{props.subPanelContext.sharedData}}",
+                "occContext": "{{props.subPanelContext.occContext}}"
+            },
+            "outputData": {
+                "searchState": "searchState",
+                "recipeState": "recipeState"
+            },
+            "deps":"js/discoveryFilterService"
+        },
+        "modifySearchStateWithUpdatedFilters": {
+            "actionType": "JSFunction",
+            "method": "modifySearchStateWithUpdatedFilters",
+            "inputData": {
+                "searchState" : "{{data.searchState}}",
+                "recipeState" : "{{data.recipeState}}",
+                "sharedData": "{{props.subPanelContext.sharedData}}",
+                "occContext":"{{props.subPanelContext.occContext}}",
+                "updateAtomicData": "{{data.updateAtomicData}}"
+            },
+            "deps": "js/discoveryFilterService"
+        },
+        "restoreOnFailedConcurrentSave": {
+            "actionType": "JSFunction",
+            "method": "restoreCategoriesAfterFailedConcurrentSave",
+            "inputData": {
+                "searchState" : "{{data.searchState}}",
+                "sharedData": "{{props.subPanelContext.sharedData}}",
+                "occContext": "{{props.subPanelContext.occContext}}"
+            },
+            "outputData": {
+                "searchState": ""
+            },
+            "deps": "js/discoveryFilterService"
+        },
+        "updateDiscoverySharedDataForPanelNavigation": {
+            "actionType": "JSFunction",
+            "method": "updateSharedDataWithRecipeBeforeNavigate",
+            "inputData": {
+                "activeViewSharedData": "{{props.subPanelContext.activeViewSharedData}}",
+                "sharedData": "{{props.subPanelContext.sharedData}}",
+                "recipeTerm": "{{parameters.eventData.recipeTerm}}",
+                "spatialRecipeIndexToUpdate": "{{parameters.eventData.spatialRecipeIndexToUpdate}}",
+                "nextActiveView": "{{parameters.eventData.nextActiveView}}",
+                "recipeOperator": "{{parameters.eventData.recipeOperator}}",
+                "selectedObj" : "{{parameters.eventData.selectedObj}}"
+            },
+            "deps": "js/occmgmtSubsetUtils"
+        },
+        "render":{
+            "method": "awDiscoveryFilterPanelRenderFunction",
+            "deps": "js/AwDiscoveryFilterPanelService"
+        }
+    },
+    "functions": {
+        "getSubsetInfoSoaInput": {
+            "functionName": "getSubsetInfoSoaInput",
+            "parameters": [
+                "{{props.subPanelContext.occContext}}"
+            ]
+        },
+        "processGetSubsetInfoSoaResponse": {
+            "functionName": "processGetSubsetInfoSoaResponse",
+            "parameters": [
+                "{{data.searchState}}", "{{props.subPanelContext.sharedData}}", "{{props.subPanelContext.occContext}}", "{{response}}"]
+        },
+        "getRecipeStateFromSoa":{
+            "functionName": "getRecipeStateFromSoa",
+            "parameters": [
+               "{{data.searchState}}",  "{{data.recipeState}}", "{{props.subPanelContext.sharedData}}", "{{props.subPanelContext.occContext}}", "{{response}}"]
+        },
+        "updateCategoriesAfterFacetSearch": {
+            "functionName": "updateCategoriesAfterFacetSearch",
+            "parameters": [
+                "{{data.searchState}}",
+                "{{data.updateAtomicData}}",
+                "{{data.facetCategoryInput.categorySearchInput}}",
+                "{{data.facetCategoryInput.facetCategory}}",
+                "{{props.subPanelContext.occContext.productContextInfo.uid}}"
+            ]
+        },
+        "processInitialFilterSettingsPreferences": {
+            "functionName": "processInitialFilterSettingsPreferences",
+            "parameters": [
+                "{{props.subPanelContext.activeViewSharedData}}", "{{props.subPanelContext.sharedData}}", "{{response}}"]
+        }
+    },
+    "onEvent":
+    [
+        {
+            "eventId": "occmgmt.recipeUpdated",
+            "action": "processRecipeOnUpdate",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "awDiscovery.performIncludeExclude",
+            "action": "performIncludeExcludeOperationWhenPanelIsOpen",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "awDiscovery.recipeUpdateFailOnConcurrentSave",
+            "action":  "restoreOnFailedConcurrentSave"
+        },
+        {
+            "eventId": "filterPanel.getFilters",
+            "action": "getFiltersFromSoa"
+        },
+        {
+            "eventId": "productContextChangedEvent",
+            "action": "getFilters" ,
+            "condition": "dataProviderActionType === 'productChangedOnSelectionChange'"
+        },
+        {
+            "eventId": "awb0.updateDiscoverySharedDataForPanelNavigation",
+            "action": "updateDiscoverySharedDataForPanelNavigation",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        }
+    ],
+    "conditions": {
+        "isSmartDiscovery": {
+            "expression": "(props.subPanelContext.occContext.supportedFeatures.Awb0EnableSmartDiscoveryFeature === true)"
+        },
+        "shouldShowFilterCategories":{
+            "expression": "!props.subPanelContext.occContext.readOnlyFeatures.Awb0StructureFilterFeature"
+        }
+    },
+    "data":
+    {
+        "searchState": {
+            "initialValues": {
+                "hideBulkModeActionCommand": true
+            },
+            "meta": {
+                "categories": [ {
+                    "filterValues": [ {
+                        "selected": {
+                            "field": "true",
+                            "type": "ViewModelProperty"
+                        }
+                    } ]
+                } ]
+            }
+        },
+        "excludeByFilteringTooltip": {
+            "view": "extendedTooltipDefault"
+        },
+        "excludeByFilteringTooltipContext": {
+            "title": "{{i18n.exclude}}",
+            "description": "{{i18n.excludeByFilteringDesc}}"
+        },
+        "recipeState" :
+        {
+            "meta": {
+                "recipe": {
+                    "type": "OBJECTARRAY"
+                },
+                "isClearAll":{
+                    "type" :"BOOLEAN"
+                }
+            },
+            "initialValues": {
+                "recipe": []
+            }
+        },
+        "showFiltersDisabledMessage":{
+            "displayName": "",
+            "type": "STRING",
+            "isRequired": false,
+            "isEditable": true,
+            "propertyDisplayName": "",
+            "dbValue": "",
+            "labelPosition": "NO_PROPERTY_LABEL"
+        }
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "ctx":{
+        "panelContext":{
+            "type":"object"
+        },
+        "sidenavCommandId":{
+            "type":"string"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "preInitializationAction",
+        "render": "render",
+        "onUpdate": [
+            {
+                "action": "clearRecipeAll",
+                "observers": [ "viewModel.atomicData.recipeState.isClearAll"]
+            },
+            {
+                "action": "modifySearchStateWithUpdatedFilters",
+                "observers": [ "props.subPanelContext.occContext.searchFilterMap" ]
+            }
+        ]
+    },
+    "i18n":
+    {
+          "subset" :        ["OccurrenceManagementConstants"],
+          "MORE_LINK_TEXT": [ "BaseMessages" ],
+          "LESS_LINK_TEXT": [ "BaseMessages" ],
+          "filterButtonTitle": ["OccurrenceManagementSubsetConstants"],
+          "exclude":["OccurrenceManagementSubsetConstants"],
+          "excludeByFilteringDesc":["OccurrenceManagementSubsetConstants"],
+          "filtersDisabledMessage":["OccurrenceManagementSubsetConstants"],
+          "noResultsFound": ["SearchMessages"],
+          "noFacetsFoundMessage": ["OccurrenceManagementSubsetConstants"]
+    }
+}

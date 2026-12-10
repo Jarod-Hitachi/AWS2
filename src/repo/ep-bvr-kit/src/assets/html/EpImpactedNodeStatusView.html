@@ -1,0 +1,9 @@
+<div class="sw-row align-center">
+    <span exist-when="props.subPanelContext.impactStatus === 'Impact Handled'">i18n.impactHandledStatus</span>
+    <span exist-when="props.subPanelContext.impactStatus === 'Revised and MIS' || props.subPanelContext.impactStatus === 'Revised and Impacted'">i18n.revisedStatus</span>
+    <span exist-when="props.subPanelContext.impactStatus === 'Revised & Impact Handled'">i18n.revisedAndImpactHandledStatus</span>
+    <span exist-when="props.subPanelContext.changeSummaryContext === 'epProductBopTileContext' && props.subPanelContext.impactStatus === 'Ignored'">i18n.ignored</span>
+    <span exist-when="props.subPanelContext.changeSummaryContext === 'epProductBopTileContext' && props.subPanelContext.impactStatus === ''"></span>
+    <span exist-when="props.subPanelContext.changeSummaryContext === 'epProductBopTileContext' && props.subPanelContext.impactStatus === 'Propagated'">i18n.propagated</span>
+</div>
+

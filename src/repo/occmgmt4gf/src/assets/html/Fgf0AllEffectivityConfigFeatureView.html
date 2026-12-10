@@ -1,0 +1,33 @@
+<aw-panel-section caption="i18n.AllEffectivitySectionName"
+    exist-when="props.subPanelContext.occContext.supportedFeatures.Fgf0AllEffectivityConfigFeature!= undefined && props.subPanelContext.occContext.supportedFeatures.Fgf0AllEffectivityConfigFeature===true">
+    <!-- Read only display -->
+    <aw-property-non-edit-val prop="data.currentEffectivity" exist-when="data.isEffectivityReadOnly.dbValue">
+    </aw-property-non-edit-val>
+
+    <!-- Display Date range followed by unit range -->
+    <aw-flex-row>
+        <aw-flex-column width="12">
+            <awb0-date-range-effectivity-feature sub-panel-context="props.subPanelContext"
+                exist-when="!data.isEffectivityReadOnly.dbValue">
+            </awb0-date-range-effectivity-feature>
+        </aw-flex-column>
+
+    </aw-flex-row>
+
+    <aw-flex-row>
+        <aw-flex-column width="12">
+            <awb0-unit-range-effectivity-feature sub-panel-context="props.subPanelContext"
+                exist-when="!data.isEffectivityReadOnly.dbValue">
+            </awb0-unit-range-effectivity-feature>
+        </aw-flex-column>
+    </aw-flex-row>
+
+    <aw-flex-row>
+        <aw-flex-column width="12">
+            <aps-effectivity-intent-sub sub-panel-context="props.subPanelContext" exist-when="
+             props.subPanelContext.occContext.effIntentCtx.effIntentCtxId != undefined
+            && !props.subPanelContext.occContext.effIntentCtx.isReadOnly">
+            </aps-effectivity-intent-sub>
+        </aw-flex-column>
+    </aw-flex-row>
+</aw-panel-section>

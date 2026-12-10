@@ -1,0 +1,7 @@
+{
+    "epGlobalSearchCommandTitle": "Búsqueda",
+    "epGlobalSearchCommandDesc": "Busca los objetos debajo de la fila seleccionada.",
+    "epSearchResultsOutOfScopeInfo": "Algunos de los resultados de la búsqueda pueden estar fuera del ámbito de esta página.",
+    "epSearchNotSupportedInfo": "No se admite una búsqueda bajo un recurso de proceso.",
+    "epOutOfScope": "Fuera del ámbito"
+}

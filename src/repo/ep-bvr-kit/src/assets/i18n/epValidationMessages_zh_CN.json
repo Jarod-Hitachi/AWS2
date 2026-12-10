@@ -1,0 +1,20 @@
+{
+    "openValidationsPanelCommandTitle": "显示验证检查",
+    "closeValidationsPanelCommandTitle": "隐藏验证检查",
+    "runValidationsCommandTitle": "运行验证检查",
+    "runValidationsMessage": "选择范围并使用以下图标运行验证检查：",
+    "resultTableTitle": "验证结果",
+    "detailTableTitle": "详细信息",
+    "messageTitle": "验证检查",
+    "validationDetailNameColumn": "验证名称",
+    "validationDetailResultColumn": "结果",
+    "validationDetailMessageColumn": "验证消息",
+    "validationResultBomlineColumn": "BOM 行",
+    "validationResultSummaryColumn": "总体结果",
+    "filterPanelMessage": "过滤结果",
+    "clear": "清除",
+    "noFilteredDataMessage": "根据应用的过滤器找不到结果。",
+    "error": "错误",
+    "warning": "警告",
+    "pass": "通过"
+}

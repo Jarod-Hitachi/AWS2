@@ -1,0 +1,38 @@
+{
+    "schemaVersion": "1.0.0",
+
+    "props":{
+        "sub-panel-context":{
+
+            "type":"object"
+
+        }
+    },
+    "ctx":{
+        "taskbarfullscreen":null
+    },
+    "actions":{
+        "cnIndicatorClickAction":{
+            "actionType":"Event",
+            "method":"Event",
+            "inputData":{
+                "events": [
+                    {
+                        "name":"mbm.cnIndicatorClickEvent",
+                        "eventData": {
+                            "cnObject": "{{subPanelContext}}"
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "conditions": {
+        "isReadOnlyCn":{
+            "expression":"subPanelContext.cnObject.props.is_modifiable.dbValues[0] === '0'"
+        },
+        "isTaskbarFullScreen":{
+            "expression": "ctx.taskbarfullscreen && ctx.taskbarfullscreen === 'true'"
+        }
+    }
+}

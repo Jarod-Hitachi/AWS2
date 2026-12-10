@@ -1,0 +1,33 @@
+{
+    "schemaVersion": "1.0.0",
+    "actions":
+    {
+        "updateDataSource": {
+            "actionType": "JSFunction",
+            "method": "addHtmlPanelInDataSource",
+            "inputData": {
+                "data": "{{data}}",
+                "type": "{{data.subPanelContext.xrtType}}",
+                "panelID": "Fgf0WorksetModelObjectProvider"
+            },
+            "deps": "js/addObjectUtils"
+        }
+    },
+    "data": {
+        "mdl0model_object": {
+            "type": "STRING",
+            "isEditable": true,
+            "dbValue": "{{props.subPanelContext.occContext.topElement.props.awb0UnderlyingObject.dbValues[0]}}"
+        }
+    },
+
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+
+    "lifecycleHooks": {
+        "onMount": "updateDataSource"
+    }
+}

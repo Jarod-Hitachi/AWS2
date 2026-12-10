@@ -1,0 +1,7 @@
+{
+    "epGlobalSearchCommandTitle": "Znajdź",
+    "epGlobalSearchCommandDesc": "Znajdź obiekty pod wybranym wierszem.",
+    "epSearchResultsOutOfScopeInfo": "Niektóre wyniki wyszukiwania mogą wykraczać poza zakres tej strony.",
+    "epSearchNotSupportedInfo": "Wyszukiwanie pod zasobem procesu nie jest obsługiwane.",
+    "epOutOfScope": "Poza zakresem"
+}

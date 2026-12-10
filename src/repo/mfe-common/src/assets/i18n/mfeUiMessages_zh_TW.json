@@ -1,0 +1,12 @@
+{
+    "showActions": "顯示功能表",
+    "switchToToolbar":"固定功能表作為工具列",
+    "switchToMenu": "取消固定工具列",
+    "mfeMaximizeVerticallyCmdTitle" : "在垂直方向最大化",
+    "mfeRestoreVerticallyCmdTitle" : "在垂直方向還原",
+    "remove": "移除",
+    "add": "新增",
+    "hideContentPanel": "隱藏",
+    "showHiddenContentPanels": "顯示所有隱藏面板",
+    "restoreLayout": "還原佈局"
+}

@@ -1,0 +1,10 @@
+{
+    "createReportCommandTitle": "Raporty",
+    "cancelReportBtn": "Anuluj",
+    "createReportBtn": "Utwórz",
+    "selectReportTypeLabel": "Wybierz typ raportu",
+    "createReportPopupTitle": "Utwórz raport",
+    "reportCommandSelectionBasedDesc": "Utwórz raport dla wybranego węzła.",
+    "reportCommandDesc": "Utwórz raport dla zakresu.",
+    "runInBackGroundActionBox": "Utwórz w tle"
+}

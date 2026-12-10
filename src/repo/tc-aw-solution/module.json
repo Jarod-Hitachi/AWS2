@@ -1,0 +1,16 @@
+{
+  "name": "tc-aw-solution",
+  "description": "",
+  "pathOffset": ".",
+  "skipAudit": true,
+  "version": "7.1.7",
+  "author": "Siemens Product Lifecycle Management Software Inc.",
+  "copyAssets": [
+    {
+      "baseDir": "src",
+      "fileRegex": "Active_Workspace_Favicon_16px.png",
+      "destPath": ".",
+      "copyDirectory": false
+    }
+  ]
+}

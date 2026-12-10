@@ -1,0 +1,74 @@
+{
+    "schemaVersion": "1.0.0",
+    "imports": [],
+    "i18n": {
+        "ViewSectionName": [
+            "Occmgmt4GFMessages"
+        ],
+        "revision": [
+            "OccurrenceManagementConstants"
+        ],
+        "AllEffectivitySectionName": [
+            "Occmgmt4GFMessages"
+        ],
+        "variantSectionTitle": [
+            "OccurrenceManagementConstants"
+        ],
+        "OrganizationSchemeSectionName": [
+            "Occmgmt4GFMessages"
+        ],
+        "FgfNone": [
+            "Occmgmt4GFMessages"
+        ],
+        "SourceContextSectionName": [
+            "Occmgmt4GFMessages"
+        ]
+    },
+    "data": {
+        "view": {
+            "displayName": "{{i18n.ViewSectionName}}",
+            "type": "String"
+        },
+        "RevisionRule": {
+            "displayName": "{{i18n.revision}}",
+            "type": "String"
+        },
+        "Effectivity": {
+            "displayName": "{{i18n.AllEffectivitySectionName}}",
+            "type": "String"
+        },
+        "Organization": {
+            "displayName": "{{i18n.OrganizationSchemeSectionName}}",
+            "type": "String"
+        },
+        "SourceContext": {
+            "displayName": "{{i18n.SourceContextSectionName}}",
+            "type": "String"
+        },
+        "variant": {
+            "displayName": "{{i18n.variantSectionTitle}}",
+            "type": "String"
+        }
+    },
+    "actions": {
+        "getBasedOnConfigurationString": {
+            "actionType": "JSFunction",
+            "method": "getSourceContextConfigurationString",
+            "inputData": {
+                "occContext": "{{props.subPanelContext.occContext}}"
+            },
+            "outputData": {
+                "currentSourceContextConfigStr": ""
+            },
+            "deps": "js/fgfConfigurationService"
+        }
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "getBasedOnConfigurationString"
+    }
+}

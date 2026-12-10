@@ -1,0 +1,14 @@
+{
+    "showTimeStudiesCmdTitle": "Mostra studi temporali",
+    "hideTimeStudiesCmdTitle": "Nascondi studi temporali",
+    "noStudiesInStation": "Non sono disponibili studi temporali per la stazione selezionata.",
+    "selectStation": "Selezionare una stazione procedura per visualizzarne gli studi temporali.",
+    "timeStudiesTitle": "Studi temporali",
+    "timeStudyTitlePageTitle": "Studio temporale",
+    "utilization": "Utilizzo",
+    "createTimeStudyCmdTitle": "Crea studio temporale",
+    "createTimeStudyCmdDescription": "Creare un nuovo studio temporale e le relative proprietà.",
+    "publishFromTimeStudyCmdTitle": "Pubblica da studio",
+    "synchronizeToTimeStudyCmdTitle": "Sincronizza con studio"
+}
+

@@ -1,0 +1,147 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "data": {
+        "humanLower": {
+            "displayName": "{{i18n.lowerThreshold}}",
+            "type": "INTEGER",
+            "isRequired": "false",
+            "dbValue": "",
+            "dispValue": "",
+            "maxLength": "2",
+            "labelPosition": "PROPERTY_LABEL_AT_TOP"
+        },
+        "humanUpper": {
+            "displayName": "{{i18n.upperThreshold}}",
+            "type": "INTEGER",
+            "isRequired": "false",
+            "dbValue": "",
+            "dispValue": "",
+            "maxLength": "3",
+            "labelPosition": "PROPERTY_LABEL_AT_TOP"
+        },
+        "machineLower": {
+            "displayName": "{{i18n.lowerThreshold}}",
+            "type": "INTEGER",
+            "isRequired": "false",
+            "dbValue": "",
+            "dispValue": "",
+            "maxLength": "2",
+            "labelPosition": "PROPERTY_LABEL_AT_TOP"
+        },
+        "machineUpper": {
+            "displayName": "{{i18n.upperThreshold}}",
+            "type": "INTEGER",
+            "isRequired": "false",
+            "dbValue": "",
+            "dispValue": "",
+            "maxLength": "3",
+            "labelPosition": "PROPERTY_LABEL_AT_TOP"
+        }
+    },
+    "actions": {
+        "getUtilization": {
+            "actionType": "JSFunctionAsync",
+            "method": "getScopeUtilization",
+            "inputData": {
+                "scopeObj": "{{props.subPanelContext.scopeObj}}"
+            },
+            "outputData": {
+                "humanLower.dbValue": "humanLowerVal",
+                "humanLower.dispValue": "humanLowerVal",
+                "humanUpper.dbValue": "humanUpperVal",
+                "humanUpper.dispValue": "humanUpperVal",
+                "machineLower.dbValue": "machineLowerVal",
+                "machineLower.dispValue": "machineLowerVal",
+                "machineUpper.dbValue": "machineUpperVal",
+                "machineUpper.dispValue": "machineUpperVal",
+                "hasStationUtilization": "hasStationUtilization"
+            },
+            "deps": "js/epBalancingUtilizationService"
+        },
+        "save": {
+            "actionType": "JSFunctionAsync",
+            "method": "setUtilization",
+            "inputData": {
+                "scopeObj": "{{props.subPanelContext.scopeObj}}",
+                "humanLower": "{{data.humanLower.dbValue}}",
+                "humanUpper": "{{data.humanUpper.dbValue}}",
+                "machineLower": "{{data.machineLower.dbValue}}",
+                "machineUpper": "{{data.machineUpper.dbValue}}"
+            },
+            "deps": "js/epBalancingUtilizationService"
+        },
+        "reset": {
+            "actionType": "JSFunctionAsync",
+            "method": "setUtilization",
+            "inputData": {
+                "scopeObj": "{{props.subPanelContext.scopeObj}}",
+                "humanLower": "",
+                "humanUpper": "",
+                "machineLower": "",
+                "machineUpper": ""
+            },
+            "deps": "js/epBalancingUtilizationService"
+        },
+        "closePopupWindow": {
+            "actionType": "JSFunction",
+            "method": "hide",
+            "inputData": {
+                "popupEl": "{{subPanelContext.popupApi.getCurrent().id}}"
+            },
+            "deps": "js/popupService"
+        }
+    },
+    "conditions": {
+        "showResetBtn": {
+            "expression": "data.hasStationUtilization === true && !conditions.isReadOnlyMode"
+        },
+        "isValidHumanLower": {
+            "expression": "data.humanLower.dbValue >= 0 && data.humanLower.dbValue * 1 < 100"
+        },
+        "isValidHumanUpper": {
+            "expression": "data.humanUpper.dbValue > 0 && data.humanUpper.dbValue * 1 <= 100"
+        },
+        "isValidMachineLower": {
+            "expression": "data.machineLower.dbValue >= 0 && data.machineLower.dbValue * 1 < 100"
+        },
+        "isValidMachineUpper": {
+            "expression": "data.machineUpper.dbValue > 0 && data.machineUpper.dbValue * 1 <= 100"
+        },
+        "isValidHumanThreshold": {
+            "expression": "conditions.isValidHumanLower && conditions.isValidHumanUpper && data.humanLower.dbValue * 1 < data.humanUpper.dbValue * 1"
+        },
+        "isValidMachineThreshold": {
+            "expression": "conditions.isValidMachineLower && conditions.isValidMachineUpper && data.machineLower.dbValue * 1 < data.machineUpper.dbValue * 1"
+        },
+        "isSaveActive": {
+            "expression": "conditions.isValidHumanThreshold && conditions.isValidMachineThreshold"
+        },
+        "isReadOnlyMode": {
+            "expression": "ctx.mfgReadOnlyMode.readOnlyMode"
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "ep.closeUtilizationPopup",
+            "action": "closePopupWindow"
+        }
+    ],
+    "lifecycleHooks": {
+        "onMount": "getUtilization"
+    },
+    "i18n": {
+        "humanUtilization": ["BalancingMessages"],
+        "machineUtilization": ["BalancingMessages"],
+        "lowerThreshold": ["BalancingMessages"],
+        "upperThreshold": ["BalancingMessages"],
+        "cancel": ["BalancingMessages"],
+        "resetUtilization": ["BalancingMessages"],
+        "save": ["EPMessages"],
+        "close": ["EPMessages"]
+    }
+}

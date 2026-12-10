@@ -1,0 +1,13 @@
+{
+  "name": "contentmgmt",
+  "description": "",
+  "modules": [
+    "contentmgmt"
+  ],
+  "version": "7.1.7",
+  "OOTB": true,
+  "soaDeps": [
+    "Teamcenter.Soa.ContMgmtBase",
+    "Civ0.Soa.ContMgmtS1000D40"
+  ]
+}

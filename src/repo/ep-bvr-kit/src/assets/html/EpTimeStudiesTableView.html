@@ -1,0 +1,8 @@
+<div class="sw-column h-12 w-12 justify-center" exist-when="!conditions.isProcessStationSelected && !conditions.isLoading">
+    <mfe-message sub-panel-context="data.messages.noProcessStationSelected"></mfe-message>
+</div>
+<div class="flex-auto sw-row" show-when="conditions.hasInput && conditions.isProcessStationSelected">
+    <aw-splm-table show-when="conditions.areTimeStudiesLoaded" gridid="EpTimeStudiesTable" class="aw-ep-treeTable" table-context="{ columnsData: fields.columnsData }"></aw-splm-table>
+    <mfe-message sub-panel-context="data.messages.noStudiesInStation" exist-when="conditions.showNoTimeStudiesMsg && !conditions.isLoading"></mfe-message>
+    <mfe-loading-message exist-when="conditions.isLoading && !conditions.areTimeStudiesLoaded"></mfe-loading-message>
+</div>

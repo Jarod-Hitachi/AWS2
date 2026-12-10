@@ -1,0 +1,886 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "view-path": {
+            "type": "object"
+        },
+        "sub-panel-context": {
+            "type": "object"
+        },
+        "provider": {
+            "type": "object"
+        },
+        "tab-config": {
+            "type": "object"
+        },
+        "assembly-tabs-config": {
+            "type": "object"
+        },
+        "details-tabs-config": {
+            "type": "object"
+        },
+        "occ-context": {
+            "type": "object"
+        }
+    },
+    "ports": {
+        "AssemblyPlanningSubpage_updateIndicationContextPort": {
+            "syncObject": {}
+        },
+        "AssemblyPlanningSubpage_updateAllocationIndicationContext": {
+            "syncObject": {}
+        }
+    },
+    "actions": {
+        "reloadCSPForBOMBOPBatchAction":{
+            "actionType":"batchJob",
+            "steps":[
+                {
+                    "action":"hideCSPReloadCSPBanner"
+                },
+                {
+                    "action":"reloadCSPForBOMBOP"
+                }
+            ]
+        },
+        "hideCSPReloadCSPBanner": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetContext": "{{fields.cspContext}}",
+                "updatedValues": {
+                    "showReloadCSPBanner": false
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "reloadCSPForBOMBOP":{
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "csp.loadCSPDataAndLoadUpdatedScopeList"
+                    }
+                ]
+            }
+        },
+        "reloadAccountabilityCheckMismatchAndHideReloadCSpPopup":{
+            "actionType":"batchJob",
+            "steps":[
+                {
+                    "action":"hideCSPReloadCSPBanner"
+                },
+                {
+                    "action":"reloadAccountabilityCheckMismatch"
+                },
+                {
+                    "action":"processAllocationIndicationLoadResponseAndUpdateCache"
+                }
+            ]
+        },
+        "reloadAccountabilityCheckMismatch":{
+            "actionType": "JSFunctionAsync",
+            "method": "reloadAccountabilityCheckMismatch",
+            "outputData": {
+                "response": ""
+            },
+            "deps": "js/epChangeSummaryPanelService"
+        },
+        "processAllocationIndicationLoadResponseAndUpdateCache": {
+            "actionType": "JSFunction",
+            "method": "processAllocationIndicationLoadResponseAndUpdateCache",
+            "inputData": {
+                "relatedObjectsMap": "{{data.response.relatedObjectsMap}}"
+            },
+            "deps": "js/epAllocationIndicationService"
+        },
+        "showReloadCSpPopup": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetContext": "{{fields.cspContext}}",
+                "updatedValues": {
+                    "showReloadCSPBanner": true
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "resetHiddenContentPanelVisibility": {
+            "actionType": "JSFunction",
+            "method": "unRegisterCtx",
+            "inputData": {
+                "path": "mfeHiddenPanels"
+            },
+            "deps": "js/appCtxService"
+        },
+        "customDialogAction": {
+            "actionType": "dialog",
+            "inputData": {
+                "options": {}
+            }
+        },
+        "clearOccContextNClosePanelCommandAction": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "clearOccContext"
+                },
+                {
+                    "action": "unRegisterPanelContext"
+                },
+                {
+                    "action": "closeSetEffectivityPanel"
+                }
+            ]
+        },
+        "unRegisterPanelContext": {
+            "actionType": "JSFunction",
+            "method": "unRegisterCtx",
+            "deps": "js/appCtxService",
+            "inputData": {
+                "path": "panelContext"
+            }
+        },
+        "clearOccContext": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetAtomicData": "{{props.occContext}}",
+                "updatedValues": {
+                    "pwaSelection": [
+                        ""
+                    ]
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "closeSetEffectivityPanel": {
+            "actionType": "JSFunction",
+            "method": "closeSetEffectivityPanel",
+            "inputData": {
+                "id": "aw_toolsAndInfo"
+            },
+            "deps": "js/epSetEffectivityService"
+        },
+        "occEffectivityFailureSubscribe": {
+            "actionType": "JSFunction",
+            "method": "processPartialErrorsFromSOA",
+            "inputData": {
+                "value": "{{parameters.eventData.effResp.ServiceData}}"
+            },
+            "deps": "js/epLoadService"
+        },
+        "updateIconOnProcess": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "getCnObjectForCSP"
+                },
+                {
+                    "action": "getChangeIndicationData"
+                },
+                {
+                    "action": "setChangeIndicationIconVisibility",
+                    "condition": "data.shouldSetImpactedIconOnTab === true && data.sharedSelectionData.isIndicationToggleOn === true && ctx.state.params.tracking_cn !== null && ctx.state.params.tracking_cn !== undefined"
+                },
+                {
+                    "action": "resetChangeIndicationIconVisibility",
+                    "condition": "data.shouldSetImpactedIconOnTab === '' || data.sharedSelectionData.isIndicationToggleOn === false"
+                }
+            ]
+        },
+        "resetChangeIndicationIconVisibility": {
+            "actionType": "JSFunction",
+            "method": "setIconOnTab",
+            "inputData": {
+                "contentPanelData": "{{data.contentPanelData}}",
+                "tabKey": "{{props.tabConfig.tabKey}}",
+                "shouldBeVisible": false
+            },
+            "outputData": {
+                "contentPanelData": ""
+            },
+            "deps": "js/epTabsService"
+        },
+        "getChangeIndicationData": {
+            "actionType": "JSFunction",
+            "method": "getProperty",
+            "inputData": {
+                "name": "{{ctx.epTaskPageContext.loadedObject.uid}}",
+                "propertyName": "ChangeLoadedProcessIndication"
+            },
+            "outputData": {
+                "shouldSetImpactedIconOnTab": ""
+            },
+            "deps": "js/epObjectPropertyCacheService"
+        },
+        "setChangeIndicationIconVisibility": {
+            "actionType": "JSFunction",
+            "method": "setIconOnTab",
+            "inputData": {
+                "contentPanelData": "{{data.contentPanelData}}",
+                "tabKey": "{{props.tabConfig.tabKey}}",
+                "shouldBeVisible": true,
+                "iconName": "indicatorImpacted"
+            },
+            "outputData": {
+                "contentPanelData": ""
+            },
+            "deps": "js/epTabsService"
+        },
+        "init": {
+            "actionType": "JSFunction",
+            "method": "init",
+            "deps": "js/epLeavePlaceHandler"
+        },
+        "initializeEPPage": {
+            "actionType": "JSFunctionAsync",
+            "method": "initializeEPPage",
+            "inputData": {
+                "provider": "{{props.provider}}"
+            },
+            "outputData": {
+                "stateContext": "stateContext",
+                "propertyPolicyId": "propertyPolicyId"
+            },
+            "deps": "js/epInitializationService"
+        },
+        "destroyBatchJob": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "resetHiddenContentPanelVisibility"
+                },
+                {
+                    "action": "destroy"
+                }
+            ]
+        },
+        "destroy": {
+            "actionType": "JSFunction",
+            "method": "destroy",
+            "deps": "js/epLeavePlaceHandler"
+        },
+        "updateVisibleTabs": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "showBOPTreeView",
+                    "condition": "!data.sharedSelectionData.isPertModeActive && !data.sharedSelectionData.isPRIModeActive"
+                },
+                {
+                    "action": "showPERTSequenceView",
+                    "condition": "data.sharedSelectionData.isPertModeActive && !data.sharedSelectionData.isPRIModeActive"
+                },
+                {
+                    "action": "showPRISequenceView",
+                    "condition": "!data.sharedSelectionData.isPertModeActive && data.sharedSelectionData.isPRIModeActive"
+                }
+            ]
+        },
+        "showBOPTreeView": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "contentPanelData": {
+                    "tabs": [
+                        {
+                            "name": "{{props.tabConfig.tabTitle}}",
+                            "tabKey": "{{props.tabConfig.tabKey}}"
+                        }
+                    ],
+                    "cmdDisplayOption": "toolbarBelowTabs",
+                    "sharedCommandAnchor": "processLayoutAreaAnchor"
+                }
+            },
+            "outputData": {
+                "contentPanelData": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "showPERTSequenceView": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "contentPanelData": {
+                    "tabs": [
+                        {
+                            "name": "{{props.tabConfig.tabTitle}}",
+                            "tabKey": "EpPert",
+                            "contextObject": "{{data.sharedSelectionData.selected[0]}}"
+                        }
+                    ],
+                    "cmdDisplayOption": "toolbarBelowTabs",
+                    "sharedCommandAnchor": "processLayoutAreaAnchor"
+                }
+            },
+            "outputData": {
+                "contentPanelData": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "showPRISequenceView": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "contentPanelData": {
+                    "tabs": [
+                        {
+                            "name": "{{props.tabConfig.tabTitle}}",
+                            "tabKey": "EpPlanningOperationsSequence",
+                            "contextObject": "{{data.sharedSelectionData.selected[0]}}"
+                        }
+                    ],
+                    "cmdDisplayOption": "toolbarBelowTabs",
+                    "sharedCommandAnchor": "processLayoutAreaAnchor"
+                }
+            },
+            "outputData": {
+                "contentPanelData": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "handleInit": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "init"
+                },
+                {
+                    "action": "initializeEPPage"
+                },
+                {
+                    "action": "showBOPTreeView",
+                    "condition": "!data.sharedSelectionData.isPertModeActive && !data.sharedSelectionData.isPRIModeActive"
+                },
+                {
+                    "action": "showPERTSequenceView",
+                    "condition": "data.sharedSelectionData.isPertModeActive && !data.sharedSelectionData.isPRIModeActive"
+                },
+                {
+                    "action": "showPRISequenceView",
+                    "condition": "!data.sharedSelectionData.isPertModeActive && data.sharedSelectionData.isPRIModeActive"
+                },
+                {
+                    "action": "updateSharedSelectionPort"
+                },
+                {
+                    "action": "updateSharedSelectionPortForAllocation"
+                },
+                {
+                    "action": "initialiseConfigurationChips"
+                },
+                {
+                    "action": "epPageInitializeComplete"
+                }
+            ]
+        },
+        "epPageInitializeComplete": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "initialize": true
+            },
+            "outputData": {
+                "pageIntializeComplete": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "updateSharedSelectionPort": {
+            "actionType": "Sync",
+            "inputData": {
+                "port": "AssemblyPlanningSubpage_updateIndicationContextPort",
+                "syncObject": "{{fields.sharedSelectionData}}"
+            }
+        },
+        "updateSharedSelectionPortForAllocation": {
+            "actionType": "Sync",
+            "inputData": {
+                "port": "AssemblyPlanningSubpage_updateAllocationIndicationContext",
+                "syncObject": "{{fields.sharedSelectionData}}"
+            }
+        },
+        "initialiseConfigurationChips": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetContext": "{{fields.configurationChipsData}}",
+                "updatedValues": {
+                    "ebomStructure": "{{ctx.epPageContext.ebomStructure}}",
+                    "ebomPCI": "{{ctx.epTaskPageContext.ebomPCI}}",
+                    "ebomStructureConfigFlags": "{{ctx.epTaskPageContext.ebomStructureConfigFlags}}",
+                    "mbomStructure": "{{ctx.epPageContext.mbomStructure}}",
+                    "mbomPCI": "{{ctx.epTaskPageContext.mbomPCI}}",
+                    "mbomStructureConfigFlags": "{{ctx.epTaskPageContext.mbomStructureConfigFlags}}",
+                    "processStructure": "{{ctx.epPageContext.processStructure}}",
+                    "processPCI": "{{ctx.epTaskPageContext.processPCI}}",
+                    "processStructureConfigFlags": "{{ctx.epTaskPageContext.processStructureConfigFlags}}",
+                    "rootPlant": "{{ctx.epPageContext.rootPlant}}",
+                    "plantPCI": "{{ctx.epTaskPageContext.plantPCI}}",
+                    "rootPlantConfigFlags": "{{ctx.epTaskPageContext.rootPlantConfigFlags}}",
+                    "functionalPlan": "{{ctx.epTaskPageContext.functionalPlan}}",
+                    "functionalPlanPCI": "{{ctx.epTaskPageContext.functionalPlanPCI}}",
+                    "functionalPlanConfigFlags": "{{ctx.epTaskPageContext.functionalPlanConfigFlags}}"
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "hidePage": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "value": true
+            },
+            "outputData": {
+                "hidePage": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "getIndicationsData": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "getMissingInSrcData"
+                },
+                {
+                    "action": "showMissingInSourceTab",
+                    "condition": "conditions.epShowMissingTab"
+                },
+                {
+                    "action": "showNoTab",
+                    "condition": "conditions.epShowNoTab"
+                }
+            ]
+        },
+        "showNoTab": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "missingInSourceTabsConfig": {
+                    "tabs": []
+                }
+            },
+            "outputData": {
+                "missingInSourceTabsConfig": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "showMissingInSourceTab": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "missingInSourceTabsConfig": {
+                    "tabs": [
+                        {
+                            "name": "{{i18n.missingInSource}}",
+                            "tabKey": "EpMissingInSource"
+                        }
+                    ]
+                }
+            },
+            "outputData": {
+                "missingInSourceTabsConfig": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "getCnObjectForCSP": {
+            "actionType": "JSFunction",
+            "method": "getObject",
+            "inputData": {
+                "cnObjectUid": "{{ctx.state.params.tracking_cn}}"
+            },
+            "outputData": {
+                "changeNotice": ""
+            },
+            "deps": "soa/kernel/clientDataModel"
+        },
+        "loadMissingInSrcDataWithoutCN": {
+            "actionType": "JSFunction",
+            "method": "getProperty",
+            "inputData": {
+                "name": "{{ctx.epPageContext.loadedObject.uid}}",
+                "propertyName": "accountabilityResponse"
+            },
+            "outputData": {
+                "missingInSrc": "result.missingInSrc"
+            },
+            "deps": "js/epObjectPropertyCacheService"
+        },
+        "loadMissingInSrcDataForPMIWithCN": {
+            "actionType": "JSFunction",
+            "method": "getMISDataForPMIs",
+            "inputData": {
+                "name": "{{ctx.epPageContext.loadedObject.uid}}"
+            },
+            "outputData": {
+                "missingInSrc": ""
+            },
+            "deps": "js/epAssignmentIndicationService"
+        },
+        "getMissingInSrcData": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "loadMissingInSrcDataWithoutCN",
+                    "condition": "!ctx.state.params.impacting_cn || ctx.state.params.impacting_cn === '' || ctx.state.params.impacting_cn === 'undefined'"
+                },
+                {
+                    "action": "loadMissingInSrcDataForPMIWithCN",
+                    "condition": "ctx.state.params.impacting_cn && ctx.state.params.impacting_cn !== '' && ctx.state.params.impacting_cn !== 'undefined'"
+                }
+            ]
+        }
+    },
+    "data": {
+        "awSubLocationPref": {
+            "hideRightWall": true
+        },
+        "sharedSelectionData": {
+            "initialValues": {
+                "isPertModeActive": false,
+                "isIndicationToggleOn": false,
+                "isAllocationIndicationOn": false,
+                "isPRIModeActive": false
+            },
+            "meta": {}
+        },
+        "configurationChipsData": {
+            "initialValues": {},
+            "meta": {}
+        },
+        "contentPanelData": {
+            "tabs": [
+                {
+                    "name": "{{props.tabConfig.tabTitle}}",
+                    "tabKey": "{{props.tabConfig.tabKey}}"
+                }
+            ],
+            "cmdDisplayOption": "toolbarBelowTabs",
+            "sharedCommandAnchor": "processLayoutAreaAnchor"
+        },
+        "missingInSourceTabsConfig": {
+            "tabs": []
+        },
+        "cspContext": {
+            "initialValues": {
+                "isLoadingComplete": false,
+                "isLoadingInProgress": false,
+                "isSubContextChangeLoaded": false,
+                "changeSummaries": null,
+                "changeNoticeInfo": null,
+                "showReloadCSPBanner":false,
+                "scopeList": null,
+                "objectToSyncFromTile": {},
+                "showConfirmationCSPRefresh": true,
+                "impactUpdatedFor": null,
+                "misMatchCountDetails" : {
+                    "partialMismatchCount":0,
+                    "newAdditionsCount":0
+                },
+                "reloadDetailsArea":false,
+                "reloadActivitiesArea":false,
+                "noImpactForSelectedFilter": false,
+                "pageIndexForMissingInTargetOperations": 0
+            },
+            "meta": {}
+        },
+        "sourceSelectionData": {
+            "initialValues": {
+                "selected": []
+            },
+            "meta": {}
+        },
+        "targetSelectionData": {
+            "initialValues": {
+                "selected": []
+            },
+            "meta": {}
+        }
+    },
+    "conditions": {
+        "showAssemblyPlanningPageRightArea": {
+            "expression": "conditions.isPanelActive || !ctx.mfeHiddenPanels.AssemblyPlanningPageGraphicsArea.hide"
+        },
+        "isPanelActive": {
+            "expression": {
+                "$or": [
+                    {
+                        "$source": "conditions.isValidationMode",
+                        "$query": {
+                            "$eq": true
+                        }
+                    },
+                    {
+                        "$source": "conditions.isActivitiesMode",
+                        "$query": {
+                            "$eq": true
+                        }
+                    },
+                    {
+                        "$source": "conditions.isTimeStudiesMode",
+                        "$query": {
+                            "$eq": true
+                        }
+                    },
+                    {
+                        "$source": "conditions.isPartPlanningActivitiesMode",
+                        "$query": {
+                            "$eq": true
+                        }
+                    },
+                    {
+                        "$source": "conditions.isVariantConfigurationMode",
+                        "$query": {
+                            "$eq": true
+                        }
+                    }
+                ]
+            }
+        },
+        "isVariantConfigurationMode": {
+            "expression": {
+                "$source": "ctx.epPageContext.showVariantConfigurationPanel",
+                "$query": {
+                    "$eq": true
+                }
+            }
+        },
+        "isValidationMode": {
+            "expression": {
+                "$source": "ctx.epPageContext.showValidationPanel",
+                "$query": {
+                    "$eq": true
+                }
+            }
+        },
+        "isActivitiesMode": {
+            "expression": {
+                "$source": "ctx.epPageContext.showActivities",
+                "$query": {
+                    "$eq": "time"
+                }
+            }
+        },
+        "isTimeStudiesMode": {
+            "expression": {
+                "$source": "ctx.epPageContext.showTimeStudies",
+                "$query": {
+                    "$eq": true
+                }
+            }
+        },
+        "isPartPlanningActivitiesMode": {
+            "expression": {
+                "$source": "ctx.epPageContext.showActivities",
+                "$query": {
+                    "$eq": "part"
+                }
+            }
+        },
+        "epShowMissingTab": {
+            "expression": "data.missingInSrc.length > 0"
+        },
+        "epShowNoTab": {
+            "expression": "data.missingInSrc.length < 1"
+        },
+        "hasTracking_cn": {
+            "expression": "ctx.state.params.tracking_cn && ctx.state.params.tracking_cn !== '' && ctx.state.params.tracking_cn !== 'undefined'"
+        },
+        "showChangeSummaryPanel": {
+            "expression": "ctx.showChangeSummaryPanel === 'true'"
+        },
+        "epShowChangeSummaryPanelForProductBopPlantBop": {
+            "expression": {
+                "$and": [
+                    {
+                        "$source": "conditions.isEPShowProductBOPInProcessPlanningEnabled",
+                        "$query": {
+                            "$eq": true
+                        }
+                    },
+                    {
+                        "$source": "data.sharedSelectionData.isAllocationIndicationOn",
+                        "$query": {
+                            "$eq": true
+                        }
+                    }
+                ]
+            }
+        },
+        "epShowChangeSummaryPanel": {
+            "expression": {
+                "$and": [
+                    {
+                        "$source": "conditions.hasTracking_cn",
+                        "$query": {
+                            "$eq": true
+                        }
+                    },
+                    {
+                        "$source": "data.sharedSelectionData.isIndicationToggleOn",
+                        "$query": {
+                            "$eq": true
+                        }
+                    },
+                    {
+                        "$or": [
+                            {
+                                "$source": "conditions.isProductBOPAuthoringSelected",
+                                "$query": {
+                                    "$eq": true
+                                }
+                            },
+                            {
+                                "$source": "conditions.isClassicBOPPartOfWP",
+                                "$query": {
+                                    "$eq": true
+                                }
+                            },
+                            {
+                                "$source": "conditions.showCSPOnProcessPlanningPage",
+                                "$query": {
+                                    "$eq": true
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        "isClassicBOPPartOfWP": {
+            "expression": {
+                "$source": "ctx.epTaskPageContext.processStructure.modelType.typeHierarchyArray",
+                "$query": {
+                    "$in": [
+                        "Mfg0BvrProcess"
+                    ]
+                }
+            }
+        },
+        "isProductBOPAuthoringSelected": {
+            "expression": {
+                "$source": "ctx.sublocation.nameToken",
+                "$query": {
+                    "$eq": "functionalPlan"
+                }
+            }
+        },
+        "isEPShowProductBOPInProcessPlanningEnabled": {
+            "expression": {
+                "$source": "ctx.preferences.EP_ShowProductBOPInProcessPlanning[0]",
+                "$query": {
+                    "$eq": "true"
+                }
+            }
+        },
+        "showCSPOnProcessPlanningPage": {
+            "expression": {
+                "$and": [
+                    {
+                        "$source": "conditions.isEPShowProductBOPInProcessPlanningEnabled",
+                        "$query": {
+                            "$eq": false
+                        }
+                    },
+                    {
+                        "$source": "ctx.sublocation.nameToken",
+                        "$query": {
+                            "$eq": "assemblyPlanning"
+                        }
+                    }
+                ]
+            }
+        },
+        "isAllocationIndicationOn": {
+            "expression": "data.sharedSelectionData.isAllocationIndicationOn"
+        }
+    },
+    "messages": {
+        "cspReloadInfo": {
+            "messageType": "WARNING",
+            "messageText": "{{i18n.confirmReloadCSPMessage}}"
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "failedToAuthorEffectivityEvent",
+            "action": "occEffectivityFailureSubscribe",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "epObjectPropertyCache.ChangeLoadedProcessIndicationUpdated",
+            "action": "updateIconOnProcess"
+        },
+        {
+            "eventId": "complete",
+            "action": "clearOccContextNClosePanelCommandAction"
+        },
+        {
+            "eventId": "ep.pageContext.changed",
+            "action": "initialiseConfigurationChips"
+        },
+        {
+            "eventId": "ep.preSaveConfigurationEvent",
+            "action": "hidePage"
+        },
+        {
+            "eventId": "epObjectPropertyCache.accountabilityResponseUpdated",
+            "action": "getIndicationsData"
+        },
+        {
+            "eventId": "ep.reloadCSPWithConfirmation",
+            "action": "showReloadCSpPopup",
+            "condition":"conditions.isAllocationIndicationOn"
+        },
+        {
+            "eventId": "occurrenceUpdatedByEffectivityEvent",
+            "action": "showReloadCSpPopup",
+            "condition":"conditions.isAllocationIndicationOn"
+        }
+    ],
+    "lifecycleHooks": {
+        "onMount": "handleInit",
+        "onUnmount": "destroyBatchJob",
+        "onUpdate": [
+            {
+                "action": "updateVisibleTabs",
+                "observers": [
+                    "viewModel.atomicData.sharedSelectionData.isPertModeActive",
+                    "viewModel.atomicData.sharedSelectionData.isPRIModeActive"
+                ]
+            },
+            {
+                "action": "updateIconOnProcess",
+                "observers": [
+                    "viewModel.atomicData.sharedSelectionData.isIndicationToggleOn"
+                ]
+            },
+            {
+                "action":"hideCSPReloadCSPBanner",
+                "observers":[
+                    "viewModel.atomicData.sharedSelectionData.isAllocationIndicationOn"
+                ]
+            },
+            {
+                "action":"hideCSPReloadCSPBanner",
+                "observers":[
+                    "viewModel.atomicData.sharedSelectionData.isIndicationToggleOn"
+                ]
+            }
+        ]
+    },
+    "i18n": {
+        "missingInSource": [
+            "assignmentIndicationMessages"
+        ],
+        "refresh": [
+            "changeIndicationMessages"
+        ],
+        "confirmReloadCSPMessage": [
+            "changeIndicationMessages"
+        ]
+    }
+}

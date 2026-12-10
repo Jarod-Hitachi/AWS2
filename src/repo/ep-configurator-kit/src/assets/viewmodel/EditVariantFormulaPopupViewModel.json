@@ -1,0 +1,169 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "data": {
+        "popupData": {
+            "header": {
+                "title": "{{i18n.variantFormula}}",
+                "iconName": "pageVariantFormula"
+            },
+            "selection": [],
+            "viewName": "Pca0VariantConditionAuthoringGrid"
+        }
+    },
+    "actions": {
+        "closePopupWindow": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "resetOverrideSave"
+                },
+                {
+                    "action": "resetEditInProgressAppContext"
+                },
+                {
+                    "action": "resetEditStateInAppContext"
+                },
+                {
+                    "action": "hidePopupWindow"
+                }
+            ]
+        },
+        "hidePopupWindow": {
+            "actionType": "JSFunction",
+            "method": "hideLargePopup",
+            "deps": "js/mfeLargePopupUtils"
+        },
+        "updateViewModeContext": {
+            "actionType": "JSFunction",
+            "method": "updateCtx",
+            "deps": "js/appCtxService",
+            "inputData": {
+                "path": "ViewModeContext.ViewModeContext",
+                "value": "TreeSummaryView"
+            }
+        },
+        "updateComponentContext": {
+            "actionType": "JSFunction",
+            "method": "updateCtx",
+            "deps": "js/appCtxService",
+            "inputData": {
+                "path": "variantConditionContext.allowConsumerAppsToLoadData",
+                "value": true
+            }
+        },
+        "updateOverrideSave": {
+            "actionType": "JSFunction",
+            "method": "updatePartialCtx",
+            "deps": "js/appCtxService",
+            "inputData": {
+                "path": "variantConditionContext.consumerAppsOverrideSave",
+                "value": true
+            }
+        },
+        "resetOverrideSave": {
+            "actionType": "JSFunction",
+            "method": "unRegisterCtx",
+            "deps": "js/appCtxService",
+            "inputData": {
+                "path": "variantConditionContext.consumerAppsOverrideSave"
+            }
+        },
+        "resetEditStateInAppContext":{
+            "actionType": "JSFunction",
+            "method": "updatePartialCtx",
+            "deps": "js/appCtxService",
+            "inputData": {
+                "name": "NONE._editing",
+                "value": false
+            }
+        },
+        "resetEditInProgressAppContext":{
+            "actionType": "JSFunction",
+            "method": "updateCtx",
+            "deps": "js/appCtxService",
+            "inputData": {
+                "name": "editInProgress",
+                "value": false
+            }
+        },
+        "updateContext": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "updateViewModeContext"
+                },
+                {
+                    "action": "updateComponentContext"
+                },
+                {
+                    "action": "getVariantContextInfo"
+                }
+            ]
+        },
+        "getVariantContextInfo": {
+            "actionType": "JSFunctionAsync",
+            "method": "getVariantContextInfo",
+            "inputData": {
+                "eventData": "{{subPanelContext.input}}"
+            },
+            "outputData": {
+                "popupData.selection": "selection",
+                "aceToBomLineMap": "aceToBomLineMap"
+            },
+            "deps": "js/epVariantsService"
+        },
+        "checkAutoRevise": {
+            "actionType": "JSFunctionAsync",
+            "method": "checkAutoRevise",
+            "inputData": {
+                "expressions": "{{parameters.eventData}}",
+                "aceToBomLineMap": "{{data.aceToBomLineMap}}"
+            },
+            "deps": "js/epVariantsService"
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "variantFormulaPopup.close",
+            "action": "closePopupWindow"
+        },
+        {
+            "eventId": "Pca0VariantConditionAuthoringGrid.postProcessSetVariantExpressionData",
+            "action": "closePopupWindow"
+        },
+        {
+            "eventId": "mfeLargePopup.closeRequest",
+            "action": "closePopupWindow"
+        },
+        {
+            "eventId": "appCtx.register",
+            "action": "updateOverrideSave",
+            "criteria": {
+                "name": "variantConditionContext"
+            }
+        },
+        {
+            "eventId": "vcagrid.save",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            },
+            "action": "checkAutoRevise"
+        }
+    ],
+    "conditions": {
+        "hasContextInfo": {
+            "expression": "data.popupData.selection.length > 0"
+        }
+    },
+    "i18n": {
+        "variantFormula": [ "VariantsMessages" ]
+    },
+    "lifecycleHooks": {
+        "onMount": "updateContext"
+    }
+}

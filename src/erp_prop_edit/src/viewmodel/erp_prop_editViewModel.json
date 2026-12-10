@@ -1,0 +1,750 @@
+{
+    "schemaVersion": "1.0.0",
+    "imports": [
+        "js/aw-panel-body.directive",
+        "js/aw-widget.directive",
+        "js/aw-panel-section.directive",
+        "js/aw-panel-footer.directive",
+        "js/aw-button.directive",
+        "js/aw-listbox.directive"
+    ],	
+    "data": {
+		"awc_ERP_MatCat": {
+			"displayName": "ERP Material Category",
+			"labelPosition": "PROPERTY_LABEL_AT_TOP",
+            "type": "STRING",
+            "isRequired": "false",
+            "isEditable": "true",
+			"dataProvider": "erp_matcatProvider",
+            "dbValue": "{{props.subPanelContext.xrtState.xrtVMO.props.bl_P99_CommonItemRevision_p99_ERP_MatCat.value}}",
+			"uiValue": "{{props.subPanelContext.xrtState.xrtVMO.props.bl_P99_CommonItemRevision_p99_ERP_MatCat.value}}",
+            "dispValue": ""
+		},
+        "erp_matcat_values": {
+            "type": "STRING",
+            "dbValue": [
+                {
+                    "propDisplayValue": "",
+                    "propDisplayDescription": "",
+                    "dispValue": "",
+                    "propInternalValue": ""
+                },
+                {
+                    "propDisplayValue": "P",
+                    "propDisplayDescription": "Part",
+                    "dispValue": "P",
+                    "propInternalValue": "P"
+                },
+                {
+                    "propDisplayValue": "D",
+                    "propDisplayDescription": "Childpart",
+                    "dispValue": "D",
+                    "propInternalValue": "D"
+                },
+				{
+                    "propDisplayValue": "Z",
+                    "propDisplayDescription": "Standard Part",
+                    "dispValue": "Z",
+                    "propInternalValue": "Z"
+                },
+				{
+                    "propDisplayValue": "B",
+                    "propDisplayDescription": "Sub-Material",
+                    "dispValue": "B",
+                    "propInternalValue": "B"
+                },
+                {
+                    "propDisplayValue": "R",
+                    "propDisplayDescription": "Modular",
+                    "dispValue": "R",
+                    "propInternalValue": "R"
+                },
+				{
+                    "propDisplayValue": "V",
+                    "propDisplayDescription": "P2 to Vendor Part",
+                    "dispValue": "V",
+                    "propInternalValue": "V"
+                },
+				{
+                    "propDisplayValue": "W",
+                    "propDisplayDescription": "Vendor to Vendor Part",
+                    "dispValue": "W",
+                    "propInternalValue": "W"
+                },
+				{
+                    "propDisplayValue": "M",
+                    "propDisplayDescription": "Vendor Part (MAKE)",
+                    "dispValue": "M",
+                    "propInternalValue": "M"
+                },
+				{
+                    "propDisplayValue": "A",
+                    "propDisplayDescription": "Standard Accessories",
+                    "dispValue": "A",
+                    "propInternalValue": "A"
+                },
+				{
+                    "propDisplayValue": "T",
+                    "propDisplayDescription": "Optional Accessories",
+                    "dispValue": "T",
+                    "propInternalValue": "T"
+                },
+				{
+                    "propDisplayValue": "F",
+                    "propDisplayDescription": "Finished Good",
+                    "dispValue": "F",
+                    "propInternalValue": "F"
+                },
+				{
+                    "propDisplayValue": "O",
+                    "propDisplayDescription": "Others",
+                    "dispValue": "O",
+                    "propInternalValue": "O"
+                }
+            ]
+        },
+		"awc_ERP_TaxCat": {
+			"displayName": "Tax Category",
+			"labelPosition": "PROPERTY_LABEL_AT_TOP",
+            "type": "STRING",
+            "isRequired": "false",
+            "isEditable": "true",
+			"dataProvider": "erp_taxcatProvider",
+            "dbValue": "{{props.subPanelContext.xrtState.xrtVMO.props.bl_P99_CommonItemRevision_p99_ERP_TaxCat.value}}",
+			"uiValue": "{{props.subPanelContext.xrtState.xrtVMO.props.bl_P99_CommonItemRevision_p99_ERP_TaxCat.value}}",
+            "dispValue": ""
+		},
+        "erp_taxcat_values": {
+            "type": "STRING",
+            "dbValue": [
+                {
+                    "propDisplayValue": "",
+                    "propDisplayDescription": "",
+                    "dispValue": "",
+                    "propInternalValue": ""
+                },
+                {
+                    "propDisplayValue": "EC1",
+                    "propDisplayDescription": "C1",
+                    "dispValue": "EC1",
+                    "propInternalValue": "EC1"
+                },
+                {
+                    "propDisplayValue": "EC3",
+                    "propDisplayDescription": "C3",
+                    "dispValue": "EC3",
+                    "propInternalValue": "EC3"
+                },
+				{
+                    "propDisplayValue": "EC5",
+                    "propDisplayDescription": "C5",
+                    "dispValue": "EC5",
+                    "propInternalValue": "EC5"
+                },
+				{
+                    "propDisplayValue": "MY001",
+                    "propDisplayDescription": "Production Parts",
+                    "dispValue": "MY001",
+                    "propInternalValue": "MY001"
+                },
+                {
+                    "propDisplayValue": "SPL1",
+                    "propDisplayDescription": "Local 10%",
+                    "dispValue": "SPL1",
+                    "propInternalValue": "SPL1"
+                },
+				{
+                    "propDisplayValue": "SPL2",
+                    "propDisplayDescription": "Local 5%",
+                    "dispValue": "SPL2",
+                    "propInternalValue": "SPL2"
+                }
+            ]
+        },
+		"awc_ERP_MOQ": {
+			"displayName": "MOQ",
+			"labelPosition": "PROPERTY_LABEL_AT_TOP",
+            "type": "INTEGER",
+            "isRequired": "false",
+            "isEditable": "true",
+            "dbValue": "{{props.subPanelContext.xrtState.xrtVMO.props.bl_P99_CommonItemRevision_p99_ERP_MOQ.value}}",
+			"uiValue": "{{props.subPanelContext.xrtState.xrtVMO.props.bl_P99_CommonItemRevision_p99_ERP_MOQ.value}}",
+            "dispValue": ""
+		},
+		"awc_ERP_PackQty": {
+			"displayName": "Packing Quantity",
+			"labelPosition": "PROPERTY_LABEL_AT_TOP",
+            "type": "INTEGER",
+            "isRequired": "false",
+            "isEditable": "true",
+            "dbValue": "{{props.subPanelContext.xrtState.xrtVMO.props.bl_P99_CommonItemRevision_p99_ERP_PackQty.value}}",
+			"uiValue": "{{props.subPanelContext.xrtState.xrtVMO.props.bl_P99_CommonItemRevision_p99_ERP_PackQty.value}}",
+            "dispValue": ""
+		},
+		"awc_Traceability": {
+			"displayName": "Traceability",
+			"labelPosition": "PROPERTY_LABEL_AT_TOP",
+            "type": "STRING",
+            "isRequired": "false",
+            "isEditable": "true",
+			"dataProvider": "traceabilityProvider",
+            "dbValue": "{{props.subPanelContext.xrtState.xrtVMO.props.bl_P99_CommonItemRevision_p99_Traceability.value}}",
+			"uiValue": "{{props.subPanelContext.xrtState.xrtVMO.props.bl_P99_CommonItemRevision_p99_Traceability.value}}",
+            "dispValue": ""
+		},
+        "traceability_values": {
+            "type": "STRING",
+            "dbValue": [
+                {
+                    "propDisplayValue": "",
+                    "propDisplayDescription": "",
+                    "dispValue": "",
+                    "propInternalValue": ""
+                },
+                {
+                    "propDisplayValue": "YES",
+                    "propDisplayDescription": "",
+                    "dispValue": "YES",
+                    "propInternalValue": "YES"
+                },
+                {
+                    "propDisplayValue": "NO",
+                    "propDisplayDescription": "",
+                    "dispValue": "NO",
+                    "propInternalValue": "NO"
+                }
+            ]
+        },
+		"awc_ServicePart": {
+			"displayName": "Service Part",
+			"labelPosition": "PROPERTY_LABEL_AT_TOP",
+            "type": "STRING",
+            "isRequired": "false",
+            "isEditable": "true",
+			"dataProvider": "service_partProvider",
+            "dbValue": "{{props.subPanelContext.xrtState.xrtVMO.props.bl_P99_CommonItemRevision_p99_ServicePart.value}}",
+			"uiValue": "{{props.subPanelContext.xrtState.xrtVMO.props.bl_P99_CommonItemRevision_p99_ServicePart.value}}",
+            "dispValue": ""
+		},
+        "service_part_values": {
+            "type": "STRING",
+            "dbValue": [
+                {
+                    "propDisplayValue": "",
+                    "propDisplayDescription": "",
+                    "dispValue": "",
+                    "propInternalValue": ""
+                },
+                {
+                    "propDisplayValue": "YES",
+                    "propDisplayDescription": "",
+                    "dispValue": "YES",
+                    "propInternalValue": "YES"
+                },
+                {
+                    "propDisplayValue": "NO",
+                    "propDisplayDescription": "",
+                    "dispValue": "NO",
+                    "propInternalValue": "NO"
+                },
+				{
+                    "propDisplayValue": "TBC",
+                    "propDisplayDescription": "",
+                    "dispValue": "TBC",
+                    "propInternalValue": "TBC"
+                }
+            ]
+        },
+		"aw_SelColSuff": {
+			"displayName": "Selected Color Suffix",
+			"type": "STRING",
+			"isEditable": "false"
+		},
+		"awc_ColorSuffix": {
+			"displayName": "Color Suffix",
+			"labelPosition": "PROPERTY_LABEL_AT_TOP",
+			"type": "STRINGARRAY",
+			"isRequired": "false",
+			"isEditable": "true",
+			"isArray": true,
+			"hasLov": true,
+			"dataProvider": "colorsuffix_Provider"
+		}
+	},
+    "dataProviders": {
+		"erp_matcatProvider": {
+			"response": [
+                {
+                    "propDisplayValue": "",
+                    "propDisplayDescription": "",
+                    "dispValue": "",
+                    "propInternalValue": ""
+                },
+                {
+                    "propDisplayValue": "P",
+                    "propDisplayDescription": "Part",
+                    "dispValue": "P",
+                    "propInternalValue": "P"
+                },
+                {
+                    "propDisplayValue": "D",
+                    "propDisplayDescription": "Childpart",
+                    "dispValue": "D",
+                    "propInternalValue": "D"
+                },
+				{
+                    "propDisplayValue": "Z",
+                    "propDisplayDescription": "Standard Part",
+                    "dispValue": "Z",
+                    "propInternalValue": "Z"
+                },
+				{
+                    "propDisplayValue": "B",
+                    "propDisplayDescription": "Sub-Material",
+                    "dispValue": "B",
+                    "propInternalValue": "B"
+                },
+                {
+                    "propDisplayValue": "R",
+                    "propDisplayDescription": "Modular",
+                    "dispValue": "R",
+                    "propInternalValue": "R"
+                },
+				{
+                    "propDisplayValue": "V",
+                    "propDisplayDescription": "P2 to Vendor Part",
+                    "dispValue": "V",
+                    "propInternalValue": "V"
+                },
+				{
+                    "propDisplayValue": "W",
+                    "propDisplayDescription": "Vendor to Vendor Part",
+                    "dispValue": "W",
+                    "propInternalValue": "W"
+                },
+				{
+                    "propDisplayValue": "M",
+                    "propDisplayDescription": "Vendor Part (MAKE)",
+                    "dispValue": "M",
+                    "propInternalValue": "M"
+                },
+				{
+                    "propDisplayValue": "A",
+                    "propDisplayDescription": "Standard Accessories",
+                    "dispValue": "A",
+                    "propInternalValue": "A"
+                },
+				{
+                    "propDisplayValue": "T",
+                    "propDisplayDescription": "Optional Accessories",
+                    "dispValue": "T",
+                    "propInternalValue": "T"
+                },
+				{
+                    "propDisplayValue": "F",
+                    "propDisplayDescription": "Finished Good",
+                    "dispValue": "F",
+                    "propInternalValue": "F"
+                },
+				{
+                    "propDisplayValue": "O",
+                    "propDisplayDescription": "Others",
+                    "dispValue": "O",
+                    "propInternalValue": "O"
+                }
+			]			
+		},
+		"erp_taxcatProvider": {
+			"response": [
+                {
+                    "propDisplayValue": "",
+                    "propDisplayDescription": "",
+                    "dispValue": "",
+                    "propInternalValue": ""
+                },
+                {
+                    "propDisplayValue": "EC1",
+                    "propDisplayDescription": "C1",
+                    "dispValue": "EC1",
+                    "propInternalValue": "EC1"
+                },
+                {
+                    "propDisplayValue": "EC3",
+                    "propDisplayDescription": "C3",
+                    "dispValue": "EC3",
+                    "propInternalValue": "EC3"
+                },
+				{
+                    "propDisplayValue": "EC5",
+                    "propDisplayDescription": "C5",
+                    "dispValue": "EC5",
+                    "propInternalValue": "EC5"
+                },
+				{
+                    "propDisplayValue": "MY001",
+                    "propDisplayDescription": "Production Parts",
+                    "dispValue": "MY001",
+                    "propInternalValue": "MY001"
+                },
+                {
+                    "propDisplayValue": "SPL1",
+                    "propDisplayDescription": "Local 10%",
+                    "dispValue": "SPL1",
+                    "propInternalValue": "SPL1"
+                },
+				{
+                    "propDisplayValue": "SPL2",
+                    "propDisplayDescription": "Local 5%",
+                    "dispValue": "SPL2",
+                    "propInternalValue": "SPL2"
+                }
+			]			
+		},
+		"traceabilityProvider": {
+			"response": [
+                {
+                    "propDisplayValue": "",
+                    "propDisplayDescription": "",
+                    "dispValue": "",
+                    "propInternalValue": ""
+                },
+                {
+                    "propDisplayValue": "YES",
+                    "propDisplayDescription": "",
+                    "dispValue": "YES",
+                    "propInternalValue": "YES"
+                },
+                {
+                    "propDisplayValue": "NO",
+                    "propDisplayDescription": "",
+                    "dispValue": "NO",
+                    "propInternalValue": "NO"
+                }
+			]			
+		},
+		"service_partProvider": {
+			"response": [
+                {
+                    "propDisplayValue": "",
+                    "propDisplayDescription": "",
+                    "dispValue": "",
+                    "propInternalValue": ""
+                },
+                {
+                    "propDisplayValue": "YES",
+                    "propDisplayDescription": "",
+                    "dispValue": "YES",
+                    "propInternalValue": "YES"
+                },
+                {
+                    "propDisplayValue": "NO",
+                    "propDisplayDescription": "",
+                    "dispValue": "NO",
+                    "propInternalValue": "NO"
+                },
+				{
+                    "propDisplayValue": "TBC",
+                    "propDisplayDescription": "",
+                    "dispValue": "TBC",
+                    "propInternalValue": "TBC"
+                }
+			]			
+		},
+		"colorsuffix_Provider": {
+            "dataProviderType": "Action",
+            "action": "loadColorSuffixLov",
+            "response": "{{data.colorSuffixLov}}",
+			"preferredChoicesAction": "getPropColorSuffix",
+            "moreValuesExist": "{{data.colorSuffixMoreValuesExist}}"		
+		}
+	},
+	"actions": {
+        "reveal": {
+            "actionType": "dataProvider",
+            "method": "colorsuffix_Provider"
+        },
+        "loadColorSuffixLov": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2013-05-LOV",
+            "method": "getInitialLOVValues",
+            "inputData": {
+                "initialData": {
+					"filterData": {
+						"filterString": "*",
+						"maxResults": 2000,
+						"numberToReturn": 100,
+						"order": 1,
+						"sortPropertyName": ""
+					},
+					"lovInput": {
+                        "boName": "P99_CommonItemRevision",
+                        "operationName": "Search"
+                    },
+                    "propertyName": "p99_ColorSuffixStr"
+                }
+            },
+            "outputData": {
+                "colorSuffixLov": "{{function:getColorSuffixLov}}",
+                "moreValuesExist": "colorSuffixMoreValuesExist"
+            },
+            "deps": "js/propeditUtils"
+        },
+		"getPropColorSuffix": {
+			"actionType": "JSFunction",
+			"method": "getPropColorSuffix",
+			"inputData": {
+				"vmo": "{{props.subPanelContext.xrtState.xrtVMO}}"
+			},
+			"outputData": {
+				"preferredChoices": "preferredChoices"
+			},
+			"deps": "js/propeditUtils"
+		},
+		"observeCSuffChanges": {
+			"actionType": "JSFunction",
+			"method": "updateColorSuffixValArr",
+			"inputData": {
+				"input": "{{data.aw_SelColSuff}}",
+				"selected": "{{data.awc_ColorSuffix}}"
+			},
+			"outputData": {
+				"aw_SelColSuff": ""
+			},
+			"deps": "js/propeditUtils"
+		},
+		"setColorSuffixStr": {
+			"actionType": "JSFunction",
+			"method": "setColorSuffixStr",
+			"inputData": {
+				"data": "{{data}}"
+			},
+			"outputData": {
+				"selectedColorSuffix": "selectedColorSuffix"
+			},
+			"deps": "js/propeditUtils"
+		},
+		"setColorSuffixProperty": {
+			"actionType": "TcSoaService",
+			"serviceName": "Core-2010-09-DataManagement",
+			"method": "setProperties",
+			"inputData": {
+				"info": [
+					{
+						"object": {
+							"uid": "{{props.subPanelContext.xrtState.xrtVMO.uid}}",
+							"type": "{{props.subPanelContext.xrtState.xrtVMO.type}}"
+						},
+						"vecNameVal": [
+							{
+								"name": "bl_P99_CommonItemRevision_p99_ColorSuffixStr",
+								"values": [
+									"{{data.selectedColorSuffix}}"
+								]
+							}
+						]
+					}
+				]
+			},
+			"events": {
+				"success": [
+					{
+						"name": "erpPropertyUpdated"
+					}
+				]
+			}
+		},
+		"updateColSuff": {
+			"actionType": "batchJob",
+			"steps": [
+				{
+					"action": "enableBypass"
+				},
+				{
+					"action": "setColorSuffixStr"
+				},
+				{
+					"action": "setColorSuffixProperty"
+				},
+				{
+					"action": "disableBypass"
+				}
+			]
+		},
+		"updateAwcToP99": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "enableBypass"
+                },
+                {
+                    "action": "setErpProperty"
+                },
+				{
+                    "action": "SetIntAsStr"
+                },
+				{
+                    "action": "copyStrToInt"
+                },
+                {
+                    "action": "disableBypass"
+                }
+            ]
+		},
+		"setErpProperty": {
+			"actionType": "TcSoaService",
+			"serviceName": "Core-2010-09-DataManagement",
+			"method": "setProperties",
+			"inputData": {
+				"info": [
+					{
+						"object": {
+							"uid": "{{props.subPanelContext.xrtState.xrtVMO.uid}}",
+							"type": "{{props.subPanelContext.xrtState.xrtVMO.type}}"
+						},
+						"vecNameVal": [
+							{
+								"name": "bl_P99_CommonItemRevision_p99_ERP_MatCat",
+								"values": [
+									"{{data.awc_ERP_MatCat.dbValue}}"
+								]
+							},
+							{
+								"name": "bl_P99_CommonItemRevision_p99_ERP_TaxCat",
+								"values": [
+									"{{data.awc_ERP_TaxCat.dbValue}}"
+								]
+							},
+							{
+								"name": "bl_P99_CommonItemRevision_p99_Traceability",
+								"values": [
+									"{{data.awc_Traceability.dbValue}}"
+								]
+							},
+							{
+								"name": "bl_P99_CommonItemRevision_p99_ServicePart",
+								"values": [
+									"{{data.awc_ServicePart.dbValue}}"
+								]
+							}
+						]
+					}
+				]
+			},
+			"events": {
+				"success": [
+					{
+						"name": "erpPropertyUpdated"
+					}
+				]
+			}
+		},
+		"SetIntAsStr": {
+			"actionType": "JSFunction",
+			"method": "setIntValue",
+			"inputData": {
+				"data": "{{data}}"
+			},
+			"outputData": {
+				"moq": "moq",
+				"packQty": "packQty"
+			},
+			"deps": "js/propeditUtils"
+		},
+		"copyStrToInt": {
+			"actionType": "TcSoaService",
+			"serviceName": "Core-2010-09-DataManagement",
+			"method": "setProperties",
+			"inputData": {
+				"info": [
+					{
+						"object": {
+							"uid": "{{props.subPanelContext.xrtState.xrtVMO.uid}}",
+							"type": "{{props.subPanelContext.xrtState.xrtVMO.type}}"
+						},
+						"vecNameVal": [
+							{
+								"name": "bl_P99_CommonItemRevision_p99_ERP_MOQ",
+								"values": [
+									"{{data.moq}}"
+								]
+							},
+							{
+								"name": "bl_P99_CommonItemRevision_p99_ERP_PackQty",
+								"values": [
+									"{{data.packQty}}"
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+        "enableBypass": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2007-12-Session",
+            "method": "setUserSessionState",
+            "inputData": {
+                "pairs": [
+					{
+						"name": "fnd0bypassflag",
+						"value": "1"
+					}
+				]
+            }
+        },
+        "disableBypass": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2007-12-Session",
+            "method": "setUserSessionState",
+            "inputData": {
+                "pairs": [
+					{
+						"name": "fnd0bypassflag",
+						"value": "0"
+					}
+				]
+            }
+        },
+        "reloadPage": {
+            "actionType": "JSFunction",
+            "method": "reloadPage",
+            "inputData": {},
+            "deps": "js/workspaceService"
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "erpPropertyUpdated",
+            "message": "erpPropertyUpdatedMsg"
+        }
+    ],
+    "functions": {
+        "getColorSuffixLov": {
+            "functionName": "getColorSuffixLov",
+            "parameters": []
+        }
+    },
+    "conditions": {
+        "isPPC_Group": {
+            "expression": " ctx.userSession.props.group_name.dbValue=='PPC' || ctx.userSession.props.group_name.dbValue=='dba'"
+        }
+    },
+    "messages": {
+        "erpPropertyUpdatedMsg": {
+            "messageType": "INFO",
+            "messageText": "Succesfully Update ERP Properties"
+        }
+    },
+	"lifecycleHooks": {
+		"onMount": "reveal",
+		"onUpdate": [
+			{
+				"action": "observeCSuffChanges",
+				"observers": [
+					"viewModel.aw_SelColSuff"
+				]
+			}
+		]
+	},
+    "i18n": {}
+}

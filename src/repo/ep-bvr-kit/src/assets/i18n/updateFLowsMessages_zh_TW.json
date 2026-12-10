@@ -1,0 +1,10 @@
+{
+    "cancel" : "取消",
+    "update" : "更新",
+    "levelsToUpdate" : "要更新 \"{0}\" 下哪些層？",
+    "visibleLevelOnly": "僅可見層",
+    "allSubLevel": "所有子層",
+    "considerParallelFlows": "考慮並行流",
+    "considerParallelFlowsTooltip": "可能會創建多餘的流。\n可以手動移除它們。",
+    "flowsSuccessfullyUpdated": "流更新成功。"
+}

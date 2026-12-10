@@ -1,0 +1,91 @@
+{
+    "schemaVersion": "1.0.0",
+    "actions": {
+        "getValuesFromPreferences" : {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action" : "getValuesFromDefaultPreferences"
+                },
+                {
+                    "action" : "getValuesFromPreferencesBomBom"
+                },
+                {
+                    "action" : "setAccountabilityCheckSettingsValue"
+                }
+            ]
+        },
+        "getValuesFromDefaultPreferences": {
+            "actionType": "JSFunctionAsync",
+            "method": "getValuesFromDefaultPreferences",
+            "inputData": {
+                "defaultPreference": "Mbm0EbomMbomAlignDefaultACFavoriteDS"
+            },
+            "outputData": {
+                "defaultPreferenceValue": "",
+                "description": ""
+            },
+            "deps": "js/epAccountabilityCheckInputViewService"
+        },
+        "getValuesFromPreferencesBomBom": {
+            "actionType": "JSFunctionAsync",
+            "method": "getValuesFromPreferences",
+            "inputData": {
+                "defaultPreference": "{{data.defaultPreferenceValue.preferenceName}}",
+                "description": "{{data.defaultPreferenceValue.description}}",
+                "userDefinedPreference": "MEAccountabilityCheckSettings.BOM.BOM"
+            },
+            "outputData": {
+                "accountabilityCheckDatasetlist": ""
+            },
+            "deps": "js/epAccountabilityCheckInputViewService"
+        },
+        "setAccountabilityCheckSettingsValue": {
+            "actionType": "JSFunctionAsync",
+            "method": "setAccountabilityCheckSettingsDefaultValue",
+            "inputData": {
+                "selectedDatasetKey": "BOM-BOM",
+                "defaultPreference": "{{data.defaultPreferenceValue}}",
+                "userDefinedPreference": "{{data.accountabilityCheckDatasetlist}}"
+            },
+            "outputData": {
+                "dataSet.propertyDisplayName": "defaultPreferenceDisplayName",
+                "dataSet.extendedTooltipContent": "description"
+            },
+            "deps": "js/epAccountabilityCheckInputViewService"
+        },
+        "dataSetSelectionChangeEventBomBom": {
+            "actionType": "JSFunctionAsync",
+            "method": "dataSetSelectionChange",
+            "inputData": {
+                "data" : {
+                    "prefValueWithUid": "{{parameters.eventData.property.dbValue.prefValue}}",
+                    "key": "BOM-BOM",
+                    "defaultPreference": "Mbm0EbomMbomAlignDefaultACFavoriteDS",
+                    "description": "{{parameters.eventData.property.dbValue.description}}"
+                }
+            },
+            "outputData": {
+                "dataSet.propertyDisplayName": "defaultPreferenceDisplayName",
+                "dataSet.extendedTooltipContent": "description"
+            },
+            "deps": "js/epAccountabilityCheckInputViewService"
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "awlinkPopup.selected",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            },
+            "action": "dataSetSelectionChangeEventBomBom"
+        }
+    ],
+    "lifecycleHooks": {
+        "onMount": "getValuesFromPreferences",
+        "onUpdate": [ {
+        "action": "getValuesFromPreferences",
+        "observers": [ "viewModel.ctx.ep.scopeObject" ]
+    }]
+}
+}

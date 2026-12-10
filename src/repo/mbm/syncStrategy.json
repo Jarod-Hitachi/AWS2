@@ -1,0 +1,318 @@
+{
+  "schemaVersion": "1.0.0",
+  "syncStrategies": {
+    "syncFindFromEbomToMbom": {
+      "source": {
+        "view": "EbomTree",
+        "port": "selectionToFindPort"
+      },
+      "target": {
+        "view": "MbomTree",
+        "port": "findPort"
+      }
+    },
+    "syncFindFromMbomToEbom": {
+      "source": {
+        "view": "MbomTree",
+        "port": "selectionToFindPort"
+      },
+      "target": {
+        "view": "EbomTree",
+        "port": "findPort"
+      }
+    },
+    "syncFromMbomTreeToRecipe": {
+      "source": {
+        "view": "MbomTree",
+        "port": "singleSelectionPort"
+      },
+      "target": {
+        "view": "Mbm_MbomRecipe",
+        "port": "MbmRecipeTab_inputObject"
+      }
+    },
+    "syncFindFromCspToEbom": {
+      "source": {
+        "view": "MbmChangeSummary",
+        "port": "selectionToFindEbomPort"
+      },
+      "target": {
+        "view": "EbomTree",
+        "port": "findPort"
+      }
+    },
+    "syncFindFromCspToMbom": {
+      "source": {
+        "view": "MbmChangeSummary",
+        "port": "selectionToFindMbomPort"
+      },
+      "target": {
+        "view": "MbomTree",
+        "port": "findPort"
+      }
+    },
+    "syncFromEbomTreeToOverview": {
+      "source": {
+        "view": "EbomTree",
+        "port": "singleSelectionPort"
+      },
+      "target": {
+        "view": "Mbm_EbomOverview",
+        "port": "EpInformation_inputObject"
+      }
+    },
+    "syncFromEbomTreeToAttachment": {
+      "source": {
+        "view": "EbomTree",
+        "port": "singleSelectionAttachmentPort"
+      },
+      "target": {
+        "view": "Mbm_EbomAttachment",
+        "port": "EpInformation_inputObject"
+      }
+    },
+    "syncFromMbomTreeToOverview": {
+      "source": {
+        "view": "MbomTree",
+        "port": "singleSelectionPort"
+      },
+      "target": {
+        "view": "Mbm_MbomOverview",
+        "port": "EpInformation_inputObject"
+      }
+    },
+    "syncFromMbomTreeToAttachment": {
+      "source": {
+        "view": "MbomTree",
+        "port": "singleSelectionAttachmentPort"
+      },
+      "target": {
+        "view": "Mbm_MbomAttachment",
+        "port": "EpInformation_inputObject"
+      }
+    },
+    "syncFromEpAssignmentIndicationAssignedInListToMbmFindMultipleAssignedPopup": {
+      "source": {
+        "view": "EpAssignmentIndicationAssignedInList",
+        "port": "EpAssignmentIndicationAssignedInList_inScopeSingleSelectionPort"
+      },
+      "target": {
+        "view": "MbmFindMultipleAssignedPopup",
+        "port": "MbmFindMultipleAssignedPopup_inputObjectPort"
+      }
+    },
+    "syncFromFindMultipleAssignmentPopupToEbom": {
+      "source": {
+        "view": "MbmFindMultipleAssignedPopup",
+        "port": "MbmFindMultipleAssignedPopup_selectionToFindEbomPort"
+      },
+      "target": {
+        "view": "EbomTree",
+        "port": "findPort"
+      }
+    },
+    "syncFromFindMultipleAssignmentPopupToMbom": {
+      "source": {
+        "view": "MbmFindMultipleAssignedPopup",
+        "port": "MbmFindMultipleAssignedPopup_selectionToFindMbomPort"
+      },
+      "target": {
+        "view": "MbomTree",
+        "port": "findPort"
+      }
+    },
+    "syncEbomFromDetailContentPanelToMbm3DViewerContainer": {
+      "source": {
+        "view": "MbmEbomDetail",
+        "port": "MbmDetailContentPanel_updateContext"
+      },
+      "target": {
+        "view": "Mbm_Ebom3D",
+        "port": "Mbm3DViewerContainer_inputContext"
+      }
+    },
+    "syncMbomFromDetailContentPanelToMbm3DViewerContainer": {
+      "source": {
+        "view": "MbmMbomDetail",
+        "port": "MbmDetailContentPanel_updateContext"
+      },
+      "target": {
+        "view": "Mbm_Mbom3D",
+        "port": "Mbm3DViewerContainer_inputContext"
+      }
+    },
+    "syncUpdateMbmTaskBarContext": {
+      "source": {
+        "view": "MbmAlignment",
+        "port": "mbmAlignment_updateMbmTaskBarContextPort"
+      },
+      "target": {
+        "view": "MbmTaskBar",
+        "port": "mbmTaskBar_inputObjectPort"
+      }
+    },
+    "syncConfigurationPanelToEbomView": {
+      "source": {
+        "view": "EpStructureConfigurationFilterNav",
+        "port": "EpStructureConfigurationFilterNav_appliedConfigurationPort"
+      },
+      "target": {
+        "view": "MfeBomPanel_ebomContext",
+        "port": "MfeBomPanel_updateConfigurationObject"
+      }
+    },
+    "syncConfigurationPanelToMbomView": {
+      "source": {
+        "view": "EpStructureConfigurationFilterNav",
+        "port": "EpStructureConfigurationFilterNav_appliedConfigurationPort"
+      },
+      "target": {
+        "view": "MfeBomPanel_mbomContext",
+        "port": "MfeBomPanel_updateConfigurationObject"
+      }
+    },
+    "syncCustomVariantRuleConfigurationPanelToMbomView": {
+      "source": {
+        "view": "EpVariantConfiguration",
+        "port": "EpVariantConfiguration_appliedConfigurationPort"
+      },
+      "target": {
+        "view": "MfeBomPanel_mbomContext",
+        "port": "MfeBomPanel_updateCustomVariantRuleConfigurationObject"
+      }
+    },
+    "syncUpdateMbmEbomPartialCompare": {
+      "source": {
+        "view": "MbmPartialCompareBaner",
+        "port": "mbmPartialCompareBaner_partialCompareBanerFlags"
+      },
+      "target": {
+        "view": "EbomTree",
+        "port": "ebomTree_updatePartialCompareFlag"
+      }
+    },
+    "syncUpdateMbmMbomPartialCompare": {
+      "source": {
+        "view": "MbmPartialCompareBaner",
+        "port": "mbmPartialCompareBaner_partialCompareBanerFlags"
+      },
+      "target": {
+        "view": "MbomTree",
+        "port": "mbomTree_updatePartialCompareFlag"
+      }
+    },
+    "syncUpdatePageContextload": {
+      "source": {
+        "view": "EpTaskHeader",
+        "port": "EpTaskHeader_pageContextload"
+      },
+      "target": {
+        "view": "MbmSubLocation",
+        "port": "MbmSubLocation_updatePageContextload"
+      }
+    }
+  },
+  "syncStrategyHandlers": {
+    "syncFindFromEbomToMbomHandler": {
+      "id": "syncFindFromEbomToMbom",
+      "activeWhen": true
+    },
+    "syncFindFromMbomToEbomHandler": {
+      "id": "syncFindFromMbomToEbom",
+      "activeWhen": true
+    },
+    "syncFindFromCspToEbomHandler": {
+      "id": "syncFindFromCspToEbom",
+      "activeWhen": true
+    },
+    "syncFindFromCspToMbomHandler": {
+      "id": "syncFindFromCspToMbom",
+      "activeWhen": true
+    },
+    "syncFromEbomTreeToOverviewHandler": {
+      "id": "syncFromEbomTreeToOverview",
+      "activeWhen": true
+    },
+    "syncFromEbomTreeToAttachmentHandler": {
+      "id": "syncFromEbomTreeToAttachment",
+      "activeWhen": true
+    },
+    "syncFromMbomTreeToRecipeTabHandler": {
+      "id": "syncFromMbomTreeToRecipe",
+      "activeWhen": true
+    },
+    "syncFromMbomTreeToOverviewHandler": {
+      "id": "syncFromMbomTreeToOverview",
+      "activeWhen": true
+    },
+    "syncFromMbomTreeToAttachmentHandler": {
+      "id": "syncFromMbomTreeToAttachment",
+      "activeWhen": true
+    },
+    "syncFromEpAssignmentIndicationAssignedInListToMbmFindMultipleAssignedPopupHandler": {
+      "id": "syncFromEpAssignmentIndicationAssignedInListToMbmFindMultipleAssignedPopup",
+      "activeWhen": true
+    },
+    "syncFromFindMultipleAssignmentPopupToEbomHandler": {
+      "id": "syncFromFindMultipleAssignmentPopupToEbom",
+      "activeWhen": true
+    },
+    "syncFromFindMultipleAssignmentPopupToMbomHandler": {
+      "id": "syncFromFindMultipleAssignmentPopupToMbom",
+      "activeWhen": true
+    },
+    "syncEbomFromDetailContentPanelToMbm3DViewerContainerHandler": {
+      "id": "syncEbomFromDetailContentPanelToMbm3DViewerContainer",
+      "activeWhen": true
+    },
+    "syncMbomFromDetailContentPanelToMbm3DViewerContainerHandler": {
+      "id": "syncMbomFromDetailContentPanelToMbm3DViewerContainer",
+      "activeWhen": true
+    },
+    "syncUpdateMbmTaskBarContextHandler": {
+      "id": "syncUpdateMbmTaskBarContext",
+      "activeWhen": true
+    },
+    "syncUpdateMbmEbomPartialCompareHandler": {
+      "id": "syncUpdateMbmEbomPartialCompare",
+      "activeWhen": true
+    },
+    "syncUpdateMbmMbomPartialCompareHandler": {
+      "id": "syncUpdateMbmMbomPartialCompare",
+      "activeWhen": true
+    },
+    "syncConfigurationPanelToEbomHandler": {
+      "id": "syncConfigurationPanelToEbomView",
+      "activeWhen": {
+        "condition": "conditions.isEbomContext"
+      }
+    },
+    "syncConfigurationPanelToMbomHandler": {
+      "id": "syncConfigurationPanelToMbomView",
+      "activeWhen": {
+        "condition": "conditions.isMbomContext"
+      }
+    },
+    "syncUpdatePageContextloadHandler": {
+      "id": "syncUpdatePageContextload",
+      "activeWhen": true
+    },
+    "syncCustomVariantRuleConfigurationPanelToMbomHandler": {
+      "id": "syncCustomVariantRuleConfigurationPanelToMbomView",
+      "activeWhen": {
+        "condition": "conditions.isCustomVariantRule"
+      }
+    }
+  },
+  "conditions": {
+    "isEbomContext": {
+      "expression": "syncContext.sourceViewModel.ports.EpStructureConfigurationFilterNav_appliedConfigurationPort.syncObject.contextKey==='ebomContext'"
+    },
+    "isMbomContext": {
+      "expression": "syncContext.sourceViewModel.ports.EpStructureConfigurationFilterNav_appliedConfigurationPort.syncObject.contextKey==='mbomContext'"
+    },
+    "isCustomVariantRule": {
+      "expression": "syncContext.sourceViewModel.ports.EpVariantConfiguration_appliedConfigurationPort.syncObject.contextKey==='mbomContext' && syncContext.sourceViewModel.ports.EpVariantConfiguration_appliedConfigurationPort.syncObject.appliedConfig"
+    }
+  }
+}

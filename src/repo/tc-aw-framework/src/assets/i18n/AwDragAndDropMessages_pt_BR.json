@@ -1,0 +1,4 @@
+{
+    "dropFailed": "Não foi possível carregar \"{0}\". Isso pode ser devido a outro aplicativo que está usando o arquivo ou um problema de rede.",
+    "dropFailureDefaultRelation": "Arrastar tenta se relacionar com uma relação padrão que não seria exibida. Tente usar o comando Adicionar para escolher um tipo de relação que seria exibido."
+}

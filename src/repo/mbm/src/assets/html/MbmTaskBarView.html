@@ -1,0 +1,21 @@
+<div class="sw-row" exist-when="ctx.taskPageContext.cnObject">
+    <aw-separator exist-when="conditions.isTaskbarFullScreen" class="aw-mbm-taskBartSeparator" is-vertical="true">
+    </aw-separator>
+    <mbm-cn-indication sub-panel-context="{cnObject:ctx.taskPageContext.cnObject, cnName:ctx.taskPageContext.cnName }">
+    </mbm-cn-indication>
+</div>
+<aw-separator exist-when="conditions.isTrackingCnEnabled" class="aw-vertical-separator aw-epHeader-separator" is-vertical="true"></aw-separator>
+<mbm-accountability-check-settings exist-when="conditions.isShowAssignmentState && !conditions.isPartialCompareActive"></mbm-accountability-check-settings>
+<div exist-when="conditions.isShowAssignmentState && !conditions.isPartialCompareActive">
+    <mbm-assignment-state-toggle sub-panel-context="data.mbmTaskBarContext">
+    </mbm-assignment-state-toggle>
+</div>
+<div exist-when="conditions.isPartialCompareActive">
+    <mbm-partial-compare-baner selected-nodes="{{data.mbmTaskBarContext.partialComapareInfo.selectedNodes}}"
+        context-key="{{data.mbmTaskBarContext.partialComapareInfo.contextKey}}"
+        refresh="{{data.mbmTaskBarContext.partialComapareInfo.refresh}}"
+        refresh-lable="{{data.mbmTaskBarContext.partialComapareInfo.refreshLable}}"
+        dismiss="{{data.mbmTaskBarContext.partialComapareInfo.dismiss}}"
+        dismiss-lable="{{data.mbmTaskBarContext.partialComapareInfo.dismissLable}}">
+    </mbm-partial-compare-baner>
+</div>

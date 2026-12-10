@@ -1,0 +1,16 @@
+{
+    "copyObjectToClipboard": "{0} 已复制到剪贴板。",
+    "epCopySingleSuccessful": "\"{0}\" 已复制到剪贴板。",
+    "epCopyMultipleSuccessful": "{0} 个选定对象已复制到剪贴板。",
+    "epCmdPasteIntoTitle": "粘贴至",
+    "epCmdPasteGroupTitle": "粘贴",
+    "epCmdPasteBeforeTitle": "之前粘贴",
+    "epCmdPasteAfterTitle": "之后粘贴",
+    "epPasteRefPartsTitle": "粘贴为引用",
+    "epPasteRefPartsDescription": "将对象作为引用零件指派。",
+    "epPasteRefPartsCriteria": "粘贴前，应先从 EBOM-MBOM 对应任务页中的 MBOM 结构中复制对象。",
+    "epPasteInspectionDefinitionPartsTitle": "粘贴为检查",
+    "epPasteInspectionDefinitionPartsDescription": "将检查定义对象指派为检查零件。",
+    "epPasteInspectionDefinitionPartsCriteria": "粘贴之前，应从相关对象页面的“控制计划”结构中复制对象。",
+    "epCutCopyMultipleObjectsMessage": "仅当对象具有相同的父项时，才能剪切或复制对象。"
+}

@@ -1,0 +1,20 @@
+{
+  "multiBOMManager": {
+    "type": "subLocation",
+    "url": "/multiBOMManager",
+    "parent": "easyplan",
+    "abstract": false,
+    "view": "MbmSubLocation",
+    "params": {
+      "cmdArg": {
+        "array": true
+      },
+      "tracking_cn": null,
+      "impacting_cn": null,
+      "cc_uid": null,
+      "ebomPCI": null,
+      "mbomPCI": null
+    },
+    "reloadOnSearch": false
+  }
+}

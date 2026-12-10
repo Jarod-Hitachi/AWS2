@@ -1,0 +1,14 @@
+{
+    "showTimeStudiesCmdTitle": "時間スタディを表示",
+    "hideTimeStudiesCmdTitle": "時間スタディを非表示",
+    "noStudiesInStation": "選択したステーションに対する時間スタディがありません。",
+    "selectStation": "プロセスステーションを選択して、その時間スタディを表示します。",
+    "timeStudiesTitle": "時間スタディ",
+    "timeStudyTitlePageTitle": "時間スタディ",
+    "utilization": "稼働率",
+    "createTimeStudyCmdTitle": "時間スタディを作成",
+    "createTimeStudyCmdDescription": "新しい時間スタディを作成して、そのプロパティを作成します。",
+    "publishFromTimeStudyCmdTitle": "スタディからパブリッシュ",
+    "synchronizeToTimeStudyCmdTitle": "スタディに同期"
+}
+

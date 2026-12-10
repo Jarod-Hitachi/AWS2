@@ -1,0 +1,8 @@
+{
+    "gmc_detail": {
+        "url": "/gmc_detail",
+        "data": {},
+        "view": "gmc_detail",
+        "dependencies": []
+    }
+}

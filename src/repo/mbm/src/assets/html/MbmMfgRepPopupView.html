@@ -1,0 +1,23 @@
+<div class="sw-row aw-layout-panelTitle aw-layout-panelTitleContainer ">
+    {{i18n.mbmMfgRepPopupTitle}}
+</div>
+<aw-panel aw-class="{'aw-mbm-animationRight': data.isAnimationNeeded}" aw-repeat="mfeRep : data.mfeRepInfo" exist-when="mfeRep.isCurrentViewToShow">
+    <aw-panel-header>
+        <div>{{mfeRep.mfgDialogTitle}}</div>
+        <aw-i18n exist-when="mfeRep.relatedMfgRep.length > 1">i18n.mbmMfgRepDialogSelectionDesc</aw-i18n>
+    </aw-panel-header>
+    <aw-panel-body class="aw-mbm-mfgRepContainer">
+        <aw-radiobutton class="sw-column" prop="data.mbmMfgRepMbomWithOption" list="data.mbmMfgRepMbomWithOptionValues.dbValue" exist-when="conditions.IsMbmUseEBOMAsIsEnable" action="mbmMfgRepMbomOptionSelection"></aw-radiobutton>
+        <aw-scrollpanel class="aw-mbm-mfgRepPopupContent">
+            <aw-list class="aw-mbm-mfgRepPopupList" dataprovider="data.dataProviders.mfeRepProvider" enable-when="!conditions.isEbomOptionSelected||!conditions.IsMbmUseEBOMAsIsEnable">
+                <aw-default-cell vmo="item"> </aw-default-cell>
+            </aw-list>
+        </aw-scrollpanel>
+        <aw-radiobutton class="sw-column" prop="data.mbmMfgRepEbomOption" list="data.mbmMfgRepEbomOptionValues.dbValue" exist-when="conditions.IsMbmUseEBOMAsIsEnable" action="mbmMfgRepEbomOptionSelection"></aw-radiobutton>
+    </aw-panel-body>
+    <aw-panel-footer>
+        <aw-button class="small" size="auto" button-type="base" action="closeAction">{{i18n.mbmCancel}}</aw-button>
+        <aw-button class="small" exist-when="data.isNextMfgRepPresent" action="nextAction" enable-when="conditions.isEbomOptionSelected || conditions.isMbmMfgRepMbomSelected" size="auto" button-type="accent-high-contrast">{{i18n.nextButtonLabel}}</aw-button>
+        <aw-button class="small" exist-when="!data.isNextMfgRepPresent" action="assignMfgRep" enable-when="conditions.isEbomOptionSelected || conditions.isMbmMfgRepMbomSelected" size="auto">{{i18n.assignButtonLabel}}</aw-button>
+    </aw-panel-footer>
+</aw-panel>

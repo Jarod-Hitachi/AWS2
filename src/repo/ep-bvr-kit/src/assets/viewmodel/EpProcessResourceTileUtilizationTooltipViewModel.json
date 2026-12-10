@@ -1,0 +1,30 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "data": {
+     
+    },
+    "actions": {
+        "render":{
+            "method": "epProcessResourceTileUtilizationTooltipRender",
+            "deps": "js/epProcessResourceTileUtilizationTooltipService"
+        }
+    },
+    "lifecycleHooks": {
+        "render": "render"
+    },
+    "i18n": {
+        "taktTime": ["BalancingMessages"],
+        "range": ["BalancingMessages"],
+        "available": ["BalancingMessages"],
+        "currentAllocation": ["BalancingMessages"],
+        "withinRange": ["BalancingMessages"],
+        "exceedingThreshold": ["BalancingMessages"],
+        "belowThreshold": ["BalancingMessages"],
+        "exceedingTaktTime": ["BalancingMessages"]
+    }
+}

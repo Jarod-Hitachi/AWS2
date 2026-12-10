@@ -1,0 +1,743 @@
+{
+    "schemaVersion": "1.0.0",
+    "ports": {
+        "mbmAlignment_updateMbmTaskBarContextPort": {
+            "syncObject": {}
+        }
+    },
+    "data": {
+        "awSubLocationPref": {
+            "hideRightWall": true
+        },
+        "eBomContext": {
+            "initialValues": {
+                "configContext": {},
+                "displayToggleOptions": {},
+                "supportedFeatures": {},
+                "productContextInfo": {},
+                "readOnlyFeatures": {},
+                "currentState": {},
+                "mbmFocusModeSelected": false,
+                "previousState": {},
+                "transientRequestPref": {},
+                "persistentRequestPref": {
+                    "defaultClientScopeUri": "Mbm0EbomManagement",
+                    "savedSessionMode": "ignore",
+                    "splitMode": "true",
+                    "openWPMode": "ebom_only"
+                },
+                "disabledFeatures": [],
+                "showTopNode": true,
+                "viewKey": "ebomContext",
+                "unifiedInContextSearchConfig": {
+                    "disableSearchScope": false,
+                    "selectSearchScopeCheckbox": false,
+                    "showSearchScopeOnleafNode": false
+                }
+            },
+            "meta": {}
+        },
+        "mBomContext": {
+            "initialValues": {
+                "configContext": {},
+                "displayToggleOptions": {},
+                "supportedFeatures": {},
+                "productContextInfo": {},
+                "readOnlyFeatures": {},
+                "currentState": {},
+                "mbmFocusModeSelected": false,
+                "previousState": {},
+                "transientRequestPref": {},
+                "persistentRequestPref": {
+                    "defaultClientScopeUri": "Mbm0MbomManagement",
+                    "savedSessionMode": "ignore",
+                    "splitMode": "true",
+                    "openWPMode": "mbom_only"
+                },
+                "disabledFeatures": [],
+                "viewKey": "mbomContext",
+                "unifiedInContextSearchConfig": {
+                    "disableSearchScope": false,
+                    "selectSearchScopeCheckbox": false,
+                    "showSearchScopeOnleafNode": false
+                }
+            },
+            "meta": {}
+        },
+        "cspContext": {
+            "initialValues": {
+                "isLoadingComplete": false,
+                "infocusTileCount": 0,
+                "outfocusTileCount": 0,
+                "noAssignmentScopeCount": 0,
+                "isLoadingInProgress": false,
+                "isSubContextChangeLoaded": false,
+                "changeSummaries": null,
+                "changeNoticeInfo": null,
+                "scopeList": null
+            },
+            "meta": {}
+        },
+        "_ebomSublocation": {
+            "contextKey": "ebomContext",
+            "tabSetId": "ebomContext",
+            "dataProviderName": "ebomDataProvider",
+            "gridId": "ebomTreeTable",
+            "name": "multiBOMManager:ebomContextSublocation",
+            "clientScopeURI": "Mbm0EbomManagement",
+            "nameToken": "multiBOMManager:ebomContextSublocation",
+            "policy": "/policies/mbmPropertyPolicy.json",
+            "viewBase": "Ebom",
+            "requestPref": {
+                "savedSessionMode": "ignore",
+                "openWPMode": "ebom_only"
+            },
+            "useAutoBookmark": false,
+            "selectionQueryParamKey": "c_uid",
+            "showTopNode": true,
+            "showXrt": false,
+            "viewModes": {
+                "TreeView": {
+                    "primaryWorkArea": "tree",
+                    "secondaryWorkArea": false
+                }
+            },
+            "defaultDisplayMode": "TreeView",
+            "displayLabel": {
+                "text": "{{i18n.mbmEbom}}",
+                "separator": "|"
+            },
+            "unifiedInContextSearchTitle": "{{i18n.mbmFindInEBOM}}",
+            "structureKey": "epTaskPageContext.ebomStructure",
+            "configurationTitle": "{{i18n.ebomStructureConfigurationPanelTitle}}",
+            "urlParams": {
+                "productContextQueryParamKey": "ebomPCI",
+                "rootQueryParamKey": "cc_uid",
+                "subsetFilterParamKey": "filter"
+            },
+            "awSubLocationPref": {
+                "hideNavigationArea": true,
+                "hideRightWall": true,
+                "hideToolsAndInfoArea": true,
+                "hideFooter": true,
+                "orientation": "HORIZONTAL"
+            },
+            "context": {
+                "search": {
+                    "hideInContentSearchBox": true
+                }
+            }
+        },
+        "_mbomSublocation": {
+            "contextKey": "mbomContext",
+            "tabSetId": "mbomContext",
+            "dataProviderName": "mbomDataProvider",
+            "gridId": "mbomTreeTable",
+            "name": "multiBOMManager:mbomContextSublocation",
+            "clientScopeURI": "Mbm0MbomManagement",
+            "nameToken": "multiBOMManager:mbomContextSublocation",
+            "policy": "/policies/mbmPropertyPolicy.json",
+            "viewBase": "Mbom",
+            "requestPref": {
+                "savedSessionMode": "ignore",
+                "openWPMode": "mbom_only"
+            },
+            "useAutoBookmark": false,
+            "selectionQueryParamKey": "c_uid",
+            "showTopNode": true,
+            "showXrt": false,
+            "viewModes": {
+                "TreeView": {
+                    "primaryWorkArea": "tree",
+                    "secondaryWorkArea": false
+                }
+            },
+            "defaultDisplayMode": "TreeView",
+            "displayLabel": {
+                "text": "{{i18n.mbmMbom}}",
+                "separator": "|"
+            },
+            "unifiedInContextSearchTitle": "{{i18n.mbmFindInMBOM}}",
+            "structureKey": "epTaskPageContext.mbomStructure",
+            "configurationTitle": "{{i18n.mbomStructureConfigurationPanelTitle}}",
+            "urlParams": {
+                "productContextQueryParamKey": "mbomPCI",
+                "rootQueryParamKey": "cc_uid",
+                "subsetFilterParamKey": "filter2"
+            },
+            "awSubLocationPref": {
+                "hideNavigationArea": true,
+                "hideRightWall": true,
+                "hideToolsAndInfoArea": true,
+                "hideFooter": true,
+                "orientation": "HORIZONTAL"
+            },
+            "context": {
+                "search": {
+                    "hideInContentSearchBox": true
+                }
+            }
+        },
+        "ebomDetailsContentConfig": {
+            "tabs": [
+                {
+                    "name": "{{i18n.mbm3DTitle}}",
+                    "tabKey": "Mbm3DViewerContainer",
+                    "selectedTab": false,
+                    "contextKey": "ebomContext",
+                    "viewId": "Mbm_Ebom3D",
+                    "visible": true,
+                    "viewerSecurityMarkerHandlerFnKey": "mbmSecurityMarkingFun"
+                },
+                {
+                    "name": "{{i18n.mbmOverViewTitle}}",
+                    "contextKey": "ebomContext",
+                    "tabKey": "Mbm_EbomOverview",
+                    "viewName": "MbmOverview",
+                    "selectedTab": true,
+                    "xrtType": "SUMMARY",
+                    "viewId": "Mbm_EbomOverview",
+                    "visible": true,
+                    "noElementSelectedMessageForXRT": [
+                        {
+                            "text": "{{i18n.mbmOverviewNoSelectionEBOMMessage}}"
+                        }
+                    ]
+                },
+                {
+                    "name": "{{i18n.mbmAttachmentsTitle}}",
+                    "contextKey": "ebomContext",
+                    "tabKey": "Mbm_EbomAttachment",
+                    "viewName": "MbmAttachment",
+                    "selectedTab": false,
+                    "xrtType": "SUMMARY",
+                    "viewId": "Mbm_EbomAttachment",
+                    "visible": true,
+                    "noElementSelectedMessageForXRT": [
+                        {
+                            "text": "{{i18n.mbmOverviewNoSelectionEBOMMessage}}"
+                        }
+                    ]
+                }
+            ]
+        },
+        "mbomDetailsContentConfig": {
+            "tabs": [
+                {
+                    "name": "{{i18n.mbm3DTitle}}",
+                    "tabKey": "Mbm3DViewerContainer",
+                    "selectedTab": false,
+                    "contextKey": "mbomContext",
+                    "viewId": "Mbm_Mbom3D",
+                    "visible": true,
+                    "viewerSecurityMarkerHandlerFnKey": "mbmSecurityMarkingFun"
+                },
+                {
+                    "name": "{{i18n.mbmOverViewTitle}}",
+                    "contextKey": "mbomContext",
+                    "tabKey": "Mbm_MbomOverview",
+                    "viewName": "MbmOverview",
+                    "selectedTab": true,
+                    "xrtType": "SUMMARY",
+                    "recipeContext": "ebomContext",
+                    "viewId": "Mbm_MbomOverview",
+                    "visible": true,
+                    "noElementSelectedMessageForXRT": [
+                        {
+                            "text": "{{i18n.mbmOverviewNoSelectionMBOMMessage}}"
+                        }
+                    ]
+                },
+                {
+                    "name": "{{i18n.mbmAttachmentsTitle}}",
+                    "contextKey": "mbomContext",
+                    "tabKey": "Mbm_MbomAttachment",
+                    "viewName": "MbmAttachment",
+                    "selectedTab": false,
+                    "xrtType": "SUMMARY",
+                    "viewId": "Mbm_MbomAttachment",
+                    "visible": true,
+                    "noElementSelectedMessageForXRT": [
+                        {
+                            "text": "{{i18n.mbmOverviewNoSelectionMBOMMessage}}"
+                        }
+                    ]
+                },
+                {
+                    "name": "{{i18n.mbmBomRecipes}}",
+                    "contextKey": "mbomContext",
+                    "tabKey": "Mbm_MbomRecipe",
+                    "viewName": "MbmRecipeTab",
+                    "selectedTab": false,
+                    "xrtType": "SUMMARY",
+                    "recipeContext": "ebomContext",
+                    "visible": "{{ctx.preferences.MBMEnableRecipeBasedAssignments[0] === 'true'}}",
+                    "viewId": "Mbm_MbomRecipe",
+                    "noElementSelectedMessage": [
+                        {
+                            "text": "{{i18n.mbmOverviewNoSelectionMBOMMessage}}"
+                        }
+                    ]
+                }
+            ]
+        },
+        "configurationChipsData": {
+            "initialValues": {},
+            "meta": {}
+        }
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "ctx": {
+        "aceActiveContext": null,
+        "fullscreenDisabled": false,
+        "ebomContext": {
+            "fullscreen": false
+        },
+        "mbomContext": {
+            "fullscreen": false
+        },
+        "epPageContext": {
+            "showValidationPanel": false
+        },
+        "epValidationContext": {
+            "epValidationInput": null
+        },
+        "showChangeSummaryPanel": "false"
+    },
+    "actions": {
+        "resetFullScreen": {
+            "actionType": "JSFunction",
+            "method": "updateCtx",
+            "deps": "js/appCtxService",
+            "inputData": {
+                "name": "taskbarfullscreen",
+                "value": "false"
+            }
+        },
+        "mbmInitializeMbmAlignmentPanel": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "mbmClearOnDemandCompare"
+                },
+                {
+                    "action": "mbmInitializeDetailsLayout"
+                },
+                {
+                    "action": "mbmInitializeCSPLayout"
+                },
+                {
+                    "action": "mbmInitializeEbomScopeData"
+                },
+                {
+                    "action": "mbmInitializeMbomScopeData"
+                },
+                {
+                    "action": "initializeMbmTaskBarInfo"
+                },
+                {
+                    "action": "updateMbmTaskBarContext"
+                },
+                {
+                    "action": "initialize3DFullScreenParams"
+                },
+                {
+                    "action": "initialiseConfigurationChips"
+                }
+            ]
+        },
+        "mbmClearOnDemandCompare": {
+            "actionType": "JSFunction",
+            "method": "setCompareToggleSelectionToLocalStorage",
+            "inputData":{
+                "selected": false
+            },
+            "deps": "js/mbmOnDemandCompareService"
+        },
+        "mbmInitializeDetailsLayout": {
+            "actionType": "JSFunction",
+            "method": "initializeDetailsLayout",
+            "inputData": {
+                "targetContext": "{{subPanelContext.mbmContext}}"
+            },
+            "deps": "js/mbmAlignmentService"
+        },
+        "mbmInitializeCSPLayout": {
+            "actionType": "JSFunction",
+            "method": "setOpenWithChangeNotice",
+            "inputData": {
+                "targetContext": "{{subPanelContext.mbmContext}}",
+                "cnObject": "{{subPanelContext.cnObject}}"
+            },
+            "deps": "js/mbmAlignmentService"
+        },
+        "mbmInitializeEbomScopeData": {
+            "actionType": "JSFunction",
+            "method": "initializeFocusData",
+            "inputData": {
+                "mbmContext": "{{props.subPanelContext.mbmContext}}",
+                "contextKey": "{{data._ebomSublocation.contextKey}}",
+                "criteriaType": "MbmShowScopedLinesInEbom"
+            },
+            "deps": "js/mbmTreeService"
+        },
+        "mbmInitializeMbomScopeData": {
+            "actionType": "JSFunction",
+            "method": "initializeFocusData",
+            "inputData": {
+                "mbmContext": "{{props.subPanelContext.mbmContext}}",
+                "contextKey": "{{data._mbomSublocation.contextKey}}",
+                "criteriaType": "MbmShowScopedLinesInMbom"
+            },
+            "deps": "js/mbmTreeService"
+        },
+        "registerSecurityMarkingHandler": {
+            "actionType": "JSFunction",
+            "method": "registerSecurityMarkingHandler",
+            "inputData": {
+                "securityMarkingFunName": "mbmSecurityMarkingFun"
+            },
+            "deps": "js/epSecurityMarkingService"
+        },
+        "cleanMbmAlignentPanel": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "resetState"
+                },
+                {
+                    "action": "removeSecurityMarkingHandler"
+                },
+                {
+                    "action": "clearSavedMarkings"
+                },
+                {
+                    "action": "resetFullScreen"
+                }
+            ]
+        },
+        "resetState": {
+            "actionType": "JSFunction",
+            "method": "resetState",
+            "deps": "js/mbmTreeService"
+        },
+        "activateEbomView": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "ace.activateWindow",
+                        "eventData": {
+                            "key": "{{data._ebomSublocation.contextKey}}"
+                        },
+                        "condition": "ctx.aceActiveContext.key !== data._ebomSublocation.contextKey"
+                    }
+                ]
+            }
+        },
+        "activateMbomView": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "ace.activateWindow",
+                        "eventData": {
+                            "key": "{{data._mbomSublocation.contextKey}}"
+                        },
+                        "condition": "ctx.aceActiveContext.key !== data._mbomSublocation.contextKey"
+                    }
+                ]
+            }
+        },
+        "removeSecurityMarkingHandler": {
+            "actionType": "JSFunction",
+            "method": "removeSecurityMarkingHandlerFn",
+            "inputData": {
+                "securityMarkingFunName": "mbmSecurityMarkingFun"
+            },
+            "deps": "js/viewerSecurityMarkingService"
+        },
+        "clearSavedMarkings": {
+            "actionType": "JSFunction",
+            "method": "unRegisterCtx",
+            "inputData": {
+                "name": "ackSecurityMarkings"
+            },
+            "deps": "js/appCtxService"
+        },
+        "initializeMbmTaskBarInfo": {
+            "actionType": "JSFunction",
+            "method": "updateValueInData",
+            "inputData": {
+                "taskBarInfo": "{{subPanelContext.mbmTaskBarContext}}",
+                "mbmContext": "{{subPanelContext.mbmContext}}",
+                "onDemandCompareSelection": "onDemandCompareSelection"
+            },
+            "outputData": {
+                "mbmTaskBarContext": ""
+            },
+            "deps": "js/mbmTaskBarService"
+        },
+        "updateMbmTaskBarContext": {
+            "actionType": "Sync",
+            "inputData": {
+                "port": "mbmAlignment_updateMbmTaskBarContextPort",
+                "syncObject": "{{data.mbmTaskBarContext}}"
+            }
+        },
+        "handleOnDemandCompareToggleStateChange": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "loadCompareInfo",
+                    "condition": "conditions.isOnDemandCompareToggleOn"
+                },
+                {
+                    "action": "clearStatusFromNode",
+                    "condition": "conditions.isOnDemandCompareToggleOff"
+                }
+            ]
+        },
+        "loadCompareInfo": {
+            "actionType": "JSFunctionAsync",
+            "method": "performCompare",
+            "inputData": {
+                "mbmContext": "{{subPanelContext.mbmContext}}",
+                "isOpenWithCsp": "{{subPanelContext.mbmContext.isOpenWithCsp}}",
+                "changeNoticeInfo": "{{data.cspContext.changeNoticeInfo}}",
+                "mode": "DoFreshCompare"
+            },
+            "deps": "js/mbmCompareService"
+        },
+        "clearStatusFromNode": {
+            "actionType": "JSFunction",
+            "method": "clearStatusFromNode",
+            "inputData": {
+                "mbmContext": "{{subPanelContext.mbmContext}}",
+                "contextKeys": [
+                    "ebomContext",
+                    "mbomContext"
+                ]
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "mbomTreeTable.plTable.clientRefresh"
+                    },
+                    {
+                        "name": "ebomTreeTable.plTable.clientRefresh"
+                    }
+                ]
+            },
+            "deps": "js/mbmTreeService"
+        },
+        "initialize3DFullScreenParams": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "mbmMbom3DViewerExitFullScreenInitialization"
+                },
+                {
+                    "action": "mbmEbom3DViewerExitFullScreenInitialization"
+                }
+            ]
+        },
+        "mbmMbom3DViewerExitFullScreenInitialization": {
+            "actionType": "modifyCtx",
+            "inputData": {
+                "methodType": "updatePartial",
+                "name": "mbomContext",
+                "path": "mbomContext.fullscreen",
+                "value": false
+            }
+        },
+        "mbmEbom3DViewerExitFullScreenInitialization": {
+            "actionType": "modifyCtx",
+            "inputData": {
+                "methodType": "updatePartial",
+                "name": "ebomContext",
+                "path": "ebomContext.fullscreen",
+                "value": false
+            }
+        },
+        "initialiseConfigurationChips": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetContext": "{{fields.configurationChipsData}}",
+                "updatedValues": {
+                    "ebomStructure": "{{ctx.epPageContext.ebomStructure}}",
+                    "ebomPCI": "{{ctx.epTaskPageContext.ebomPCI}}",
+                    "ebomStructureConfigFlags": "{{ctx.epTaskPageContext.ebomStructureConfigFlags}}",
+                    "mbomStructure": "{{ctx.epPageContext.mbomStructure}}",
+                    "mbomPCI": "{{ctx.epTaskPageContext.mbomPCI}}",
+                    "mbomStructureConfigFlags": "{{ctx.epTaskPageContext.mbomStructureConfigFlags}}",
+                    "processStructure": "{{ctx.epPageContext.processStructure}}",
+                    "processPCI": "{{ctx.epTaskPageContext.processPCI}}",
+                    "processStructureConfigFlags": "{{ctx.epTaskPageContext.processStructureConfigFlags}}",
+                    "rootPlant": "{{ctx.epPageContext.rootPlant}}",
+                    "plantPCI": "{{ctx.epTaskPageContext.plantPCI}}",
+                    "rootPlantConfigFlags": "{{ctx.epTaskPageContext.rootPlantConfigFlags}}"
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "ep.pageContext.changed",
+            "action": "initialiseConfigurationChips"
+        }
+    ],
+    "lifecycleHooks": {
+        "onMount": "mbmInitializeMbmAlignmentPanel",
+        "onUnmount": "cleanMbmAlignentPanel",
+        "onUpdate": [
+            {
+                "action": "handleOnDemandCompareToggleStateChange",
+                "observers": [
+                    "props.subPanelContext.mbmTaskBarContext.mbmOnDemandCompareInfo.OnDemandCompareSelected"
+                ]
+            },
+            {
+                "action": "updateMbmTaskBarContext",
+                "observers": [
+                    "props.subPanelContext.mbmTaskBarContext.partialComapareInfo.showPartialCompareBaner"
+                ]
+            }
+        ]
+    },
+    "conditions": {
+        "isEbom3DViewerInitialize": {
+            "expression": "subPanelContext.mbmContext.detailsContentState.ebomContext.initialize3DViewer"
+        },
+        "showEbomDetails": {
+            "expression": "subPanelContext.mbmContext.detailsContentState.ebomContext.showDetails"
+        },
+        "hideEbomDetails": {
+            "expression": "!subPanelContext.mbmContext.detailsContentState.ebomContext.showDetails"
+        },
+        "showEbomDetailsOnBottom": {
+            "expression": "conditions.showEbomDetails && subPanelContext.mbmContext.detailsContentState.ebomContext.showOnBottom"
+        },
+        "showEbomDetailsOnSide": {
+            "expression": "conditions.showEbomDetails && subPanelContext.mbmContext.detailsContentState.ebomContext.showOnSide"
+        },
+        "hideEbomGridContent": {
+            "expression": "(conditions.showEbomDetailsOnBottom || conditions.showEbomDetailsOnSide) && ctx.ebomContext.fullscreen === true"
+        },
+        "isMbom3DViewerInitialize": {
+            "expression": "subPanelContext.mbmContext.detailsContentState.mbomContext.initialize3DViewer"
+        },
+        "showMbomDetails": {
+            "expression": "subPanelContext.mbmContext.detailsContentState.mbomContext.showDetails"
+        },
+        "hideMbomDetails": {
+            "expression": "!subPanelContext.mbmContext.detailsContentState.mbomContext.showDetails"
+        },
+        "showMbomDetailsOnBottom": {
+            "expression": "conditions.showMbomDetails && subPanelContext.mbmContext.detailsContentState.mbomContext.showOnBottom"
+        },
+        "showMbomDetailsOnSide": {
+            "expression": "conditions.showMbomDetails && subPanelContext.mbmContext.detailsContentState.mbomContext.showOnSide"
+        },
+        "hideMbomGridContent": {
+            "expression": "(conditions.showMbomDetailsOnBottom || conditions.showMbomDetailsOnSide) && ctx.mbomContext.fullscreen === true"
+        },
+        "isOnDemandCompareToggleOn": {
+            "expression": "props.subPanelContext.mbmTaskBarContext.mbmOnDemandCompareInfo.OnDemandCompareSelected === true"
+        },
+        "isOnDemandCompareToggleOff": {
+            "expression": "props.subPanelContext.mbmTaskBarContext.mbmOnDemandCompareInfo.OnDemandCompareSelected === false"
+        },
+        "isValidationMode": {
+            "expression": {
+                "$source": "ctx.epPageContext.showValidationPanel",
+                "$query": {
+                    "$eq": true
+                }
+            }
+        },
+        "isVariantConfigurationMode": {
+            "expression": {
+                "$source": "ctx.epPageContext.showVariantConfigurationPanel",
+                "$query": {
+                    "$eq": true
+                }
+            }
+        },
+        "isPanelActive": {
+            "expression": {
+                "$or": [
+                    {
+                        "$source": "conditions.isValidationMode",
+                        "$query": {
+                            "$eq": true
+                        }
+                    },
+                    {
+                        "$source": "conditions.isVariantConfigurationMode",
+                        "$query": {
+                            "$eq": true
+                        }
+                    }
+                ]
+            }
+        },
+        "isChangeManagementPanelViewAllowed": {
+            "expression": {
+                "$source": "subPanelContext.mbmContext.isOpenWithCsp",
+                "$query": {
+                    "$eq": true
+                }
+            }
+        },
+        "showChangeSummaryPanelCondition": {
+            "expression": "ctx.showChangeSummaryPanel === 'true'"
+        }
+    },
+    "i18n": {
+        "mbmEbom": [
+            "mbmMessages"
+        ],
+        "mbmMbom": [
+            "mbmMessages"
+        ],
+        "mbm3DTitle": [
+            "mbmMessages"
+        ],
+        "mbmOverViewTitle": [
+            "mbmMessages"
+        ],
+        "mbmAttachmentsTitle": [
+            "mbmMessages"
+        ],
+        "mbmOverviewNoSelectionEBOMMessage": [
+            "mbmMessages"
+        ],
+        "mbmOverviewNoSelectionMBOMMessage": [
+            "mbmMessages"
+        ],
+        "mbmFindInEBOM": [
+            "mbmMessages"
+        ],
+        "mbmFindInMBOM": [
+            "mbmMessages"
+        ],
+        "ebomStructureConfigurationPanelTitle": [
+            "structureConfigurationMessages"
+        ],
+        "mbomStructureConfigurationPanelTitle": [
+            "structureConfigurationMessages"
+        ],
+        "mbmBomRecipes": [
+            "mbmMessages"
+        ]
+    }
+}

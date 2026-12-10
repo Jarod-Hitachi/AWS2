@@ -1,0 +1,112 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "_sublocation": {
+            "name": "com.siemens.splm.client.changeBomOccmgmt:ChangeBOMSubLocation",
+            "label": {
+                "source": "/i18n/changeMultiBomMessages",
+                "key": "changeBomTitle"
+            },
+            "awSubLocationPref":{
+                "showToggleWorkAreaHeader":true,
+                "expandedWorkAreaHeader":true
+            },
+            "clientScopeURI": "ChangeBom",
+            "enableOccMgmtCommands": true,
+            "pageIdForContent": "tc_xrt_BOM",
+            "locationSupportsExpansionStateCaching": false,
+            "nameToken": "com.siemens.splm.client.changeBomOccmgmt:ChangeBOMSubLocation",
+            "policy": "/policies/occMgmtPropertyPolicy.json",
+            "viewBase": "occMgmt",
+            "editContext": "occDataProvider",
+            "contextKey": "occmgmtContext",
+            "tabSetId": "occmgmtContext",
+            "supportedLayouts": [ "Awp0SinglePaneLayout", "Awp0LeftRightLayout" ],
+            "enableTypeBasedLayouts": true,
+            "useAutoBookmark": false,
+            "dataProviderName": "occDataProvider",
+            "requestPref": {},
+            "locationSupportsJitterFreePropLoad": true,
+            "gridId": "occTreeTable",
+            "selectionQueryParamKey": "c_uid",
+            "editSupportParamKeys": [ "c_uid", "o_uid", "spageId", "pci_uid" ],
+            "urlParams": {
+                "selectionQueryParamKey": "c_uid",
+                "openStructureQueryParamKey": "o_uid",
+                "rootQueryParamKey": "uid",
+                "productContextQueryParamKey": "pci_uid",
+                "csidQueryParamKey": "c_csid",
+                "secondaryPageIdQueryParamKey": "spageId",
+                "topElementQueryParamKey": "t_uid",
+                "pageIdQueryParamKey": "pageId",
+                "recipeParamKey": "recipe",
+                "subsetFilterParamKey": "filter",
+                "alternatePwaKey": "altPwa",
+                "alternatePwa2Key" : "altPwa_2"
+            },
+            "context": {
+                "commandContextParameters": [ "filter", "recipe" ],
+                "search": {
+                    "hideInContentSearchBox": true
+                }
+            },
+            "viewModes": {
+                "TreeSummaryView": {
+                    "primaryWorkArea": "tree",
+                    "secondaryWorkArea": true
+                },
+                "TreeView": {
+                    "primaryWorkArea": "tree",
+                    "secondaryWorkArea": false
+                }
+            },
+            "defaultDisplayMode": "TreeView"
+        },
+        "occContext": {
+            "initialValues": {
+                "configContext": {},
+                "displayToggleOptions": {},
+                "supportedFeatures": {},
+                "productContextInfo": {},
+                "readOnlyFeatures": {
+                    "Fgf0OrganizationSchemeFeature": true
+                },
+                "currentState": {},
+                "previousState": {},
+                "transientRequestPref": {},
+                "persistentRequestPref": { "defaultClientScopeUri": "ChangeBom" },
+                "disabledFeatures": [],
+                "viewKey": "occmgmtContext",
+                "isRestoreOptionApplicableForProduct": false
+            },
+            "meta": {}
+        }
+    },
+    "actions":{
+        "initializeECNBomView": {
+            "actionType": "JSFunction",
+            "method": "markECNInteracted",
+            "inputData":{
+                "subPanelContext":"{{props.subPanelContext}}"
+            },
+            "deps": "js/Cm1ChangeBomUtils"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initializeECNBomView"
+    },
+    "conditions": {},
+    "ctx": {
+        "splitView": {
+            "mode": "null"
+        }
+    },
+    "i18n": {
+        "nothingHere": [
+            "changeMultiBomMessages"
+        ],
+        "emptySearchAreaLink": [
+            "changeMultiBomMessages"
+        ]
+    }
+}

@@ -1,0 +1,43 @@
+{
+    "schemaVersion": "1.0.0",
+    "onEvent": [
+        {
+            "eventId": "locationChangeSuccess",
+            "action": "getWorkPackageForLink"
+        }
+    ],
+    "ctx": {
+        "ep.scopeObject":"null",
+        "ep.loadedCCObject":"null"
+    },
+    "actions": {
+        "getWorkPackageForLink": {
+            "actionType": "JSFunction",
+            "method": "getCtx",
+            "inputData": {
+                "path": "epPageContext.collaborationContext.props.object_string.dbValues[0]"
+            },
+            "outputData": {
+                "workPackageLink.propertyDisplayName": ""
+            },
+            "deps": "js/appCtxService"
+        },
+        "navigateToManagePage": {
+            "actionType": "JSFunction",
+            "method": "navigateToManagePage",
+            "inputData": {
+                "objectToNavigate": "{{ctx.epPageContext.collaborationContext}}"
+            },
+            "deps": "js/epNavigationService"
+        }
+    },
+    "data": {
+        "workPackageLink": {
+            "displayName": "{{ctx.epPageContext.collaborationContext.props.object_string.dbValues[0]}}",
+            "type": "STRING"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "getWorkPackageForLink"
+    }
+}

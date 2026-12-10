@@ -1,0 +1,12 @@
+{
+  "name": "projmgmt",
+  "description": "",
+  "modules": [
+    "projmgmt"
+  ],
+  "version": "7.1.7",
+  "OOTB": true,
+  "soaDeps": [
+    "Teamcenter.Soa.BusinessModeler"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+    "schemaVersion": "1.0.0",
+    "imports": [],
+    "data": {
+        "Organization": {
+            "type": "STRING",
+            "hasLov": true,
+            "dbValue": "",
+            "displayName": "{{i18n.PartitionScheme}}"
+        }
+    },
+
+    "actions": {
+
+    },
+
+    "messages": {
+
+    },
+    "lifecycleHooks": {
+    },
+    "onEvent": [
+
+
+    ],
+    "conditions": {
+            "isInSplitMode": {
+                "expression": "ctx.splitView && ctx.splitView.mode"
+            },
+            "isInUnassignedMode":{
+                "expression": "conditions.isInSplitMode && ctx.occmgmtContext2.supportedFeatures.Awb0UnassignedFeature"
+            }
+    },
+    "functions": {
+
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "i18n": {
+        "PartitionScheme":["OccmgmtPartitionMessages"]
+    }
+}

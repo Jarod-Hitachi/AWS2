@@ -1,0 +1,117 @@
+{
+    "schemaVersion": "1.0.0",
+    "actions": {
+        "updateHeaderMsg": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "setReadOnlyModeByEffectivity",
+                    "condition": "conditions.isReadOnlyEffectivityModeDataDefined"
+                },
+                {
+                    "action": "setReadOnlyModeViewOtherConfiguration",
+                    "condition": "conditions.isReadOnlyModeViewOtherConfiguration"
+                },
+                {
+                    "action": "setReadOnlyModeCheckedOutByOther",
+                    "condition": "conditions.isCheckedOutByOtherReadOnlyMode"
+                }
+            ]
+        },
+        "setReadOnlyModeByEffectivity": {
+            "actionType": "JSFunction",
+            "method": "setReadOnlyMode",
+            "inputData": {
+                "readOnly": true,
+                "message": "readOnlyModeTextWarningMsg"
+            },
+            "deps": "js/mfeReadOnlyService"
+        },
+        "setReadOnlyModeCheckedOutByOther": {
+            "actionType": "JSFunction",
+            "method": "setReadOnlyMode",
+            "inputData": {
+                "readOnly": true,
+                "message": "readOnlyModeCheckedOutByOtherWarningMsg"
+            },
+            "deps": "js/mfeReadOnlyService"
+        },
+        "setReadOnlyModeViewOtherConfiguration": {
+            "actionType": "JSFunction",
+            "method": "setReadOnlyMode",
+            "inputData": {
+                "readOnly": true,
+                "message": "readOnlyModeViewOtherConfigurationWarningMsg"
+            },
+            "deps": "js/mfeReadOnlyService"
+        }
+    },
+    "conditions": {
+        "isReadOnlyEffectivityModeDataDefined": {
+            "expression": "ctx.readOnlyEffectivityModeData !== undefined"
+        },
+        "isReadOnlyMode": {
+            "expression": {
+                "$and": [
+                    {
+                        "$source": "ctx.mfgReadOnlyMode",
+                        "$query": {
+                            "$notNull": true
+                        }
+                    },
+                    {
+                        "$source": "ctx.mfgReadOnlyMode.readOnlyMode",
+                        "$query": {
+                            "$eq": true
+                        }
+                    }
+                ]
+            }
+        },
+        "isCheckedOutByOtherReadOnlyMode": {
+            "expression": "ctx.readOnlyEffectivityModeData === undefined && ctx.ep.scopeObject.props.bl_rev_checked_out_user && ctx.ep.scopeObject.props.bl_rev_checked_out_user.dbValues[0] !== ' ' && ctx.ep.scopeObject.props.bl_rev_checked_out_user.dbValues[0] !== ctx.userSession.props.user.displayValues[0]"
+        },
+        "isReadOnlyModeViewOtherConfiguration": {
+            "expression": "ctx.readOnlyEffectivityModeData !== undefined && ctx.readOnlyEffectivityModeData.viewOtherConfigurationReadOnlyText !== '' "
+        }
+    },
+    "messages": {
+        "readOnlyModeTextWarningMsg": {
+            "messageType": "WARNING",
+            "messageText": "{{i18n.readOnlyModeCaption}}",
+            "messageTextParams": [
+                "{{ctx.readOnlyEffectivityModeData.selectedRevisionRule}}",
+                "{{ctx.readOnlyEffectivityModeData.SelectedPlanUnit}}",
+                "{{ctx.readOnlyEffectivityModeData.selectedEndItem}}"
+            ]
+        },
+        "readOnlyModeCheckedOutByOtherWarningMsg": {
+            "messageType": "WARNING",
+            "messageText": "{{i18n.readOnlyModeCheckedOutByOther}}",
+            "messageTextParams": [
+                "{{ctx.ep.scopeObject.props.bl_rev_checked_out_user.dbValues[0]}}"
+            ]
+        },
+        "readOnlyModeViewOtherConfigurationWarningMsg": {
+            "messageType": "WARNING",
+            "messageText": "{{i18n.readOnlyModeViewOtherConfiguration}}",
+            "messageTextParams": [
+                "{{ctx.readOnlyEffectivityModeData.viewOtherConfigurationReadOnlyText}}"
+            ]
+        }
+    },
+    "i18n": {
+        "readOnlyModeCaption": [
+            "EPMessages"
+        ],
+        "readOnlyModeCheckedOutByOther": [
+            "EPMessages"
+        ],
+        "readOnlyModeViewOtherConfiguration":[
+            "EPMessages"
+        ]
+    },
+    "lifecycleHooks": {
+        "onMount": "updateHeaderMsg"
+    }
+}

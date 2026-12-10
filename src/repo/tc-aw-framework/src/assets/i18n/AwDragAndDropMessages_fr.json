@@ -1,0 +1,4 @@
+{
+    "dropFailed": "\"{0}\" n'a pas été importé. Cause possible: une autre application utilise le fichier, ou problème réseau.",
+    "dropFailureDefaultRelation": "Tentatives de glissement avec une relation par défaut qui ne serait pas affichée. Essayez d'utiliser la commande Ajouter pour choisir un type de relation qui s'afficherait."
+}

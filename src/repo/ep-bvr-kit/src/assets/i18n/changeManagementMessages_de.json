@@ -1,0 +1,14 @@
+{
+    "showChangeSummaryCommandTitle": "Änderungsübersicht anzeigen",
+    "hideChangeSummaryCommandTitle": "Änderungsübersicht ausblenden",
+    "epShowAssociateCnWpPopupTitle": "Verfolgen Sie Ihre Arbeit",
+    "epShowAssociateCnWpPopupDesc": "Wählen Sie eine Änderungsbenachrichtigung aus, um die Änderungen zu verfolgen, die Sie an \"{0}\" vornehmen.",
+    "epWpTrackOptionText": "Mit dieser Änderungsbenachrichtigung verfolgen:",
+    "epWpWithoutTrackOptionText": "Arbeiten ohne Verfolgen der Änderungen",
+    "epCMImplementsMissingInfoMessage": "Bei dieser MCN handelt es sich um eine eigenständige Fertigungsänderungsbenachrichtigung, da sie nicht mit einer Konstruktionsänderungsbenachrichtigung verknüpft ist.",
+    "epContinue": "Weiter",
+    "epCancel": "Abbrechen",
+    "epReadOnlyChangeNotice": "Die ausgewählte Änderungsbenachrichtigung ist schreibgeschützt. An der MBOM vorgenommene Änderungen werden nicht verfolgt.",
+    "epContinueWithoutTrackingButtonTitle": "Ohne Verfolgen fortfahren",
+    "activeMcnNotExist": "Die Änderungsbenachrichtigung \"{0}\" kann nicht zur Verfolgung von Änderungen verwendet werden, da ihre \"Implementiert\"-Beziehung nicht definiert wurde."
+}

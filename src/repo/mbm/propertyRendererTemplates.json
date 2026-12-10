@@ -1,0 +1,114 @@
+{
+  "mbmEbomAssignmentColumn_template": {
+    "grids": [
+      "ebomTreeTable"
+    ],
+    "columns": [
+      "assignmentIndication"
+    ],
+    "renderFunction": "getAssignmentIndicationRenderer",
+    "deps": "js/mbmAlignmentTablePropertyRenderer"
+  },
+  "mbmEbomMismatchtColumn_template": {
+    "grids": [
+      "ebomTreeTable"
+    ],
+    "columns": [
+      "mismatchIndication"
+    ],
+    "renderFunction": "getMismatchIndicationRenderer",
+    "deps": "js/mbmAlignmentTablePropertyRenderer"
+  },
+  "mbmEbomMfgRepresentationColumn_template": {
+    "grids": [
+      "ebomTreeTable"
+    ],
+    "columns": [
+      "mfgRepresentation"
+    ],
+    "renderFunction": "getMfgRepresentationRenderer",
+    "deps": "js/mbmAlignmentTablePropertyRenderer"
+  },
+  "mbmMbomMismatchtOrMissingColumn_template": {
+    "grids": [
+      "mbomTreeTable"
+    ],
+    "columns": [
+      "mismatchOrMissingIndication"
+    ],
+    "renderFunction": "getMismatchOrMissingIndicationRenderer",
+    "deps": "js/mbmAlignmentTablePropertyRenderer"
+  },
+  "columnHeader_template": {
+    "grids": [
+      "ebomTreeTable",
+      "mbomTreeTable"
+    ],
+    "columns": [
+      "assignmentIndication",
+      "mismatchIndication",
+      "mismatchOrMissingIndication",
+      "mfgRepresentation"
+    ],
+    "headerTemplateUrl": "/propRenderTemplates/columnHeaderRenderer.html"
+  },
+  "mbmChangeNoticeWorkpackage_template": {
+    "grids": [
+      "impactedWpTable"
+    ],
+    "columns": [
+      "object_string"
+    ],
+    "templateUrl": "",
+    "renderFunction": "getChangeNoticeWorkpackageRenderer",
+    "deps": "js/mbmCnTablePropertyRenderer"
+  },
+  "mbmChangeNoticeStatus_template": {
+    "grids": [
+      "impactedWpTable"
+    ],
+    "columns": [
+      "cnStatusIndication"
+    ],
+    "templateUrl": "",
+    "renderFunction": "getChangeNoticeStatusRenderer",
+    "deps": "js/mbmCnTablePropertyRenderer"
+  },
+  "mbmImpactedWpTableColumnText_template": {
+    "grids": [
+      "impactedWpTable"
+    ],
+    "columns": [
+      "owning_user",
+      "mbm0EBOM",
+      "mbm0MBOM",
+      "mbm0AssociatedActiveCNs"
+    ],
+    "templateUrl": "",
+    "renderFunction": "getColumnTextRenderer",
+    "deps": "js/mbmCnTablePropertyRenderer"
+  },
+  "mbc0AssociatedProcessesColumn_template": {
+    "grids": [
+      "mbomTreeTable"
+    ],
+    "columns": [
+      "mbc0AssociatedProcesses"
+    ],
+    "renderFunction": "getAssociatedProcessesRenderer",
+    "deps": "js/mbmAlignmentTablePropertyRenderer"
+  },
+  "mbc0ContainedInWorkPackagesColumn_template": {
+    "grids": [
+      "ebomTreeTable",
+      "mbomTreeTable"
+    ],
+    "columns": [
+      "mbc0ContainedInWorkPackages"
+    ],
+    "tooltip": [],
+    "renderFunction": "getContainedInWorkPackagesRenderer",
+    "headerRenderFunction": "getContainedInWorkPackagesHeaderRenderer",
+    "deps": "js/mbmAlignmentTablePropertyRenderer"
+  }
+}

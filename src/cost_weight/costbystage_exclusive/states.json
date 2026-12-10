@@ -1,0 +1,8 @@
+{
+    "costbystage_exclusive": {
+        "url": "/costbystage_exclusive",
+        "data": {},
+        "view": "costbystage_exclusive",
+        "dependencies": []
+    }
+}

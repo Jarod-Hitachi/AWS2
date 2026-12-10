@@ -1,0 +1,12 @@
+{
+    "showActions": "Mostra menu",
+    "switchToToolbar":"Aggancia menu come barra degli strumenti",
+    "switchToMenu": "Sgancia barra degli strumenti",
+    "mfeMaximizeVerticallyCmdTitle" : "Ingrandisci verticalmente",
+    "mfeRestoreVerticallyCmdTitle" : "Ripristina verticalmente",
+    "remove": "Rimuovi",
+    "add": "Aggiungi",
+    "hideContentPanel": "Nascondi",
+    "showHiddenContentPanels": "Mostra tutti i pannelli nascosti",
+    "restoreLayout": "Ripristina layout"
+}

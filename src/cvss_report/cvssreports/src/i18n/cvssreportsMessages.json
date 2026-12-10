@@ -1,0 +1,6 @@
+{
+    "cmd_generate_cvss_reportTitle": "Generate CVSS Report",
+    "cmd_generate_cvss_reportDescription": "Generates CVSS Report for \"{0}\", Context should not be in an already workflow process to generate report.",
+    "cmd_generate_cvss_previewTitle": "Generate CVSS Preview",
+    "cmd_generate_cvss_previewDescription": "Generates CVSS Preview for \"{0}\", Context should not be in an already workflow process to generate report."
+}

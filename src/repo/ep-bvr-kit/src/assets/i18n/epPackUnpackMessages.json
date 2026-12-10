@@ -1,0 +1,12 @@
+{
+    "epPack" : "Pack",
+    "epUnpack" : "Unpack",
+    "epPackAll" : "Pack Below",
+    "epUnpackAll" : "Unpack Below",
+    "epUnpackAllDesc":"Unpack the selected node and the levels below.",
+    "epPackAllDesc":"Pack the selected node and the levels below.",
+    "epPackAllPartsTable":"Pack Consumed Parts",
+    "epUnpackAllPartsTable":"Unpack Consumed Parts",
+    "epPackAllPartsTableDesc":"Pack the parts consumed in the selected node.",
+    "epUnpackAllPartsTableDesc":"Unpack the parts consumed in the selected node."
+}

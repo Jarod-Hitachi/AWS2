@@ -1,0 +1,32 @@
+{
+  "postHandshakeModules": [
+    {
+      "module": "js/hostConfiguratorService_2023_06",
+      "condition": true,
+      "services": [
+        {
+          "symbolicName": "CS_VARIANT_CONDITION_AUTHORING_SVC",
+          "symbolicVersion": "VERSION_2023_06"
+        },
+        {
+          "symbolicName": "CS_UPDATE_HOSTED_CFG_LOCATION_SVC",
+          "symbolicVersion": "VERSION_2023_06"
+        }
+      ],
+      "proxies": [
+        {
+          "symbolicName": "HS_VARIANT_CONDITION_AUTHORING_SVC",
+          "symbolicVersion": "VERSION_2023_06"
+        },
+        {
+          "symbolicName": "HS_APPLY_CONFIGURATION_SVC",
+          "symbolicVersion": "VERSION_2023_06"
+        },
+        {
+          "symbolicName": "HS_HOSTED_CONFIGURATOR_EXCEPTION_SVC",
+          "symbolicVersion": "VERSION_2023_06"
+        }
+      ]
+    }
+  ]
+}

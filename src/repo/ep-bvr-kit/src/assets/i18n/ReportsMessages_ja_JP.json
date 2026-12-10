@@ -1,0 +1,10 @@
+{
+    "createReportCommandTitle": "レポート",
+    "cancelReportBtn": "キャンセル",
+    "createReportBtn": "作成",
+    "selectReportTypeLabel": "レポートタイプを選択",
+    "createReportPopupTitle": "レポートを作成",
+    "reportCommandSelectionBasedDesc": "選択したノードのレポートを生成します。",
+    "reportCommandDesc": "範囲のレポートを生成します。",
+    "runInBackGroundActionBox": "バックグラウンドで作成"
+}

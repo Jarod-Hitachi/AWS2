@@ -1,0 +1,11 @@
+
+    <aw-flex-row height="fill">
+        <div class="viewer-container" style="height: 100%; width: 100%;">
+            <div id="host" style="height: 100%; width: 100%"></div>
+            <div style="left:50%; top: 20px; position: absolute; z-index: 10; transform: translate(-50%, 0%);" >
+                <aw-pvw-markup-toolbar pvw="data.PLMVisWeb" viewer="data.viewer" preferences="data.plmpreferences" context="{ dialogAction: actions.rightPanelDialog, parent: data.parent }" ></aw-pvw-markup-toolbar>
+            </div>
+            <aw-dialog action="rightPanelDialog"></aw-dialog>
+        </div>
+    </aw-flex-row>
+

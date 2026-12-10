@@ -1,0 +1,5 @@
+<aw-property-non-edit-val exist-when="props.subPanelContext.occContext.supportedFeatures.Awb0FullTextSearchFeature && props.subPanelContext.occContext.productContextInfo.props.awb0IndexUpdateDate !== ''" prop="data.currentClosureRule"></aw-property-non-edit-val>
+<aw-link-with-popup prop="data.currentClosureRule" exist-when="!props.subPanelContext.occContext.supportedFeatures.Awb0FullTextSearchFeature || props.subPanelContext.occContext.productContextInfo.props.awb0IndexUpdateDate == ''">
+    <ace-closure-rule-popup-content sub-panel-context="{...props.subPanelContext, currentClosureRule:data.currentClosureRule}">
+    </ace-closure-rule-popup-content>
+</aw-link-with-popup>

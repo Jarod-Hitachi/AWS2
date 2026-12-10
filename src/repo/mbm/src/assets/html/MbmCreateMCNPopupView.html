@@ -1,0 +1,10 @@
+<aw-panel>
+    <aw-panel-body>
+        <aw-xrt class="aw-mbm-createMCNPopup" type="CREATE" object-type="{{subPanelContext.mfgChangeNoticeType}}" xrt-state="data.xrtState"></aw-xrt>
+    </aw-panel-body>
+    <aw-panel-footer>
+        <aw-button class="small" size="auto" button-type="base" action="closePopup">{{i18n.mbmCancel}}</aw-button>
+        <aw-button class="small" action="createMCN" button-type="base" size="auto" enable-when="formProp.attributes.valid">{{i18n.mbmCreate}}</aw-button>
+        <aw-button class="small" action="createMCNAndSubmitToWorkflow" size="auto" enable-when="formProp.attributes.valid">{{i18n.mbmCreateAndSubmit}}</aw-button>
+    </aw-panel-footer>
+</aw-panel>

@@ -1,0 +1,14 @@
+{
+    "showChangeSummaryCommandTitle": "显示更改汇总",
+    "hideChangeSummaryCommandTitle": "隐藏更改汇总",
+    "epShowAssociateCnWpPopupTitle": "跟踪您的工作",
+    "epShowAssociateCnWpPopupDesc": "选择更改通知来跟踪对“{0}”所做的更改。",
+    "epWpTrackOptionText": "通过此更改通知跟踪：",
+    "epWpWithoutTrackOptionText": "不跟踪更改的工作",
+    "epCMImplementsMissingInfoMessage": "此 MCN 是独立的制造更改通知，因为它未链接到工程更改通知。",
+    "epContinue": "继续",
+    "epCancel": "取消",
+    "epReadOnlyChangeNotice": "选定的更改通知为只读。将不跟踪您对 MBOM 所作的更改。",
+    "epContinueWithoutTrackingButtonTitle": "继续而不跟踪",
+    "activeMcnNotExist": "更改通知“{0}”无法用于跟踪更改，因为没有指定它的“实施”关系。"
+}

@@ -1,0 +1,8 @@
+{
+    "compareLabel": "比較",
+    "refreshButton": "リフレッシュ",
+    "cancelButton": "キャンセル",
+    "refreshNotificationMsg": "変更を表示するには、消費と影響の状態を更新します。 注記: 消費と影響の状態の更新には、かなりの時間がかかる場合があります。 表示のオフとオンを切換えることにより、消費と影響の状態を後でリフレッシュすることができます。",
+    "defaultPreferenceDescription" : "イージープランデフォルト設定",
+    "defaultPreferenceDisplayName" : "イージープランデフォルト"
+}

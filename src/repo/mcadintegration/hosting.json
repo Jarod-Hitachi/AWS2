@@ -1,0 +1,15 @@
+{
+  "postHandshakeModules": [
+    {
+      "module": "js/hostShapeSearchQueryService",
+      "condition": true
+    }
+  ],
+  "queries": {
+    "com.siemens.splm.client.hosted.IsShapeSearchQueryHandlerAvailable": {
+      "module": "js/hostShapeSearchQueryService",
+      "service": "hostShapeSearchQueryService",
+      "constructor": "createIsQuerySupportedQueryHandler"
+    }
+  }
+}

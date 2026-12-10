@@ -1,0 +1,177 @@
+{
+    "schemaVersion": "1.0.0",
+    "ports": {
+        "MbmSubLocation_updatePageContextload": {
+            "onChangeAction": "mbmInitializeStateData",
+            "syncObject": {}
+        }
+    },
+    "data": {
+        "splitViewConfig": {
+            "mode": true,
+            "isSkipClearingRHS3D": true,
+            "viewKeys": [
+                "ebomContext",
+                "mbomContext"
+            ]
+        },
+        "mbmContext": {
+            "initialValues": {
+                "isOpenWithCsp": false,
+                "mbmFocusModeSelected": false,
+                "mbmEnableFocus": false,
+                "detailsContentState": {
+                    "ebomContext": {
+                        "showDetails": false,
+                        "showOnBottom": false,
+                        "showOnSide": false,
+                        "initialize3DViewer": false
+                    },
+                    "mbomContext": {
+                        "showDetails": false,
+                        "showOnSide": false,
+                        "showOnBottom": false,
+                        "initialize3DViewer": false
+                    }
+                },
+                "greyoutElementSelected": {
+                    "ebomContext": null,
+                    "mbomContext": null
+                },
+                "selectedScope": {
+                    "ebomContext": null,
+                    "mbomContext": null
+                },
+                "selectedObjects": {
+                    "ebomContext": [],
+                    "mbomContext": []
+                },
+                "asyncMode": {
+                    "ebomContext": false,
+                    "mbomContext": false
+                },
+                "isScopeElementSelected": {
+                    "ebomContext": false,
+                    "mbomContext": false
+                },
+                "topElementSelected": {
+                    "ebomContext": false,
+                    "mbomContext": false
+                },
+                "partSelected": {
+                    "ebomContext": false,
+                    "mbomContext": false
+                },
+                "parentChildSelected": {
+                    "ebomContext": false,
+                    "mbomContext": false
+                },
+                "asmIncludedInSelection": {
+                    "ebomContext": false,
+                    "mbomContext": false
+                },
+                "isClear3DViewer": {
+                    "ebomContext": false,
+                    "mbomContext": false
+                },
+                "focusedScopeUids": {
+                    "ebomContext": null,
+                    "mbomContext": null
+                },
+                "onDemandCompare": {
+                    "showAssignmentState": null,
+                    "selected": false
+                },
+                "definedBoMTypeElementSelected": {
+                    "ebomContext": false,
+                    "mbomContext": false
+                },
+                "contextMenuSelected": {
+                    "isCut": false,
+                    "isCopy": false
+                },
+                "mbmImportExcelInfo": {
+                    "importInProgress": false
+                },
+                "isFocusOrUnfocusModeWith3DActivated": {
+                    "ebomContext": false,
+                    "mbomContext": false
+                },
+                "isConfigurationChanged": {
+                    "ebomContext": false,
+                    "mbomContext": false
+                },
+                 "mbmVariantFormula": {
+                    "isOpenVariantFormulaFlag": false
+                },
+                "skipCompareFlag": {
+                    "ebomContext": false,
+                    "mbomContext": false
+                },
+                "mismatchElementSelected":{
+                    "ebomContext": false,
+                    "mbomContext": false
+                },
+                "mbmStartEditInProgressInTree":{
+                    "isMbmStartEditInTreeFlag": false
+                },
+                "isMbmStartEditInOverviewFlag": false
+
+
+            },
+            "meta": {}
+        },
+        "mbmTaskBarContext": {
+            "initialValues": {
+                "mbmOnDemandCompareInfo": {
+                    "OnDemandCompareSelected": false,
+                    "showAssignmentState": false
+                },
+                "partialComapareInfo": {
+                    "selectedNodes": [],
+                    "contextKey": "",
+                    "showPartialCompareBaner": false,
+                    "refresh": false,
+                    "refreshLable": "refresh",
+                    "dismiss": false,
+                    "dismissLable": "dismiss"
+                }
+            },
+            "meta": {}
+        }
+    },
+    "actions": {
+        "mbmInitializeSplitView": {
+            "actionType": "JSFunction",
+            "method": "initializeSplitView",
+            "inputData": {
+                "splitViewConfig": "{{data.splitViewConfig}}"
+            },
+            "deps": "js/mbmSubLocationService"
+        },
+        "mbmInitializeStateData": {
+            "actionType": "JSFunctionAsync",
+            "method": "initializeStateData",
+            "inputData": {
+                "isPageContextLoaded": "{{ports.MbmSubLocation_updatePageContextload.syncObject}}"
+            },
+            "outputData": {
+                "mbmAlignmentInfo": {}
+            },
+            "deps": "js/mbmSubLocationService"
+        },
+        "mbmDestroyMultiBomManager": {
+            "actionType": "JSFunction",
+            "method": "destroyMultiBomManager",
+            "inputData": {
+                "mbmContext": "{{fields.mbmContext}}",
+                "ccUid": "{{data.mbmAlignmentInfo.modelObjectsToOpen.ebomContextInfo.modelObject.uid}}"
+            },
+            "deps": "js/mbmSubLocationService"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "mbmInitializeSplitView",
+        "onUnmount": "mbmDestroyMultiBomManager"
+    }
+}

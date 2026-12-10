@@ -1,0 +1,161 @@
+/*
+   @<COPYRIGHT>@
+   ==================================================
+   Copyright 2023.
+   Siemens Product Lifecycle Management Software Inc.
+   All Rights Reserved.
+   ==================================================
+   @<COPYRIGHT>@
+*/
+@import 'mixins/mixins';
+
+$handleTile_status: rgba($Siemens_Status_Green, .1);
+$handleTile_status_hover: rgba($Siemens_Status_Green, .2);
+$handleTile_status_selected: rgba($Siemens_Status_Green, .25);
+$changeType_border: $brand_secondary_border;
+$changeTypeHandled_border: rgba($Siemens_Status_Green, .2);
+
+
+.aw-ep-changeSummaryHeaderContainer{
+    box-shadow: $horizontal_tool_bar_drop_shadow;
+}
+
+.aw-ep-changeSummaryTile,
+.aw-ep-changeSummarySubTilesHeaderContent{
+    border-color: $brand_secondary_border;
+    box-shadow: $drop_shadow_small;
+}
+.aw-ep-changeTypeSeparator{
+    border-color: $changeType_border;
+}
+.aw-ep-changeTypeHandledSeparator{
+    border-color: $changeTypeHandled_border;
+}
+
+.aw-ep-changeSummaryTilesSeparator{
+    border-color: $brand_secondary_border;
+}
+.aw-ep-changeSummarySubTile:hover {
+    background-color: $cell_list_item_hover;
+}
+
+.aw-ep-changeSummarySubTileSelected {
+    background-color: $cell_list_item_selected;
+
+    .aw-theme-iconOutline {
+        fill: $brand_selection_text_selected;
+    }
+
+    &:hover {
+        background-color: $cell_list_item_selected_hover;
+    }
+}
+
+.aw-ep-changeSummarySubTileHandled {
+    background-color: $handleTile_status;
+    &:hover {
+        background-color: $handleTile_status_hover;
+
+        .aw-theme-iconOutline {
+            fill: $brand_selection_text_hover;
+        }
+    }
+
+    &.aw-ep-changeSummarySubTileSelected {
+        background-color: $handleTile_status_selected;
+
+        .aw-theme-iconOutline {
+            fill: $brand_selection_text_selected;
+        }
+
+        &:hover {
+            background-color: $handleTile_status_hover;
+        }
+    }
+}
+.aw-ep-changeIndicationAdd,
+.aw-ep-changeTriangleIndicationAdd{
+    background-color:$Siemens_Blue_7;
+}
+.aw-ep-changeIndicationMissing,
+.aw-ep-changeTriangleIndicationMissing{
+    background-color:$Siemens_Status_Red;
+}
+
+.aw-ep-changeIndicationMismatch,
+.aw-ep-changeTriangleIndicationMismatch{
+    background-color:$Siemens_Yellow_13;
+}
+
+.aw-ep-changeDisableIndicationMismatch,
+.aw-ep-changeTriangleDisableIndicationMismatch{
+    background-color:$PL_Black_22;
+}
+
+
+.aw-ep-changeSummaryHandled{
+    background-color: $handleTile_status;
+}
+
+.aw-ep-tileButtonContainer{
+    background-color:$Siemens_Blue_7 ;
+}
+
+.aw-ep-changeText{
+    color: $AW_Green;
+}
+.aw-ep-oldText{
+    color: $Siemens_Status_Red;
+}
+
+.aw-ep-gridContent{
+    .aw-splm-table{
+        background-color: $Siemens_Snow;
+    }
+}
+
+.aw-ep-changeText{
+    color: $AW_Green;
+}
+.aw-ep-oldText{
+    color: $Siemens_Status_Red;
+}
+
+.aw-ep-gridContent{
+    .aw-splm-table{
+        background-color: $Siemens_Snow;
+    }
+}
+
+.aw-ep-changeText{
+    color: $AW_Green;
+}
+.aw-ep-oldText{
+    color: $Siemens_Status_Red;
+}
+
+.aw-ep-gridContent{
+    .aw-splm-table{
+        background-color: $Siemens_Snow;
+    }
+}
+
+.aw-ep-changeText{
+    color: $AW_Green;
+}
+.aw-ep-oldText{
+    color: $Siemens_Status_Red;
+}
+
+.aw-ep-gridContent{
+    .aw-splm-table{
+        background-color: $Siemens_Snow;
+    }
+}
+
+.aw-ep-changeSummaryTileContainer{
+    .sw-sectionTitleContainer{
+        background-color: $PL_Black_22;
+        color:$PL_Black_4;
+    }
+}

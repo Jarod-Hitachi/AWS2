@@ -1,0 +1,4 @@
+{
+    "dropFailed": "\"{0}\" konnte nicht hochgeladen werden. Der Grund dafür könnte ein Netzwerkproblem oder eine andere Anwendung sein, die die Datei verwendet.",
+    "dropFailureDefaultRelation": "Beim Ziehen wird versucht, eine Beziehung zu einer Standardbeziehung herzustellen, die nicht angezeigt werden würde. Versuchen Sie, mit dem Befehl \"Hinzufügen\" einen Beziehungstyp auszuwählen, der angezeigt werden würde."
+}

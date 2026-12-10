@@ -1,0 +1,11 @@
+{
+  "typeProperties": {
+    "Fnd0WorksetRevision": {
+      "additionalProperties": [
+        {
+          "name": "fnd0StructureTypes"
+        }
+      ]
+    }
+  }
+}

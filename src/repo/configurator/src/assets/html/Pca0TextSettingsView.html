@@ -1,0 +1,12 @@
+<div exist-when="false">
+    <aw-label prop="data.borderLabel"></aw-label>
+    <aw-slider prop="data.borderSlider"></aw-slider>
+    <aw-checkbox prop="data.showIndicators" action="changeFeatureStyle"></aw-checkbox>
+    <aw-checkbox prop="data.showSeparator" action="changeFeatureStyle"></aw-checkbox>
+</div>
+<aw-checkbox prop="data.showTextUI" action="changeFeatureStyle"></aw-checkbox>
+<aw-checkbox prop="data.showGroupAsTab" action="changeFeatureStyle"></aw-checkbox>
+<aw-checkbox prop="data.showColumnUI" action="changeFeatureStyle"></aw-checkbox>
+
+<aw-label prop="data.nameWidthLabel" exist-when="data.showColumnUI.dbValue"></aw-label>
+<aw-slider prop="data.featureNameWidthSlider" exist-when="data.showColumnUI.dbValue"></aw-slider>

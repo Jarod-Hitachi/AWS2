@@ -1,0 +1,331 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "occContext": {
+            "initialValues": {
+                "viewKey": "",
+                "productContextInfo": null,
+                "elementToPCIMapCount": null,
+                "unifiedInContextSearchTitle":"",
+                "supportedFeatures": {
+                    "Awb0ScopedFindInStructure": true
+                },
+                "skipReloadOnConfigParamChange": true,
+                "unifiedInContextSearchConfig": {
+                    "disableSearchScope": false,
+                    "selectSearchScopeCheckbox": true
+                },
+                "currentState": {
+                    "c_uid": null
+                }
+            },
+            "meta": {}
+        },
+        "provider": {
+            "label": "{{i18n.assemblyPlanningTitle}}",
+            "priority": 3,
+            "name": "assemblyPlanning",
+            "clientScopeURI": "assemblyPlanning",
+            "nameToken": "assemblyPlanning",
+            "unifiedInContextSearchTitle": ""
+        },
+        "tabConfig": {
+            "tabTitle": "{{i18n.epProcessTreeTitle}}",
+            "tabKey": "ApProcessTree"
+        },
+        "assemblyTabsConfigForClassicBOP": {
+            "tabs": [
+                {
+                    "name": "{{i18n.assemblyTreeTitle}}",
+                    "tabKey": "EpAssemblyTree"
+                },
+                {
+                    "name": "{{i18n.boeTreeTitle}}",
+                    "tabKey": "AssemblyPlanningBoeTree"
+                },
+                {
+                    "name": "{{i18n.backgroundPartsTitle}}",
+                    "tabKey": "EpBackgroundPartsTree"
+                }
+            ]
+        },
+        "assemblyTabsConfigForPlantBOP": {
+            "tabs": [
+                {
+                    "name": "{{i18n.targetAssembliesTitle}}",
+                    "tabKey": "EpAssemblyTree",
+                    "purpose": "consumptions"
+                },
+                {
+                    "name": "{{i18n.boeTreeTitle}}",
+                    "tabKey": "AssemblyPlanningBoeTree",
+                    "purpose": "boe"
+                },
+                {
+                    "name": "{{i18n.backgroundPartsTitle}}",
+                    "tabKey": "EpDynamicInProcessAssemblyTree",
+                    "purpose": "dipa"
+                }
+            ],
+            "cmdDisplayOption": "toolbarBelowTabs"
+        },
+        "detailsTabsConfig": {
+            "tabs": [
+                {
+                    "name": "{{i18n.partTitle}}",
+                    "tabKey": "WiPartsTable",
+                    "loadInputObject": {
+                        "propertiesToLoad": [
+                            "Mfg0all_material"
+                        ]
+                    }
+                },
+                {
+                    "name": "{{i18n.resourcesTitle}}",
+                    "tabKey": "WiResourcesTable",
+                    "loadInputObject": {
+                        "propertiesToLoad": [
+                            "Mfg0used_equipment"
+                        ]
+                    }
+                },
+                {
+                    "name": "{{i18n.workareaTitle}}",
+                    "tabKey": "EpWorkareaTable",
+                    "loadInputObject": {
+                        "propertiesToLoad": [
+                            "Mfg0assigned_workarea"
+                        ]
+                    }
+                },
+                {
+                    "name": "{{i18n.summaryTitle}}",
+                    "tabKey": "EpInformation",
+                    "xrtType": "SUMMARY",
+                    "noElementSelectedMessageForXRT": [
+                        {
+                            "text": "{{i18n.epInformationNoSelectionMessage}}"
+                        }
+                    ]
+                },
+                {
+                    "name": "{{i18n.filesTitle}}",
+                    "tabKey": "EpFiles",
+                    "xrtType": "SUMMARY",
+                    "loadInputObject": {
+                        "propertiesToLoad": [
+                            "mbc0AttachedFiles"
+                        ]
+                    }
+                },
+                {
+                    "name": "{{i18n.documentsTitle}}",
+                    "tabKey": "EpDocuments",
+                    "xrtType": "SUMMARY",
+                    "loadInputObject": {
+                        "loadTypes": [
+                            "GetWeblinks"
+                        ],
+                        "propertiesToLoad": [
+                            "mbc0AssignedDocuments"
+                        ],
+                        "loadedObjectMapKeys": [
+                            "WebLink"
+                        ]
+                    }
+                },
+                {
+                    "name": "{{i18n.externalFlowsTitle}}",
+                    "namePrefix": "{{i18n.externalFlowsTitle}}",
+                    "tabKey": "EpExternalFlows",
+                    "loadInputObject": {
+                        "loadTypes": [
+                            "GetScopeFlows"
+                        ],
+                        "relatedObjectMapKey": [
+                            "ExternalPredecessors",
+                            "ExternalSuccessors"
+                        ]
+                    }
+                },
+                {
+                    "name": "{{i18n.inspectionTitle}}",
+                    "tabKey": "EpInspectionDefinitionsTable",
+                    "loadTypes": [
+                        "GetInspectionDefinition"
+                    ],
+                    "relatedObjectMapKey": [
+                        "InspectionDefinitions"
+                    ],
+                    "loadInputObject": {
+                        "loadTypes": [
+                            "GetInspectionDefinition"
+                        ],
+                        "relatedObjectMapKey": [
+                            "InspectionDefinitions"
+                        ]
+                    }
+                },
+                {
+                    "name": "{{i18n.dcdsTitle}}",
+                    "tabKey": "EpDCDs",
+                    "xrtType": "SUMMARY",
+                    "loadInputObject": {
+                        "propertiesToLoad": [
+                            "mes0DCDNodes"
+                        ],
+                        "loadTypes": [
+                            "GetDcds"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "actions": {
+        "updateSearchCommandTitleInProvider":{
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "unifiedInContextSearchTitle": "{{data.occContext.unifiedInContextSearchTitle}}"
+            },
+            "outputData": {
+                "provider.unifiedInContextSearchTitle": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "updateProductBOPTab": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "showProductBOPAndHideTargetAssemblies",
+                    "condition": "conditions.isShowProductBOPEnabled"
+                }
+            ]
+        },
+        "showProductBOPAndHideTargetAssemblies": {
+            "actionType": "JSFunction",
+            "method": "unionBy",
+            "inputData": {
+                "array1": [
+                    {
+                        "name": "{{i18n.productBOPTitle}}",
+                        "tabKey": "EpFunctionalPlanReadOnlyTree",
+                        "purpose": "consumptions"
+                    }
+                ],
+                "array2": "{{assemblyTabsConfigForPlantBOP.tabs}}",
+                "function": "purpose"
+            },
+            "outputData": {
+                "assemblyTabsConfigForPlantBOP.tabs": ""
+            },
+            "deps": "lodash"
+        }
+    },
+    "conditions": {
+        "isScopeObjectAvailableForPP": {
+            "expression": "ctx.ep.scopeObject"
+        },
+        "isPlantBOPScope": {
+            "expression": "ctx.ep.scopeObject.modelType.typeHierarchyArray.includes('Mfg0BvrProcessArea')"
+        },
+        "isReadOnlyMode": {
+            "expression": "ctx.mfgReadOnlyMode.readOnlyMode"
+        },
+        "isShowProductBOPEnabled": {
+            "expression": {
+                "$and": [
+                    {
+                        "$source": "ctx.preferences.EP_ShowProductBOPInProcessPlanning",
+                        "$query": {
+                            "$notNull": true
+                        }
+                    },
+                    {
+                        "$source": "ctx.preferences.EP_ShowProductBOPInProcessPlanning[0]",
+                        "$query": {
+                            "$eq": "true"
+                        }
+                    },
+                    {
+                        "$source": "ctx.epTaskPageContext.functionalPlan.uid",
+                        "$query": {
+                            "$notNull": true
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "i18n": {
+        "assemblyPlanningTitle": [
+            "AssemblyMessages"
+        ],
+        "epProcessTreeTitle": [
+            "AssemblyMessages"
+        ],
+        "assemblyTreeTitle": [
+            "AssemblyMessages"
+        ],
+        "boeTreeTitle": [
+            "AssemblyMessages"
+        ],
+        "backgroundPartsTitle": [
+            "BackgroundPartsMessages"
+        ],
+        "partTitle": [
+            "DetailsMessages"
+        ],
+        "resourcesTitle": [
+            "DetailsMessages"
+        ],
+        "workareaTitle": [
+            "DetailsMessages"
+        ],
+        "summaryTitle": [
+            "DetailsMessages"
+        ],
+        "filesTitle": [
+            "DetailsMessages"
+        ],
+        "documentsTitle": [
+            "DetailsMessages"
+        ],
+        "epInformationNoSelectionMessage": [
+            "DetailsMessages"
+        ],
+        "dcdsTitle": [
+            "DetailsMessages"
+        ],
+        "externalFlowsTitle": [
+            "DetailsMessages"
+        ],
+        "inspectionTitle": [
+            "DetailsMessages"
+        ],
+        "targetAssembliesTitle": [
+            "AssemblyMessages"
+        ],
+        "productBOPTitle": [
+            "FunctionalPlanMessages"
+        ]
+    },
+    "lifecycleHooks": {
+        "onMount": "updateProductBOPTab",
+        "onUpdate": [
+            {
+                "action": "updateProductBOPTab",
+                "observers": [
+                    "viewModel.ctx.epTaskPageContext.functionalPlan"
+                ]
+            },
+            {
+                "action":"updateSearchCommandTitleInProvider",
+                "observers":[
+                    "viewModel.atomicData.occContext.unifiedInContextSearchTitle"
+                ]
+            }
+        ]
+    }
+}

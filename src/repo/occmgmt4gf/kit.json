@@ -1,0 +1,13 @@
+{
+  "name": "occmgmt4gf",
+  "description": "",
+  "modules": [
+    "occmgmt4gf"
+  ],
+  "version": "7.1.7",
+  "OOTB": true,
+  "soaDeps": [
+    "Ptn0.Soa.Partition",
+    "Fgf0"
+  ]
+}

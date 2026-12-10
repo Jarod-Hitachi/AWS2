@@ -1,0 +1,40 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "proximityData": {
+        "displayName": "{{i18n.proximityTitle}}",
+        "type": "STRING",
+        "isRequired": "false",
+        "isEditable": "true"
+        },
+        "proximityTooltip": {
+        "view": "ProximityTooltip"
+        }
+    },
+    "actions": {
+        "render": {
+        "method": "awFilterCategoryProximityFilterRenderFunction",
+        "deps": "js/AwFilterCategoryProximityFilterService"
+        }
+    },
+    "onEvent": [
+
+    ],
+    "props": {
+        "category": {
+        "type": "object"
+        },
+        "context": {
+        "type": "object"
+        }
+    },
+    "conditions": {},
+    "lifecycleHooks": {
+        "render": "render"
+    },
+    "i18n": {
+        "proximityTitle": [
+            "OccurrenceManagementSubsetConstants"
+        ]
+    }
+}

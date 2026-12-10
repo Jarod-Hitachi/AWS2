@@ -1,0 +1,247 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "configuration-chips-data": {
+            "type": "object"
+        }
+    },
+    "data": {},
+    "actions": {
+        "setStructuresConfigData": {
+            "actionType": "batchJob",
+            "steps": [{
+                    "action": "getStructuresConfigData"
+                },
+                {
+                    "action": "getCommandHandlers"
+                }]
+        },
+        "getStructuresConfigData": {
+            "actionType": "JSFunctionAsync",
+            "method": "getStructuresConfigData",
+            "inputData": {
+                "configData": [
+                    {
+                        "chipLabel": {
+                            "type": "STRING",
+                            "dispValue": "{{i18n.nbomStructureConfigChipTitle}}"
+                        },
+                        "context": "{{props.configurationChipsData.ebomStructure}}",
+                        "structureName": "ebomPCI",
+                        "structureType":"NBOM",
+                        "pci":"{{props.configurationChipsData.ebomPCI}}",
+                        "confligFlags":"{{props.configurationChipsData.ebomStructureConfigFlags}}",
+                        "commandId": "epEbomConfigurationFilter",
+                        "sidenavCommandId": "epEbomConfigurationCommand"
+                    },
+                    {
+                        "chipLabel": {
+                            "type": "STRING",
+                            "dispValue": "{{i18n.sbomStructureConfigChipTitle}}"
+                        },
+                        "context": "{{props.configurationChipsData.mbomStructure}}",
+                        "structureName": "mbomPCI",
+                        "structureType":"SBOM",
+                        "pci":"{{props.configurationChipsData.mbomPCI}}",
+                        "confligFlags":"{{props.configurationChipsData.mbomStructureConfigFlags}}",
+                        "commandId": "epMbomConfigurationFilter",
+                        "sidenavCommandId": "epMbomConfigurationCommand"
+                    },
+                    {
+                        "chipLabel": {
+                            "type": "STRING",
+                            "dispValue": "{{i18n.ebomStructureConfigChipTitle}}"
+                        },
+                        "context": "{{props.configurationChipsData.ebomStructure}}",
+                        "structureName": "ebomPCI",
+                        "structureType":"EBOM",
+                        "pci":"{{props.configurationChipsData.ebomPCI}}",
+                        "confligFlags":"{{props.configurationChipsData.ebomStructureConfigFlags}}",
+                        "commandId": "epEbomConfigurationFilter",
+                        "sidenavCommandId": "epEbomConfigurationCommand"
+                    },
+                    {
+                        "chipLabel": {
+                            "type": "STRING",
+                            "dispValue": "{{i18n.mbomStructureConfigChipTitle}}"
+                        },
+                        "context": "{{props.configurationChipsData.mbomStructure}}",
+                        "structureName": "mbomPCI",
+                        "structureType":"MBOM",
+                        "pci":"{{props.configurationChipsData.mbomPCI}}",
+                        "confligFlags":"{{props.configurationChipsData.mbomStructureConfigFlags}}",
+                        "commandId": "epMbomConfigurationFilter",
+                        "sidenavCommandId": "epMbomConfigurationCommand"
+                    },
+                    {
+                        "chipLabel": {
+                            "type": "STRING",
+                            "dispValue": "{{i18n.productStructureConfigChipTitle}}"
+                        },
+                        "context": "{{props.configurationChipsData.mbomStructure}}",
+                        "structureName": "mbomPCI",
+                        "structureType":"Product",
+                        "pci":"{{props.configurationChipsData.mbomPCI}}",
+                        "confligFlags":"{{props.configurationChipsData.mbomStructureConfigFlags}}",
+                        "commandId": "epMbomConfigurationFilter",
+                        "sidenavCommandId": "epMbomConfigurationCommand"
+                    },
+                    {
+                        "chipLabel": {
+                            "type": "STRING",
+                            "dispValue": "{{i18n.processStructureConfigChipTitle}}"
+                        },
+                        "context": "{{props.configurationChipsData.processStructure}}",
+                        "structureName": "processPCI",
+                        "structureType":"BOP",
+                        "pci":"{{props.configurationChipsData.processPCI}}",
+                        "confligFlags":"{{props.configurationChipsData.processStructureConfigFlags}}",
+                        "commandId": "epProcessConfigurationFilter",
+                        "sidenavCommandId": "epProcessConfigurationCommand"
+                    },
+                    {
+                        "chipLabel": {
+                            "type": "STRING",
+                            "dispValue": "{{i18n.plantBopStructureConfigChipTitle}}"
+                        },
+                        "context": "{{props.configurationChipsData.processStructure}}",
+                        "structureName": "processPCI",
+                        "structureType":"PlantBOP",
+                        "pci":"{{props.configurationChipsData.processPCI}}",
+                        "confligFlags":"{{props.configurationChipsData.processStructureConfigFlags}}",
+                        "commandId": "epProcessConfigurationFilter",
+                        "sidenavCommandId": "epProcessConfigurationCommand"
+                    },
+                    {
+                        "chipLabel": {
+                            "type": "STRING",
+                            "dispValue": "{{i18n.plantStructureConfigChipTitle}}"
+                        },
+                        "context": "{{props.configurationChipsData.rootPlant}}",
+                        "structureName": "plantPCI",
+                        "structureType":"Plant",
+                        "pci":"{{props.configurationChipsData.plantPCI}}",
+                        "confligFlags":"{{props.configurationChipsData.rootPlantConfigFlags}}",
+                        "commandId": "epPlantConfigurationFilter",
+                        "sidenavCommandId": "epPlantConfigurationCommand"
+                    },
+                    {
+                        "chipLabel": {
+                            "type": "STRING",
+                            "dispValue": "{{i18n.productBopStructureConfigChipTitle}}"
+                        },
+                        "context": "{{props.configurationChipsData.functionalPlan}}",
+                        "structureName": "functionalPlanPCI",
+                        "structureType":"Plan",
+                        "pci":"{{props.configurationChipsData.functionalPlanPCI}}",
+                        "confligFlags":"{{props.configurationChipsData.functionalPlanConfigFlags}}",
+                        "commandId": "epProductBopConfigurationFilter",
+                        "sidenavCommandId": "epProductBopConfigurationCommand"
+                    },
+                    {
+                        "chipLabel": {
+                            "type": "STRING",
+                            "dispValue": "{{i18n.productBopStructureConfigChipTitle}}"
+                        },
+                        "context": "{{props.configurationChipsData.functionalPlan}}",
+                        "structureName": "functionalPlanPCI",
+                        "structureType":"ProductBOP",
+                        "pci":"{{props.configurationChipsData.functionalPlanPCI}}",
+                        "confligFlags":"{{props.configurationChipsData.functionalPlanConfigFlags}}",
+                        "commandId": "epProductBopConfigurationFilter",
+                        "sidenavCommandId": "epProductBopConfigurationCommand"
+                    },
+                    {
+                        "chipLabel": {
+                            "type": "STRING",
+                            "dispValue": "{{i18n.ebomStructureConfigChipTitle}}"
+                        },
+                        "context": "{{props.configurationChipsData.ebomStructure}}",
+                        "structureName": "ebomPCI",
+                        "structureType":"IntegratedBOM",
+                        "pci":"{{props.configurationChipsData.ebomPCI}}",
+                        "confligFlags":"{{props.configurationChipsData.ebomStructureConfigFlags}}",
+                        "commandId": "epIntegratedEbomConfigurationFilter",
+                        "sidenavCommandId": "epEbomConfigurationCommand"
+                    },
+                    {
+                        "chipLabel": {
+                            "type": "STRING",
+                            "dispValue": "{{i18n.mbomStructureConfigChipTitle}}"
+                        },
+                        "context": "{{props.configurationChipsData.mbomStructure}}",
+                        "structureName": "mbomPCI",
+                        "structureType":"IntegratedBOM",
+                        "pci":"{{props.configurationChipsData.mbomPCI}}",
+                        "confligFlags":"{{props.configurationChipsData.mbomStructureConfigFlags}}",
+                        "commandId": "epGlobalMbomConfigurationFilter",
+                        "sidenavCommandId": "epMbomConfigurationCommand"
+                    }
+                ],
+                "defaultClosureRule": {
+                    "type": "STRING",
+                    "dispValue": "{{i18n.defaultClosureRuleValue}}"
+                }
+            },
+            "outputData": {
+                "structuresConfigData": ""
+            },
+            "deps": "js/epStructureConfigurationChipService"
+        },
+        "getCommandHandlers": {
+            "actionType": "JSFunctionAsync",
+            "method": "getCommandHandlers",
+            "inputData": {
+                "structuresConfigData": "{{data.structuresConfigData}}"
+            },
+            "outputData": {
+                "structuresConfigData": ""
+            },
+            "deps": "js/epStructureConfigurationChipService"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "setStructuresConfigData",
+        "onUpdate": [
+            {
+                "action": "setStructuresConfigData",
+                "observers": [
+                    "props.configurationChipsData"
+                ]
+            }
+        ]
+    },
+    "i18n": {
+        "ebomStructureConfigChipTitle": [
+            "structureConfigurationMessages"
+        ],
+        "mbomStructureConfigChipTitle": [
+            "structureConfigurationMessages"
+        ],
+        "processStructureConfigChipTitle": [
+            "structureConfigurationMessages"
+        ],
+        "plantStructureConfigChipTitle": [
+            "structureConfigurationMessages"
+        ],
+        "productBopStructureConfigChipTitle": [
+            "structureConfigurationMessages"
+        ],
+        "nbomStructureConfigChipTitle": [
+            "structureConfigurationMessages"
+        ],
+        "sbomStructureConfigChipTitle": [
+            "structureConfigurationMessages"
+        ],
+        "plantBopStructureConfigChipTitle": [
+            "structureConfigurationMessages"
+        ],
+        "productStructureConfigChipTitle": [
+            "structureConfigurationMessages"
+        ],
+        "defaultClosureRuleValue": ["OccurrenceManagementConstants"],
+        "integratedEbomConfigChipTitle" : [
+            "structureConfigurationMessages"
+        ]
+    }
+}

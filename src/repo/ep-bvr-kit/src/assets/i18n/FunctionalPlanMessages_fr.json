@@ -1,0 +1,20 @@
+{
+    "productBOPTitle": "BOP de produit",
+    "backToBalancingTitle": "Retour à Equilibrage",
+    "epHostedClassificationCommandTitle": "Définir les fonctionnalités",
+    "epHostedClassificationCommandDescription": "Définir les fonctionnalités pour l'opération sélectionnée.",
+    "capabilitiesTitle": "Affecter des fonctionnalités à l'opération",
+    "capabilitiesSubTitle": "Rechercher, ajouter et éditer des fonctionnalités à partir des compétences classées",
+    "structureTitle": "Structure",
+    "operationsTableTitle": "Opérations",
+    "searchProcessorOperation": "Rechercher processus ou opération",
+    "noOperations": "Il n'y a pas d'opérations",
+    "selectProcess": "Sélectionner un processus pour voir ses opérations",
+    "search": "Rechercher",
+    "productBOPAuthoringTaskTitle": "Création de BOP de produit",
+    "productBOPAuthoringTileDescription": "Définir la structure de BOP de produit, créer des groupes fonctionnels et ajouter des opérations.",
+    "productBOPAuthoringTileCriteria": "Cette fonction est disponible pour les packages de travail qui ont une BOP de produit spécifiée.",
+    "mbomTitle": "MBOM",
+    "ShareIndicationColumnName": "Partagé",
+    "shareIndicationTitle": "Partagé"
+}

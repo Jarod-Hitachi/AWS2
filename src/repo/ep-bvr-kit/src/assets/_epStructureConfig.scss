@@ -1,0 +1,88 @@
+// @<COPYRIGHT>@
+// ==================================================
+// Copyright 2022.
+// Siemens Product Lifecycle Management Software Inc.
+// All Rights Reserved.
+// ==================================================
+// @<COPYRIGHT>@
+
+/*=========================================================================*/
+
+
+/*========================== EP Structure Configuration =========================*/
+
+
+/*=========================================================================*/
+
+.aw-epStructureConfiguration-bar {
+    &.aw-advanced-bar.aw-advanced-bar-horizontal {
+        min-height: unset;
+        flex-shrink: 0;
+    }
+
+    .sw-overflow {
+        gap: $margin_normal;
+        padding: $padding_small 0;
+    }
+}
+
+.aw-epStructureConfiguration-filter {
+    .aw-base-blk-button {
+        height: rem-calc(32);
+    }
+}
+
+.aw-epStructureConfiguration-checkBoxMargin {
+    margin: $margin_large 0 0 $margin_normal;
+}
+
+.aw-epStructureConfiguration-showExcludedFlag {
+    display: inline-flex;
+    align-items: flex-end;
+    height: 0;
+}
+
+.aw-epStructureConfiguration-filter {
+    .aw-layout-panelMain {
+        .aw-layout-panelContent {
+            .aw-layout-panelFooter {
+                padding: rem-calc(32) $padding_xlarge $padding_xlarge $padding_xlarge;
+            }
+        }
+    }
+}
+
+/*========================================================================*/
+/*=================== MFE Configuration Chip ========================*/
+/*========================================================================*/
+.aw-epConfigurationChip-container {
+    height: rem-calc(24);
+    font-size: $fontsize_normal;
+    line-height: rem-calc(24);
+    border-radius: rem-calc(2);
+    padding: 0 $padding_normal;
+    cursor: pointer;
+    border: rem-calc(1) solid;
+    gap: rem-calc(6);
+
+    .aw-epConfigurationChip-label {
+        font-weight: $tab-font-weight;
+    }
+
+    .aw-epConfigurationChip-icon {
+        height: rem-calc(16);
+        width: rem-calc(16);
+        margin-bottom: rem-calc(2);
+    }
+}
+
+/*========================================================================*/
+/*====================== EP Variant Configuration ========================*/
+/*========================================================================*/
+
+.aw-epVariantConfiguration  {
+    &.sw-secondary-workarea {
+        margin: 0;
+        padding: 0;
+    }
+}

@@ -1,0 +1,1715 @@
+{
+    "schemaVersion": "1.0.0",
+    "imports": [
+        "js/aw-command-panel.directive",
+        "js/aw-panel-body.directive",
+        "js/aw-widget.directive",
+        "js/aw-textbox.directive",
+        "js/aw-radiobutton.directive",
+        "js/aw-panel-section.directive",
+        "js/aw-i18n.directive",
+        "js/aw-panel-footer.directive",
+        "js/aw-button.directive",
+        "js/aw-listbox.directive",
+        "js/aw-label.directive"		
+    ],
+    "actions": {
+        "reveal": {
+            "actionType": "dataProvider",
+            "method": "ProjectCategoryProvider"
+        },
+        "revealAction": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "reveal"
+                },
+                {
+                    "action": "getConstantValueAction"
+                }
+            ]
+        },
+        "closePanelDialog": {
+            "actionType": "JSFunction",
+            "method": "closeDialog",
+            "inputData": {
+                "editContext": "INFO_PANEL_CONTEXT",
+                "popupId": "{{subPanelContext.popupOptions.popupId}}"
+            },
+            "deps": "js/dialogService"
+        },
+        "loadProjectCategories": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2013-05-LOV",
+            "method": "getInitialLOVValues",
+            "inputData": {
+                "initialData": {
+                    "lovInput": {
+                        "boName": "TC_Project",
+                        "operationName": "Search"
+                    },
+                    "propertyName": "fnd0ProjectCategory"
+                }
+            },
+            "outputData": {
+                "projectCategories": "{{function:getProjectCategoryList}}",
+                "moreValuesExist": "moreValuesExist"
+            },
+            "deps": "js/Aut0AddProjectCommandService"
+        },
+        "getConstantValueAction": {
+            "actionType": "TcSoaService",
+            "serviceName": "BusinessModeler-2007-06-Constants",
+            "method": "getPropertyConstantValues",
+            "inputData": {
+
+                "keys": [ {
+                    "constantName": "InitialValue",
+
+                    "typeName": "TC_Project",
+
+                    "propertyName": "fnd0ProjectCategory"
+
+                }, {
+                    "constantName": "Required",
+
+                    "typeName": "TC_Project",
+
+                    "propertyName": "fnd0ProjectCategory"
+
+                } ]
+            },
+            "outputData": {
+
+                "constantValues": "{{function:setConstantValues}}"
+
+            },
+            "deps": "js/Aut0AddProjectCommandService"
+        },
+		"listProjectCounter": {
+			"actionType": "JSFunction",
+			"method": "listProjectCounter",
+			"inputData": {
+				"assignValue": "{{data.ProjectCounter.uiValue}}",
+				"updatePlace": "{{data.ProjCounterSelected}}",
+				"property": "uiValue",
+				"data": "{{data}}"
+			  },
+			"deps": "js/Aut0AddProjectCommandService"
+		},
+		"listProjectClass": {
+			"actionType": "JSFunction",
+			"method": "listProjectClass",
+			"inputData": {
+				"assignValue": "{{data.ProjectClass.uiValue}}",
+				"updatePlace": "{{data.ProjClassSelected}}",
+				"property": "uiValue",
+				"data": "{{data}}"
+			  },
+			"deps": "js/Aut0AddProjectCommandService"
+		},
+		"listProjectBody": {
+			"actionType": "JSFunction",
+			"method": "listProjectBody",
+			"inputData": {
+				"assignValue": "{{data.ProjectBody.uiValue}}",
+				"updatePlace": "{{data.ProjBodySelected}}",
+				"property": "uiValue",
+				"data": "{{data}}"
+			  },
+			"deps": "js/Aut0AddProjectCommandService"
+		},
+		"updateProjectIDNameAction": {
+			"actionType": "JSFunction",
+			"method": "updateProjectIDName",
+			"inputData": {
+				"data": "{{data}}"
+			},
+			"deps": "js/Aut0AddProjectCommandService"
+		},
+        "createProject": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-Security-2021-06-AwProjectLevelSecurity",
+            "method": "createProjects",
+            "deps": "js/Aut0AddProjectCommandService",
+            "inputData": {
+                "createInfo": [ {
+					"projectId": "{{data.ProjectId.dbValue}}",
+                    "projectName": "{{data.ProjectName.dbValue}}",
+                    "projectDescription": "{{data.ProjectDesc.dbValue}}",
+                    "useProgramSecurity": "{{function:isProgram}}",
+                    "projectCategory": "{{data.ProjectCategory.dbValue}}",
+                    "clientId": "PLS-AW-SESSION"
+                } ]
+            },
+            "outputData": {
+                "createProjectResponse": "",
+                "createdProject": "{{function:getCreatedProject}}"
+            },
+			"events": {
+                "success": [ {
+                        "name": "closeDialog",
+                        "condition": "!subPanelContext.panelPinned"
+                    },
+                    {
+                        "name": "addProject.projectCreated",
+                        "excludeLocalDataCtx": true,
+                        "condition": "data.createdProject",
+                        "eventData": {
+                            "project": "{{data.createdProject}}",
+                            "isPinned": "{{subPanelContext.panelPinned}}"
+                        }
+                    }
+                ]
+            },
+            "actionMessages": {
+                "success": [ {
+                    "condition": "data.createdProject",
+                    "message": "createProjectSuccessMessage"
+                } ],
+                "failure": [ {
+                    "condition": "data.createProjectResponse.partialErrors[0].errorValues",
+                    "message": "createProjectFailureMessage"
+                } ]
+            }
+        }
+    },
+    "data": {
+		"projIDNameDesc":{
+			"displayName": "Project ID & Name Auto-populate",
+            "type": "STRING",
+            "dispValue": "Eg. P01A-P01A"
+		},
+		"showIdName": {
+            "displayName": "Show Project ID & Name",
+            "type": "BOOLEAN",
+            "isRequired": "false",
+            "isEditable": "true",
+            "dbValue": false,
+            "labelPosition": "PROPERTY_LABEL_AT_SIDE"
+        },
+        "ProjectClass": {
+            "displayName": "{{i18n.projectClass}}",
+            "type": "STRING",
+            "isRequired": "true",
+            "dataProvider": "ProjectClassProvider",
+            "dbValue": "",
+			"uiValue": ""
+        },
+        "ProjectClassValues": {
+            "type": "STRING",
+            "dbValue": [
+                {
+                    "propDisplayValue": "",
+                    "propDisplayDescription": "",
+                    "dispValue": "",
+                    "propInternalValue": ""
+                },
+                {
+                    "propDisplayValue": "P",
+                    "propDisplayDescription": "Perodua Base",
+                    "dispValue": "P",
+                    "propInternalValue": "P"
+                },
+                {
+                    "propDisplayValue": "Q",
+                    "propDisplayDescription": "DMC Base",
+                    "dispValue": "Q",
+                    "propInternalValue": "Q"
+                },
+                {
+                    "propDisplayValue": "R",
+                    "propDisplayDescription": "Prototype",
+                    "dispValue": "R",
+                    "propInternalValue": "R"
+                }
+            ]
+        },
+		"ProjClassSelected": {
+            "displayName": "Project Class Selected",
+            "isRequired": "false",
+            "isEditable": "true",
+            "dbValue": "",
+            "dispValue": ""
+        },
+        "ProjectCounter": {
+            "displayName": "{{i18n.projectCounter}}",
+            "type": "STRING",
+            "isRequired": "true",
+            "dataProvider": "ProjectCounterProvider",
+            "dbValue": "",
+			"uiValue": ""
+        },
+        "ProjectCounterValues": {
+            "type": "STRING",
+            "dbValue": [
+				{
+				  "propDisplayValue": "",
+				  "propDisplayDescription": "",
+				  "dispValue": "",
+				  "propInternalValue": ""
+				},
+				{
+				  "propDisplayValue": "01",
+				  "propDisplayDescription": "",
+				  "dispValue": "01",
+				  "propInternalValue": "01"
+				},
+				{
+				  "propDisplayValue": "02",
+				  "propDisplayDescription": "",
+				  "dispValue": "02",
+				  "propInternalValue": "02"
+				},
+				{
+				  "propDisplayValue": "03",
+				  "propDisplayDescription": "",
+				  "dispValue": "03",
+				  "propInternalValue": "03"
+				},
+				{
+				  "propDisplayValue": "04",
+				  "propDisplayDescription": "",
+				  "dispValue": "04",
+				  "propInternalValue": "04"
+				},
+				{
+				  "propDisplayValue": "05",
+				  "propDisplayDescription": "",
+				  "dispValue": "05",
+				  "propInternalValue": "05"
+				},
+				{
+				  "propDisplayValue": "06",
+				  "propDisplayDescription": "",
+				  "dispValue": "06",
+				  "propInternalValue": "06"
+				},
+				{
+				  "propDisplayValue": "07",
+				  "propDisplayDescription": "",
+				  "dispValue": "07",
+				  "propInternalValue": "07"
+				},
+				{
+				  "propDisplayValue": "08",
+				  "propDisplayDescription": "",
+				  "dispValue": "08",
+				  "propInternalValue": "08"
+				},
+				{
+				  "propDisplayValue": "09",
+				  "propDisplayDescription": "",
+				  "dispValue": "09",
+				  "propInternalValue": "09"
+				},
+				{
+				  "propDisplayValue": "10",
+				  "propDisplayDescription": "",
+				  "dispValue": "10",
+				  "propInternalValue": "10"
+				},
+				{
+				  "propDisplayValue": "11",
+				  "propDisplayDescription": "",
+				  "dispValue": "11",
+				  "propInternalValue": "11"
+				},
+				{
+				  "propDisplayValue": "12",
+				  "propDisplayDescription": "",
+				  "dispValue": "12",
+				  "propInternalValue": "12"
+				},
+				{
+				  "propDisplayValue": "13",
+				  "propDisplayDescription": "",
+				  "dispValue": "13",
+				  "propInternalValue": "13"
+				},
+				{
+				  "propDisplayValue": "14",
+				  "propDisplayDescription": "",
+				  "dispValue": "14",
+				  "propInternalValue": "14"
+				},
+				{
+				  "propDisplayValue": "15",
+				  "propDisplayDescription": "",
+				  "dispValue": "15",
+				  "propInternalValue": "15"
+				},
+				{
+				  "propDisplayValue": "16",
+				  "propDisplayDescription": "",
+				  "dispValue": "16",
+				  "propInternalValue": "16"
+				},
+				{
+				  "propDisplayValue": "17",
+				  "propDisplayDescription": "",
+				  "dispValue": "17",
+				  "propInternalValue": "17"
+				},
+				{
+				  "propDisplayValue": "18",
+				  "propDisplayDescription": "",
+				  "dispValue": "18",
+				  "propInternalValue": "18"
+				},
+				{
+				  "propDisplayValue": "19",
+				  "propDisplayDescription": "",
+				  "dispValue": "19",
+				  "propInternalValue": "19"
+				},
+				{
+				  "propDisplayValue": "20",
+				  "propDisplayDescription": "",
+				  "dispValue": "20",
+				  "propInternalValue": "20"
+				},
+				{
+				  "propDisplayValue": "21",
+				  "propDisplayDescription": "",
+				  "dispValue": "21",
+				  "propInternalValue": "21"
+				},
+				{
+				  "propDisplayValue": "22",
+				  "propDisplayDescription": "",
+				  "dispValue": "22",
+				  "propInternalValue": "22"
+				},
+				{
+				  "propDisplayValue": "23",
+				  "propDisplayDescription": "",
+				  "dispValue": "23",
+				  "propInternalValue": "23"
+				},
+				{
+				  "propDisplayValue": "24",
+				  "propDisplayDescription": "",
+				  "dispValue": "24",
+				  "propInternalValue": "24"
+				},
+				{
+				  "propDisplayValue": "25",
+				  "propDisplayDescription": "",
+				  "dispValue": "25",
+				  "propInternalValue": "25"
+				},
+				{
+				  "propDisplayValue": "26",
+				  "propDisplayDescription": "",
+				  "dispValue": "26",
+				  "propInternalValue": "26"
+				},
+				{
+				  "propDisplayValue": "27",
+				  "propDisplayDescription": "",
+				  "dispValue": "27",
+				  "propInternalValue": "27"
+				},
+				{
+				  "propDisplayValue": "28",
+				  "propDisplayDescription": "",
+				  "dispValue": "28",
+				  "propInternalValue": "28"
+				},
+				{
+				  "propDisplayValue": "29",
+				  "propDisplayDescription": "",
+				  "dispValue": "29",
+				  "propInternalValue": "29"
+				},
+				{
+				  "propDisplayValue": "30",
+				  "propDisplayDescription": "",
+				  "dispValue": "30",
+				  "propInternalValue": "30"
+				},
+				{
+				  "propDisplayValue": "31",
+				  "propDisplayDescription": "",
+				  "dispValue": "31",
+				  "propInternalValue": "31"
+				},
+				{
+				  "propDisplayValue": "32",
+				  "propDisplayDescription": "",
+				  "dispValue": "32",
+				  "propInternalValue": "32"
+				},
+				{
+				  "propDisplayValue": "33",
+				  "propDisplayDescription": "",
+				  "dispValue": "33",
+				  "propInternalValue": "33"
+				},
+				{
+				  "propDisplayValue": "34",
+				  "propDisplayDescription": "",
+				  "dispValue": "34",
+				  "propInternalValue": "34"
+				},
+				{
+				  "propDisplayValue": "35",
+				  "propDisplayDescription": "",
+				  "dispValue": "35",
+				  "propInternalValue": "35"
+				},
+				{
+				  "propDisplayValue": "36",
+				  "propDisplayDescription": "",
+				  "dispValue": "36",
+				  "propInternalValue": "36"
+				},
+				{
+				  "propDisplayValue": "37",
+				  "propDisplayDescription": "",
+				  "dispValue": "37",
+				  "propInternalValue": "37"
+				},
+				{
+				  "propDisplayValue": "38",
+				  "propDisplayDescription": "",
+				  "dispValue": "38",
+				  "propInternalValue": "38"
+				},
+				{
+				  "propDisplayValue": "39",
+				  "propDisplayDescription": "",
+				  "dispValue": "39",
+				  "propInternalValue": "39"
+				},
+				{
+				  "propDisplayValue": "40",
+				  "propDisplayDescription": "",
+				  "dispValue": "40",
+				  "propInternalValue": "40"
+				},
+				{
+				  "propDisplayValue": "41",
+				  "propDisplayDescription": "",
+				  "dispValue": "41",
+				  "propInternalValue": "41"
+				},
+				{
+				  "propDisplayValue": "42",
+				  "propDisplayDescription": "",
+				  "dispValue": "42",
+				  "propInternalValue": "42"
+				},
+				{
+				  "propDisplayValue": "43",
+				  "propDisplayDescription": "",
+				  "dispValue": "43",
+				  "propInternalValue": "43"
+				},
+				{
+				  "propDisplayValue": "44",
+				  "propDisplayDescription": "",
+				  "dispValue": "44",
+				  "propInternalValue": "44"
+				},
+				{
+				  "propDisplayValue": "45",
+				  "propDisplayDescription": "",
+				  "dispValue": "45",
+				  "propInternalValue": "45"
+				},
+				{
+				  "propDisplayValue": "46",
+				  "propDisplayDescription": "",
+				  "dispValue": "46",
+				  "propInternalValue": "46"
+				},
+				{
+				  "propDisplayValue": "47",
+				  "propDisplayDescription": "",
+				  "dispValue": "47",
+				  "propInternalValue": "47"
+				},
+				{
+				  "propDisplayValue": "48",
+				  "propDisplayDescription": "",
+				  "dispValue": "48",
+				  "propInternalValue": "48"
+				},
+				{
+				  "propDisplayValue": "49",
+				  "propDisplayDescription": "",
+				  "dispValue": "49",
+				  "propInternalValue": "49"
+				},
+				{
+				  "propDisplayValue": "50",
+				  "propDisplayDescription": "",
+				  "dispValue": "50",
+				  "propInternalValue": "50"
+				},
+				{
+				  "propDisplayValue": "51",
+				  "propDisplayDescription": "",
+				  "dispValue": "51",
+				  "propInternalValue": "51"
+				},
+				{
+				  "propDisplayValue": "52",
+				  "propDisplayDescription": "",
+				  "dispValue": "52",
+				  "propInternalValue": "52"
+				},
+				{
+				  "propDisplayValue": "53",
+				  "propDisplayDescription": "",
+				  "dispValue": "53",
+				  "propInternalValue": "53"
+				},
+				{
+				  "propDisplayValue": "54",
+				  "propDisplayDescription": "",
+				  "dispValue": "54",
+				  "propInternalValue": "54"
+				},
+				{
+				  "propDisplayValue": "55",
+				  "propDisplayDescription": "",
+				  "dispValue": "55",
+				  "propInternalValue": "55"
+				},
+				{
+				  "propDisplayValue": "56",
+				  "propDisplayDescription": "",
+				  "dispValue": "56",
+				  "propInternalValue": "56"
+				},
+				{
+				  "propDisplayValue": "57",
+				  "propDisplayDescription": "",
+				  "dispValue": "57",
+				  "propInternalValue": "57"
+				},
+				{
+				  "propDisplayValue": "58",
+				  "propDisplayDescription": "",
+				  "dispValue": "58",
+				  "propInternalValue": "58"
+				},
+				{
+				  "propDisplayValue": "59",
+				  "propDisplayDescription": "",
+				  "dispValue": "59",
+				  "propInternalValue": "59"
+				},
+				{
+				  "propDisplayValue": "60",
+				  "propDisplayDescription": "",
+				  "dispValue": "60",
+				  "propInternalValue": "60"
+				},
+				{
+				  "propDisplayValue": "61",
+				  "propDisplayDescription": "",
+				  "dispValue": "61",
+				  "propInternalValue": "61"
+				},
+				{
+				  "propDisplayValue": "62",
+				  "propDisplayDescription": "",
+				  "dispValue": "62",
+				  "propInternalValue": "62"
+				},
+				{
+				  "propDisplayValue": "63",
+				  "propDisplayDescription": "",
+				  "dispValue": "63",
+				  "propInternalValue": "63"
+				},
+				{
+				  "propDisplayValue": "64",
+				  "propDisplayDescription": "",
+				  "dispValue": "64",
+				  "propInternalValue": "64"
+				},
+				{
+				  "propDisplayValue": "65",
+				  "propDisplayDescription": "",
+				  "dispValue": "65",
+				  "propInternalValue": "65"
+				},
+				{
+				  "propDisplayValue": "66",
+				  "propDisplayDescription": "",
+				  "dispValue": "66",
+				  "propInternalValue": "66"
+				},
+				{
+				  "propDisplayValue": "67",
+				  "propDisplayDescription": "",
+				  "dispValue": "67",
+				  "propInternalValue": "67"
+				},
+				{
+				  "propDisplayValue": "68",
+				  "propDisplayDescription": "",
+				  "dispValue": "68",
+				  "propInternalValue": "68"
+				},
+				{
+				  "propDisplayValue": "69",
+				  "propDisplayDescription": "",
+				  "dispValue": "69",
+				  "propInternalValue": "69"
+				},
+				{
+				  "propDisplayValue": "70",
+				  "propDisplayDescription": "",
+				  "dispValue": "70",
+				  "propInternalValue": "70"
+				},
+				{
+				  "propDisplayValue": "71",
+				  "propDisplayDescription": "",
+				  "dispValue": "71",
+				  "propInternalValue": "71"
+				},
+				{
+				  "propDisplayValue": "72",
+				  "propDisplayDescription": "",
+				  "dispValue": "72",
+				  "propInternalValue": "72"
+				},
+				{
+				  "propDisplayValue": "73",
+				  "propDisplayDescription": "",
+				  "dispValue": "73",
+				  "propInternalValue": "73"
+				},
+				{
+				  "propDisplayValue": "74",
+				  "propDisplayDescription": "",
+				  "dispValue": "74",
+				  "propInternalValue": "74"
+				},
+				{
+				  "propDisplayValue": "75",
+				  "propDisplayDescription": "",
+				  "dispValue": "75",
+				  "propInternalValue": "75"
+				},
+				{
+				  "propDisplayValue": "76",
+				  "propDisplayDescription": "",
+				  "dispValue": "76",
+				  "propInternalValue": "76"
+				},
+				{
+				  "propDisplayValue": "77",
+				  "propDisplayDescription": "",
+				  "dispValue": "77",
+				  "propInternalValue": "77"
+				},
+				{
+				  "propDisplayValue": "78",
+				  "propDisplayDescription": "",
+				  "dispValue": "78",
+				  "propInternalValue": "78"
+				},
+				{
+				  "propDisplayValue": "79",
+				  "propDisplayDescription": "",
+				  "dispValue": "79",
+				  "propInternalValue": "79"
+				},
+				{
+				  "propDisplayValue": "80",
+				  "propDisplayDescription": "",
+				  "dispValue": "80",
+				  "propInternalValue": "80"
+				},
+				{
+				  "propDisplayValue": "81",
+				  "propDisplayDescription": "",
+				  "dispValue": "81",
+				  "propInternalValue": "81"
+				},
+				{
+				  "propDisplayValue": "82",
+				  "propDisplayDescription": "",
+				  "dispValue": "82",
+				  "propInternalValue": "82"
+				},
+				{
+				  "propDisplayValue": "83",
+				  "propDisplayDescription": "",
+				  "dispValue": "83",
+				  "propInternalValue": "83"
+				},
+				{
+				  "propDisplayValue": "84",
+				  "propDisplayDescription": "",
+				  "dispValue": "84",
+				  "propInternalValue": "84"
+				},
+				{
+				  "propDisplayValue": "85",
+				  "propDisplayDescription": "",
+				  "dispValue": "85",
+				  "propInternalValue": "85"
+				},
+				{
+				  "propDisplayValue": "86",
+				  "propDisplayDescription": "",
+				  "dispValue": "86",
+				  "propInternalValue": "86"
+				},
+				{
+				  "propDisplayValue": "87",
+				  "propDisplayDescription": "",
+				  "dispValue": "87",
+				  "propInternalValue": "87"
+				},
+				{
+				  "propDisplayValue": "88",
+				  "propDisplayDescription": "",
+				  "dispValue": "88",
+				  "propInternalValue": "88"
+				},
+				{
+				  "propDisplayValue": "89",
+				  "propDisplayDescription": "",
+				  "dispValue": "89",
+				  "propInternalValue": "89"
+				},
+				{
+				  "propDisplayValue": "90",
+				  "propDisplayDescription": "",
+				  "dispValue": "90",
+				  "propInternalValue": "90"
+				},
+				{
+				  "propDisplayValue": "91",
+				  "propDisplayDescription": "",
+				  "dispValue": "91",
+				  "propInternalValue": "91"
+				},
+				{
+				  "propDisplayValue": "92",
+				  "propDisplayDescription": "",
+				  "dispValue": "92",
+				  "propInternalValue": "92"
+				},
+				{
+				  "propDisplayValue": "93",
+				  "propDisplayDescription": "",
+				  "dispValue": "93",
+				  "propInternalValue": "93"
+				},
+				{
+				  "propDisplayValue": "94",
+				  "propDisplayDescription": "",
+				  "dispValue": "94",
+				  "propInternalValue": "94"
+				},
+				{
+				  "propDisplayValue": "95",
+				  "propDisplayDescription": "",
+				  "dispValue": "95",
+				  "propInternalValue": "95"
+				},
+				{
+				  "propDisplayValue": "96",
+				  "propDisplayDescription": "",
+				  "dispValue": "96",
+				  "propInternalValue": "96"
+				},
+				{
+				  "propDisplayValue": "97",
+				  "propDisplayDescription": "",
+				  "dispValue": "97",
+				  "propInternalValue": "97"
+				},
+				{
+				  "propDisplayValue": "98",
+				  "propDisplayDescription": "",
+				  "dispValue": "98",
+				  "propInternalValue": "98"
+				},
+				{
+				  "propDisplayValue": "99",
+				  "propDisplayDescription": "",
+				  "dispValue": "99",
+				  "propInternalValue": "99"
+				}
+            ]
+        },
+		"ProjCounterSelected": {
+            "displayName": "Project Counter Selected",
+            "isRequired": "false",
+            "isEditable": "true",
+            "dbValue": "",
+            "dispValue": ""
+        },
+        "ProjectBody": {
+            "displayName": "{{i18n.projectBody}}",
+            "type": "STRING",
+            "isRequired": "true",
+            "dataProvider": "ProjectBodyProvider",
+            "dbValue": "",
+			"uiValue": ""
+        },
+        "ProjectBodyValues": {
+            "type": "STRING",
+            "dbValue": [
+                {
+                    "propDisplayValue": "",
+                    "propDisplayDescription": "",
+                    "dispValue": "",
+                    "propInternalValue": ""
+                },
+                {
+                    "propDisplayValue": "A",
+                    "propDisplayDescription": "Crossover",
+                    "dispValue": "A",
+                    "propInternalValue": "A"
+                },
+                {
+                    "propDisplayValue": "B",
+                    "propDisplayDescription": "Hatchback",
+                    "dispValue": "B",
+                    "propInternalValue": "B"
+                },
+                {
+                    "propDisplayValue": "C",
+                    "propDisplayDescription": "Sedan",
+                    "dispValue": "C",
+                    "propInternalValue": "C"
+                },
+                {
+                    "propDisplayValue": "D",
+                    "propDisplayDescription": "MPV",
+                    "dispValue": "D",
+                    "propInternalValue": "D"
+                },
+                {
+                    "propDisplayValue": "E",
+                    "propDisplayDescription": "SUV",
+                    "dispValue": "E",
+                    "propInternalValue": "E"
+                }
+            ]
+        },
+		"ProjBodySelected": {
+            "displayName": "Project Body Type Selected",
+            "isRequired": "false",
+            "isEditable": "true",
+            "dbValue": "",
+            "dispValue": ""
+        },
+        "disableToggleBtn": {
+            "displayName": "Select to enable more properties",
+            "type": "BOOLEAN",
+            "isEditable": "true",
+            "isRequired": "false",
+            "dbValue": false,
+            "labelPosition": "PROPERTY_LABEL_AT_SIDE"
+        },
+        "ProjectId": {
+            "displayName": "{{i18n.projectId}}",
+            "type": "STRING",
+            "isRequired": "true",
+			"isEditable": "false",
+            "labelPosition:": "PROPERTY_LABEL_AT_TOP",
+            "dispValue": "",
+            "dbValue": "",
+            "maxLength": 32
+        },		
+        "ProjectName": {
+            "displayName": "{{i18n.projectName}}",
+            "type": "STRING",
+            "isRequired": "true",
+			"isEditable": "false",
+            "labelPosition:": "PROPERTY_LABEL_AT_TOP",
+            "dispValue": "",
+            "dbValue": "",
+            "maxLength": 32
+        },		
+        "ProjectDesc": {
+            "displayName": "{{i18n.projectDesc}}",
+            "type": "STRING",
+            "isRequired": "false",
+            "labelPosition:": "PROPERTY_LABEL_AT_TOP",
+            "dispValue": "",
+            "dbValue": ""
+        },
+        "useProgramSecurity": {
+            "displayName": "{{i18n.useProgramSecurity}}",
+            "type": "BOOLEAN",
+            "isRequired": "false",
+            "labelPosition:": "PROPERTY_LABEL_AT_TOP",
+            "propertyRadioFalseText": "{{i18n.programRadioLabel}}",
+            "propertyRadioTrueText": "{{i18n.projectRadioLabel}}",
+            "dbValue": true,
+            "vertical": true
+        },
+        "ProjectCategory": {
+            "displayName": "{{i18n.projectCategory}}",
+            "type": "STRING",
+            "isRequired": "false",
+            "labelPosition:": "PROPERTY_LABEL_AT_TOP",
+            "hasLov": true,
+            "dataProvider": "ProjectCategoryProvider"
+        }
+    },
+    "dataProviders": {
+        "ProjectCategoryProvider": {
+            "dataProviderType": "Action",
+            "action": "loadProjectCategories",
+            "response": "{{data.projectCategories}}",
+            "moreValuesExist": "{{data.moreValuesExist}}"
+			},
+		"ProjectClassProvider": {		
+			"response": [
+			    {
+                    "propDisplayValue": "",
+                    "propDisplayDescription": "",
+                    "dispValue": "",
+                    "propInternalValue": ""
+                },
+                {
+                    "propDisplayValue": "P",
+                    "propDisplayDescription": "Perodua Base",
+                    "dispValue": "P",
+                    "propInternalValue": "P"
+                },
+                {
+                    "propDisplayValue": "Q",
+                    "propDisplayDescription": "DMC Base",
+                    "dispValue": "Q",
+                    "propInternalValue": "Q"
+                },
+                {
+                    "propDisplayValue": "R",
+                    "propDisplayDescription": "Prototype",
+                    "dispValue": "R",
+                    "propInternalValue": "R"
+                }
+			]
+		},
+		"ProjectCounterProvider": {		
+			"response": [
+				{
+				  "propDisplayValue": "",
+				  "propDisplayDescription": "",
+				  "dispValue": "",
+				  "propInternalValue": ""
+				},
+				{
+				  "propDisplayValue": "01",
+				  "propDisplayDescription": "",
+				  "dispValue": "01",
+				  "propInternalValue": "01"
+				},
+				{
+				  "propDisplayValue": "02",
+				  "propDisplayDescription": "",
+				  "dispValue": "02",
+				  "propInternalValue": "02"
+				},
+				{
+				  "propDisplayValue": "03",
+				  "propDisplayDescription": "",
+				  "dispValue": "03",
+				  "propInternalValue": "03"
+				},
+				{
+				  "propDisplayValue": "04",
+				  "propDisplayDescription": "",
+				  "dispValue": "04",
+				  "propInternalValue": "04"
+				},
+				{
+				  "propDisplayValue": "05",
+				  "propDisplayDescription": "",
+				  "dispValue": "05",
+				  "propInternalValue": "05"
+				},
+				{
+				  "propDisplayValue": "06",
+				  "propDisplayDescription": "",
+				  "dispValue": "06",
+				  "propInternalValue": "06"
+				},
+				{
+				  "propDisplayValue": "07",
+				  "propDisplayDescription": "",
+				  "dispValue": "07",
+				  "propInternalValue": "07"
+				},
+				{
+				  "propDisplayValue": "08",
+				  "propDisplayDescription": "",
+				  "dispValue": "08",
+				  "propInternalValue": "08"
+				},
+				{
+				  "propDisplayValue": "09",
+				  "propDisplayDescription": "",
+				  "dispValue": "09",
+				  "propInternalValue": "09"
+				},
+				{
+				  "propDisplayValue": "10",
+				  "propDisplayDescription": "",
+				  "dispValue": "10",
+				  "propInternalValue": "10"
+				},
+				{
+				  "propDisplayValue": "11",
+				  "propDisplayDescription": "",
+				  "dispValue": "11",
+				  "propInternalValue": "11"
+				},
+				{
+				  "propDisplayValue": "12",
+				  "propDisplayDescription": "",
+				  "dispValue": "12",
+				  "propInternalValue": "12"
+				},
+				{
+				  "propDisplayValue": "13",
+				  "propDisplayDescription": "",
+				  "dispValue": "13",
+				  "propInternalValue": "13"
+				},
+				{
+				  "propDisplayValue": "14",
+				  "propDisplayDescription": "",
+				  "dispValue": "14",
+				  "propInternalValue": "14"
+				},
+				{
+				  "propDisplayValue": "15",
+				  "propDisplayDescription": "",
+				  "dispValue": "15",
+				  "propInternalValue": "15"
+				},
+				{
+				  "propDisplayValue": "16",
+				  "propDisplayDescription": "",
+				  "dispValue": "16",
+				  "propInternalValue": "16"
+				},
+				{
+				  "propDisplayValue": "17",
+				  "propDisplayDescription": "",
+				  "dispValue": "17",
+				  "propInternalValue": "17"
+				},
+				{
+				  "propDisplayValue": "18",
+				  "propDisplayDescription": "",
+				  "dispValue": "18",
+				  "propInternalValue": "18"
+				},
+				{
+				  "propDisplayValue": "19",
+				  "propDisplayDescription": "",
+				  "dispValue": "19",
+				  "propInternalValue": "19"
+				},
+				{
+				  "propDisplayValue": "20",
+				  "propDisplayDescription": "",
+				  "dispValue": "20",
+				  "propInternalValue": "20"
+				},
+				{
+				  "propDisplayValue": "21",
+				  "propDisplayDescription": "",
+				  "dispValue": "21",
+				  "propInternalValue": "21"
+				},
+				{
+				  "propDisplayValue": "22",
+				  "propDisplayDescription": "",
+				  "dispValue": "22",
+				  "propInternalValue": "22"
+				},
+				{
+				  "propDisplayValue": "23",
+				  "propDisplayDescription": "",
+				  "dispValue": "23",
+				  "propInternalValue": "23"
+				},
+				{
+				  "propDisplayValue": "24",
+				  "propDisplayDescription": "",
+				  "dispValue": "24",
+				  "propInternalValue": "24"
+				},
+				{
+				  "propDisplayValue": "25",
+				  "propDisplayDescription": "",
+				  "dispValue": "25",
+				  "propInternalValue": "25"
+				},
+				{
+				  "propDisplayValue": "26",
+				  "propDisplayDescription": "",
+				  "dispValue": "26",
+				  "propInternalValue": "26"
+				},
+				{
+				  "propDisplayValue": "27",
+				  "propDisplayDescription": "",
+				  "dispValue": "27",
+				  "propInternalValue": "27"
+				},
+				{
+				  "propDisplayValue": "28",
+				  "propDisplayDescription": "",
+				  "dispValue": "28",
+				  "propInternalValue": "28"
+				},
+				{
+				  "propDisplayValue": "29",
+				  "propDisplayDescription": "",
+				  "dispValue": "29",
+				  "propInternalValue": "29"
+				},
+				{
+				  "propDisplayValue": "30",
+				  "propDisplayDescription": "",
+				  "dispValue": "30",
+				  "propInternalValue": "30"
+				},
+				{
+				  "propDisplayValue": "31",
+				  "propDisplayDescription": "",
+				  "dispValue": "31",
+				  "propInternalValue": "31"
+				},
+				{
+				  "propDisplayValue": "32",
+				  "propDisplayDescription": "",
+				  "dispValue": "32",
+				  "propInternalValue": "32"
+				},
+				{
+				  "propDisplayValue": "33",
+				  "propDisplayDescription": "",
+				  "dispValue": "33",
+				  "propInternalValue": "33"
+				},
+				{
+				  "propDisplayValue": "34",
+				  "propDisplayDescription": "",
+				  "dispValue": "34",
+				  "propInternalValue": "34"
+				},
+				{
+				  "propDisplayValue": "35",
+				  "propDisplayDescription": "",
+				  "dispValue": "35",
+				  "propInternalValue": "35"
+				},
+				{
+				  "propDisplayValue": "36",
+				  "propDisplayDescription": "",
+				  "dispValue": "36",
+				  "propInternalValue": "36"
+				},
+				{
+				  "propDisplayValue": "37",
+				  "propDisplayDescription": "",
+				  "dispValue": "37",
+				  "propInternalValue": "37"
+				},
+				{
+				  "propDisplayValue": "38",
+				  "propDisplayDescription": "",
+				  "dispValue": "38",
+				  "propInternalValue": "38"
+				},
+				{
+				  "propDisplayValue": "39",
+				  "propDisplayDescription": "",
+				  "dispValue": "39",
+				  "propInternalValue": "39"
+				},
+				{
+				  "propDisplayValue": "40",
+				  "propDisplayDescription": "",
+				  "dispValue": "40",
+				  "propInternalValue": "40"
+				},
+				{
+				  "propDisplayValue": "41",
+				  "propDisplayDescription": "",
+				  "dispValue": "41",
+				  "propInternalValue": "41"
+				},
+				{
+				  "propDisplayValue": "42",
+				  "propDisplayDescription": "",
+				  "dispValue": "42",
+				  "propInternalValue": "42"
+				},
+				{
+				  "propDisplayValue": "43",
+				  "propDisplayDescription": "",
+				  "dispValue": "43",
+				  "propInternalValue": "43"
+				},
+				{
+				  "propDisplayValue": "44",
+				  "propDisplayDescription": "",
+				  "dispValue": "44",
+				  "propInternalValue": "44"
+				},
+				{
+				  "propDisplayValue": "45",
+				  "propDisplayDescription": "",
+				  "dispValue": "45",
+				  "propInternalValue": "45"
+				},
+				{
+				  "propDisplayValue": "46",
+				  "propDisplayDescription": "",
+				  "dispValue": "46",
+				  "propInternalValue": "46"
+				},
+				{
+				  "propDisplayValue": "47",
+				  "propDisplayDescription": "",
+				  "dispValue": "47",
+				  "propInternalValue": "47"
+				},
+				{
+				  "propDisplayValue": "48",
+				  "propDisplayDescription": "",
+				  "dispValue": "48",
+				  "propInternalValue": "48"
+				},
+				{
+				  "propDisplayValue": "49",
+				  "propDisplayDescription": "",
+				  "dispValue": "49",
+				  "propInternalValue": "49"
+				},
+				{
+				  "propDisplayValue": "50",
+				  "propDisplayDescription": "",
+				  "dispValue": "50",
+				  "propInternalValue": "50"
+				},
+				{
+				  "propDisplayValue": "51",
+				  "propDisplayDescription": "",
+				  "dispValue": "51",
+				  "propInternalValue": "51"
+				},
+				{
+				  "propDisplayValue": "52",
+				  "propDisplayDescription": "",
+				  "dispValue": "52",
+				  "propInternalValue": "52"
+				},
+				{
+				  "propDisplayValue": "53",
+				  "propDisplayDescription": "",
+				  "dispValue": "53",
+				  "propInternalValue": "53"
+				},
+				{
+				  "propDisplayValue": "54",
+				  "propDisplayDescription": "",
+				  "dispValue": "54",
+				  "propInternalValue": "54"
+				},
+				{
+				  "propDisplayValue": "55",
+				  "propDisplayDescription": "",
+				  "dispValue": "55",
+				  "propInternalValue": "55"
+				},
+				{
+				  "propDisplayValue": "56",
+				  "propDisplayDescription": "",
+				  "dispValue": "56",
+				  "propInternalValue": "56"
+				},
+				{
+				  "propDisplayValue": "57",
+				  "propDisplayDescription": "",
+				  "dispValue": "57",
+				  "propInternalValue": "57"
+				},
+				{
+				  "propDisplayValue": "58",
+				  "propDisplayDescription": "",
+				  "dispValue": "58",
+				  "propInternalValue": "58"
+				},
+				{
+				  "propDisplayValue": "59",
+				  "propDisplayDescription": "",
+				  "dispValue": "59",
+				  "propInternalValue": "59"
+				},
+				{
+				  "propDisplayValue": "60",
+				  "propDisplayDescription": "",
+				  "dispValue": "60",
+				  "propInternalValue": "60"
+				},
+				{
+				  "propDisplayValue": "61",
+				  "propDisplayDescription": "",
+				  "dispValue": "61",
+				  "propInternalValue": "61"
+				},
+				{
+				  "propDisplayValue": "62",
+				  "propDisplayDescription": "",
+				  "dispValue": "62",
+				  "propInternalValue": "62"
+				},
+				{
+				  "propDisplayValue": "63",
+				  "propDisplayDescription": "",
+				  "dispValue": "63",
+				  "propInternalValue": "63"
+				},
+				{
+				  "propDisplayValue": "64",
+				  "propDisplayDescription": "",
+				  "dispValue": "64",
+				  "propInternalValue": "64"
+				},
+				{
+				  "propDisplayValue": "65",
+				  "propDisplayDescription": "",
+				  "dispValue": "65",
+				  "propInternalValue": "65"
+				},
+				{
+				  "propDisplayValue": "66",
+				  "propDisplayDescription": "",
+				  "dispValue": "66",
+				  "propInternalValue": "66"
+				},
+				{
+				  "propDisplayValue": "67",
+				  "propDisplayDescription": "",
+				  "dispValue": "67",
+				  "propInternalValue": "67"
+				},
+				{
+				  "propDisplayValue": "68",
+				  "propDisplayDescription": "",
+				  "dispValue": "68",
+				  "propInternalValue": "68"
+				},
+				{
+				  "propDisplayValue": "69",
+				  "propDisplayDescription": "",
+				  "dispValue": "69",
+				  "propInternalValue": "69"
+				},
+				{
+				  "propDisplayValue": "70",
+				  "propDisplayDescription": "",
+				  "dispValue": "70",
+				  "propInternalValue": "70"
+				},
+				{
+				  "propDisplayValue": "71",
+				  "propDisplayDescription": "",
+				  "dispValue": "71",
+				  "propInternalValue": "71"
+				},
+				{
+				  "propDisplayValue": "72",
+				  "propDisplayDescription": "",
+				  "dispValue": "72",
+				  "propInternalValue": "72"
+				},
+				{
+				  "propDisplayValue": "73",
+				  "propDisplayDescription": "",
+				  "dispValue": "73",
+				  "propInternalValue": "73"
+				},
+				{
+				  "propDisplayValue": "74",
+				  "propDisplayDescription": "",
+				  "dispValue": "74",
+				  "propInternalValue": "74"
+				},
+				{
+				  "propDisplayValue": "75",
+				  "propDisplayDescription": "",
+				  "dispValue": "75",
+				  "propInternalValue": "75"
+				},
+				{
+				  "propDisplayValue": "76",
+				  "propDisplayDescription": "",
+				  "dispValue": "76",
+				  "propInternalValue": "76"
+				},
+				{
+				  "propDisplayValue": "77",
+				  "propDisplayDescription": "",
+				  "dispValue": "77",
+				  "propInternalValue": "77"
+				},
+				{
+				  "propDisplayValue": "78",
+				  "propDisplayDescription": "",
+				  "dispValue": "78",
+				  "propInternalValue": "78"
+				},
+				{
+				  "propDisplayValue": "79",
+				  "propDisplayDescription": "",
+				  "dispValue": "79",
+				  "propInternalValue": "79"
+				},
+				{
+				  "propDisplayValue": "80",
+				  "propDisplayDescription": "",
+				  "dispValue": "80",
+				  "propInternalValue": "80"
+				},
+				{
+				  "propDisplayValue": "81",
+				  "propDisplayDescription": "",
+				  "dispValue": "81",
+				  "propInternalValue": "81"
+				},
+				{
+				  "propDisplayValue": "82",
+				  "propDisplayDescription": "",
+				  "dispValue": "82",
+				  "propInternalValue": "82"
+				},
+				{
+				  "propDisplayValue": "83",
+				  "propDisplayDescription": "",
+				  "dispValue": "83",
+				  "propInternalValue": "83"
+				},
+				{
+				  "propDisplayValue": "84",
+				  "propDisplayDescription": "",
+				  "dispValue": "84",
+				  "propInternalValue": "84"
+				},
+				{
+				  "propDisplayValue": "85",
+				  "propDisplayDescription": "",
+				  "dispValue": "85",
+				  "propInternalValue": "85"
+				},
+				{
+				  "propDisplayValue": "86",
+				  "propDisplayDescription": "",
+				  "dispValue": "86",
+				  "propInternalValue": "86"
+				},
+				{
+				  "propDisplayValue": "87",
+				  "propDisplayDescription": "",
+				  "dispValue": "87",
+				  "propInternalValue": "87"
+				},
+				{
+				  "propDisplayValue": "88",
+				  "propDisplayDescription": "",
+				  "dispValue": "88",
+				  "propInternalValue": "88"
+				},
+				{
+				  "propDisplayValue": "89",
+				  "propDisplayDescription": "",
+				  "dispValue": "89",
+				  "propInternalValue": "89"
+				},
+				{
+				  "propDisplayValue": "90",
+				  "propDisplayDescription": "",
+				  "dispValue": "90",
+				  "propInternalValue": "90"
+				},
+				{
+				  "propDisplayValue": "91",
+				  "propDisplayDescription": "",
+				  "dispValue": "91",
+				  "propInternalValue": "91"
+				},
+				{
+				  "propDisplayValue": "92",
+				  "propDisplayDescription": "",
+				  "dispValue": "92",
+				  "propInternalValue": "92"
+				},
+				{
+				  "propDisplayValue": "93",
+				  "propDisplayDescription": "",
+				  "dispValue": "93",
+				  "propInternalValue": "93"
+				},
+				{
+				  "propDisplayValue": "94",
+				  "propDisplayDescription": "",
+				  "dispValue": "94",
+				  "propInternalValue": "94"
+				},
+				{
+				  "propDisplayValue": "95",
+				  "propDisplayDescription": "",
+				  "dispValue": "95",
+				  "propInternalValue": "95"
+				},
+				{
+				  "propDisplayValue": "96",
+				  "propDisplayDescription": "",
+				  "dispValue": "96",
+				  "propInternalValue": "96"
+				},
+				{
+				  "propDisplayValue": "97",
+				  "propDisplayDescription": "",
+				  "dispValue": "97",
+				  "propInternalValue": "97"
+				},
+				{
+				  "propDisplayValue": "98",
+				  "propDisplayDescription": "",
+				  "dispValue": "98",
+				  "propInternalValue": "98"
+				},
+				{
+				  "propDisplayValue": "99",
+				  "propDisplayDescription": "",
+				  "dispValue": "99",
+				  "propInternalValue": "99"
+				}
+			]
+		},
+		"ProjectBodyProvider": {
+			"response": [
+                {
+                    "propDisplayValue": "",
+                    "propDisplayDescription": "",
+                    "dispValue": "",
+                    "propInternalValue": ""
+                },
+                {
+                    "propDisplayValue": "A",
+                    "propDisplayDescription": "Crossover",
+                    "dispValue": "A",
+                    "propInternalValue": "A"
+                },
+                {
+                    "propDisplayValue": "B",
+                    "propDisplayDescription": "Hatchback",
+                    "dispValue": "B",
+                    "propInternalValue": "B"
+                },
+                {
+                    "propDisplayValue": "C",
+                    "propDisplayDescription": "Sedan",
+                    "dispValue": "C",
+                    "propInternalValue": "C"
+                },
+                {
+                    "propDisplayValue": "D",
+                    "propDisplayDescription": "MPV",
+                    "dispValue": "D",
+                    "propInternalValue": "D"
+                },
+                {
+                    "propDisplayValue": "E",
+                    "propDisplayDescription": "SUV",
+                    "dispValue": "E",
+                    "propInternalValue": "E"
+                }
+			]
+		}
+    },
+    "i18n": {
+        "projectClass": [ "ProjmgmtConstants" ],
+		"projectCounter": [ "ProjmgmtConstants" ],
+		"projectBody": [ "ProjmgmtConstants" ],
+		"projectId": [ "ProjmgmtConstants" ],
+        "projectName": [ "ProjmgmtConstants" ],
+        "projectDesc": [ "ProjmgmtConstants" ],
+        "projectCategory": [ "ProjmgmtConstants" ],
+        "useProgramSecurity": [ "ProjmgmtConstants" ],
+        "projectRadioLabel": [ "ProjmgmtConstants" ],
+        "programRadioLabel": [ "ProjmgmtConstants" ],
+        "propertiesSection": [ "ProjmgmtConstants" ],
+        "AddProjectLabel": [ "ProjmgmtConstants" ],
+        "addButton": [ "ProjmgmtConstants" ],
+        "createProjectSuccess": [ "ProjmgmtConstants" ]
+    },
+    "functions": {
+        "setConstantValues": {
+            "functionName": "setConstantValues",
+            "parameters": [ "{{data.ProjectCategory}}" ]
+        },
+        "getProjectCategoryList": {
+            "functionName": "getProjectCategoryList",
+            "parameters": []
+        },
+        "getCreatedProject": {
+            "functionName": "getCreatedProject",
+            "parameters": []
+        },
+        "isProgram": {
+            "functionName": "isProgram",
+            "parameters": [
+                "{{data.useProgramSecurity.dbValue}}"
+            ]
+        }
+    },
+	"conditions":{
+		"toggleOn":{
+			"expression": "data.showIdName.dbvalue",
+			"trackValues": true
+		}
+	},
+    "messages": {
+        "createProjectSuccessMessage": {
+            "messageType": "INFO",
+            "messageText": "{{i18n.createProjectSuccess}}",
+            "messageTextParams": [
+                "{{data.createdProject.props.object_string.dbValues[0]}}"
+            ]
+        },
+        "createProjectFailureMessage": {
+            "messageType": "ERROR",
+            "messageText": "{{data.createProjectResponse.partialErrors[0].errorValues[0].message}}"
+        }
+    },
+    "lifecycleHooks": 
+	[
+	{
+        "onMount": "revealAction"
+    },
+	{
+		"onMount": "toggleBtnAction" 
+	}
+	],
+    "onEvent": [
+        {
+            "eventId": "closeDialog",
+            "action": "closePanelDialog"
+        }
+    ]
+}

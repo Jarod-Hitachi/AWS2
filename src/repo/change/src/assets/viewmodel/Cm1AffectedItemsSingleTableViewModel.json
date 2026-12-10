@@ -1,0 +1,385 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "affectedItemsTableLabel": {
+            "dispValue": "{{i18n.affectedItemsTableLabel}}",
+            "type": "STRING",
+            "isEditable": "false",
+            "labelPosition": "NO_PROPERTY_LABEL"
+        }
+    },
+    "actions": {
+        "initTable": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2023-06-UiConfig",
+            "method": "getOrResetUIColumnConfigs4",
+            "inputData": {
+                "getOrResetUiConfigsIn": [ {
+                    "scope": "LoginUser",
+                    "scopeName": "",
+                    "clientName": "AWClient",
+                    "resetColumnConfig": true,
+                    "columnConfigQueryInfos": [ {
+                        "clientScopeURI": "CMAffectedItemsTable",
+                        "operationType": "as_configured",
+                        "typeNames": [
+                            "WorkspaceObject"
+                        ],
+                        "columnsToExclude": []
+                    } ],
+                    "businessObjects": [ {} ]
+                } ]
+            },
+            "outputData": {
+                "affectedCols":"{{function:processUIColumns}}"
+            },
+            "deps": "js/changeMgmtUtils"
+        },
+        "loadObjects": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2023-06-Finder",
+            "method": "performSearchViewModel5",
+            "inputData": {
+                "columnConfigInput": {
+                    "clientName": "AWClient",
+                    "clientScopeURI": "{{function:generateColumnConfigURI}}",
+                    "operationType": "as_configured"
+                },
+                "saveColumnConfigData": {
+                    "clientScopeURI": "{{data.clientScopeURI}}",
+                    "columnConfigId": "{{data.clientScopeURI}}",
+                    "columns": "{{function:getAffectedItemsCols}}",
+                    "scope": "LoginUser"
+                },
+                "searchInput": {
+                    "maxToLoad": 50,
+                    "maxToReturn": 50,
+                    "providerName": "Awp0ObjectSetRowProvider",
+                    "columnFilters": "{{data.columnProviders.affectedItemsColumnProvider.columnFilters}}",
+                    "searchCriteria": {
+                        "objectSet": "{{function:getObjectSetSource}}",
+                        "parentUid": "{{ctx.xrtSummaryContextObject.uid}}"
+                    },
+                    "searchSortCriteria": "{{data.columnProviders.affectedItemsColumnProvider.sortCriteria}}",
+                    "searchFilterFieldSortType": "Alphabetical"
+                },
+                "inflateProperties": true
+            },
+            "outputData": {
+                "dataProviders.affectedItemsDataProvider.columnConfig": "columnConfig",
+                "commandContext.dataProvider.columnConfig": "columnConfig",
+                "searchResults": "{{json:searchResultsJSON}}",
+                "totalFound": "totalFound"
+            },
+            "deps": "js/changeMgmtUtils"
+        },
+        "getFilterFacets": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2019-12-Finder",
+            "method": "getFilterValues",
+            "inputData": {
+                "filterFacetInput": {
+                    "columnFilters": "{{filterFacetInput.columnFilters}}",
+                    "columnName": "{{filterFacetInput.column.field}}",
+                    "maxToReturn": "{{filterFacetInput.maxToReturn}}",
+                    "providerName":"Awp0ObjectSetRowProvider",
+                    "searchCriteria": {
+                        "parentUid": "{{ctx.mselected[0].uid}}",
+                        "objectSet": "{{function:getObjectSetSource}}"
+                    },
+                    "searchFilterMap":  "{{ctx.search.activeFilterMap}}",
+                    "startIndex": "{{filterFacetInput.startIndex}}"
+                }
+            },
+            "outputData": {
+                "filterFacetResults": "{{json:facetValues}}"
+            },
+            "deps": "js/changeMgmtUtils"
+        },
+        "refreshAffectedItemsTable": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name":"affectedItemsTable.plTable.reload"
+                    }
+                ]
+            }
+        },
+        "saveColumnConfig": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2023-06-UiConfig",
+            "method": "saveUIColumnConfigs2",
+            "inputData": {
+                "columnConfigurations": [ {
+                    "clientScopeURI": "CMAffectedItemsTable",
+                    "columnConfigId": "{{data.dataProviders.affectedItemsDataProvider.columnConfig.columnConfigId}}",
+                    "columns": "{{data.dataProviders.affectedItemsDataProvider.newColumns}}",
+                    "scope": "LoginUser",
+                    "scopeName": ""
+                } ]
+            },
+            "outputData": {}
+        },
+        "doArrangeEvent": {
+            "actionType": "JSFunctionAsync",
+            "method": "arrangeColumns",
+            "inputData": {
+                "declViewModel": "{{data}}",
+                "eventData": "{{data.eventData}}"
+            },
+            "deps": "js/columnArrangeService"
+        },
+        "batchJobForSolutionItems": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "getRelationForSolutionItems"
+                },
+                {
+                    "action": "solutionItemRegisterAddPanelContext"
+                },
+                {
+                    "action": "addSolutionItemsDialog"
+                }
+            ]
+        },
+        "getRelationForSolutionItems": {
+            "actionType": "JSFunction",
+            "method": "getModelTypeRelationListMap",
+            "deps": "js/changeMgmtUtils",
+            "inputData": {
+                "relation": "CMHasSolutionItem",
+                "preference": "{{ctx.preferences.CM_affected_items_table_source}}"
+            },
+            "outputData": {
+                "relationMap": ""
+            }
+        },
+        "solutionItemRegisterAddPanelContext": {
+            "actionType": "JSFunctionAsync",
+            "method": "populateAddObjectContext",
+            "deps": "js/addObjectUtils",
+            "inputData": {
+                "0": {
+                    "target": "{{commandContext.vmo}}",
+                    "relationMap": "{{data.relationMap}}",
+                    "panelActive": "{{ctx.activeToolsAndInfoCommand.commandId === 'Awp0ShowCreateObject'}}",
+                    "visibleTabs": "new,palette,search,classification"
+                }
+            },
+            "outputData": {
+                "addObjectContext": ""
+            }
+        },
+        "addSolutionItemsDialog": {
+            "actionType": "dialog",
+            "inputData": {
+                "options": {
+                    "view": "Awp0ShowCreateObject",
+                    "parent": ".aw-layout-workarea",
+                    "placement": "right",
+                    "width": "SMALL",
+                    "height": "FULL",
+                    "isCloseVisible": false,
+                    "push": false,
+                    "visibleTabs": "new,palette,search,classification",
+                    "subPanelContext": "{{function:updateAddPanelContext}}",
+                    "isPinUnpinEnabled": true
+                }
+            },
+            "deps": "js/addObjectUtils"
+        },
+        "batchJobForProblemItems": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "getRelationForProblemItems"
+                },
+                {
+                    "action": "problemAndImpactedItemPanelContext"
+                },
+                {
+                    "action": "openAffectedItemsDialog"
+                }
+            ]
+        },
+        "getRelationForProblemItems": {
+            "actionType": "JSFunction",
+            "method": "getModelTypeRelationListMap",
+            "deps": "js/changeMgmtUtils",
+            "inputData": {
+                "relations": "CMHasProblemItem",
+                "preference": "{{ctx.preferences.CM_affected_items_table_source}}"
+            },
+            "outputData": {
+                "relationMap": ""
+            }
+        },
+        "problemAndImpactedItemPanelContext": {
+            "actionType": "JSFunctionAsync",
+            "method": "populateAddObjectContext",
+            "deps": "js/addObjectUtils",
+            "inputData": {
+                "0": {
+                    "target": "{{commandContext.vmo}}",
+                    "relationMap": "{{data.relationMap}}",
+                    "panelActive": "{{ctx.activeToolsAndInfoCommand.commandId === 'Awp0ShowCreateObject'}}",
+                    "visibleTabs": "palette,search"
+                }
+            },
+            "outputData": {
+                "addObjectContext": ""
+            }
+        },
+        "openAffectedItemsDialog": {
+            "actionType": "dialog",
+            "inputData": {
+                "options": {
+                    "view": "Awp0ShowCreateObject",
+                    "parent": ".aw-layout-workarea",
+                    "placement": "right",
+                    "width": "SMALL",
+                    "height": "FULL",
+                    "isCloseVisible": false,
+                    "push": false,
+                    "visibleTabs": "palette,search",
+                    "subPanelContext": "{{function:updateAddPanelContext}}",
+                    "isPinUnpinEnabled": true
+                }
+            },
+            "deps": "js/addObjectUtils"
+        },
+        "batchJobForImpactedItems": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "getRelationForImpactedItems"
+                },
+                {
+                    "action": "problemAndImpactedItemPanelContext"
+                },
+                {
+                    "action": "openAffectedItemsDialog"
+                }
+            ]
+        },
+        "getRelationForImpactedItems": {
+            "actionType": "JSFunction",
+            "method": "getModelTypeRelationListMap",
+            "deps": "js/changeMgmtUtils",
+            "inputData": {
+                "relations": "CMHasImpactedItem",
+                "preference": "{{ctx.preferences.CM_affected_items_table_source}}"
+            },
+            "outputData": {
+                "relationMap": ""
+            }
+        }
+    },
+    "functions": {
+        "processUIColumns": {
+            "functionName": "processUIColumns",
+            "parameters": []
+        },
+        "generateColumnConfigURI": {
+            "functionName": "generateColumnConfigURI",
+            "parameters": ["{{data}}"]
+        },
+        "getObjectSetSource": {
+            "functionName": "getObjectSetSource"
+        },
+        "updateAddPanelContext": {
+            "functionName": "updateAddPanelContext",
+            "parameters": [
+                "{{data.addObjectContext}}",
+                "{{commandContext}}"
+            ]
+        },
+        "getAffectedItemsCols": {
+            "functionName": "getAffectedItemsCols",
+            "parameters": [
+                "{{data.affectedCols}}",
+                "{{data.dataProviders.affectedItemsDataProvider}}"
+            ]
+        }
+    },
+    "selectionModels": {
+        "affectedItemsSelectionModel": {
+            "selectionMode": "multiple",
+            "selectionTracker": ["alternateID"]
+        }
+    },
+    "dataProviders": {
+        "affectedItemsDataProvider": {
+            "action": "loadObjects",
+            "response": "{{data.searchResults}}",
+            "totalFound": "{{data.totalFound}}",
+            "filterFacetAction": "getFilterFacets",
+            "filterFacetResults": "{{data.filterFacetResults}}",
+            "selectionModelMode": "multiple",
+            "inputData": {
+                "selectionModel": "{{data.selectionModels.affectedItemsSelectionModel}}",
+                "selectionData": "{{subPanelContext.selectionData}}"
+            },
+            "commandsAnchor": "com.siemens.splm.clientfx.tcui.commands.modelObjectCellListActionCommands"
+        }
+    },
+    "columnProviders": {
+        "affectedItemsColumnProvider": {
+            "saveColumnAndLoadAction": "loadObjects",
+            "resetColumnAction": "resetColumnConfig",
+            "saveColumnAction": "saveColumnConfig"
+        }
+    },
+    "grids": {
+        "affectedItemsTable": {
+            "dataProvider": "affectedItemsDataProvider",
+            "columnProvider": "affectedItemsColumnProvider",
+            "addIconColumn": true,
+            "enableArrangeMenu": true,
+            "gridOptions": {
+                "enablePinning": true,
+                "enableSorting": true,
+                "isFilteringEnabled": true
+            }
+        }
+    },
+    "conditions": {
+        "affectedColsNotEmpty": {
+            "expression": "data.affectedCols && data.affectedCols.length > 0"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initTable"
+    },
+    "onEvent": [
+        {
+            "eventId": "cdm.relatedModified",
+            "action": "refreshAffectedItemsTable"
+        },
+        {
+            "eventId": "affectedItemsTable.refreshTable",
+            "action": "refreshAffectedItemsTable"
+        },
+        {
+            "eventId": "columnArrange",
+            "cacheEventData": true,
+            "action": "doArrangeEvent"
+        },
+        {
+            "eventId": "addSolutionItemEvent",
+            "action": "batchJobForSolutionItems"
+        },
+        {
+            "eventId":"addProblemItemEvent",
+            "action": "batchJobForProblemItems"
+        },{
+            "eventId": "addImpactedItemEvent",
+            "action": "batchJobForImpactedItems"
+        }
+    ],
+    "i18n": {
+        "affectedItemsTableLabel": [
+            "ChangeMessages"
+        ]
+    }
+}

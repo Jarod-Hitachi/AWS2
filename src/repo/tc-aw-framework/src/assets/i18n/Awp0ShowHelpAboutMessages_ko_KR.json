@@ -1,0 +1,7 @@
+{
+    "clientBuildTime": "클라이언트 작성 시간",
+    "clientFramework": "클라이언트 프레임워크",
+    "clientViewer": "클라이언트 뷰어",
+    "buildId": "빌드 ID",
+    "sessionLog": "세션 로그"
+}

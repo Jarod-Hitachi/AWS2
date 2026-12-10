@@ -1,0 +1,8 @@
+{
+    "conf_module_del": {
+        "url": "/conf_module_del",
+        "data": {},
+        "view": "conf_module_del",
+        "dependencies": []
+    }
+}

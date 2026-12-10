@@ -1,0 +1,26 @@
+{
+  "typeProperties": {
+    "BOMLine": {
+      "displayProperty": "bl_rev_object_name",
+      "additionalProperties": [
+        {
+          "name": "bl_revision"
+        }
+      ]
+    },
+    "Mfg0BvrProcess": {
+      "additionalProperties": [
+        {
+          "name": "mbc0BopQualifier"
+        }
+      ]
+    },
+    "Fnd0EffectvtyGrpRevision": {
+      "additionalProperties": [
+        {
+          "name": "object_name"
+        }
+      ]
+    }
+  }
+}

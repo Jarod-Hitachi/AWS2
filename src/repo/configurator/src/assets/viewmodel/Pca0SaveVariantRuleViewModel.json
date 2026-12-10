@@ -1,0 +1,233 @@
+{
+    "schemaVersion": "1.0.0",
+    "actions": {
+        "createVariantRule": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-Core-2012-10-DataManagement",
+            "method": "createRelateAndSubmitObjects",
+            "inputData": {
+                "inputs": "{{function:getConfigCreateInput}}"
+            },
+            "outputData": {
+                "variantRule": "{{function:getCreatedVariantRule}}",
+                "ServiceData": "ServiceData"
+            },
+            "events": {
+                "success": [ {
+                        "name": "Pca0SaveVariantRule.setExpression",
+                        "eventData": {
+                            "variantRule": "{{data.variantRule}}",
+                            "attachVariantRuleToContent": "{{data.attachVariantRuleToContent.dbValue}}"
+                        }
+                    },
+                    {
+                        "name": "awConfigPanel.newVariantRuleCreated"
+                    }
+                ],
+                "failure": [ {
+                    "name": "Pca0FullScreenConfiguration.processPartialError",
+                    "eventData": {
+                        "ServiceData": "{{data.ServiceData}}"
+                    }
+
+                } ]
+            },
+            "deps": "js/configuratorUtils"
+        },
+        "setExpression": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-ProductConfiguratorAw-2022-12-ConfiguratorManagement",
+            "method": "variantConfigurationView3",
+            "policy": {
+                "types": "{{function:getPropertyPolicy}}",
+                "override":true
+            },
+            "inputData": {
+                "input": {
+                    "configPerspective": "{{function:getFscConfigPerspective}}",
+                    "selectedContext": "{{function:getSelectionForVariantContext}}",
+                    "activeVariantRules": [ "{{data.eventMap['Pca0SaveVariantRule.setExpression'].variantRule}}" ],
+                    "scopes": [ "{{function:getCurrentGroup}}" ],
+                    "selectedExpressions": "{{function:convertSelectedExpressionJsonObjectToString}}",
+                    "payloadStrings": "{{function:getPayloadStrings}}",
+                    "requestInfo": {
+                        "requestType": [ "createUpdateVariantRule" ],
+                        "configurationControlMode": [ "{{function:getConfigurationMode}}" ],
+                        "profileSettings": [ "{{function:getProfileSettingsForFsc}}" ],
+                        "attachVariantRuleToContent": [ "{{data.eventMap['Pca0SaveVariantRule.setExpression'].attachVariantRuleToContent ? 'true' : 'false'}}" ],
+                        "ruleDateTranslationMode": [ "{{ctx.fscContext.appliedSettings.ruleDateTranslationMode === undefined ? \"\" : ctx.fscContext.appliedSettings.ruleDateTranslationMode}}" ],
+                        "expressionExpandedState": [ "{{function:getExpressionExpandedState}}" ]
+                    }
+                }
+            },
+            "events": {
+                "success": [ {
+                        "name": "Pca0SaveVariant.closePanel"
+                    },
+                    {
+                        "name": "Pca0SaveVariant.resetDirtyFlag",
+                        "eventData": {
+                            "variantRuleVMO": "{{data.variantRuleVMO}}",
+                            "variantContext": "{{subPanelContext.variantContext}}"
+                        }
+                    }
+                ],
+                "failure": [ {
+                    "name": "Pca0FullScreenConfiguration.processPartialError",
+                    "eventData": {
+                        "ServiceData": "{{data.ServiceData}}"
+                    }
+
+                } ]
+            },
+            "outputData": {
+                "variantRuleVMO": "{{function:getVariantRuleVMO}}",
+                "ServiceData": "ServiceData"
+            },
+            "deps": "js/configuratorUtils"
+        },
+        "initializeSaveVariantRulePanelBatchJob": {
+            "actionType":"batchJob",
+            "steps": [ {
+                "action": "initializeSaveVariantRulePanel",
+                "condition": "conditions.showAttachmentChoice"
+            } ]
+        },
+        "initializeSaveVariantRulePanel": {
+            "actionType": "JSFunction",
+            "method": "initializeSaveVariantRulePanel",
+            "inputData": {
+                "attachVariantRuleToContent": "{{data.attachVariantRuleToContent}}"
+            },
+            "outputData": {
+                "attachVariantRuleToContent": ""
+            },
+            "deps": "js/fullScreenConfigurationService"
+        }
+    },
+    "functions": {
+        "getFscConfigPerspective": {
+            "functionName": "getFscConfigPerspective",
+            "parameters": [ "{{subPanelContext.variantRuleData}}" ]
+        },
+        "getExpressionExpandedState": {
+            "functionName": "getExpressionExpandedState"
+        },
+        "getCurrentGroup": {
+            "functionName": "getCurrentGroup",
+            "parameters": [ "{{subPanelContext.variantContext}}" ]
+        },
+        "getPayloadStrings": {
+            "functionName": "getPayloadStrings"
+        },
+        "getSelectionForVariantContext": {
+            "functionName": "getSelectionForVariantContext",
+            "parameters": [ "{{subPanelContext.variantContext}}","{{subPanelContext.configCtx}}","{{data.eventMap['Pca0SaveVariantRule.setExpression'].attachVariantRuleToContent}}" ]
+        },
+        "getConfigCreateInput": {
+            "functionName": "getConfigCreateInput",
+            "parameters": [
+                "{{data}}",
+                "{{ctx.fscContext.createVariantPreference}}",
+                "{{editHandlers.addPanelEditHandler}}"
+            ]
+        },
+        "getCreatedVariantRule": {
+            "functionName": "getCreatedVariantRule",
+            "parameters": []
+        },
+        "getConfigurationMode": {
+            "functionName": "getConfigurationMode",
+            "parameters": [ "{{subPanelContext.variantContext}}" ]
+        },
+        "getVariantRuleVMO": {
+            "functionName": "getVariantRuleVMO",
+            "parameters": [ "{{subPanelContext.variantContext}}", "{{subPanelContext.variantContext}}" ]
+        },
+        "getIsFscContext": {
+            "functionName": "getIsFscContext",
+            "parameters": [ "{{subPanelContext.variantContext}}" ]
+        },
+        "getProfileSettingsForFsc": {
+            "functionName": "getProfileSettingsForFsc",
+            "parameters": [ "{{subPanelContext.variantContext}}" ]
+        },
+        "convertSelectedExpressionJsonObjectToString": {
+            "functionName": "convertSelectedExpressionJsonObjectToString",
+            "parameters": [ "{{ctx.fscContext.selectedExpressions}}" ]
+        },
+        "getPropertyPolicy": {
+            "functionName": "getPropertyPolicy",
+            "parameters": [ "variantConfigurationView" ]
+        }
+    },
+    "ctx": {
+        "fscContext": {
+            "type": "object"
+        },
+        "panelContext": {
+            "type": "object"
+        }
+    },
+    "onEvent": [ {
+            "eventId": "Pca0SaveVariantRule.setExpression",
+            "cacheEventData": true,
+            "action": "setExpression"
+        }
+    ],
+    "conditions": {
+        "showAttachmentChoice": {
+            "expression": "subPanelContext.showAttachmentChoice === undefined || subPanelContext.showAttachmentChoice !== 'false'"
+        }
+    },
+    "data": {
+        "attachVariantRuleToContent": {
+            "displayName": "{{i18n.variantRuleScope}}",
+            "type": "BOOLEAN",
+            "isRequired": "false",
+            "isEditable": "true",
+            "dbValue": false,
+            "labelPosition": "PROPERTY_LABEL_AT_SIDE",
+            "vertical": true,
+            "propertyRadioFalseText": "{{i18n.attachVariantRuleWithConfiguratorContext}}",
+            "propertyRadioTrueText": "{{i18n.attachVariantRuleWithProduct}}"
+        },
+        "xrtState": {
+            "initialValues": {},
+            "meta": {
+                "xrtVMO": {
+                    "field": "true",
+                    "type": "viewModelObject"
+                }
+            }
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initializeSaveVariantRulePanelBatchJob"
+    },
+    "editHandlers": {
+        "addPanelEditHandler": {
+            "context": "CREATE_PANEL_CONTEXT",
+            "dataSource": {
+                "xrtVMO": "{{data.xrtState}}"
+            }
+        }
+    },
+    "i18n": {
+        "saveCmd": [
+            "ConfiguratorMessages"
+        ],
+        "attachVariantRuleWithConfiguratorContext": [
+            "FullScreenConfigurationMessages"
+        ],
+        "saveAsCmd": [
+            "ConfiguratorMessages"
+        ],
+        "attachVariantRuleWithProduct": [
+            "FullScreenConfigurationMessages"
+        ],
+        "variantRuleScope": [
+            "FullScreenConfigurationMessages"
+        ]
+    }
+}

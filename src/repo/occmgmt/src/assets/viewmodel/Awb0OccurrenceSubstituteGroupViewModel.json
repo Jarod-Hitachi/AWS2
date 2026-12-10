@@ -1,0 +1,579 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "addPanelState": {
+            "initialValues": {
+                "creationType": "",
+                "sourceObjects": "",
+                "selectedTab": ""
+            },
+            "meta": {}
+        },
+        "activeState": {
+            "initialValues": {
+                "activeView": "AddObjectPrimarySub",
+                "previousView": "AddObjectPrimarySub",
+                "context": {}
+            },
+            "meta": {}
+        },
+        "xrtState": {
+            "initialValues": {},
+            "meta": {
+                "xrtVMO": {
+                    "field": "true",
+                    "type": "viewModelObject"
+                }
+            }
+        },
+        "substituteSetsInfo": {
+            "initialValues": { },
+            "meta": { }
+        },
+        "addElementState":{
+            "initialValues":{
+                "AddOccurrencePropertiesOnCreate" : false,
+                "parentElement" : null,
+                "parentToLoadAllowedTypes" : null,
+                "siblingElement" : null,
+                "elementCreateInput" : null,
+                "fetchPagedOccurrences" : null,
+                "isCopyButtonEnabled" : null,
+                "previousSelectionUid" : "",
+                "Awb0ElementCreateSubView" : false,
+                "numberOfElements" : 1,
+                "occurrenceTypeName": "PSOccurrence",
+                "isSubstituteElementAddPanel": true,
+                "fetchOccurrenceTypesFor": "substituteGroup",
+                "allowedTabs":"substitutes"
+            },
+            "meta": {
+            }
+        },
+        "allowedTypeInfo": {
+            "objectTypeName": "Fnd0OccSubstGroup",
+            "searchTypeName": "Fnd0OccSubstGroup",
+            "preferredType": "Fnd0OccSubstGroup"
+        },
+        "includeTypes": "Fnd0OccSubstGroup",
+        "previousSelectedUid": null,
+        "previousSelectionLength": null
+
+    },
+    "editHandlers": {
+        "addPanelEditHandler": {
+            "context": "CREATE_PANEL_CONTEXT",
+            "dataSource": {
+                "xrtVMO": "{{data.xrtState}}"
+            }
+        }
+    },
+    "actions": {
+        "setActiveView": {
+            "actionType": "JSFunction",
+            "method": "resetActiveView",
+            "inputData": {
+                "stateName": "{{data.activeState}}",
+                "destPanelId": "AddObjectPrimarySub"
+            },
+            "outputData": {
+                "activeState": ""
+            },
+            "deps": "js/addObjectUtils"
+        },
+
+        "createOccurrenceSubstituteGroup": {
+            "actionType": "batchJob",
+            "steps":[
+                {
+                    "action": "getBomLinesForPrimaryObjects"
+                },
+                {
+                    "action": "getPSOccurrenceOfPrimaryObjects"
+                },
+                {
+                    "action": "createSubstituteGroupSets"
+                },
+                {
+                    "action": "getBomLinesForParentObject"
+                },
+                {
+                    "action": "getParentBVR"
+                },
+                {
+                    "action": "createOccSubstituteGroup"
+                }
+            ]
+        },
+        "getBomLinesForPrimaryObjects": {
+            "actionType": "JSFunction",
+            "method": "getBackingObjectsSync",
+            "inputData": {
+                "viewModelObjects": "{{props.subPanelContext.occContext.pwaSelection}}"
+            },
+            "outputData": {
+                "inputBomLines": ""
+            },
+            "deps": "js/aceBackingObjectProviderService"
+        },
+        "getPSOccurrenceOfPrimaryObjects": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2006-03-DataManagement",
+            "method": "getProperties",
+                       "inputData": {
+                "objects": "{{function:getPropertiesInputUIDs}}",
+                "attributes": [
+                    "bl_real_occurrence"
+                ]
+            },
+            "deps": "js/aceSubstituteGroupService"
+        },
+        "createSubstituteGroupSets": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2023-06-DataManagement",
+            "method": "createObjects",
+            "inputData": {
+                "createInputs": "{{function:getCreateInputForSubstituteGroupSets}}",
+                "runInBackground": false
+            },
+            "outputData": {
+                "createdSets": "ServiceData.created"
+            },
+            "actionMessages": {
+                "failure": [
+                    {
+                        "message": "createOccSubstituteGroupFailure"
+                    }
+                ]
+            },
+            "deps": "js/aceOccurrenceSubstituteGroupService"
+        },
+
+        "getBomLinesForParentObject": {
+            "actionType": "JSFunction",
+            "method": "getBomLinesForParentObject",
+            "inputData": {
+                "parentUid": "{{props.subPanelContext.occContext.pwaSelection[0].props.awb0Parent.dbValues[0]}}"
+            },
+            "outputData": {
+                "parentBomLines": ""
+            },
+            "deps": "js/aceOccurrenceSubstituteGroupService"
+        },
+        "getParentBVR": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2006-03-DataManagement",
+            "method": "getProperties",
+                       "inputData": {
+                "objects": [{
+                    "uid":"{{data.parentBomLines[0].uid}}"
+                }],
+                "attributes": [
+                    "bl_bomview_rev"
+                ]
+            },
+            "outputData": {
+                "parentLine": ""
+            }
+        },
+        "createOccSubstituteGroup": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2023-06-DataManagement",
+            "method": "createObjects",
+            "inputData": {
+                "createInputs": "{{function:getCreateInputForOccSG}}",
+                "runInBackground": false
+            },
+            "outputData": {
+                "occSubstituteGroupObject": "{{function:getCreatedOccSGObjectName}}"
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "reloadsubstituteGroupTable"
+                    },
+                    {
+                        "name": "closePanelAfterAddingSubstituteGroup"
+                    }
+                ]
+            },
+            "actionMessages": {
+                "success": [
+                    {
+                        "message": "createOccSubstituteGroupSuccess"
+                    }
+                ],
+                "failure": [
+                    {
+                        "message": "createOccSubstituteGroupFailure"
+                    }
+                ]
+            },
+            "deps": "js/aceOccurrenceSubstituteGroupService"
+        },
+        "initializeOccurrenceSubstituteGroupPanel": {
+            "actionType": "batchJob",
+            "steps":[
+                {
+                    "action": "updateCtxForAceAddPanelAction"
+                },
+                {
+                    "action": "setPreviousSelectedUidAndLength"
+                },
+                {
+                    "action": "addSubstituteGroupSetEventBatchJob"
+                }
+            ]
+        },
+        "updateCtxForAceAddPanelAction":
+        {
+            "actionType": "JSFunction",
+            "method": "updateStateForAceAddSiblingPanel",
+            "inputData":
+            {
+                "subPanelContext" : "{{subPanelContext}}",
+                "data" : "{{data}}"
+            },
+            "outputData": {
+                "addElementState" : ""
+            },
+
+            "deps": "js/aceAddElementService"
+        },
+        "addSubstituteGroupSetEventBatchJob": {
+            "actionType": "batchJob",
+            "steps":[
+                {
+                    "action": "getNextSetId"
+                },
+                {
+                    "action": "getSubstituteSetInfoAction"
+                }
+            ]
+        },
+        "getNextSetId": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2023-06-Finder",
+            "method": "performSearchViewModel5",
+            "inputData": {
+                "columnConfigInput": {
+                    "clientName": "AWClient"
+                },
+                "searchInput": {
+                    "maxToLoad": 50,
+                    "maxToReturn": 50,
+                    "providerName": "Awb0SubstitutesProvider",
+                    "searchCriteria": {
+                        "selectedElement": "{{props.subPanelContext.occContext.pwaSelection[0].uid}}",
+                        "inputSetIds": "{{function:getExistingSetsAsInput}}",
+                        "usecase": "GenerateSetIdForCreateSubstituteGroup"
+                    },
+                    "searchFilterFieldSortType": "Priority"
+                }
+            },
+            "outputData":
+            {
+                "nextSetId": "additionalSearchInfoMap.additionalInfoMessages[0]"
+            },
+            "deps": "js/aceOccurrenceSubstituteGroupService"
+        },
+        "getSubstituteSetInfoAction":{
+            "actionType": "JSFunction",
+            "method": "getSubstituteSetInfo",
+            "inputData": {
+                "data": "{{data.substituteSetsInfo}}",
+                "nextSetId":"{{data.nextSetId}}"
+            },
+            "outputData":
+            {
+                "substituteSetsInfo" : ""
+            },
+            "deps": "js/aceOccurrenceSubstituteGroupService"
+        },
+        "updateAndNavigateBackToSubstituteGroupPanel": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "getBackingObjectOfSubstituteElement"
+                },
+                {
+                    "action": "getPropertiesSubstituteElements"
+                },
+                {
+                    "action": "updateSelectedObjectsOnState"
+                },
+                {
+                    "action": "updateListWithBomlineEvent"
+                },
+                {
+                    "action": "naviagteBackToPreviousView"
+                }
+
+            ]
+        },
+        "getBackingObjectOfSubstituteElement": {
+            "actionType": "JSFunction",
+            "method": "getBackingObjectsSync",
+            "inputData": {
+                "viewModelObjects": "{{parameters.eventData.objectsToSelect}}"
+            },
+            "outputData": {
+                "newlyAddedBOMLines": ""
+            },
+            "deps": "js/aceBackingObjectProviderService"
+        },
+        "getPropertiesSubstituteElements": {
+            "actionType": "TcSoaService",
+
+            "serviceName": "Core-2006-03-DataManagement",
+            "method": "getProperties",
+                       "inputData": {
+
+                "objects": "{{function:getPropertiesSecondaryInputUIDs}}",
+                "attributes": [
+                    "object_string",
+                    "bl_real_occurrence"
+                ]
+            },
+            "outputData": {
+                "substituteElementsProps": ""
+            },
+            "deps": "js/aceSubstituteGroupService"
+        },
+        "updateSelectedObjectsOnState": {
+            "actionType": "JSFunction",
+            "method": "updateSelectedObjectsOnState",
+            "inputData": {
+                "activeViewState": "{{data.newlyAddedBOMLines}}",
+                "addPanelState":"",
+                "data":"{{data}}"
+            },
+            "outputData": {
+                "addPanelState": ""
+            },
+            "deps": "js/aceOccurrenceSubstituteGroupService"
+        },
+        "updateListWithBomlineEvent": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "updateListWithBomlineEvent"
+                    }
+                ]
+            }
+        },
+        "naviagteBackToPreviousView": {
+            "actionType": "JSFunction",
+            "method": "resetActiveView",
+            "inputData": {
+                "stateName": "{{data.activeState}}",
+                "destPanelId": "AddObjectPrimarySub"
+            },
+            "outputData": {
+                "activeState": ""
+            },
+            "deps": "js/addObjectUtils"
+        },
+        "setSubstituteElementTypeOnUpdate": {
+            "actionType": "JSFunction",
+            "method": "setSubstituteElementTypeOnUpdate",
+            "inputData": {
+                "addElementState": "{{data.addElementState}}"
+            },
+            "outputData": {
+                "addElementState": ""
+            },
+            "deps": "js/aceOccurrenceSubstituteGroupService"
+        },
+        "performPostProcessingAfterXRTLoaded": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "prePopulateOccSubstGrpNameField",
+                    "condition": "conditions.isXRTTypeLoaded"
+                }
+            ]
+        },
+        "prePopulateOccSubstGrpNameField":{
+            "actionType": "JSFunction",
+            "method": "prePopulateOccSubstGrpNameField",
+            "inputData":
+            {
+                "selectedElement":"{{props.subPanelContext.occContext.pwaSelection[0].uid}}",
+                "createType": "{{addPanelState.creationType.props.type_name.dbValues[0]}}",
+                "xrtType":"CREATE",
+                "editHandler": "{{editHandlers.addPanelEditHandler}}"
+            },
+            "deps": "js/aceOccurrenceSubstituteGroupService"
+        },
+        "closePanelOnSelectionChange": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "closeDialogPanel",
+                    "condition": "conditions.isPwaSelectionChangedInOccSubstitutePanel"
+                }
+            ]
+        },
+        "closeDialogPanel": {
+            "actionType": "JSFunction",
+            "method": "closeDialog",
+            "inputData": {
+                "editContext": "CREATE_PANEL_CONTEXT",
+                "popupId": "{{subPanelContext.popupOptions.popupId}}"
+            },
+            "deps": "js/dialogService"
+        },
+        "setPreviousSelectedUidAndLength":{
+            "actionType": "JSFunction",
+            "method": "updatePreviousSelectedUid",
+            "inputData": {
+                "pwaSelection":"{{props.subPanelContext.occContext.pwaSelection}}"
+            },
+            "outputData": {
+                "previousSelectedUid": "previousSelectedUid",
+                "previousSelectionLength": "previousSelectionLength"
+            },
+            "deps": "js/aceOccurrenceSubstituteGroupService"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initializeOccurrenceSubstituteGroupPanel",
+        "onUpdate": [
+            {
+                "action": "setSubstituteElementTypeOnUpdate",
+                "observers": ["fields.addElementState.allowedPSOccurrenceTypes"]
+            },
+            {
+                "action": "performPostProcessingAfterXRTLoaded",
+                "observers": [ "viewModel.atomicData.xrtState.xrtTypeLoaded" ]
+            },
+            {
+                "action": "closePanelOnSelectionChange",
+                "observers": [ "props.subPanelContext.occContext.pwaSelection" ]
+            }
+        ]
+    },
+    "onEvent": [
+        {
+            "eventId": "closePanelAfterAddingSubstituteGroup",
+            "action": "closeDialogPanel"
+        },
+        {
+            "eventId": "addSubstituteGroupSetEvent",
+            "action": "addSubstituteGroupSetEventBatchJob"
+        },
+        {
+            "eventId": "addElement.elementsAdded",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            },
+            "action": "updateAndNavigateBackToSubstituteGroupPanel"
+        },
+        {
+            "eventId": "addSubstituteElementsEvent",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            },
+            "action": "updateAndNavigateBackToSubstituteGroupPanel"
+        }
+    ],
+    "functions": {
+        "getPropertiesInputUIDs": {
+            "functionName": "getPropertiesInputUIDs",
+            "parameters": [
+                 "{{data.inputBomLines}}"
+            ]
+        },
+        "getPropertiesSecondaryInputUIDs": {
+            "functionName": "getPropertiesInputUIDs",
+            "parameters": [
+                 "{{data.newlyAddedBOMLines}}"
+            ]
+        },
+        "getExistingSetsAsInput": {
+            "functionName": "getExistingSetsAsInput",
+            "parameters": [
+                "{{fields.substituteSetsInfo}}"
+            ]
+        },
+        "getCreateInputForSubstituteGroupSets": {
+            "functionName": "getCreateInputForSubstituteGroupSets",
+            "parameters": [
+                "{{fields.substituteSetsInfo}}",
+                "{{data.inputBomLines}}"
+            ]
+        },
+        "getCreateInputForOccSG": {
+            "functionName": "getCreateInputForOccSG",
+            "parameters": [
+                "{{data}}",
+                "{{addPanelState.creationType}}",
+                "{{editHandlers.addPanelEditHandler}}",
+                "{{props.subPanelContext}}"
+            ]
+        },
+        "getCreatedOccSGObjectName": {
+            "functionName": "getCreatedOccSGObjectName",
+            "parameters": []
+        }
+    },
+    "conditions": {
+        "shouldShowAddOnNewTab": {
+            "expression": "addPanelState.selectedTab.view ==='NewTabPageSub' && addPanelState.creationType"
+        },
+        "isSelectionChangedFromOneToMultiple": {
+            "expression": "data.previousSelectionLength === 1 && props.subPanelContext.occContext.pwaSelection.length > 1"
+        },
+        "isXRTTypeLoaded": {
+            "expression": "xrtState.xrtTypeLoaded"
+        },
+        "isSelectionChangedFromMultipleToSingle" : {
+            "expression" : "data.previousSelectionLength > 1 && props.subPanelContext.occContext.pwaSelection.length === 1"
+        },
+        "isSelectionChangedFromMultipleToMultipleInsidePanel": {
+            "expression": "data.previousSelectionLength > 1 && props.subPanelContext.occContext.pwaSelection.length > 1 && data.activeState.activeView === 'AceAddPanel'"
+        },
+        "isPwaSelectionChangedInOccSubstitutePanel": {
+            "expression": "conditions.isSelectionChangedFromOneToMultiple || conditions.isSelectionChanged || conditions.isSelectionChangedFromMultipleToSingle || conditions.isSelectionChangedFromMultipleToMultipleInsidePanel"
+        },
+        "isSelectionChanged": {
+            "expression": "data.previousSelectionLength === 1 && data.previousSelectedUid !== props.subPanelContext.occContext.pwaSelection[0].uid"
+        }
+    },
+    "messages": {
+        "createOccSubstituteGroupFailure": {
+            "messageType": "ERROR",
+            "messageText": "{{errorCode}}"
+        },
+        "createOccSubstituteGroupSuccess": {
+            "messageType": "INFO",
+            "messageText": "{{i18n.createSubstituteGroupSuccess}}",
+            "messageTextParams": [
+                "{{data.occSubstituteGroupObject}}"
+            ]
+        }
+    },
+    "i18n": {
+        "addSubstituteGroup": [
+            "OccurrenceManagementConstants"
+        ],
+        "createBtn": [
+            "OccurrenceManagementConstants"
+        ],
+        "addSubstituteElementsTitle": [
+            "OccurrenceManagementConstants"
+        ],
+        "createSubstituteGroupSuccess": [
+            "OccurrenceManagementMessages"
+        ]
+
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    }
+}

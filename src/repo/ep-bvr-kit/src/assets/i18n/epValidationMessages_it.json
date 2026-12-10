@@ -1,0 +1,20 @@
+{
+    "openValidationsPanelCommandTitle": "Mostra controlli di convalida",
+    "closeValidationsPanelCommandTitle": "Nascondi controlli di convalida",
+    "runValidationsCommandTitle": "Esegui controlli di convalida",
+    "runValidationsMessage": "Selezionare un ambito ed eseguire i controlli di convalida utilizzando la seguente icona:",
+    "resultTableTitle": "Risultati di convalida",
+    "detailTableTitle": "Dettagli",
+    "messageTitle": "Controlli di convalida",
+    "validationDetailNameColumn": "Nome convalida",
+    "validationDetailResultColumn": "Risultato",
+    "validationDetailMessageColumn": "Messaggio di convalida",
+    "validationResultBomlineColumn": "Linea distinta base",
+    "validationResultSummaryColumn": "Risultato complessivo",
+    "filterPanelMessage": "Filtra risultati",
+    "clear": "Cancella",
+    "noFilteredDataMessage": "Nessun risultato trovato in base ai filtri applicati.",
+    "error": "Errore",
+    "warning": "Avviso",
+    "pass": "Approvato"
+}

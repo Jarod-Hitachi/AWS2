@@ -1,0 +1,8 @@
+{
+    "weightupdate": {
+        "url": "/weightupdate",
+        "data": {},
+        "view": "weightupdate",
+        "dependencies": []
+    }
+}

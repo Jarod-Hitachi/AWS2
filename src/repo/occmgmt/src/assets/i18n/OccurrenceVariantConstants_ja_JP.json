@@ -1,0 +1,8 @@
+{
+    "awb0_variantCommands": "バリアントコマンド",
+    "showExcludedByVariants": "バリアントにより除外された内容を表示",
+    "Awb0AddNewVariantRuleCmdDesc": "別のバリアントルールを追加して、構成を構成します。",
+    "Awb0ShowUnconfiguredByVariantsDesc": "現在適用されているバリアントコンフィグレーションにより除外されているオカレンスの表示または非表示を切換えます。",
+    "Awb0SaveVariantRuleDesc": "変更内容をバリアントルールに保存します。",
+    "configure":"構成"
+}

@@ -1,0 +1,829 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "ports": {
+        "selectionToFindEbomPort": {
+            "syncObject": {}
+        },
+        "selectionToFindMbomPort": {
+            "syncObject": {}
+        }
+    },
+    "actions": {
+        "clearScopeList": {
+            "actionType": "JSFunction",
+            "method": "clearScopeList",
+            "inputData": {
+                "focusOnScopeList": "{{data.focusOnScopeList}}"
+            },
+            "deps": "js/mbmSubContextChangeService"
+        },
+        "setSelectedScopeOnScopeList": {
+            "actionType": "JSFunction",
+            "method": "setSelectedScopeOnScopeList",
+            "inputData": {
+                "mbmContext": "{{subPanelContext.mbmContext}}",
+                "cspContext": "{{subPanelContext.cspContext}}",
+                "focusOnScopeList": "{{data.focusOnScopeList}}"
+            },
+            "deps": "js/mbmSubContextChangeService"
+        },
+        "initializeCSPData": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "registerCtxForCspPanel"
+                },
+                {
+                    "action": "initializeHeaderMessage"
+                },
+                {
+                    "action": "loadChangeSummaryData"
+                }
+            ]
+        },
+        "registerCtxForCspPanel": {
+            "actionType": "JSFunction",
+            "method": "registerPartialCtx",
+            "inputData": {
+                "name": "showChangeSummaryPanel",
+                "value": "true"
+            },
+            "deps": "js/appCtxService"
+        },
+        "unregisterCtxForCspPanel": {
+            "actionType": "JSFunction",
+            "method": "unRegisterCtx",
+            "inputData": {
+                "name": "showChangeSummaryPanel"
+            },
+            "deps": "js/appCtxService"
+        },
+        "initializeHeaderMessage": {
+            "actionType": "JSFunction",
+            "method": "getMessage",
+            "inputData": {
+                "resource": "mbmMessages",
+                "key": "mbmECNChangeSummaryHeaderSubTitle",
+                "params": [
+                    "{{subPanelContext.cnObject.props.object_string.uiValues[0]}}"
+                ]
+            },
+            "outputData": {
+                "mbmECNChangeSummaryHeaderSubTitle": ""
+            },
+            "deps": "js/mbmUtils"
+        },
+        "loadChangeSummaryData": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadChangeSummaryData",
+            "inputData": {
+                "cspContext": "{{subPanelContext.cspContext}}",
+                "ecnObject": "{{subPanelContext.cnObject}}",
+                "configData": "{{data.configData}}"
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "mbm.changeSummaryLoadedEvent"
+                    }
+                ]
+            },
+            "deps": "js/mbmChangeSummaryService"
+        },
+        "batchActionOnChangeSummaryLoaded": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "loadSubContexChangeDetails",
+                    "condition": "conditions.isMbmEnableBomFiltering"
+                }
+            ]
+        },
+        "loadSubContexChangeDetails": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadSubContexChangeDetails",
+            "inputData": {
+                "data": {
+                    "mbmContext": "{{subPanelContext.mbmContext}}",
+                    "cspContext": "{{subPanelContext.cspContext}}"
+                }
+            },
+            "deps": "js/mbmSubContextChangeService"
+        },
+        "mbmUpdateSubContextChangeDetails": {
+            "actionType": "JSFunction",
+            "method": "updateSubContextChangeDetails",
+            "inputData": {
+                "mbmContext": "{{subPanelContext.mbmContext}}",
+                "cspContext": "{{subPanelContext.cspContext}}",
+                "subContextChangeDetails": "{{parameters.eventData}}",
+                "mbmEnableBomFilteringPref": "{{ctx.preferences.MBMEnableBOMFiltering[0]}}"
+            },
+            "deps": "js/mbmSubContextChangeService"
+        },
+        "mbmChangeRecordsStatusLoaded": {
+            "actionType": "JSFunction",
+            "method": "updateChangeRecordsStatus",
+            "inputData": {
+                "cspContext": "{{subPanelContext.cspContext}}",
+                "changeRecordsStatus": "{{parameters.eventData.changeRecordsStatus}}"
+            },
+              "events": {
+                "success": [
+                    {
+                        "name": "mbm.updateContextValue"
+                    }
+                ]
+            },
+            "deps": "js/mbmChangeSummaryService"
+        },
+        "updateContextValue":{
+            "actionType": "JSFunction",
+            "method": "updateContextValue",
+            "inputData": {
+                "cspContext": "{{subPanelContext.cspContext}}"
+            },
+            "deps": "js/mbmChangeSummaryService"
+        },
+        "mbmAllAction": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "mbmPropagateAllAction",
+                    "condition": "data.eventData.contextData.changeType.type === 'MBMBOM_Updated' || data.eventData.contextData.changeType.type === 'MBMBOM_Occurrence_Updated'"
+                },
+                {
+                    "action": "mbmRemoveAllAction",
+                    "condition": "data.eventData.contextData.changeType.type === 'MBMBOM_Removed'"
+                }
+            ]
+        },
+        "mbmPropagateAllAction": {
+            "actionType": "JSFunction",
+            "method": "evaluatePropagateChanges",
+            "inputData": {
+                "param": "{{data.eventData.contextData.subTilesInfo.contextInfo}}"
+            },
+            "outputData": {
+                "evaluatedObj": ""
+            },
+            "actionMessages": {
+                "success": [
+                    {
+                        "message": "mbmPropagateAllOverAssignedConfirmMessage",
+                        "condition": "data.evaluatedObj.hasOverAssigned && !data.evaluatedObj.hasOutScopeAssigned"
+                    },
+                    {
+                        "message": "mbmPropagateOverAssignedOutScopeConfirmMessage",
+                        "condition": "data.evaluatedObj.hasOverAssigned && data.evaluatedObj.hasOutScopeAssigned"
+                    }
+                ]
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "mbm.evaluatePropagateActionSuccessEvent",
+                        "condition": "!data.evaluatedObj.hasOverAssigned"
+                    }
+                ]
+            },
+            "deps": "js/mbmChangeSummaryService"
+        },
+        "mbmPropagateAction": {
+            "actionType": "JSFunction",
+            "method": "evaluatePropagateChanges",
+            "inputData": {
+                "param": [
+                    "{{data.eventData.contextData}}"
+                ]
+            },
+            "outputData": {
+                "evaluatedObj": ""
+            },
+            "actionMessages": {
+                "success": [
+                    {
+                        "message": "mbmPropagateOverAssigneConfirmMessage",
+                        "condition": "data.evaluatedObj.hasOverAssigned && !data.evaluatedObj.hasOutScopeAssigned"
+                    },
+                    {
+                        "message": "mbmPropagateOverAssignedOutScopeConfirmMessage",
+                        "condition": "data.evaluatedObj.hasOverAssigned && data.evaluatedObj.hasOutScopeAssigned"
+                    }
+                ]
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "mbm.evaluatePropagateActionSuccessEvent",
+                        "condition": "!data.evaluatedObj.hasOverAssigned"
+                    }
+                ]
+            },
+            "deps": "js/mbmChangeSummaryService"
+        },
+        "propagateChangeBatchAction": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "mbmPerformPropagateChanges"
+                },
+                {
+                    "action": "mbmRemoveEvaluatedObject"
+                }
+            ]
+        },
+        "mbmPerformPropagateChanges": {
+            "actionType": "JSFunctionAsync",
+            "method": "propagateChanges",
+            "inputData": {
+                "mbmContext": "{{subPanelContext.mbmContext}}",
+                "param": "{{data.evaluatedObj.objectsToPropagate}}"
+            },
+            "deps": "js/mbmPropagateService"
+        },
+        "mbmRemoveEvaluatedObject": {
+            "actionType": "JSFunction",
+            "method": "removeEvaluatedObject",
+            "inputData": {
+                "param": "{{data}}"
+            },
+            "deps": "js/mbmChangeSummaryService"
+        },
+        "mbmRemoveAllAction": {
+            "actionType": "JSFunctionAsync",
+            "method": "performRemoveChanges",
+            "inputData": {
+                "viewToReact":"mbomContext",
+                "mbmContext": "{{subPanelContext.mbmContext}}",
+                "param": "{{data.eventData.contextData.subTilesInfo.contextInfo}}",
+                "targetContext": "{{subPanelContext.mbmTaskBarContext}}",
+                "async": "{{data.eventData.contextData.subTilesInfo.contextInfo.length >= ctx.preferences.MBMMinimumLimitForBackgoundMode[0]}}"
+            },
+            "deps": "js/mbmChangeSummaryService"
+        },
+        "mbmRemoveAction": {
+            "actionType": "JSFunctionAsync",
+            "method": "performRemoveChanges",
+            "inputData": {
+                "viewToReact":"mbomContext",
+                "mbmContext": "{{subPanelContext.mbmContext}}",
+                "param": [
+                    "{{parameters.eventData.contextData}}"
+                ],
+                "targetContext": "{{subPanelContext.mbmTaskBarContext}}",
+                "async": "{{1 >= ctx.preferences.MBMMinimumLimitForBackgoundMode[0]}}"
+            },
+            "deps": "js/mbmChangeSummaryService"
+        },
+        "mbmUpdateChangeSummaryOnSave": {
+            "actionType": "JSFunction",
+            "method": "updateChangeSummaryOnSave",
+            "inputData": {
+                "cspContext": "{{subPanelContext.cspContext}}",
+                "contextData": "{{parameters.eventData.contextData}}"
+            },
+            "deps": "js/mbmChangeSummaryService"
+        },
+        "mbmFindInTargetContext": {
+            "actionType": "Sync",
+            "inputData": {
+                "port": "{{parameters.eventData.selectedObject.changeType === 'MBMBOM_Removed' ? 'selectionToFindMbomPort' : 'selectionToFindEbomPort'}}",
+                "syncObject": "{{parameters.eventData.selectedObject.uid}}"
+            }
+        },
+        "updateTileOnFocusModeUpdate": {
+            "actionType": "JSFunction",
+            "method": "updateSelectedSubContext",
+            "inputData": {
+                "mbmContext": "{{props.subPanelContext.mbmContext}}",
+                "cspContext": "{{props.subPanelContext.cspContext}}",
+                "selectedScopes": "{{props.subPanelContext.mbmContext.selectedScope.mbomContext}}"
+            },
+            "deps": "js/mbmSubContextChangeService"
+        },
+        "mbmUpdateCSPScopeList": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadScopeList",
+            "inputData": {
+                "cspContext": "{{props.subPanelContext.cspContext}}",
+                "subContextChangeDetails": "{{parameters.eventData}}",
+                "focusOnScopeList": "{{data.focusOnScopeList}}",
+                "focusOnscopeConfig": {
+                    "noImpactedScope": "{{data.i18n.mbmNoImpactedScope}}",
+                    "impactedScope": "{{data.i18n.mbmSelectScopeListboxTitle}}"
+                }
+            },
+            "outputData": {
+                "scopeList": ""
+            },
+            "deps": "js/mbmSubContextChangeService"
+        },
+        "mbmUpdateScopeListBatchAction": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "updateTileOnFocusModeUpdate"
+                },
+                {
+                    "action": "setSelectedScopeOnScopeList",
+                    "condition": "data.subPanelContext.mbmContext.selectedScope.mbomContext && data.subPanelContext.mbmContext.selectedScope.mbomContext.length > 0"
+                },
+                {
+                    "action": "clearScopeList",
+                    "condition": "data.subPanelContext.mbmContext.selectedScope.mbomContext === null"
+                }
+            ]
+        },
+        "mbmFocusOnScopeListBatchAction": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "processfocusOnScopeListValueChanged"
+                },
+                {
+                    "action": "updateTileOnFocusModeUpdate"
+                },
+                {
+                    "action": "mbmToggleFocusMode"
+                },
+                {
+                    "action": "mbmSetOnDemandCompareToggleInfo"
+                }
+            ]
+        },
+        "mbmSetOnDemandCompareToggleInfo": {
+            "actionType": "JSFunction",
+            "method": "setOnDemandCompareToggleInfo",
+            "inputData": {
+                "mbmContext": "{{subPanelContext.mbmContext}}",
+                "targetContext": "{{subPanelContext.mbmTaskBarContext}}"
+            },
+            "deps": "js/mbmOnDemandCompareService"
+        },
+        "processfocusOnScopeListValueChanged": {
+            "actionType": "JSFunction",
+            "method": "updateFocusMode",
+            "inputData": {
+                "mbmContext": "{{props.subPanelContext.mbmContext}}",
+                "contextKey": "mbomContext",
+                "eventData": "{{data.focusOnScopeList.dbValue}}"
+            },
+            "deps": "js/mbmTreeService"
+        },
+        "mbmToggleFocusMode": {
+            "actionType": "JSFunction",
+            "method": "toggleFocusMode",
+            "inputData": {
+                "mbmContext": "{{subPanelContext.mbmContext}}",
+                "focusInfo": [
+                    {
+                        "contextKey": "ebomContext",
+                        "criteriaType": "MbmShowScopedLinesInEbom"
+                    },
+                    {
+                        "contextKey": "mbomContext",
+                        "criteriaType": "MbmShowScopedLinesInMbom"
+                    }
+                ],
+                "taskBarContext": "{{subPanelContext.mbmTaskBarContext}}"
+            },
+            "deps": "js/mbmTreeService"
+        },
+        "mbmReloadSubContextChangeDetails": {
+            "actionType": "JSFunction",
+            "method": "reloadSubContexChangeDetails",
+            "inputData": {
+                "mbmContext": "{{subPanelContext.mbmContext}}",
+                "cspContext": "{{subPanelContext.cspContext}}"
+            },
+            "deps": "js/mbmSubContextChangeService"
+        },
+        "mbmResetSubcontextDataLoadedFlagOnConfigurationToggle": {
+            "actionType": "JSFunction",
+            "method": "resetSubcontextDataLoadedFlagOnConfigurationToggle",
+            "deps": "js/mbmSubContextChangeService"
+        }
+    },
+    "dataProviders": {
+        "focusOnScopeListProvider": {
+            "response": "{{data.scopeList}}",
+            "moreValuesExist": false
+        }
+    },
+    "data": {
+        "tileContext": {
+            "initialValues": {},
+            "meta": {}
+        },
+        "focusOnScopeList": {
+            "displayName": "{{i18n.mbmfocusOnScopeListTitle}}",
+            "type": "STRINGARRAY",
+            "isArray": true,
+            "renderingHint": "checkboxoptionlov",
+            "dataProvider": "focusOnScopeListProvider",
+            "requiredText": "{{i18n.mbmSelectScopeListboxTitle}}"
+        },
+        "configData": {
+            "changeTypeTitle": {
+                "MBMBOM_Added": "{{i18n.mbmChangeTypeAdded}}",
+                "MBMBOM_Removed": "{{i18n.mbmChangeTypeRemoved}}",
+                "MBMBOM_Updated": "{{i18n.mbmChangeTypeUpdated}}",
+                "MBMBOM_Occurrence_Updated": "{{i18n.mbmChangeTypeUpdated}}",
+                "MBMBOM_Replaced": "{{i18n.mbmChangeTypeReplaced}}"
+            },
+            "propChangeHeaderTitle": {
+                "noChange": "{{i18n.mbmNoChanges}}",
+                "changeInParentContext": "{{i18n.mbmChangesInParentContext}}"
+            },
+            "indication": {
+                "icon": {
+                    "MBMBOM_Added": "indicatorNonAssignedSummaryWhite16.svg",
+                    "MBMBOM_Updated": "indicatorMismatchWhite16.svg",
+                    "MBMBOM_Removed": "indicatorMissingInSourceWhite16.svg",
+                    "MBMBOM_Replaced": "indicatorMismatchWhite16.svg",
+                    "MBMBOM_Occurrence_Updated": "indicatorMismatchWhite16.svg",
+                    "MBMBOM_Updated_disable": "indicatorMishmatchInOtherScope16.svg",
+                    "MBMBOM_Occurrence_Updated_disable": "indicatorMishmatchInOtherScope16.svg",
+                    "MBMBOM_Replaced_disable": "indicatorMishmatchInOtherScope16.svg"
+                },
+                "style": {
+                    "bar": {
+                        "MBMBOM_Added": "aw-mbm-changeIndicationAdd",
+                        "MBMBOM_Updated": "aw-mbm-changeIndicationMismatch",
+                        "MBMBOM_Removed": "aw-mbm-changeIndicationMissing",
+                        "MBMBOM_Occurrence_Updated": "aw-mbm-changeIndicationMismatch",
+                        "MBMBOM_Replaced": "aw-mbm-changeIndicationMismatch",
+                        "MBMBOM_Updated_disable": "aw-mbm-changeDisableIndicationMismatch",
+                        "MBMBOM_Occurrence_Updated_disable": "aw-mbm-changeDisableIndicationMismatch",
+                        "MBMBOM_Replaced_disable": "aw-mbm-changeDisableIndicationMismatch"
+                    },
+                    "triangle": {
+                        "MBMBOM_Added": "aw-mbm-changeTriangleIndicationAdd",
+                        "MBMBOM_Updated": "aw-mbm-changeTriangleIndicationMismatch",
+                        "MBMBOM_Removed": "aw-mbm-changeTriangleIndicationMissing",
+                        "MBMBOM_Occurrence_Updated": "aw-mbm-changeTriangleIndicationMismatch",
+                        "MBMBOM_Replaced": "aw-mbm-changeTriangleIndicationMismatch",
+                        "MBMBOM_Updated_disable": "aw-mbm-changeTriangleDisableIndicationMismatch",
+                        "MBMBOM_Occurrence_Updated_disable": "aw-mbm-changeTriangleDisableIndicationMismatch",
+                        "MBMBOM_Replaced_disable": "aw-mbm-changeTriangleDisableIndicationMismatch"
+                    }
+                }
+            },
+            "subTileViewName": "MbmChangeSummarySubtileTooltip",
+            "subTilesTitle": {
+                "eBomContext": "{{i18n.mbmEbomContextTitle}}",
+                "mBomContext": "{{i18n.mbmMbomContextTitle}}",
+                "mBomContextSubParts": "{{i18n.mbmMbomContextSubPartsTitle}}"
+            },
+            "subTileIndicator": {
+                "MBMBOM_Added": {
+                    "3": "indicatorNonAssignedSummary16.svg",
+                    "56": "indicatorNonAssignedSummary16.svg"
+                },
+                "MBMBOM_Updated": {
+                    "2": "indicatorMismatch16.svg",
+                    "6": "indicatorMismatch16.svg",
+                    "58": "indicatorMismatch16.svg"
+                },
+                "MBMBOM_Occurrence_Updated": {
+                    "2": "indicatorMismatch16.svg",
+                    "6": "indicatorMismatch16.svg",
+                    "58": "indicatorMismatch16.svg"
+                },
+                "MBMBOM_Removed": {
+                    "1": "indicatorMissingInSource16.svg",
+                    "55": "indicatorMissingInSource16.svg"
+                },
+                "MBMBOM_Replaced": {
+                    "2": "indicatorMismatch16.svg",
+                    "6": "indicatorMismatch16.svg",
+                    "58": "indicatorMismatch16.svg"
+                }
+            },
+            "subTileStatus": {
+                "mbmNotAssigned": "{{i18n.mbmNotAssigned}}",
+                "mbmAssignedByAncestor": "{{i18n.mbmAssignedByAncestor}}",
+                "mbmPartNotAssigned": "{{i18n.mbmPartNotAssigned}}",
+                "mbmPartAligned": "{{i18n.mbmPartAligned}}"
+            },
+            "actions": {
+                "allActions": {
+                    "MBMBOM_Updated": {
+                        "title": "{{i18n.mbmPropagateAll}}",
+                        "eventName": "mbm.propagateAllEvent"
+                    },
+                    "MBMBOM_Occurrence_Updated": {
+                        "title": "{{i18n.mbmPropagateAll}}",
+                        "eventName": "mbm.propagateAllEvent"
+                    },
+                    "MBMBOM_Removed": {
+                        "title": "{{i18n.mbmRemoveAll}}",
+                        "eventName": "mbm.removeAllEvent"
+                    },
+                    "MBMBOM_Replaced": {
+                        "title": "{{i18n.mbmPropagateAll}}",
+                        "eventName": "mbm.propagateAllEvent"
+                    }
+                },
+                "subTileActions": {
+                    "MBMBOM_Updated": {
+                        "title": "{{i18n.mbmPropagate}}",
+                        "eventName": "mbm.propagateEvent"
+                    },
+                    "MBMBOM_Occurrence_Updated": {
+                        "title": "{{i18n.mbmPropagate}}",
+                        "eventName": "mbm.propagateEvent"
+                    },
+                    "MBMBOM_Removed": {
+                        "title": "{{i18n.mbmRemove}}",
+                        "eventName": "mbm.removeEvent"
+                    },
+                    "MBMBOM_Replaced": {
+                        "title": "{{i18n.mbmPropagate}}",
+                        "eventName": "mbm.propagateEvent"
+                    }
+                }
+            }
+        }
+    },
+    "conditions": {
+        "isSplitChangeNoticeIsMbom": {
+            "expression": {
+                "$source": "ctx.preferences.EP_SplitChangeNotice[0]",
+                "$query": {
+                    "$eq": "MBOM"
+                }
+            }
+        },
+        "isMbmEnableBomFiltering": {
+            "expression": "ctx.preferences.MBMEnableBOMFiltering && ctx.preferences.MBMEnableBOMFiltering[0]==='true'"
+        },
+        "isMessageLoading": {
+            "expression": "!(subPanelContext.cspContext && subPanelContext.cspContext.isLoadingComplete)"
+        },
+        "isAssignmentScopeSectionVisible": {
+            "expression": "!subPanelContext.mbmContext.mbmFocusModeSelected && subPanelContext.cspContext && subPanelContext.cspContext.isSubContextChangeLoaded"
+        },
+        "isFocusScopeSectionVisible": {
+            "expression": "subPanelContext.mbmContext.mbmFocusModeSelected && subPanelContext.cspContext && subPanelContext.cspContext.isLoadingComplete"
+        },
+        "isFocusScopeSectionEmpty": {
+            "expression": "subPanelContext.cspContext.infocusTileCount === 0"
+        },
+        "isOutFocusScopeSectionVisible": {
+            "expression": "subPanelContext.mbmContext.mbmFocusModeSelected && subPanelContext.cspContext && subPanelContext.cspContext.outfocusTileCount > 0 && subPanelContext.cspContext.isLoadingComplete"
+        },
+        "isNoAssignmentScopeSectionVisible": {
+            "expression": "subPanelContext.cspContext && (!subPanelContext.mbmContext.mbmFocusModeSelected && subPanelContext.cspContext.isSubContextChangeLoaded || subPanelContext.mbmContext.mbmFocusModeSelected && subPanelContext.cspContext.isLoadingComplete)"
+        },
+        "isNoMbomImpactedScope": {
+            "expression": "data.focusOnScopeList.isNoMbomImpactedScope === true"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initializeCSPData",
+        "onUnmount": "unregisterCtxForCspPanel"
+    },
+    "onEvent": [
+        {
+            "eventId": "mbm.changeSummaryLoadedEvent",
+            "action": "batchActionOnChangeSummaryLoaded"
+        },
+        {
+            "eventId": "mbm.changeRecordsStatusLoadedEvent",
+            "action": "mbmChangeRecordsStatusLoaded",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "allActionEvent",
+            "cacheEventData": true,
+            "action": "mbmAllAction"
+        },
+        {
+            "eventId": "mbm.propagateEvent",
+            "cacheEventData": true,
+            "action": "mbmPropagateAction"
+        },
+        {
+            "eventId": "mbm.evaluatePropagateActionSuccessEvent",
+            "action": "propagateChangeBatchAction"
+        },
+        {
+            "eventId": "mbm.removeEvent",
+            "action": "mbmRemoveAction",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "mbm.saveSuccessEvent",
+            "action": "mbmUpdateChangeSummaryOnSave",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "mbm.subTileSelectionChange",
+            "action": "mbmFindInTargetContext",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "mbm.subContextChangeDetailsLoadedEvent",
+            "action": "mbmUpdateSubContextChangeDetails",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "mbm.focusModeUpdatedEvent",
+            "action": "mbmUpdateScopeListBatchAction"
+        },
+        {
+            "eventId":"mbm.updateSubTileInfo",
+            "action":"updateTileOnFocusModeUpdate"
+        },
+        {
+            "eventId": "mbm.subContextChangeDetailsLoadedEvent",
+            "action": "mbmUpdateCSPScopeList",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "mbm.reloadSubContextDetailsEvent",
+            "action": "mbmReloadSubContextChangeDetails"
+        },
+        {
+            "eventId": "ace.refreshSelectedObjectInPWA.updated",
+            "action": "mbmResetSubcontextDataLoadedFlagOnConfigurationToggle"
+        },
+        {
+            "eventId":"mbm.updateContextValue",
+            "action":"updateContextValue"
+        }
+    ],
+    "messages": {
+        "mbmPropagateAllOverAssignedConfirmMessage": {
+            "messageType": "WARNING",
+            "messageText": "{{i18n.mbmOverAssignedPropagateAllMessage}}",
+            "navigationOptions": [
+                {
+                    "option": "Cancel",
+                    "text": "{{i18n.mbmCancel}}",
+                    "action": "mbmRemoveEvaluatedObject"
+                },
+                {
+                    "option": "propagateAll",
+                    "text": "{{i18n.mbmPropagateAll}}",
+                    "action": "propagateChangeBatchAction"
+                }
+            ]
+        },
+        "mbmPropagateOverAssigneConfirmMessage": {
+            "messageType": "WARNING",
+            "messageText": "{{i18n.mbmOverAssignedPropagateMessage}}",
+            "messageTextParams": [
+                "{{data.eventData.contextData.tooltipDisplayName}}"
+            ],
+            "navigationOptions": [
+                {
+                    "option": "Cancel",
+                    "text": "{{i18n.mbmCancel}}",
+                    "action": "mbmRemoveEvaluatedObject"
+                },
+                {
+                    "option": "propagateAll",
+                    "text": "{{i18n.mbmPropagateAll}}",
+                    "action": "propagateChangeBatchAction"
+                }
+            ]
+        },
+        "mbmPropagateOverAssignedOutScopeConfirmMessage": {
+            "messageType": "WARNING",
+            "messageText": "{{i18n.mbmOverAssignedNotAllInScopeAdditionalPropagateMessage}}",
+            "messageTextParams": [
+                "{{data.eventData.contextData.tooltipDisplayName}}"
+            ],
+            "navigationOptions": [
+                {
+                    "option": "Cancel",
+                    "text": "{{i18n.mbmCancel}}",
+                    "action": "mbmRemoveEvaluatedObject"
+                },
+                {
+                    "option": "propagateAll",
+                    "text": "{{i18n.mbmPropagateAll}}",
+                    "action": "propagateChangeBatchAction"
+                }
+            ]
+        }
+    },
+    "i18n": {
+        "mbmChangeSummaryHeaderTitle": [
+            "mbmMessages"
+        ],
+        "mbmChangeSummaryHeaderSubTitle": [
+            "mbmMessages"
+        ],
+        "mbmECNChangeSummaryHeaderSubTitle": [
+            "mbmMessages"
+        ],
+        "mbmChangesInParentContext": [
+            "mbmMessages"
+        ],
+        "mbmNoChanges": [
+            "mbmMessages"
+        ],
+        "mbmChangeTypeAdded": [
+            "mbmMessages"
+        ],
+        "mbmChangeTypeRemoved": [
+            "mbmMessages"
+        ],
+        "mbmChangeTypeUpdated": [
+            "mbmMessages"
+        ],
+        "mbmChangeTypeReplaced": [
+            "mbmMessages"
+        ],
+        "mbmEbomContextTitle": [
+            "mbmMessages"
+        ],
+        "mbmMbomContextTitle": [
+            "mbmMessages"
+        ],
+        "mbmMbomContextSubPartsTitle": [
+            "mbmMessages"
+        ],
+        "mbmPropagate": [
+            "mbmMessages"
+        ],
+        "mbmPropagateAll": [
+            "mbmMessages"
+        ],
+        "mbmRemove": [
+            "mbmMessages"
+        ],
+        "mbmCancel": [
+            "mbmMessages"
+        ],
+        "mbmRemoveAll": [
+            "mbmMessages"
+        ],
+        "mbmNotAssigned": [
+            "mbmMessages"
+        ],
+        "mbmPartAligned": [
+            "mbmMessages"
+        ],
+        "mbmPartNotAssigned": [
+            "mbmMessages"
+        ],
+        "mbmAssignedByAncestor": [
+            "mbmMessages"
+        ],
+        "mbmOverAssignedPropagateMessage": [
+            "mbmMessages"
+        ],
+        "mbmOverAssignedPropagateAllMessage": [
+            "mbmMessages"
+        ],
+        "mbmImpactedItemInFocusScope": [
+            "mbmMessages"
+        ],
+        "mbmImpactedItemNotInFocusScope": [
+            "mbmMessages"
+        ],
+        "mbmImpactedItemNotInAssignmentScope": [
+            "mbmMessages"
+        ],
+        "mbmOverAssignedNotAllInScopeAdditionalPropagateMessage": [
+            "mbmMessages"
+        ],
+        "mbmNoImpactedItemsInFocus": [
+            "mbmMessages"
+        ],
+        "mbmfocusOnScopeListTitle": [
+            "mbmMessages"
+        ],
+        "mbmSelectScopeListboxTitle": [
+            "mbmMessages"
+        ],
+        "mbmFocusOffCommandTitle": [
+            "mbmMessages"
+        ],
+        "mbmNoImpactedScope": [
+            "mbmMessages"
+        ]
+    }
+}

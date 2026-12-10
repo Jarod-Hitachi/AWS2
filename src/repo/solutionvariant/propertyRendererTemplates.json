@@ -1,0 +1,16 @@
+{
+  "sv_pending_template": {
+    "grids": [
+      "solutionVariantTable"
+    ],
+    "columns": [
+      "object_string"
+    ],
+    "tooltip": [],
+    "template": "",
+    "templateUrl": "",
+    "renderFunction": "svCellRenderer",
+    "deps": "propRenderTemplates/svTablePropertyRenderer",
+    "dependentServices": []
+  }
+}

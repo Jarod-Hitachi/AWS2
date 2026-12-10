@@ -1,0 +1,461 @@
+{
+    "schemaVersion": "1.0.0",
+    "props":{},
+    "data":{
+        "2":{
+            "title":"{{i18n.assignedTitle}}",
+            "description":{
+                "text":"{{i18n.assignedDesc}}"
+            },
+            "clickDescription":"{{i18n.assignedClickDesc}}"
+        },
+        "4":{
+            "title":"{{i18n.assignedTitle}}",
+            "description":{
+                "text":"{{i18n.assignedDesc}}"
+            },
+            "clickDescription":"{{i18n.assignedClickDesc}}"
+        },
+        "5":{
+            "title": "{{i18n.multipleAssignedTitle}}",
+            "description":{
+                "text":"{{i18n.multipleAssignedDesc}}"
+            },
+            "clickDescription":"{{i18n.assignedClickDesc}}"
+        },
+        "6":{
+            "title": "{{i18n.multipleAssignedTitle}}",
+            "description":{
+                "text":"{{i18n.multipleAssignedDesc}}"
+            },
+            "clickDescription":"{{i18n.assignedClickDesc}}"
+        },
+        "7":{
+            "title": "{{i18n.netEffectivityMismatchTitle}}",
+            "description":{
+                "text":"{{i18n.netEffectivityMismatchDesc}}"
+            },
+            "clickDescription":"{{i18n.assignedClickDesc}}"
+        },
+        "8":{
+            "title": "{{i18n.netEffectivityMismatchTitle}}",
+            "description":{
+                "text":"{{i18n.netEffectivityMismatchDesc}}"
+            },
+            "clickDescription":"{{i18n.assignedClickDesc}}"
+        },
+        "51":{
+            "title": "{{i18n.partiallyAssignedAssemblyTitle}}",
+            "description":{
+                "text":"{{i18n.partiallyAssignedAssemblyDesc}}"
+            }
+        },
+        "52":{
+            "title": "{{i18n.partiallyAssignedAssemblyTitle}}",
+            "description":{
+                "text":"{{i18n.partiallyAssignedAssemblyDesc}}"
+            }
+        },
+        "53":{
+            "title": "{{i18n.completelyAssignedTitle}}",
+            "description":{
+                "text":"{{i18n.completelyAssignedDesc}}"
+            }
+        },
+        "54":{
+            "title": "{{i18n.completelyAssignedTitle}}",
+            "description":{
+                "text":"{{i18n.completelyAssignedDesc}}"
+            }
+        },
+        "57":{
+            "title": "{{i18n.partiallyAssignedTitle}}",
+            "clickDescription":"{{i18n.assignedClickDesc}}"
+        },
+        "58":{
+            "title": "{{i18n.partiallyAssignedTitle}}",
+            "description":{
+                "text":"{{i18n.partiallyAssignedDesc}}"
+            },
+            "clickDescription":"{{i18n.assignedClickDesc}}"
+        },
+        "59":{
+            "title": "{{i18n.mbmPackUnassignOverassignOccTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPackUnassignOverassignOccDesc}}"
+            },
+            "subDescription":"{{i18n.mbmHandleOccurrenceDesc}}"
+        },
+        "60":{
+            "title": "{{i18n.mbmPackUnassignOverassignOccTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPackUnassignOverassignOccDesc}}"
+            },
+            "subDescription":"{{i18n.mbmHandleOccurrenceDesc}}"
+        },
+        "61":{
+            "title": "{{i18n.mbmPackUnassignOccTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPackUnassignOccDesc}}"
+            },
+            "subDescription":"{{i18n.mbmHandleOccurrenceDesc}}"
+        },
+        "62":{
+            "title": "{{i18n.mbmPackOverassignOccTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPackOverassignOccDesc}}"
+            },
+            "clickDescription":"{{i18n.assignedClickDesc}}",
+            "subDescription":"{{i18n.mbmHandleOccurrenceDesc}}"
+        },
+        "63":{
+            "title": "{{i18n.mbmPackAssignOccTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPackAssignOccDesc}}"
+            },
+            "clickDescription":"{{i18n.assignedClickDesc}}",
+            "subDescription":"{{i18n.mbmHandleOccurrenceDesc}}"
+        },
+        "64":{
+            "title": "{{i18n.mbmPackOverassignOccTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPackOverassignOccDesc}}"
+            },
+            "clickDescription":"{{i18n.assignedClickDesc}}",
+            "subDescription":"{{i18n.mbmHandleOccurrenceDesc}}"
+        },
+        "65":{
+            "title": "{{i18n.mbmPackUnassignOccTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPackUnassignOccDesc}}"
+            },
+            "subDescription":"{{i18n.mbmHandleOccurrenceDesc}}"
+        },
+        "66":{
+            "title": "{{i18n.mbmPackAssignOccTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPackAssignOccDesc}}"
+            },
+            "clickDescription":"{{i18n.assignedClickDesc}}",
+            "subDescription":"{{i18n.mbmHandleOccurrenceDesc}}"
+        },
+        "70":{
+            "title": "{{i18n.mbmPackUnassignOccTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPackUnassignOccDesc}}"
+            },
+            "subDescription":"{{i18n.mbmHandleOccurrenceDesc}}"
+        },
+        "71":{
+            "title": "{{i18n.mbmPackOutOfScopeUnassignmentsOccTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPackOutOfScopeUnassignmentsOccDesc}}"
+            }
+        },
+        "72":{
+            "title": "{{i18n.mbmPackOutOfScopeOverAssignmentsOccTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPackOutOfScopeOverAssignmentsOccDesc}}"
+            }
+        },
+        "73":{
+            "title": "{{i18n.mbmPackOutOfScopeAssignmentsOccTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPackOutOfScopeAssignmentsOccDesc}}"
+            }
+        },
+        "74":{
+            "title": "{{i18n.mbmPackOutOfScopeAssignmentsOccTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPackOutOfScopeAssignmentsOccDesc}}"
+            }
+        },
+        "75":{
+            "title": "{{i18n.mbmPackOutOfScopeOverAssignmentsOccTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPackOutOfScopeOverAssignmentsOccDesc}}"
+            }
+        },
+        "76":{
+            "title": "{{i18n.mbmPackOutOfScopeUnassignmentsOccTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPackOutOfScopeUnassignmentsOccDesc}}"
+            }
+        },
+        "77":{
+            "title": "{{i18n.mbmPackOutOfScopeUnassignmentsOccTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPackOutOfScopeUnassignmentsOccDesc}}"
+            }
+        },
+        "78":{
+            "title": "{{i18n.mbmPackOutOfScopeUnassignmentsOccTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPackOutOfScopeUnassignmentsOccDesc}}"
+            }
+        },
+        "101":{
+            "title": "{{i18n.mbmAssignedOutOfScopeTitle}}",
+            "description":{
+                "text":"{{i18n.mbmAssignedOutOfScopeDesc}}"
+            }
+        },
+        "102":{
+            "title": "{{i18n.mbmAssignedOutOfScopeTitle}}",
+            "description":{
+                "text":"{{i18n.mbmAssignedOutOfScopeDesc}}"
+            }
+        },
+        "103":{
+            "title": "{{i18n.mbmOverAssignedOutOfScopeTitle}}",
+            "description":{
+                "text":"{{i18n.mbmOverAssignedOutOfScopeDesc}}"
+            }
+        },
+        "104":{
+            "title": "{{i18n.mbmOverAssignedOutOfScopeTitle}}",
+            "description":{
+                "text":"{{i18n.mbmOverAssignedOutOfScopeDesc}}"
+            }
+        },
+        "105":{
+            "title": "{{i18n.mbmPartialQuantityAssignedOutOfScopeTitle}}"
+        },
+        "106":{
+            "title": "{{i18n.mbmPartialQuantityAssignedOutOfScopeTitle}}"
+        },
+        "107":{
+            "title": "{{i18n.mbmPartiallyAssignedOutOfScopeTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPartiallyAssignedOutOfScopeDesc}}"
+            }
+        },
+        "108":{
+            "title": "{{i18n.mbmFullyAssignedOutOfScopeTitle}}",
+            "description":{
+                "text":"{{i18n.mbmFullyAssignedOutOfScopeDesc}}"
+            }
+        },
+        "109":{
+            "title": "{{i18n.mbmPartiallyAssignedOutOfScopeTitle}}",
+            "description":{
+                "text":"{{i18n.mbmPartiallyAssignedOutOfScopeDesc}}"
+            }
+        },
+        "110":{
+            "title": "{{i18n.mbmFullyAssignedOutOfScopeTitle}}",
+            "description":{
+                "text":"{{i18n.mbmFullyAssignedOutOfScopeDesc}}"
+            }
+        },
+        "111":{
+            "title": "{{i18n.completelyAssignedWithMultipleTitle}}",
+            "description":{
+                "text":"{{i18n.completelyAssignedWithMultipleDesc}}"
+            }
+        },
+        "112":{
+            "title": "{{i18n.partiallyAssignedAssemblyWithMultipleTitle}}",
+            "description":{
+                "text":"{{i18n.partiallyAssignedAssemblyWithMultipleDesc}}"
+            }
+        },
+        "113":{
+            "title": "{{i18n.completelyAssignedWithMultipleOutOfScopeTitle}}",
+            "description":{
+                "text":"{{i18n.completelyAssignedWithMultipleOutOfScopeDesc}}"
+            }
+        },
+        "114":{
+            "title": "{{i18n.partiallyAssignedAssemblyWithMultipleOutOfScopeTitle}}",
+            "description":{
+                "text":"{{i18n.partiallyAssignedAssemblyWithMultipleOutOfScopeDesc}}"
+            }
+        },
+        "115":{
+            "title": "{{i18n.completelyAssignedWithMultipleTitle}}",
+            "description":{
+                "text":"{{i18n.completelyAssignedWithMultipleDesc}}"
+            }
+        },
+        "116":{
+            "title": "{{i18n.partiallyAssignedAssemblyWithMultipleTitle}}",
+            "description":{
+                "text":"{{i18n.partiallyAssignedAssemblyWithMultipleDesc}}"
+            }
+        },
+        "117":{
+            "title": "{{i18n.completelyAssignedWithMultipleOutOfScopeTitle}}",
+            "description":{
+                "text":"{{i18n.completelyAssignedWithMultipleOutOfScopeDesc}}"
+            }
+        },
+        "118":{
+            "title": "{{i18n.partiallyAssignedAssemblyWithMultipleOutOfScopeTitle}}",
+            "description":{
+                "text":"{{i18n.partiallyAssignedAssemblyWithMultipleOutOfScopeDesc}}"
+            }
+        },
+        "119":{
+            "title": "{{i18n.netEffectivityMismatchOutOfScopeTitle}}",
+            "description":{
+                "text":"{{i18n.netEffectivityMismatchOutOfScopeDesc}}"
+            }
+        },
+        "120":{
+            "title": "{{i18n.netEffectivityMismatchOutOfScopeTitle}}",
+            "description":{
+                "text":"{{i18n.netEffectivityMismatchOutOfScopeDesc}}"
+            }
+        },
+        "121":{
+            "title": "{{i18n.packedLineEffectivityMismatchTitle}}",
+            "description":{
+                "text":"{{i18n.packedLineEffectivityMismatchDesc}}"
+            },
+            "subDescription":"{{i18n.mbmHandleOccurrenceDesc}}"
+        },
+        "122":{
+            "title": "{{i18n.packedLineEffectivityMismatchTitle}}",
+            "description":{
+                "text":"{{i18n.packedLineEffectivityMismatchDesc}}"
+            },
+            "subDescription":"{{i18n.mbmHandleOccurrenceDesc}}"
+        },
+        "123":{
+            "title": "{{i18n.packedLineEffectivityMismatchTitle}}",
+            "description":{
+                "text":"{{i18n.packedLineEffectivityMismatchDesc}}"
+            },
+            "subDescription":"{{i18n.mbmHandleOccurrenceDesc}}"
+        },
+        "124":{
+            "title": "{{i18n.packedLineEffectivityMismatchTitle}}",
+            "description":{
+                "text":"{{i18n.packedLineEffectivityMismatchDesc}}"
+            },
+            "subDescription":"{{i18n.mbmHandleOccurrenceDesc}}"
+        },
+        "125":{
+            "title": "{{i18n.packedLineEffectivityMismatchOutOfScopeTitle}}",
+            "description":{
+                "text":"{{i18n.packedLineEffectivityMismatchOutOfScopeDesc}}"
+            }
+        },
+        "126":{
+            "title": "{{i18n.packedLineEffectivityMismatchOutOfScopeTitle}}",
+            "description":{
+                "text":"{{i18n.packedLineEffectivityMismatchOutOfScopeDesc}}"
+            }
+        },
+        "127":{
+            "title": "{{i18n.packedLineEffectivityMismatchOutOfScopeTitle}}",
+            "description":{
+                "text":"{{i18n.packedLineEffectivityMismatchOutOfScopeDesc}}"
+            }
+        },
+        "128":{
+            "title": "{{i18n.packedLineEffectivityMismatchOutOfScopeTitle}}",
+            "description":{
+                "text":"{{i18n.packedLineEffectivityMismatchOutOfScopeDesc}}"
+            }
+        }
+    },
+    "actions":{
+    "updateParameterizedMessage": {
+        "actionType": "batchJob",
+        "steps":[
+            {
+                "action" : "getPartiallyAssignedDesc"
+            },
+            {
+                "action" : "getMbmPartialQuantityAssignedOutOfScopeDesc"
+            }
+        ]   
+    },
+    "getPartiallyAssignedDesc": {
+        "actionType": "JSFunction",
+        "method": "getMessage",
+        "inputData": {
+            "resource": "mbmMessages",
+            "key": "partiallyAssignedDesc",
+            "param" :["{{subPanelContext.quantityInfo.assignedQuantity}}","{{subPanelContext.quantityInfo.totalQuantity}}"]
+        },
+        "outputData": {
+            "57.description.text": ""
+        },
+        "deps": "js/mbmUtils"
+    },
+    "getMbmPartialQuantityAssignedOutOfScopeDesc": {
+        "actionType": "JSFunction",
+        "method": "getMessage",
+        "inputData": {
+            "resource": "mbmMessages",
+            "key": "mbmPartialQuantityAssignedOutOfScopeDesc",
+            "param" :["{{subPanelContext.quantityInfo.assignedQuantity}}","{{subPanelContext.quantityInfo.totalQuantity}}"]
+        },
+        "outputData": {
+            "105.description.text": "",
+            "106.description.text": ""
+        },
+        "deps": "js/mbmUtils"
+    }
+    },
+    "lifecycleHooks": {
+        "onMount": "updateParameterizedMessage"
+    },
+    "i18n": {
+        "assignedTitle": ["mbmMessages"],
+        "assignedDesc": ["mbmMessages"],
+        "multipleAssignedTitle":["mbmMessages"],
+        "multipleAssignedDesc":["mbmMessages"],
+        "assignedClickDesc":["mbmMessages"],
+        "partiallyAssignedAssemblyTitle":["mbmMessages"],
+        "partiallyAssignedAssemblyDesc":["mbmMessages"],
+        "completelyAssignedTitle":["mbmMessages"],
+        "completelyAssignedDesc":["mbmMessages"],
+        "partiallyAssignedTitle":["mbmMessages"],
+        "partiallyAssignedDesc":["mbmMessages"],
+        "mbmPackAssignOccTitle":["mbmMessages"],
+        "mbmPackAssignOccDesc":["mbmMessages"],
+        "mbmPackUnassignOverassignOccTitle":["mbmMessages"],
+        "mbmPackUnassignOverassignOccDesc":["mbmMessages"],
+        "mbmPackUnassignOccTitle":["mbmMessages"],
+        "mbmPackUnassignOccDesc":["mbmMessages"],
+        "mbmPackOverassignOccTitle":["mbmMessages"],
+        "mbmPackOverassignOccDesc":["mbmMessages"],
+        "mbmHandleOccurrenceDesc":["mbmMessages"],
+        "mbmAssignedOutOfScopeTitle":["mbmMessages"],
+        "mbmAssignedOutOfScopeDesc":["mbmMessages"],
+        "mbmOverAssignedOutOfScopeTitle":["mbmMessages"],
+        "mbmOverAssignedOutOfScopeDesc":["mbmMessages"],
+        "mbmPartiallyAssignedOutOfScopeTitle":["mbmMessages"],
+        "mbmPartiallyAssignedOutOfScopeDesc":["mbmMessages"],
+        "mbmFullyAssignedOutOfScopeTitle":["mbmMessages"],
+        "mbmFullyAssignedOutOfScopeDesc":["mbmMessages"],
+        "mbmPartialQuantityAssignedOutOfScopeTitle":["mbmMessages"],
+        "mbmPartialQuantityAssignedOutOfScopeDesc":["mbmMessages"],
+        "mbmPackOutOfScopeUnassignmentsOccTitle":["mbmMessages"],
+        "mbmPackOutOfScopeUnassignmentsOccDesc":["mbmMessages"],
+        "mbmPackOutOfScopeOverAssignmentsOccTitle":["mbmMessages"],
+        "mbmPackOutOfScopeOverAssignmentsOccDesc":["mbmMessages"],
+        "mbmPackOutOfScopeAssignmentsOccTitle":["mbmMessages"],
+        "mbmPackOutOfScopeAssignmentsOccDesc":["mbmMessages"],
+        "completelyAssignedWithMultipleTitle":["mbmMessages"],
+        "completelyAssignedWithMultipleDesc":["mbmMessages"],
+        "completelyAssignedWithMultipleOutOfScopeTitle":["mbmMessages"],
+        "completelyAssignedWithMultipleOutOfScopeDesc":["mbmMessages"],
+        "partiallyAssignedAssemblyWithMultipleTitle": ["mbmMessages"],
+        "partiallyAssignedAssemblyWithMultipleDesc": ["mbmMessages"],
+        "partiallyAssignedAssemblyWithMultipleOutOfScopeTitle":  ["mbmMessages"],
+        "partiallyAssignedAssemblyWithMultipleOutOfScopeDesc": ["mbmMessages"],
+        "netEffectivityMismatchTitle": ["mbmMessages"],
+        "netEffectivityMismatchDesc": ["mbmMessages"],
+        "netEffectivityMismatchOutOfScopeTitle": ["mbmMessages"],
+        "netEffectivityMismatchOutOfScopeDesc": ["mbmMessages"],
+        "packedLineEffectivityMismatchTitle": ["mbmMessages"],
+        "packedLineEffectivityMismatchDesc": ["mbmMessages"],
+        "packedLineEffectivityMismatchOutOfScopeTitle": ["mbmMessages"],
+        "packedLineEffectivityMismatchOutOfScopeDesc": ["mbmMessages"]
+    }
+}

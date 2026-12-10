@@ -1,0 +1,507 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "visibleTabs": "new,palette,search",
+        "selectionMode": {
+            "value": "single"
+        },
+        "triggerCreate": {
+            "dbValue": false,
+            "type": "BOOLEAN"
+        },
+        "addPanelState": {
+            "initialValues": {
+                "creationType": "",
+                "createdObject": "",
+                "sourceObjects": "",
+                "selectedTab": ""
+            },
+            "meta": {}
+        },
+        "activeState": {
+            "initialValues": {
+                "activeView": "AddObjectPrimarySub",
+                "context": {}
+            },
+            "meta": {}
+        },
+
+        "operation": {
+            "initialValues": {
+                "name" : ""
+            },
+            "meta": {}
+        },
+        "projectState": {
+            "initialValues": {
+                "selectedProjects": [],
+                "triggerAssign": false
+            },
+            "meta": {
+                "selectedProjects": {
+                    "field": "true",
+                    "type": "OBJECT"
+                },
+                "triggerAssign": {
+                    "field": "true",
+                    "type": "BOOLEAN"
+                }
+            }
+        },
+        "xrtState": {
+            "initialValues": {},
+            "meta": {
+                "xrtVMO": {
+                    "field": "true",
+                    "type": "viewModelObject"
+                }
+            }
+        }
+    },
+    "editHandlers": {
+        "addPanelEditHandler": {
+            "context": "CREATE_PANEL_CONTEXT",
+            "dataSource": {
+                "xrtVMO": "{{data.xrtState}}"
+            }
+        }
+    },
+    "actions": {
+        "addSplitElementsToTreeAndClosePanelBatchJob": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "addSplitElementsToTree"
+                },
+                {
+                    "action": "closePanel",
+                    "condition": "conditions.shouldSplit"
+                }
+            ]
+        },
+        "addSplitElementsToTree": {
+            "actionType": "JSFunction",
+            "method": "afterSplitEleUpdatedProcessSplitResponse",
+            "inputData": {
+                "data": "{{data.addElementResponse}}"
+            },
+            "deps": "js/psEditSaveHandler"
+        },
+        "setCtxAddElementInputParentElementToSelectedElement": {
+            "actionType": "JSFunction",
+            "method": "setCtxAddElementInputParentElementToSelectedElement",
+            "inputData": {
+                "parent": "{{ctx.selected}}"
+            },
+            "outputData": {},
+
+            "deps": "js/aceAddElementService"
+        },
+        "getInfoForReplaceElementAction": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-ActiveWorkspaceBom-2024-06-OccurrenceManagement",
+            "method": "getInfoForAddElement5",
+            "inputData": {
+                "getInfoForElementIn":{
+                    "fetchAllowedUsageRevTypes": false,
+                    "parentElement":{"uid" : "{{ctx.selected.props.awb0BreadcrumbAncestor.dbValues[0]}}"},
+                    "fetchAllowedPSOccurrenceTypesFor": "",
+                    "requestPrefMap": ""
+                }
+            },
+            "outputData": {
+                "allowedTypeInfo": "{{function:extractAllowedTypesInfoFromResponse}}"
+            },
+            "deps": "js/aceAddElementService"
+        },
+
+        "createAndReplaceElement":{
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "currentSelectedOperationCreateAndReplace",
+                    "condition": "conditions.shouldSplit"
+                },
+                {
+                    "action": "effSplitElementsIfApplicable",
+                    "condition": "conditions.shouldSplit"
+                },
+                {
+                    "action": "createNewElement",
+                    "condition": "!conditions.shouldSplit"
+                }
+            ]
+        },
+        "replaceWithExistingElement":{
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "currentSelectedOperationreplaceWithExistingElement",
+                    "condition": "conditions.shouldSplit"
+                },{
+                    "action": "effSplitElementsIfApplicable",
+                    "condition": "conditions.shouldSplit"
+                },
+                {
+                    "action": "replaceElement",
+                    "condition": "!conditions.shouldSplit"
+                }
+            ]
+        },
+        "currentSelectedOperationCreateAndReplace": {
+            "actionType": "JSFunction",
+            "method": "setOperation",
+            "inputData": {
+                "selectedOperation": "createAndReplace",
+                "operation": "{{fields.operation}}"
+            },
+
+            "deps": "js/aceAddElementService"
+        },
+        "currentSelectedOperationreplaceWithExistingElement": {
+            "actionType": "JSFunction",
+            "method": "setOperation",
+            "inputData": {
+                "selectedOperation": "replaceWithExistingElement",
+                "operation": "{{fields.operation}}"
+            },
+
+            "deps": "js/aceAddElementService"
+        },
+        "effSplitElementsIfApplicable" : {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-ActiveWorkspaceBom-2021-12-OccurrenceManagement",
+            "method": "splitEffectivities",
+             "inputData": {
+               "effectivitySplitData": {
+                    "effSplitInputs": [{
+                        "sourceElement": "{{ctx.selected}}",
+                        "propertyNames": []
+                    }],
+                    "inputCtxt": {
+                        "productContext": "{{subPanelContext.occContext.productContextInfo}}"
+                    },
+                    "sortCriteria": {
+                        "propertyName": "{{ctx.aceActiveContext.context.sortCriteria[0].fieldName}}",
+                        "sortingOrder": "{{ctx.aceActiveContext.context.sortCriteria[0].sortDirection}}"
+                    }
+                }
+            },
+            "events": {
+                "success": [ {
+                    "name": "effSplitElementsIfApplicable_done"
+                } ]
+            },
+            "outputData": {
+                "addElementResponse": "",
+                "splitElement": "effSplitOutputs[0].newSplitElement"
+            },
+            "actionMessages": {
+                "failure": [
+                    {
+                        "message": "partialErrorMessageFromSoaResponse"
+                    }
+                ]
+            }
+        },
+        "createNewElement": {
+            "actionType": "JSFunction",
+            "method": "updateCreateTrigger",
+            "inputData": {
+                "triggerCreate": "{{data.triggerCreate}}",
+                "value": true
+            },
+            "outputData": {
+                "triggerCreate": "triggerCreate"
+            },
+            "deps": "js/addObjectUtils"
+        },
+        "newElementCreatedPostProcessing": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [ {
+                    "name": "replaceElement.replaceSelectedElement"
+                } ]
+            }
+        },
+        "replaceElementForDuplicate": {
+            "actionType": "JSFunction",
+            "method": "setDuplicateActionOnLine",
+            "inputData": {
+                "operationType": 3,
+                "occContext": "{{subPanelContext.occContext}}",
+                "createdObject": "{{addPanelState.createdObject}}",
+                "sourceObjects": "{{addPanelState.sourceObjects}}"
+            },
+            "events": {
+                "success": [ {
+                    "name": "replaceElement.closePanel",
+                    "condition": "!conditions.isPanelPinned"
+                } ]
+            },
+            "deps": "js/occMgmtDuplicateActionService"
+        },
+        "replaceElement": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-ActiveWorkspaceBom-2016-03-OccurrenceManagement",
+            "method": "replaceElement",
+            "inputData": {
+                "input": {
+                    "replacement": "{{function:getElementsToReplace}}",
+                    "elements": [
+                        "{{function:getPWASelectionToReplace}}"
+                    ],
+                    "productContextInfo": "{{subPanelContext.occContext.productContextInfo}}"
+                }
+            },
+            "outputData": {
+                "replaceElementResponse": ""
+            },
+            "events": {
+                "success": [ {
+                        "name": "cdm.relatedModified",
+                        "eventData": {
+                            "refreshLocationFlag": true,
+                            "relatedModified": ["{{ctx.selected}}"]
+                        }
+                    },
+                    {
+                        "name": "replaceElement.elementReplacedSuccessfully",
+                        "eventData": {
+                            "viewToReact": "{{ctx.aceActiveContext.key}}"
+                        }
+                    },
+                    {
+                        "name": "replaceElement.closePanel",
+                        "condition": "!conditions.isPanelPinned && !data.splitElement"
+                    },
+                    {
+                        "name": "ace.replaceRowsInTree",
+                        "eventData": {
+                            "srcUids": "{{data.replaceElementResponse.ServiceData.updated}}"
+                        },
+                        "condition": "data.replaceElementResponse.ServiceData.updated.includes(ctx.selected.uid)"
+                    }
+                ],
+                "failure": [
+                    {
+                        "name": "replaceElement.elementReplacedSuccessfully",
+                        "eventData": {
+                            "viewToReact": "{{ctx.aceActiveContext.key}}"
+                        }
+                    }
+                ]
+            },
+            "actionMessages": {
+                "failure": [
+                    {
+                        "message": "partialErrorMessageFromSoaResponse"
+                    }
+                ]
+            },
+            "deps": "js/aceAddElementService"
+        },
+        "autoAssignProperty": {
+            "actionType": "JSFunction",
+            "method": "autoAssignProperty",
+            "inputData": {
+                "prop": "{{data.eventData.prop}}",
+                "operationType": "CREATE",
+                "pattern": "{{data.eventData.newPattern}}",
+                "selectedObj": "{{}}",
+                "hasRevRule": "{{data.hasRevRuleAttached}}"
+            },
+
+            "deps": "js/autoAssignService"
+        },
+        "closePanel": {
+            "actionType": "JSFunction",
+            "method": "closeDialog",
+            "inputData": {
+                "editContext": "CREATE_PANEL_CONTEXT",
+                "popupId": "{{subPanelContext.popupOptions.popupId}}"
+            },
+            "deps": "js/dialogService"
+        },
+
+        "performPostProcessingAfterCreate": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "replaceElementForDuplicate",
+                    "condition": "subPanelContext.occContext.isDuplicateEnabled && addPanelState.createdObject"
+                },
+                {
+                    "action": "newElementCreatedPostProcessing",
+                    "condition": "!subPanelContext.occContext.isDuplicateEnabled && addPanelState.createdObject"
+                }
+            ]
+        },
+        "setActiveView":{
+            "actionType": "JSFunction",
+            "method": "resetActiveView",
+            "inputData": {
+                "stateName": "{{data.activeState}}",
+                "destPanelId": "AddObjectPrimarySub"
+            },
+            "outputData": {
+                "activeState": ""
+            },
+            "deps": "js/addObjectUtils"
+        }
+    },
+    "messages": {
+        "partialErrorMessageFromSoaResponse": {
+            "messageType": "ERROR",
+            "messageText": "{{errorCode}}"
+        }
+    },
+    "lifecycleHooks": {
+        "onUpdate": {
+            "action": "performPostProcessingAfterCreate",
+            "observers": [ "viewModel.atomicData.addPanelState.createdObject" ]
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "effSplitElementsIfApplicable_done",
+            "action": "createNewElement",
+            "condition": "data.operation.name === 'createAndReplace'"
+        },
+        {
+            "eventId": "effSplitElementsIfApplicable_done",
+            "action": "replaceElement",
+            "condition": "data.operation.name === 'replaceWithExistingElement'"
+        },
+        {
+
+            "eventId": "replaceElement.replaceSelectedElement",
+            "action": "replaceElement",
+            "condition": "!ctx.aceActiveContext.context.isDuplicateEnabled"
+        },
+        {
+            "eventId": "addObject.addOprfailed",
+            "action": "closePanel"
+        },
+        {
+            "eventId": "awPanel.reveal",
+            "criteria": {
+                "panelId": "ReplaceElementPanel"
+            },
+            "action": "setCtxAddElementInputParentElementToSelectedElement"
+        },
+        {
+            "eventId": "awPanel.reveal",
+            "criteria": {
+                "panelId": "ReplaceElementPanel"
+            },
+            "action": "getInfoForReplaceElementAction"
+        },
+        {
+            "eventId": "primaryWorkArea.selectionChangeEvent",
+            "action": "closePanel"
+        },
+        {
+            "eventId": "replaceElement.closePanel",
+            "action": "closePanel"
+        },
+        {
+            "eventId": "awPattern.newPatternSelected",
+            "cacheEventData": true,
+            "action": "autoAssignProperty"
+        },
+        {
+            "eventId": "replaceElement.elementReplacedSuccessfully",
+            "action": "addSplitElementsToTreeAndClosePanelBatchJob",
+            "condition": "(ctx.userSession.props.cm0GlobalChangeContext.dbValue || subPanelContext.clientScopeURI === 'ChangeBom') && data.splitElement"
+        }
+    ],
+    "conditions": {
+        "shouldSplit": {
+            "expression": "(ctx.userSession.props.cm0GlobalChangeContext.dbValue && !ctx.occmgmtContext.currentState.incontext_uid) || (subPanelContext.clientScopeURI === 'ChangeBom')"
+        },
+        "isNewTabReplaceButtonVisible": {
+            "expression": "addPanelState.selectedTab.view==='NewTabPageSub' && addPanelState.creationType"
+        },
+        "isOnPalleteTab":{
+            "expression": "addPanelState.selectedTab.view==='PaletteTabPageSub'"
+        },
+        "isPaletteTabReplaceButtonVisible": {
+            "expression": "addPanelState.selectedTab.view==='PaletteTabPageSub' && addPanelState.sourceObjects.length > 0"
+        },
+        "isOnSearchTab":{
+            "expression": "addPanelState.selectedTab.tabKey==='search'"
+        },
+        "isSearchTabReplaceButtonVisible": {
+            "expression": "addPanelState.selectedTab.tabKey==='search' && addPanelState.sourceObjects.length > 0"
+        },
+        "isReplacementAndTargetAreNotOfSameType": {
+            "expression": "(addPanelState.createdObject && (ctx.selected.type != addPanelState.createdObject.type)) || (addPanelState.sourceObjects && (ctx.selected.type != addPanelState.sourceObjects[0].type))"
+        },
+        "isPanelPinned": {
+            "expression": "subPanelContext.panelPinned"
+        }
+    },
+    "functions": {
+        "getCreateInput": {
+            "functionName": "getCreateInput",
+            "parameters": [
+                "{{data}}",
+                "{{editHandlers.addPanelEditHandler}}"
+            ]
+        },
+        "populateRequestPref": {
+            "functionName": "populateRequestPref",
+            "parameters": [
+
+            ]
+        },
+        "getElementsToReplace": {
+            "functionName": "getElementsToReplace",
+            "parameters": [
+                "{{data}}",
+                "{{addPanelState.createdObject}}",
+                "{{addPanelState.sourceObjects}}"
+            ]
+        },
+        "getPWASelectionToReplace": {
+            "functionName": "getPWASelectionToReplace",
+            "parameters": [
+                "{{data.splitElement}}",
+                "{{subPanelContext.occContext.pwaSelection[0]}}"
+            ]
+        },
+        "extractAllowedTypesInfoFromResponse": {
+            "functionName": "extractAllowedTypesInfoFromResponse",
+            "parameters": [
+
+            ]
+        }
+    },
+    "i18n": {
+        "replaceElementBtn": [
+            "OccurrenceManagementConstants"
+        ],
+        "createAndReplaceElementBtn": [
+            "OccurrenceManagementConstants"
+        ],
+        "elementReplacedSuccessful": [
+            "OccurrenceManagementMessages"
+        ],
+        "BACK_BUTTON_TITLE": [
+            "BaseMessages"
+        ],
+        "thisTitle": [
+            "OccurrenceManagementConstants"
+        ],
+        "with": [
+            "OccurrenceManagementConstants"
+        ],
+        "replacePanelHintValue": [
+            "OccurrenceManagementConstants"
+        ]
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    }
+}

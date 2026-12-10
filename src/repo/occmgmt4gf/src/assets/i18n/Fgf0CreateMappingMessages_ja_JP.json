@@ -1,0 +1,10 @@
+{
+    "createMappingPanelTitle": "追加",
+    "unMappingCommandTitle": "除去",
+    "createMappingCommandTitle": "追加",
+    "createMappingButtonTitle": "追加",
+    "noTargetPartitionSelected": "ターゲットが選択されていないので\"{0}\"はマップされませんでした",
+    "noSourcePartitionSelected": "ソースパーティションが選択されていないので\"{0}\"はマップされませんでした",
+    "createMappingFailed": "\"{0}\"のために、マップ済みターゲットパーティションは追加されませんでした",
+    "addButtonTitle" : "追加"
+}

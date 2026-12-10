@@ -1,0 +1,14 @@
+{
+    "showTimeStudiesCmdTitle": "Show Time Studies",
+    "hideTimeStudiesCmdTitle": "Hide Time Studies",
+    "noStudiesInStation": "There are no time studies for the selected station.",
+    "selectStation": "Select a process station to view its time studies.",
+    "timeStudiesTitle": "Time Studies",
+    "timeStudyTitlePageTitle": "Time Study",
+    "utilization": "Использование",
+    "createTimeStudyCmdTitle": "Create Time Study",
+    "createTimeStudyCmdDescription": "Create a new time study and author its properties.",
+    "publishFromTimeStudyCmdTitle": "Publish from study",
+    "synchronizeToTimeStudyCmdTitle": "Synchronize to study"
+}
+

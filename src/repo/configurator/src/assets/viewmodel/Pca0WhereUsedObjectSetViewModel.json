@@ -1,0 +1,59 @@
+{
+    "lifecycleHooks": {
+        "onUpdate": [
+            {
+                "action": "reloadWhereUsedTable",
+                "observers": [
+                    "props.subPanelContext.fullScreenState.value"
+                ]
+            }
+        ]
+    },
+    "data": {
+        "gridInfo": {
+            "enableArrangeMenu": true,
+            "gridOptions": {
+                "enableExpandAndPaginationInEdit": true,
+                "enableGridMenu": true,
+                "enableSorting": true,
+                "isFilteringEnabled": true
+            }
+        },
+        "columns": [
+            {
+                "uid": "column_test_uid"
+            }
+        ]
+    },
+    "actions": {
+        "reloadWhereUsedTable": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "triggerClientReload",
+                    "condition": "props.subPanelContext.reloadObjectSetState.reloadObjectSet"
+                },
+                {
+                    "action": "setReloadWhereUsedTableFlag",
+                    "condition": "!props.subPanelContext.reloadObjectSetState.reloadObjectSet"
+                }
+            ]
+        },
+        "triggerClientReload": {
+            "actionType": "JSFunction",
+            "method": "updateSmartObjSetFlag",
+            "inputData": {
+                "subPanelContext": "{{props.subPanelContext}}"
+            },
+            "deps": "js/Pca0WhereUsedService"
+        },
+        "setReloadWhereUsedTableFlag": {
+            "actionType": "JSFunction",
+            "method": "setReloadWhereUsedTableFlag",
+            "inputData": {
+                "subPanelContext": "{{props.subPanelContext.reloadObjectSetState}}"
+            },
+            "deps": "js/Pca0WhereUsedService"
+        }
+    }
+}

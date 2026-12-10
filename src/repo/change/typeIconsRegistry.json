@@ -1,0 +1,33 @@
+{
+  "$schema": "declarativeTypeIconsRegistrySchema-1.0.0",
+  "typeIconsRegistry": {
+    "Awp0XRTObjectSetRow_2": {
+      "type": {
+        "names": [
+          "Awp0XRTObjectSetRow"
+        ],
+        "prop": {
+          "names": [
+            "awp0Target"
+          ],
+          "type": {
+            "names": [
+              "Cm1ChangeHistoryElement"
+            ],
+            "prop": {
+              "names": [
+                "cm1SolutionItemObject"
+              ],
+              "type": {
+                "names": [
+                  "WorkspaceObject"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "priority": 45
+    }
+  }
+}

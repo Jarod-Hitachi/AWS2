@@ -1,0 +1,88 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "view-path": {
+            "type": "object"
+        },
+        "view-id": {
+            "type": "string"
+        },
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "data": {
+        "selectionData": {
+            "initialValues": {},
+            "meta": {}
+        },
+        "preferenceName": "EP_AssignedWorkareaTabColumnConfiguration",
+        "relationName": "Mfg0assigned_workarea",
+        "enableSorting": true,
+        "loadInputObject": {
+            "loadTypes": [ "getProperties" ],
+            "propertiesToLoad": [ "Mfg0assigned_workarea" ]
+        },
+        "isTableEditable": false,
+        "messages": {
+            "noElementSelected": [{
+                "text": "{{i18n.selectProcessOrOperation}}",
+                "textParams": [
+                    "{{i18n.workareas}}"
+                ]
+            }],
+            "noAssigned": [
+                {
+                    "text": "{{i18n.noAssigned}}",
+                    "textParams": [
+                        "{{i18n.workareas}}"
+                    ]
+                },
+                {
+                    "text": "{{i18n.assignWorkAreaUsingCommand}}",
+                    "iconId": "cmdAssignWorkArea"
+                }
+            ],
+            "noFilterResultsMessage":[
+                {
+                    "text": "{{i18n.filterDataMessage}}"
+                }
+            ]
+        },
+        "customColumns": [{
+            "clientColumn": true,
+            "name": "graphicVisibility",
+            "propertyDisplayName": "{{i18n.graphicVisibilityColumnName}}"
+        }],
+        "excludeInputTypes":["Mfg0BvrProcessResource"],
+        "alwaysVisibleColumns":["object_string"],
+        "enableFitering":true
+    },
+
+    "actions": {
+        "getValueInViewModel": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "tabData": "{{subPanelContext}}"
+            },
+            "outputData": {
+                "tabContext": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        }
+    },
+
+    "lifecycleHooks": {
+        "onMount": "getValueInViewModel"
+    },
+
+    "i18n": {
+        "workareas": ["DetailsMessages"],
+        "selectProcessOrOperation": [ "DetailsMessages" ],
+        "noAssigned": [ "DetailsMessages" ],
+        "assignWorkAreaUsingCommand": [ "DetailsMessages" ],
+        "filterDataMessage":[ "DetailsMessages" ]
+    }
+}
+

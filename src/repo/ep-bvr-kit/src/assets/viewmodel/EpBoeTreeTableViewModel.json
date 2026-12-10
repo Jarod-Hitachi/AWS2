@@ -1,0 +1,393 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "view-id": {
+            "type": "string"
+        },
+        "sub-panel-context": {
+            "type": "object"
+        },
+        "selection-data": {
+            "type": "object"
+        }
+    },
+    "ports": {
+        "EpBoeTreeTable_selectedObjects": {
+            "onChangeAction": "setSelection",
+            "syncObject": {}
+        }
+    },
+    "data": {
+        "epBoeTreeTableSearchContext": {
+            "initialValues": {
+                "searchObjectType": "BOMLine",
+                "searchPlaceholderString": "{{i18n.searchForWorkarea}}",
+                "searchScopeUid": ""
+            },
+            "meta": {}
+        },
+        "isLoading": true,
+        "isScopeOrTarget":"{{subPanelContext.isScopeOrTarget}}",
+        "columnsData": {
+            "initialValues": {
+                "value": false
+            },
+            "meta": {}
+        }
+    },
+    "actions": {
+        "initContent": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "setSelectionInSelectionModel"
+                },
+                {
+                    "action": "updateSearchContext"
+                }
+            ]
+        },
+        "doGridDataProvider": {
+            "actionType": "dataProvider",
+            "method": "epBoeTreeDataProvider"
+        },
+        "setSelectionInSelectionModel": {
+            "actionType": "JSFunction",
+            "method": "setSelectionInSelectionModel",
+            "inputData": {
+                "selectionModel": "{{data.selectionModels.epBoeTreeTableSelectionModel}}",
+                "objectsToSelect": "{{ports.EpBoeTreeTable_selectedObjects.syncObject}}"
+            },
+            "deps": "js/mfeSyncUtils"
+        },
+        "setSelection": {
+            "actionType": "JSFunction",
+            "method": "setSelection",
+            "inputData": {
+                "dataProvider": "{{data.dataProviders.epBoeTreeDataProvider}}",
+                "objectsToSelect": "{{ports.EpBoeTreeTable_selectedObjects.syncObject}}",
+                "unselectIfEmpty": true
+            },
+            "deps": "js/epTableService"
+        },
+        "updateSelectionPort": {
+            "actionType": "Sync",
+            "inputData": {
+                "port": "EpBoeTreeTable_selectedObjects",
+                "syncObject": "{{props.selectionData.selected}}"
+            }
+        },
+        "createColumns": {
+            "actionType": "JSFunctionAsync",
+            "method": "createColumns",
+            "inputData": {
+                "createColumnsInput": {
+                    "preferenceName": "{{subPanelContext.preferenceName}}",
+                    "dataProvider": "{{data.dataProviders.epBoeTreeDataProvider}}",
+                    "columnProvider": {
+                        "enableSorting": "{{props.subPanelContext.enableSorting}}",
+                        "clientColumns": "{{subPanelContext.customColumns}}",
+                        "alwaysVisibleColumns":"{{props.subPanelContext.alwaysVisibleColumns}}"
+                    },
+                    "additionalPolicyObjects": "{{subPanelContext.additionalPolicyObjects}}",
+                    "tableCmdColumnPropName": "{{subPanelContext.tableCmdColumnPropName}}",
+                    "tableTreeNavColumnPropName": "{{subPanelContext.tableTreeNavColumnPropName}}",
+                    "treeNavigationColumnIndex": "{{subPanelContext.treeNavigationColumnIndex}}",
+                    "enableColumnHiding": "{{props.subPanelContext.enableColumnHiding}}"
+                }
+            },
+            "outputData": {
+                "dataProviders.epBoeTreeDataProvider.columnConfig": "columnConfig",
+                "dataProviders.epBoeTreeDataProvider.policy": "policy"
+            },
+            "deps": "js/mfeColumnService"
+        },
+        "loadTreeTableData": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadTreeTableData",
+            "inputData": {
+                "treeLoadInput": "{{data.treeLoadInput}}",
+                "topNodeUid": "{{subPanelContext.objectUid}}",
+                "isTopNode": "{{subPanelContext.isTopNode}}",
+                "rootLoadInputData": {
+                    "loadTypes": [
+                        "{{subPanelContext.loadTypes ? subPanelContext.loadTypes:'getProperties'}}"
+                    ],
+                    "propertiesToLoad": "{{subPanelContext.propertiesToLoad}}",
+                    "targetUid": "",
+                    "additionalLoadParams": "{{subPanelContext.rootAdditionalLoadParams}}",
+                    "relatedObjectMapKey": "{{subPanelContext.relatedObjectMapKey}}"
+                },
+                "childLoadInputData": {
+                    "loadTypes": [
+                        "{{subPanelContext.loadTypes ? subPanelContext.loadTypes:'getProperties'}}"
+                    ],
+                    "propertiesToLoad": "{{subPanelContext.childPropertiesToLoad}}",
+                    "targetUid": "",
+                    "additionalLoadParams": "{{subPanelContext.childAdditionalLoadParams}}",
+                    "relatedObjectMapKey": "{{subPanelContext.relatedObjectMapKey}}"
+                },
+                "isLeafProperty": "bl_has_children"
+            },
+            "outputData": {
+                "treeLoadResult": "treeLoadResult",
+                "isLoading": false
+            },
+            "deps": "js/epTableService"
+        },
+        "saveAndArrangeColumns": {
+            "actionType": "JSFunction",
+            "method": "saveModifiedColumns",
+            "inputData": {
+                "preferenceName": "{{subPanelContext.preferenceName}}",
+                "columns": "{{fields.columnsData.columns}}",
+                "dataProvider":"{{data.dataProviders.epBoeTreeDataProvider}}"
+            },
+            "outputData":{
+                "dataProviders.epBoeTreeDataProvider.columnConfig.columns":""
+            },
+            "deps": "js/mfeColumnService"
+        },
+        "createColumnsAndRegisterPolicy": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "createColumns"
+                },
+                {
+                    "action": "registerPolicy"
+                }
+            ]
+        },
+        "registerPolicy": {
+            "actionType": "JSFunction",
+            "method": "register",
+            "inputData": {
+                "name": "EpBoeTreeTable",
+                "policyObj": "{{data.dataProviders.epBoeTreeDataProvider.policy}}"
+            },
+            "deps": "js/mfePolicyService"
+        },
+        "unregisterPolicy": {
+            "actionType": "JSFunction",
+            "method": "unregister",
+            "inputData": {
+                "name": "EpBoeTreeTable"
+            },
+            "deps": "js/mfePolicyService"
+        },
+        "updateSelectionPortAndUpdateCommandContext": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "updateSelectionPort"
+                },
+                {
+                    "action": "updateCommandContext"
+                }
+            ]
+        },
+        "updateCommandContext": {
+            "actionType": "JSFunction",
+            "method": "setCommandContext",
+            "inputData": {
+                "tabModel": "{{subPanelContext.tabContext}}",
+                "commandContext": {
+                    "selection": "{{props.selectionData.selected}}",
+                    "vmos": "{{data.dataProviders.epBoeTreeDataProvider.viewModelCollection.loadedVMObjects}}"
+                }
+            },
+            "deps": "js/mfeContentPanelUtil"
+        },
+        "handleSaveAndRefresh": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "handleAddRemoveSaveEvents"
+                },
+                {
+                    "action": "doGridDataProvider",
+                    "condition": "conditions.isEventRelevantToBoeRoot"
+                }
+            ]
+        },
+        "handleAddRemoveSaveEvents": {
+            "actionType": "JSFunction",
+            "method": "handleAddRemoveSaveEvents",
+            "inputData": {
+                "saveEvents": "{{data.eventData}}",
+                "relationName": "{{subPanelContext.relationName}}",
+                "dataProvider": "{{data.dataProviders.epBoeTreeDataProvider}}",
+                "inputObjectUid": "{{subPanelContext.objectUid}}",
+                "selectAddedObjects": false
+            },
+            "deps": "js/epTableService"
+        },
+        "clientTableRefresh": {
+            "actionType": "JSFunction",
+            "method": "refreshTable",
+            "inputData": {
+                "tableId": "EpBoeTreeTable"
+            },
+            "deps": "js/mfeTableService"
+        },
+        "loadSortedNodes": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "loadTreeTableData"
+                },
+                {
+                    "action": "getSortedNodesIfSortCriteriaGiven"
+                }
+            ]
+        },
+        "getSortedNodesIfSortCriteriaGiven": {
+            "actionType": "JSFunction",
+            "method": "getSortedNodesIfSortCriteriaGiven",
+            "inputData": {
+                "loadedTreeNodes": "{{data.treeLoadResult}}",
+                "sortCriteria": "{{data.columnProviders.epBoeTreeColumnProvider.sortCriteria}}"
+            },
+            "outputData": {
+                "loadedTreeNodes": "loadedTreeNodes",
+                "isLoading": false
+            },
+            "deps": "js/epTableService"
+        },
+        "updateSearchContext": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetAtomicData": "{{fields.epBoeTreeTableSearchContext}}",
+                "updatedValues": {
+                    "searchPlaceholderString": "{{i18n.searchForWorkarea}}"
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "setSearchContext": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetObj": "{{fields.epBoeTreeTableSearchContext}}",
+                "sourceObj": {
+                    "searchScopeUid": "{{data.dataProviders.epBoeTreeDataProvider.viewModelCollection.loadedVMObjects[0].uid}}"
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "setSelectionFromSubPanelContextForFindIn": {
+            "actionType": "JSFunctionAsync",
+            "method": "setSelection",
+            "inputData": {
+                "dataProvider": "{{data.dataProviders.epBoeTreeDataProvider}}",
+                "objectsToSelect": "{{props.subPanelContext.findIn.selectedFindIn}}",
+                "unselectIfEmpty": true,
+                "isLeafProperty": "{{props.subPanelContext.isLeafProperty}}",
+                "additionalGetHierarchyInputParams":"{{props.subPanelContext.additionalLoadParamsForGetHierarchyInputData}}"
+            },
+            "deps": "js/epTableService"
+        }
+    },
+    "functions": {},
+    "onEvent": [
+        {
+            "eventId": "epBoeTreeDataProvider.selectionChangeEvent",
+            "action": "updateSelectionPortAndUpdateCommandContext"
+        },
+        {
+            "eventId": "epBoeTreeDataProvider.modelObjectsUpdated",
+            "action": "updateCommandContext"
+        },
+        {
+            "eventId": "ep.addRemoveEvents",
+            "cacheEventData": true,
+            "action": "handleSaveAndRefresh"
+        }
+    ],
+    "dataProviders": {
+        "epBoeTreeDataProvider": {
+            "initializeAction": "loadSortedNodes",
+            "nextAction": "loadSortedNodes",
+            "previousAction": "loadSortedNodes",
+            "focusAction": "loadSortedNodes",
+            "treeLoadResult": "{{data.loadedTreeNodes}}",
+            "selectionModelMode": "multiple",
+            "inputData": {
+                "accessMode": "tree",
+                "topNodeUid": "{{subPanelContext.objectUid}}",
+                "selectionData": "{{props.selectionData}}"
+            },
+            "commandsAnchor": "{{subPanelContext.boeTreeCommandAnchor ? subPanelContext.boeTreeCommandAnchor:''}}"
+        }
+    },
+    "columnProviders": {
+        "epBoeTreeColumnProvider": {
+            "loadColumnAction": "createColumnsAndRegisterPolicy",
+            "columns": "{{epBoeTreeDataProvider.columnConfig.columns}}",
+            "resetColumnAction": "saveAndArrangeColumns",
+            "saveColumnAndLoadAction": "saveAndArrangeColumns",
+            "frozenColumnIndex": -1
+        }
+    },
+    "grids": {
+        "EpBoeTreeTable": {
+            "dataProvider": "epBoeTreeDataProvider",
+            "columnProvider": "epBoeTreeColumnProvider",
+            "addIconColumn": false,
+            "enableArrangeMenu": "{{subPanelContext.enableArrangeColumn === false ? undefined : true}}",
+            "gridOptions": {
+                "enablePinning": false
+            }
+        }
+    },
+    "selectionModels": {
+        "epBoeTreeTableSelectionModel": {
+            "selectionMode": "multiple"
+        }
+    },
+    "conditions": {
+        "isTreeDataLoaded": {
+            "expression": "!data.isLoading && data.dataProviders.epBoeTreeDataProvider.viewModelCollection.totalObjectsLoaded > 0"
+        },
+        "isBoeStructureMissing": {
+            "expression": "!data.isLoading && data.dataProviders.epBoeTreeDataProvider.viewModelCollection.totalObjectsLoaded === 0"
+        },
+        "isPlantAvailable": {
+            "expression": "ctx.epTaskPageContext.rootPlant && ctx.epTaskPageContext.rootPlant.uid"
+        },
+        "isEventRelevantToBoeRoot": {
+            "expression": "data.eventData['Mfg0assigned_workarea'] && data.eventData['Mfg0assigned_workarea'].eventObjectUid && data.eventData['Mfg0assigned_workarea'].eventObjectUid === data.dataProviders.epBoeTreeDataProvider.topNodeUid"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initContent",
+        "onUnmount": "unregisterPolicy",
+        "onUpdate": [{
+            "action": "setSearchContext",
+            "observers": [
+                "viewModel.dataProviders.epBoeTreeDataProvider.viewModelCollection.loadedVMObjects"
+            ]
+        },
+        {
+            "action": "setSelectionFromSubPanelContextForFindIn",
+            "observers": [
+                "props.subPanelContext.findIn.selectedFindIn"
+            ]
+        },
+        {
+            "action": "updateSelectionPortAndUpdateCommandContext",
+            "observers": [
+                "props.selectionData.selected"
+            ]
+        },
+        {
+            "action": "saveAndArrangeColumns",
+            "observers": [ "fields.columnsData.columns" ]
+        }
+    ]
+    },
+    "i18n": {
+        "searchForWorkarea": [ "TablesMessages" ]
+    }
+}

@@ -1,0 +1,4 @@
+{
+    "dropFailed": "\"{0}\" could not be uploaded. This could be due to another application using the file or a network issue.",
+    "dropFailureDefaultRelation": "Drag attempts to relate with a default relation that would not be displayed. Try using the Add command to choose a relation type that would display."
+}

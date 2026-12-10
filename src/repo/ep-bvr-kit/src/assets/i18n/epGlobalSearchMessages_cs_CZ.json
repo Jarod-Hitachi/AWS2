@@ -1,0 +1,7 @@
+{
+    "epGlobalSearchCommandTitle": "Najít",
+    "epGlobalSearchCommandDesc": "Najděte objekty pod vybraným řádkem.",
+    "epSearchResultsOutOfScopeInfo": "Některé výsledky hledání mohou být pro tuto stránku mimo rozsah.",
+    "epSearchNotSupportedInfo": "Hledání pod zdrojem procesu není podporováno.",
+    "epOutOfScope": "Mimo rozsah"
+}

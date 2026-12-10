@@ -1,0 +1,18 @@
+{
+    "epShowActivitiesToggleCommandTitle": "顯示時間管理",
+    "epHideActivitiesToggleCommandTitle": "隱藏時間管理",
+    "activitiesTitle": "時間管理",
+    "noActivities": "沒有活動。",
+    "processDisplayName": "流程",
+    "operationDisplayName": "工序",
+    "durationDataDisplayName": "期間",
+    "activityDetailsTitle": "（{0} 個工步，共 {1} 個）",
+    "selectOperation": "選取工序以檢視其工步。",
+    "cancelButton": "取消",
+    "deleteButton": "刪除",
+    "deleteButtonTitle": "刪除",
+    "deleteActivities": "永久刪除這 {0} 個物件？",
+    "deleteActivite": "永久刪除 \"{0}\"？",
+    "createClassicActivityCmdTitle": "建立工步",
+    "createClassicActivityCmdDescription": "建立新活動並編創其屬性。"
+}

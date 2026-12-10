@@ -1,0 +1,20 @@
+{
+    "openValidationsPanelCommandTitle": "Show Validation Checks",
+    "closeValidationsPanelCommandTitle": "Hide Validation Checks",
+    "runValidationsCommandTitle": "Run Validation Checks",
+    "runValidationsMessage": "Select a scope and run Validation Checks using the following icon:",
+    "resultTableTitle": "Validation Results",
+    "detailTableTitle": "Details",
+    "messageTitle": "Validation Checks",
+    "validationDetailNameColumn": "Validation Name",
+    "validationDetailResultColumn": "Result",
+    "validationDetailMessageColumn": "Validation Message",
+    "validationResultBomlineColumn": "BOM Line",
+    "validationResultSummaryColumn": "Overall Result",
+    "filterPanelMessage": "Filter Results",
+    "clear": "Clear",
+    "noFilteredDataMessage": "No results found based on the applied filters.",
+    "error": "Error",
+    "warning": "Warning",
+    "pass": "Pass"
+}

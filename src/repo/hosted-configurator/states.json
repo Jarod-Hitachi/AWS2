@@ -1,0 +1,12 @@
+{
+  "teamcenter_hosting_pca": {
+    "url": "/teamcenter.hosting.pca",
+    "params": {
+      "cfgCtx": "",
+      "hideViews": "",
+      "isReadOnly": "",
+      "tabSequence": ""
+    },
+    "view": "Pca0HostedConfigurator"
+  }
+}

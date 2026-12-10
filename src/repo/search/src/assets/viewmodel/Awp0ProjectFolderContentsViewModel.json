@@ -1,0 +1,80 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "showCheckBox": false,
+        "currentDisplayField": {
+            "initialValues": {
+                "activeDisplay": "tableDisplay"
+            },
+            "meta": {}
+        },
+        "displayModesCount": 4,
+        "displayModes": {
+            "tableDisplay": true,
+            "listDisplay": true,
+            "thumbnailDisplay": true,
+            "compareDisplay": true
+        },
+        "currentDisplay": "tableDisplay",
+        "searchFolder": {
+            "initialValues": {
+                "htmlPanelContext": "Awp0SearchFolderContents"
+            },
+            "meta": {}
+        },
+        "contentsText": "{{i18n.Contents}}",
+        "selectionData": {
+            "initialValues": {},
+            "meta": {}
+        }
+    },
+    "selectionModels": {
+        "projectSelectionModel": {
+            "selectionMode": "multiple"
+        }
+    },
+    "actions": {
+        "updateResultsCaption": {
+            "actionType": "JSFunction",
+            "method": "updateResultsCaption",
+            "inputData": {
+                "resultsText": "{{i18n.Contents}}",
+                "searchState": "{{data.searchFolder}}"
+            },
+            "outputData": {
+                "contentsText": "resultsText"
+            },
+            "deps": "js/advancedSearchService"
+        }
+    },
+    "ctx": {
+        "context": {
+            "parser": {
+                "method": "getProjectFolderContextForToolbar",
+                "deps": "js/projectFolderUtils"
+            }
+        }
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        },
+        "selection-data": {
+            "type": "object"
+        },
+        "context": {
+            "type": "object"
+        }
+    },
+    "functions": {},
+    "i18n": {
+        "Contents": [ "SearchMessages" ]
+    },
+    "lifecycleHooks": {
+        "onUpdate": [ {
+                "action": "updateResultsCaption",
+                "observers": [ "viewModel.searchFolder.cursorInfoString" ]
+            }
+        ]
+    }
+}

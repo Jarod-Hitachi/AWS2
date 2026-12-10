@@ -1,0 +1,10 @@
+<ep-cn-indication sub-panel-context="data" exist-when="conditions.isTrackingCnEnabled"></ep-cn-indication>
+<aw-separator is-vertical="true" exist-when="conditions.hasInputObjectName && conditions.isTrackingCn"></aw-separator>
+<aw-separator exist-when="conditions.isTrackingCnEnabled" class="aw-theme-separator aw-vertical-separator aw-epHeader-separator" is-vertical="true"></aw-separator>
+<aw-layout-slot name="epAccountabilityCheckSettingsSelectorSlot" context="data" class="aw-layout-fit"></aw-layout-slot>
+<aw-separator exist-when="conditions.isProductBOPEnabledForWIAndShowCompareDropdown" class="aw-theme-separator aw-vertical-separator aw-epHeader-separator" is-vertical="true"></aw-separator>
+<wi-scope-label></wi-scope-label>
+<aw-separator is-vertical="true" exist-when="conditions.hasInputObjectName || conditions.isTrackingCn"></aw-separator>
+<ep-assignment-indication-toggle exist-when="conditions.showAssignmentIndication"></ep-assignment-indication-toggle>
+<ep-calculate-p-v-task-bar exist-when="conditions.isTrackingCn"></ep-calculate-p-v-task-bar>
+<ep-allocation-indication-toggle view-id="EpAllocationIndicationToggle" selected-dataset-key = "{{data.datasetType}}" exist-when="conditions.isAllocationIndicationAllowed"></ep-allocation-indication-toggle>

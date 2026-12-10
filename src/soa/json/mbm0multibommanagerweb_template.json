@@ -1,0 +1,825 @@
+{
+  "BusinessObjectInterface": [
+    {
+      "createRelease": "Awp05.0.0",
+      "description": "Interface Name for Business Object Awb0PositionedElement",
+      "libraryName": "Mbm0multibommgmt",
+      "name": "Awb0PositionedElement",
+      "namespace": "mbm0::mbm0multibommanagerweb",
+      "primaryInterface": "false",
+      "typeName": "Awb0PositionedElement"
+    },
+    {
+      "createRelease": "Awp04.3.0",
+      "description": "Interface Name for Business Object CCObject",
+      "libraryName": "Mbm0multibommgmt",
+      "name": "CCObject",
+      "namespace": "mbm0::mbm0multibommanagerweb",
+      "primaryInterface": "false",
+      "typeName": "CCObject"
+    },
+    {
+      "createRelease": "Awp05.0.0",
+      "description": "Interface Name for Business Object Mbm0ImpactedCCObjProvider",
+      "libraryName": "Mbm0multibommgmt",
+      "name": "Mbm0ImpactedCCObjProvider",
+      "namespace": "Teamcenter",
+      "primaryInterface": "true",
+      "typeName": "Mbm0ImpactedCCObjProvider"
+    }
+  ],
+  "Date": "Tue Jul 11 11:11:45 AM 2023",
+  "Library": [
+    {
+      "createRelease": "Awp05.0.0",
+      "description": "SOA Service Library for Multi BOM Manager Template.",
+      "isThirdParty": "false",
+      "name": "Mbm0SoaMultiBomManager",
+      "namespace": "Mbm0::Soa::MultiBomManager",
+      "serviceLibrary": "true"
+    },
+    {
+      "DependentOn": [
+        {
+          "name": "metaframework"
+        },
+        {
+          "name": "sa"
+        },
+        {
+          "name": "tccore"
+        },
+        {
+          "name": "tc"
+        },
+        {
+          "name": "cxpom"
+        }
+      ],
+      "createRelease": "Awp05.0.0",
+      "description": "This library has functionality for multie bom management application.",
+      "isThirdParty": "false",
+      "name": "Mbm0multibommgmt",
+      "namespace": "",
+      "serviceLibrary": "false"
+    }
+  ],
+  "MetaEnum": [
+    {
+      "MetaEnumLiteral": [
+        {
+          "description": "",
+          "name": "MBMBOM_Added"
+        },
+        {
+          "description": "",
+          "name": "MBMBOM_Removed"
+        },
+        {
+          "description": "",
+          "name": "MBMBOM_Updated"
+        },
+        {
+          "description": "",
+          "name": "MBMBOM_Occurrence_Updated"
+        }
+      ],
+      "createRelease": "Awp05.0.0",
+      "description": "This enum represents the change type of the <b>ChangeSummaryRecord</b>.",
+      "isPublished": "false",
+      "name": "MBMBOMChangeType",
+      "namespace": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt",
+      "scope": "Mbm0::Soa::MultiBomManager::MultiBOMChangeMgmt"
+    }
+  ],
+  "Operation": [
+    {
+      "ParameterInfo": [
+        {
+          "description": "This structure has the details of eBOM, mBOM and the associated <b>ChangeNotice</b> if any, for which the assignment and mismatch status is required.",
+          "parameterName": "input"
+        }
+      ],
+      "canOverride": "false",
+      "component": "Mbm0multibommanagerweb",
+      "createRelease": "Awp05.0.0",
+      "dependencies": "",
+      "description": "This operation calculates the assignment and mismatch status for the entire engineering BOM (eBOM) and manufacturing BOM (mBOM) structures.<br /><br />If the eBOM and mBOM are associated with a ChangeNotice, the status values will also be calculated for the change records in the change summary in addition to the elements in eBOM and mBOM.",
+      "exceptionCondition": "",
+      "id": "getAssignmentAndMismatchStatus#const,Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::GetAssignmentAndMismatchStatusInput,&",
+      "interface": "Mbm0::Soa::MultiBomManager::MultiBOMChangeMgmt",
+      "isPostActionAllowed": "false",
+      "isPreActionAllowed": "false",
+      "isPreConditionAllowed": "false",
+      "isPublished": "false",
+      "name": "getAssignmentAndMismatchStatus",
+      "opTemplate": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::GetAssignmentAndMismatchStatusOutput#Mbm0::Soa::MultiBomManager::MultiBOMChangeMgmt::getAssignmentAndMismatchStatus#const,Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::GetAssignmentAndMismatchStatusInput,&",
+      "returnDescription": "Returns assignment and mismatch status values for:<br />&bull;&nbsp;&nbsp;&nbsp;&nbsp;The visible change summary records.<br />&bull;&nbsp;&nbsp;&nbsp;&nbsp;The visible elements in eBOM structure.<br />&bull;&nbsp;&nbsp;&nbsp;&nbsp;The visible elements in mBOM structure.<br />&bull;&nbsp;&nbsp;&nbsp;&nbsp;For each change summary record, zero or more equivalent elements either in the eBOM or the mBOM.<br />&bull;&nbsp;&nbsp;&nbsp;&nbsp;For each element in eBOM, zero or more equivalent elements in the mBOM.<br />&bull;&nbsp;&nbsp;&nbsp;&nbsp;For each element in mBOM, zero or one equivalent element in the eBOM.<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  <br />Following partial errors may be returned.<br /><br />426001:&nbsp;&nbsp;&nbsp;&nbsp;The object given in the input parameter ECNInfo.changeNoticeRev, &ldquo;abc&rdquo;,  is not a valid <b>Change Notice Revision</b>.  <br />426002:&nbsp;&nbsp;&nbsp;&nbsp;The object given in the input parameter eBOMInfo.scopeObject, &ldquo;abc&rdquo;,  does not represent a valid top line of eBOM structure.  <br />426003:&nbsp;&nbsp;&nbsp;&nbsp;The object given in the input parameter mBOMInfo.scopeObject, &ldquo;abc&rdquo;,  does not represent a valid top line of mBOM structure.  <br />426004:   &nbsp;&nbsp;&nbsp;&nbsp;The object given in the input parameter eBOMInfo.configInfo, &ldquo;abc&rdquo;, is not a valid <b>Product Context Information</b>.<br />426005:&nbsp;&nbsp;&nbsp;&nbsp;The object given in the input parameter mBOMInfo.configInfo, &ldquo;abc&rdquo;, is not a valid <b>Product Context Information</b>.<br />426006:&nbsp;&nbsp;&nbsp;&nbsp;The objects given in the input parameter eBOMInfo.objectsToProcess are not of the type <b>Awb0Element</b>.",
+      "useCase": ""
+    },
+    {
+      "ParameterInfo": [
+        {
+          "description": "<b>ChangeNoticeRevision</b> for which the change summary is requested.",
+          "parameterName": "changeNoticeRev"
+        }
+      ],
+      "canOverride": "false",
+      "component": "Mbm0multibommanagerweb",
+      "createRelease": "Awp05.0.0",
+      "dependencies": "",
+      "description": "This operation retrieves the change summary details that are needed to show in the &lsquo;Changes to Be Handled&rsquo; summary dialog for the MBM solution.  The property change details in the change summary will be calculated only for the property names that are present in the accountability check favorite settings for BOM comparison. Preference: &lsquo;MEAccountabilityCheckSettings.BOM.BOM&rsquo; contains the accountability check favorite settings for BOM comparison in a <b>Dataset</b>. The value of the preference contains the <b>UID</b> of the <b>Dataset</b>.",
+      "exceptionCondition": "",
+      "id": "getChangeSummary#const,Teamcenter::BusinessObject,&",
+      "interface": "Mbm0::Soa::MultiBomManager::MultiBOMChangeMgmt",
+      "isPostActionAllowed": "false",
+      "isPreActionAllowed": "false",
+      "isPreConditionAllowed": "false",
+      "isPublished": "false",
+      "name": "getChangeSummary",
+      "opTemplate": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::GetChangeSummaryResponse#Mbm0::Soa::MultiBomManager::MultiBOMChangeMgmt::getChangeSummary#const,Teamcenter::BusinessObject,&",
+      "returnDescription": "The list of change summary records. Following partial errors may be returned.<br />1. The input object is not a valid ChangeNoticeRevision.",
+      "useCase": "Use case 1:<br />An impacted <b>CCObject</b> with an engineering BOM and a manufacturing BOM is associated with an active <b>ChangeNotice</b>. The <b>ChangeNotice</b> has the following changes in the engineering BOM: <br />&bull;&nbsp;&nbsp;&nbsp;&nbsp;A new assembly was added.<br />&bull;&nbsp;&nbsp;&nbsp;&nbsp;An <b>ItemRevision</b> was removed.<br />&bull;&nbsp;&nbsp;&nbsp;&nbsp;An <b>ItemRevision</b>&rsquo;s properties were updated.<br />This operation retrieves the change summary as below.<br />1.&nbsp;&nbsp;&nbsp;&nbsp;For all the solution items in the <b>ChangeNotice</b>, get the <b>BOMEdit</b> objects of the change types -  CMBOM_Add, CMBOM_Cancel, CMBOM_Property_Change, CMBOM_Quantity_Change, CMBOM_Variant_Change, CMBOM_Move and calculate the modified property details and return the response."
+    }
+  ],
+  "OperationTemplate": [
+    {
+      "OperationParameter": [
+        {
+          "OperationParameterDataTypeRef": [
+            {
+              "dataType": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::GetAssignmentAndMismatchStatusInput",
+              "qualifier": "&"
+            }
+          ],
+          "const": "true",
+          "defaultValue": "",
+          "description": "This structure has the details of eBOM, mBOM and the associated <b>ChangeNotice</b> if any, for which the assignment and mismatch status is required.",
+          "freeOutputMemory": "false",
+          "inputOutput": "Input",
+          "name": "input"
+        }
+      ],
+      "OperationReturnDataTypeRef": [
+        {
+          "dataType": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::GetAssignmentAndMismatchStatusOutput",
+          "qualifier": ""
+        }
+      ],
+      "accessControl": "false",
+      "const": "false",
+      "createRelease": "Awp05.0.0",
+      "description": "This operation calculates the assignment and mismatch status for the entire engineering BOM (eBOM) and manufacturing BOM (mBOM) structures.<br /><br />If the eBOM and mBOM are associated with a ChangeNotice, the status values will also be calculated for the change records in the change summary in addition to the elements in eBOM and mBOM.",
+      "id": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::GetAssignmentAndMismatchStatusOutput#Mbm0::Soa::MultiBomManager::MultiBOMChangeMgmt::getAssignmentAndMismatchStatus#const,Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::GetAssignmentAndMismatchStatusInput,&",
+      "name": "Mbm0::Soa::MultiBomManager::MultiBOMChangeMgmt::getAssignmentAndMismatchStatus",
+      "returnConst": "false",
+      "returnDescription": "Returns assignment and mismatch status values for:<br />&bull;&nbsp;&nbsp;&nbsp;&nbsp;The visible change summary records.<br />&bull;&nbsp;&nbsp;&nbsp;&nbsp;The visible elements in eBOM structure.<br />&bull;&nbsp;&nbsp;&nbsp;&nbsp;The visible elements in mBOM structure.<br />&bull;&nbsp;&nbsp;&nbsp;&nbsp;For each change summary record, zero or more equivalent elements either in the eBOM or the mBOM.<br />&bull;&nbsp;&nbsp;&nbsp;&nbsp;For each element in eBOM, zero or more equivalent elements in the mBOM.<br />&bull;&nbsp;&nbsp;&nbsp;&nbsp;For each element in mBOM, zero or one equivalent element in the eBOM.<br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  <br />Following partial errors may be returned.<br /><br />426001:&nbsp;&nbsp;&nbsp;&nbsp;The object given in the input parameter ECNInfo.changeNoticeRev, &ldquo;abc&rdquo;,  is not a valid <b>Change Notice Revision</b>.  <br />426002:&nbsp;&nbsp;&nbsp;&nbsp;The object given in the input parameter eBOMInfo.scopeObject, &ldquo;abc&rdquo;,  does not represent a valid top line of eBOM structure.  <br />426003:&nbsp;&nbsp;&nbsp;&nbsp;The object given in the input parameter mBOMInfo.scopeObject, &ldquo;abc&rdquo;,  does not represent a valid top line of mBOM structure.  <br />426004:   &nbsp;&nbsp;&nbsp;&nbsp;The object given in the input parameter eBOMInfo.configInfo, &ldquo;abc&rdquo;, is not a valid <b>Product Context Information</b>.<br />426005:&nbsp;&nbsp;&nbsp;&nbsp;The object given in the input parameter mBOMInfo.configInfo, &ldquo;abc&rdquo;, is not a valid <b>Product Context Information</b>.<br />426006:&nbsp;&nbsp;&nbsp;&nbsp;The objects given in the input parameter eBOMInfo.objectsToProcess are not of the type <b>Awb0Element</b>.",
+      "returnFreeMemory": "false",
+      "static": "false"
+    },
+    {
+      "OperationParameter": [
+        {
+          "OperationParameterDataTypeRef": [
+            {
+              "dataType": "Teamcenter::BusinessObject",
+              "qualifier": "&"
+            }
+          ],
+          "const": "true",
+          "defaultValue": "",
+          "description": "<b>ChangeNoticeRevision</b> for which the change summary is requested.",
+          "freeOutputMemory": "false",
+          "inputOutput": "Input",
+          "name": "changeNoticeRev"
+        }
+      ],
+      "OperationReturnDataTypeRef": [
+        {
+          "dataType": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::GetChangeSummaryResponse",
+          "qualifier": ""
+        }
+      ],
+      "accessControl": "false",
+      "const": "false",
+      "createRelease": "Awp05.0.0",
+      "description": "This operation retrieves the change summary details that are needed to show in the &lsquo;Changes to Be Handled&rsquo; summary dialog for the MBM solution.  The property change details in the change summary will be calculated only for the property names that are present in the accountability check favorite settings for BOM comparison. Preference: &lsquo;MEAccountabilityCheckSettings.BOM.BOM&rsquo; contains the accountability check favorite settings for BOM comparison in a <b>Dataset</b>. The value of the preference contains the <b>UID</b> of the <b>Dataset</b>.",
+      "id": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::GetChangeSummaryResponse#Mbm0::Soa::MultiBomManager::MultiBOMChangeMgmt::getChangeSummary#const,Teamcenter::BusinessObject,&",
+      "name": "Mbm0::Soa::MultiBomManager::MultiBOMChangeMgmt::getChangeSummary",
+      "returnConst": "false",
+      "returnDescription": "The list of change summary records. Following partial errors may be returned.<br />1. The input object is not a valid ChangeNoticeRevision.",
+      "returnFreeMemory": "false",
+      "static": "false"
+    }
+  ],
+  "ServiceInterface": [
+    {
+      "createRelease": "Awp05.0.0",
+      "dependencies": "",
+      "description": "This service contains operations related to change management in the Multi-BOM Manager solution.",
+      "libraryName": "Mbm0SoaMultiBomManager",
+      "name": "MultiBOMChangeMgmt",
+      "namespace": "Mbm0::Soa::MultiBomManager",
+      "serviceLibraryRef": ""
+    }
+  ],
+  "Struct": [
+    {
+      "StructElement": [
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::StringToStringVecMap"
+            }
+          ],
+          "description": "A map (string, list of strings) to store the comparison options. Valid key is &quot;Mode&rdquo; and the valid values are &ldquo;CompareMode&rdquo; and &ldquo;UpdateCacheMode&rdquo;.",
+          "name": "strStrVecMap"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::StringToIntegerVecMap"
+            }
+          ],
+          "description": "A map (string, list of integers) to store the filter criteria for assignment and mismatch status. Valid key is &ldquo;FilterCriteria&rdquo; and the valid status values should be from 1 to 60.",
+          "name": "strIntVecMap"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::StringToBooleanMap"
+            }
+          ],
+          "description": "A map (string, boolean) to store the comparison options. Valid keys are &ldquo;EbomMbomAlignPage&rdquo; and &ldquo;EbomMbomChangeSummaryPage&rdquo;.",
+          "name": "strBoolMap"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::StringToObjectVecMap"
+            }
+          ],
+          "description": "A map (string, list of BusinessObjects) to store the objects that need cache update in UpdateCacheMode. Valid keys are &quot;ObjectsToUpdateCacheForOnAddAction&rdquo;, &ldquo;ObjectsToUpdateCacheForOnDeleteAction&rdquo; and &ldquo;ObjectsToUpdateCacheForOnUpdateAction&rdquo;.",
+          "name": "strObjVecMap"
+        }
+      ],
+      "createRelease": "Awp05.0.0",
+      "description": "This structure has options to perform accountability check for  <b>getAssignmentAndMismatchStatus</b> operation.",
+      "isPublished": "false",
+      "name": "AccountabilityCheckCriteria",
+      "namespace": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt",
+      "scope": "Mbm0::Soa::MultiBomManager::MultiBOMChangeMgmt"
+    },
+    {
+      "StructElement": [
+        {
+          "DataTypeRefParam": [
+            {
+              "DataTypeRefParam": [
+                {
+                  "dataType": "std::string"
+                }
+              ],
+              "dataType": "std::vector"
+            }
+          ],
+          "description": "A lList of UIDs of the equivalent elements of type <b>Awb0Element</b>.",
+          "name": "equivalentElements"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "int"
+            }
+          ],
+          "description": "Status value. The possible values of the status can be from 1 to 60. The values 1 to 50 are reserved for accountability check and 51 to 60 are for MultiBomManagement solution. Each value represents a specific assignment and mismatch status. Client uses this status to show assignment  and mismatch indications on the structures. The following are the status values returned by the server.                                                                                                                       <br />1 : Element is missing from source.<br />2 : Element is modified.<br />3 : Element is missing from target.<br />4:  Element is matched.<br />5:  Element is matched with multiple elements in the target.<br />6: Element is partially matched with multiple elements in the target.<br />51: Element is partially assigned by children.<br />52: Element is partially assigned by children with mismatch.<br />53: Element is fully assigned by children.<br />54: Element is fully assigned by children with mismatch.<br />55: Element has one or more children with mismatch or missing in source status.<br />56: Element with no children assigned.<br />57: Element is partially assigned by quantity.<br />58: Element is partially assigned by quantity with mismatch.",
+          "name": "status"
+        }
+      ],
+      "createRelease": "Awp05.0.0",
+      "description": "This structure has assignment and mismatch status from <b>getAssignmentAndMismatchStatus</b> operation.",
+      "isPublished": "false",
+      "name": "AssignmentMismatchStatus",
+      "namespace": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt",
+      "scope": "Mbm0::Soa::MultiBomManager::MultiBOMChangeMgmt"
+    },
+    {
+      "StructElement": [
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "Teamcenter::BusinessObject"
+            }
+          ],
+          "description": "This represents the the top line of the BOM structure. Supported object type is: <b>Awb0Element</b>.",
+          "name": "scopeObject"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "Teamcenter::BusinessObject"
+            }
+          ],
+          "description": "This represents the configuration information of the BOM structure. Supported object type is: <b>Awb0ProductContextInfo</b>.",
+          "name": "configInfo"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "DataTypeRefParam": [
+                {
+                  "dataType": "std::string"
+                }
+              ],
+              "dataType": "std::vector"
+            }
+          ],
+          "description": "A list of UIDs of the BOM children for which the assignment and mismatch status is required. Supported object type is: <b>Awb0Element</b>.",
+          "name": "objectsToProcess"
+        }
+      ],
+      "createRelease": "Awp05.0.0",
+      "description": "This structure has details about the input BOM structure for <b>getAssignmentAndMismatchStatus</b> operation.",
+      "isPublished": "false",
+      "name": "InputBomInfo",
+      "namespace": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt",
+      "scope": "Mbm0::Soa::MultiBomManager::MultiBOMChangeMgmt"
+    },
+    {
+      "StructElement": [
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "std::string"
+            }
+          ],
+          "description": "UID of the child change record of type <b>ItemRevision</b>.",
+          "name": "childRev"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "std::string"
+            }
+          ],
+          "description": "UID of childRev&rsquo;s parent.",
+          "name": "parentRev"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "int"
+            }
+          ],
+          "description": "The change type that indicates if the change record was added, removed or updated.",
+          "name": "changeType"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "std::string"
+            }
+          ],
+          "description": "UID of the occurrence associated with childRev and parentRev.",
+          "name": "occurrence"
+        }
+      ],
+      "createRelease": "Awp05.0.0",
+      "description": "This structure represents a change record.",
+      "isPublished": "false",
+      "name": "ChangeRecordInfo",
+      "namespace": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt",
+      "scope": "Mbm0::Soa::MultiBomManager::MultiBOMChangeMgmt"
+    },
+    {
+      "StructElement": [
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::ChangeRecordInfo"
+            }
+          ],
+          "description": "The change record with the UIDs of parent and child that are of type <b>ItemRevision</b>.",
+          "name": "changeRecord"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::AssignmentMismatchStatus"
+            }
+          ],
+          "description": "The assignment and mismatch status.",
+          "name": "status"
+        }
+      ],
+      "createRelease": "Awp05.0.0",
+      "description": "This structures has the assignment and mismatch status for the change records.",
+      "isPublished": "false",
+      "name": "ChangeRecordStatus",
+      "namespace": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt",
+      "scope": "Mbm0::Soa::MultiBomManager::MultiBOMChangeMgmt"
+    },
+    {
+      "StructElement": [
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "std::string"
+            }
+          ],
+          "description": "Internal name of the property.",
+          "name": "propInternalName"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "std::string"
+            }
+          ],
+          "description": "Display name of the property.",
+          "name": "propDisplayName"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "std::string"
+            }
+          ],
+          "description": "Current database value of the property.",
+          "name": "currentDBValue"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "std::string"
+            }
+          ],
+          "description": "Current visible value of the property.",
+          "name": "currentUIValue"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "std::string"
+            }
+          ],
+          "description": "Old database value of the property for the previous revision.",
+          "name": "oldDBValue"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "std::string"
+            }
+          ],
+          "description": "Old visible value of the property for the previous revision.",
+          "name": "oldUIValue"
+        }
+      ],
+      "createRelease": "Awp05.0.0",
+      "description": "This structure has details about the property changes for the property change Bom Edit change type.",
+      "isPublished": "false",
+      "name": "ChangeSummaryPropertyInfo",
+      "namespace": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt",
+      "scope": "Mbm0::Soa::MultiBomManager::MultiBOMChangeMgmt"
+    },
+    {
+      "StructElement": [
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "Teamcenter::BusinessObject"
+            }
+          ],
+          "description": "<b>ItemRevision</b> that was added or removed or updated through the <b>ChangeNotice</b>.",
+          "name": "itemRev"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "Teamcenter::BusinessObject"
+            }
+          ],
+          "description": "<b>ItemRevision</b> of the assembly that was revised in order to perform the following actions on the child or sub-assembly.<br />a. Add a new child or sub-assembly.<br />b. Remove an existing child or sub-assembly.<br />c. Update the properties of a child.",
+          "name": "parentItemRev"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::MBMBOMChangeType"
+            }
+          ],
+          "description": "Change type that indicates if the <b>ItemRevision</b> was MBMBOM_Added or MBMBOM_Occurrence_Updated or MBMBOM_Removed or MBMBOM_Updated in the <b>ChangeNotice</b>.",
+          "name": "changeType"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "DataTypeRefParam": [
+                {
+                  "dataType": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::ChangeSummaryPropertyInfo"
+                }
+              ],
+              "dataType": "std::vector"
+            }
+          ],
+          "description": "A list of <b>ChangeSummaryPropertyInfo</b> structures. Each structure has updated properties of the <b>ItemRevision</b> along with the old and new values. This is relevant only if the changeType is MBMBOM_Updated.",
+          "name": "properyInfo"
+        }
+      ],
+      "createRelease": "Awp05.0.0",
+      "description": "Change summary record associated with an item revision.",
+      "isPublished": "false",
+      "name": "ChangeSummaryRecord",
+      "namespace": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt",
+      "scope": "Mbm0::Soa::MultiBomManager::MultiBOMChangeMgmt"
+    },
+    {
+      "StructElement": [
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "Teamcenter::BusinessObject"
+            }
+          ],
+          "description": "The Engineering <b>ChangeNoticeRevision</b> associated with the eBOM and mBOM. It can be empty. If empty, the assignment and mismatch status information is calculated for the entire structure. Otherwise in the context of a <b>ChangeNotice</b>, the assignment and mismatch status information is also calculated for the solution <b>ItemRevision</b>s in the engineering BOM.",
+          "name": "changeNoticeRev"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "DataTypeRefParam": [
+                {
+                  "dataType": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::ChangeRecordInfo"
+                }
+              ],
+              "dataType": "std::vector"
+            }
+          ],
+          "description": "A list of UIDs of the change summary records of type <b>ItemRevision</b>, for which the change status is required. Required only if a <b>ChangeNotice</b> is associated with the eBOM and mBOM.",
+          "name": "changeRecords"
+        }
+      ],
+      "createRelease": "Awp05.0.0",
+      "description": "This structure has <b>ChangeNotice</b> details for <b>getAssignmentAndMismatchStatus</b> operation.",
+      "isPublished": "false",
+      "name": "ECNInfo",
+      "namespace": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt",
+      "scope": "Mbm0::Soa::MultiBomManager::MultiBOMChangeMgmt"
+    },
+    {
+      "StructElement": [
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::InputBomInfo"
+            }
+          ],
+          "description": "Input details of engineering BOM.",
+          "name": "eBOMInfo"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::InputBomInfo"
+            }
+          ],
+          "description": "Input details of manufacturing BOM.",
+          "name": "mBOMInfo"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::ECNInfo"
+            }
+          ],
+          "description": "<b>ChangeNotice</b> details if the eBOM and mBOM are associated with a <b>ChangeNotice</b>.",
+          "name": "changeNoticeInfo"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::AccountabilityCheckCriteria"
+            }
+          ],
+          "description": "Criteria that represents the options and rules to configure the accountability check.",
+          "name": "acCriteria"
+        }
+      ],
+      "createRelease": "Awp05.0.0",
+      "description": "This structure represents the input for <b>getAssignmentAndMismatchStatus</b> operation.",
+      "isPublished": "false",
+      "name": "GetAssignmentAndMismatchStatusInput",
+      "namespace": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt",
+      "scope": "Mbm0::Soa::MultiBomManager::MultiBOMChangeMgmt"
+    },
+    {
+      "StructElement": [
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::ObjToAssignmentMismatchStatusMap"
+            }
+          ],
+          "description": "For the visible elements in eBOM, status value that represents assignment status and mismatch status and the equivalent elements in the mBOM.",
+          "name": "eBOMElementsStatus"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::ObjToAssignmentMismatchStatusMap"
+            }
+          ],
+          "description": "For the visible elements in mBOM, status value that represents assignment status and mismatch status and the equivalent elements in eBOM.",
+          "name": "mBOMElementsStatus"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "DataTypeRefParam": [
+                {
+                  "dataType": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::ChangeRecordStatus"
+                }
+              ],
+              "dataType": "std::vector"
+            }
+          ],
+          "description": "For the visible records in change summary, status value that represents the change type and the equivalent elements either in the eBOM or in the mBOM.",
+          "name": "changeRecordsStatus"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "Teamcenter::Soa::Server::ServiceData"
+            }
+          ],
+          "description": "ServiceData that may contain the partial errors.",
+          "name": "serviceData"
+        }
+      ],
+      "createRelease": "Awp05.0.0",
+      "description": "This structure represents the output from the <b>getAssignmentAndMismatchStatus</b> operation.",
+      "isPublished": "false",
+      "name": "GetAssignmentAndMismatchStatusOutput",
+      "namespace": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt",
+      "scope": "Mbm0::Soa::MultiBomManager::MultiBOMChangeMgmt"
+    },
+    {
+      "StructElement": [
+        {
+          "DataTypeRefParam": [
+            {
+              "DataTypeRefParam": [
+                {
+                  "dataType": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::ChangeSummaryRecord"
+                }
+              ],
+              "dataType": "std::vector"
+            }
+          ],
+          "description": "A list of ChangeSummaryRecord structures.",
+          "name": "output"
+        },
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "Teamcenter::Soa::Server::ServiceData"
+            }
+          ],
+          "description": "Service data.",
+          "name": "serviceData"
+        }
+      ],
+      "createRelease": "Awp05.0.0",
+      "description": "Response from the geChangeSummary SOA.",
+      "isPublished": "false",
+      "name": "GetChangeSummaryResponse",
+      "namespace": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt",
+      "scope": "Mbm0::Soa::MultiBomManager::MultiBOMChangeMgmt"
+    }
+  ],
+  "TcVersion": "tc2312.0000",
+  "Typedef": [
+    {
+      "DataTypeRefParam": [
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "std::string"
+            },
+            {
+              "dataType": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt::AssignmentMismatchStatus"
+            }
+          ],
+          "dataType": "std::map"
+        }
+      ],
+      "createRelease": "Awp05.0.0",
+      "description": "This map has object uid and its assignment/mismatch status.",
+      "isPublished": "false",
+      "name": "ObjToAssignmentMismatchStatusMap",
+      "namespace": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt",
+      "scope": "Mbm0::Soa::MultiBomManager::MultiBOMChangeMgmt"
+    },
+    {
+      "DataTypeRefParam": [
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "std::string"
+            },
+            {
+              "dataType": "bool"
+            }
+          ],
+          "dataType": "std::map"
+        }
+      ],
+      "createRelease": "Awp05.0.0",
+      "description": "A map from string to boolean.",
+      "isPublished": "false",
+      "name": "StringToBooleanMap",
+      "namespace": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt",
+      "scope": "Mbm0::Soa::MultiBomManager::MultiBOMChangeMgmt"
+    },
+    {
+      "DataTypeRefParam": [
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "std::string"
+            },
+            {
+              "DataTypeRefParam": [
+                {
+                  "dataType": "int"
+                }
+              ],
+              "dataType": "std::vector"
+            }
+          ],
+          "dataType": "std::map"
+        }
+      ],
+      "createRelease": "Awp05.0.0",
+      "description": "A map from string to vector of integers.",
+      "isPublished": "false",
+      "name": "StringToIntegerVecMap",
+      "namespace": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt",
+      "scope": "Mbm0::Soa::MultiBomManager::MultiBOMChangeMgmt"
+    },
+    {
+      "DataTypeRefParam": [
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "std::string"
+            },
+            {
+              "DataTypeRefParam": [
+                {
+                  "dataType": "Teamcenter::BusinessObject"
+                }
+              ],
+              "dataType": "std::vector"
+            }
+          ],
+          "dataType": "std::map"
+        }
+      ],
+      "createRelease": "Awp05.0.0",
+      "description": "A map of string to vector of Teamcenter objects.",
+      "isPublished": "false",
+      "name": "StringToObjectVecMap",
+      "namespace": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt",
+      "scope": "Mbm0::Soa::MultiBomManager::MultiBOMChangeMgmt"
+    },
+    {
+      "DataTypeRefParam": [
+        {
+          "DataTypeRefParam": [
+            {
+              "dataType": "std::string"
+            },
+            {
+              "DataTypeRefParam": [
+                {
+                  "dataType": "std::string"
+                }
+              ],
+              "dataType": "std::vector"
+            }
+          ],
+          "dataType": "std::map"
+        }
+      ],
+      "createRelease": "Awp05.0.0",
+      "description": "A map from sring to vector of strings.",
+      "isPublished": "false",
+      "name": "StringToStringVecMap",
+      "namespace": "Mbm0::Soa::Internal::MultiBomManager::_2020_05::MultiBOMChangeMgmt",
+      "scope": "Mbm0::Soa::MultiBomManager::MultiBOMChangeMgmt"
+    }
+  ],
+  "xmlns": "http://teamcenter.com/BusinessModel/TcBusinessData"
+}

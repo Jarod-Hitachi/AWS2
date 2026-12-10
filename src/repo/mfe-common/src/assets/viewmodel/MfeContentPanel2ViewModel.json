@@ -1,0 +1,49 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "tabs-anchor-name": {
+            "type": "string"
+        },
+        "content-panel-name": {
+            "type": "string"
+        },
+        "content-panel-data": {
+            "type": "object"
+        },
+        "sub-panel-context": {
+            "type": "object"
+        },
+        "occ-context": {
+            "type": "object"
+        }
+    },
+    "data": {
+        "selectedTab": {
+            "initialValues": {
+                "tabId": null
+            },
+            "meta": {}
+        },
+        "contentPanelData": {
+            "initialValues": {},
+            "meta": {}
+        }
+    },
+    "actions": {
+        "setContentPanelData": {
+            "actionType": "JSFunction",
+            "method": "setContentPanelData",
+            "inputData": {
+                "contentPanelData": "{{props.contentPanelData}}",
+                "contentPanelName": "{{props.contentPanelName}}"
+            },
+            "outputData": {
+                "contentPanelData": ""
+            },
+            "deps": "js/mfeContentPanelUtil"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "setContentPanelData"
+    }
+}

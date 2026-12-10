@@ -1,0 +1,19 @@
+<aw-panel>
+    <aw-panel-header class="aw-mbm-removeScopePopupHeaderTitle">
+        <aw-i18n>i18n.mbmRemoveScopePopupSubHeader</aw-i18n>
+    </aw-panel-header>
+    <aw-panel-body class="aw-mbm-removeScopePopupContent">
+        <aw-list dataprovider="data.dataProviders.assignmentScopesProvider" show-check-box=true>
+            <div class="sw-row justify-left align-center h-12">
+                <aw-icon icon-id="typeItemRevision48" class="aw-mbm-removeScopeIcon"></aw-icon>
+                <span class="aw-mbm-removeScopeListText">{{item.displayName}}</span>
+            </div>
+        </aw-list>
+    </aw-panel-body>
+    <aw-panel-footer >
+        <div class="sw-button-group aw-mbm-removeScopePopupButtonPanel">
+            <aw-button button-type="base" class="small" size="auto" action="closePopup">{{i18n.mbmCancel}}</aw-button>
+            <aw-button class="small" size="auto" action="removeScopesBatchAction" enable-when="conditions.isScopeSelectedToRemove" >{{i18n.mbmRemove}}</aw-button>
+        </div>
+    </aw-panel-footer>
+</aw-panel>

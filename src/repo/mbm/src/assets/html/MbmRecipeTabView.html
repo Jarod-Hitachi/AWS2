@@ -1,0 +1,11 @@
+<!--loading message-->
+<mfe-loading-message exist-when="conditions.isLoading"></mfe-loading-message>
+<!--message if context object is not selected-->
+<mfe-message exist-when="conditions.noInput && !conditions.isLoading" sub-panel-context="subPanelContext.noElementSelectedMessage"></mfe-message>
+<!-- message if recipe is not supported for selected context object -->
+<mfe-message exist-when="!conditions.noInput && !conditions.isRecipeSupported && !conditions.isLoading" sub-panel-context="[{text:i18n.mbmRecipeNotSupportedMsg}]"></mfe-message>
+<!-- message if recipe is not supported for selected context object -->
+<mfe-message exist-when="!conditions.noInput && conditions.isRecipeSupported && !conditions.isLoading && conditions.isRecipesEmpty" sub-panel-context="[{text:i18n.mbmEmptyRecipeMsg}]"></mfe-message>
+<div class="aw-mbm-gridContent w-12"  exist-when="conditions.isRecipeSupported && !conditions.noInput && !conditions.isLoading && !conditions.isRecipesEmpty">
+    <aw-splm-table gridid="recipeTreeTable" ></aw-splm-table>
+</div>

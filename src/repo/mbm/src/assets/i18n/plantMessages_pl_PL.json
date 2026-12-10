@@ -1,0 +1,7 @@
+{
+    "plant":"Zakład",
+    "emptyPlant":"Nie wybrano zakładu",
+    "navigateManageWP":"Przejdź do Zarządzania pakietem pracy",
+    "plantBomNoPlantSelectedMessage": "Zadanie Zarządzaj BOM zakładu jest dostępne tylko wtedy, gdy zostanie wybrany zakład.\/nJeśli lokalizacja zostanie zmieniona na 'Nie wybrano zakładu', zadanie Zarządzaj BOM zakładu nie będzie dostępne.\n\nCzy chcesz otworzyć stronę Zarządzaj pakietem pracy?",
+    "cancel": "Anuluj"
+}

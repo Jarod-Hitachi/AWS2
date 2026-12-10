@@ -1,0 +1,14 @@
+{
+    "showChangeSummaryCommandTitle": "Show Change Summary",
+    "hideChangeSummaryCommandTitle": "Hide Change Summary",
+    "epShowAssociateCnWpPopupTitle": "Отслеживайте свою работу",
+    "epShowAssociateCnWpPopupDesc": "Выберите извещение об изменении для отслеживания изменений в \"{0}\".",
+    "epWpTrackOptionText": "Отслеживать в этом извещении об изменении:",
+    "epWpWithoutTrackOptionText": "Работать без отслеживания изменений",
+    "epCMImplementsMissingInfoMessage": "This MCN is a stand-alone manufacturing change notice, as it is not linked to an engineering change notice.",
+    "epContinue": "Продолжить",
+    "epCancel": "Отмена",
+    "epReadOnlyChangeNotice": "Выбранное извещение об изменении доступно только для чтения. Изменения, которые вы вносите в MBOM, не будут отслеживаться.",
+    "epContinueWithoutTrackingButtonTitle": "Продолжить без отслеживания",
+    "activeMcnNotExist": "Извещение об изменении \"{0}\" не может использоваться для отслеживания изменений, поскольку не указано отношение 'Реализация'."
+}

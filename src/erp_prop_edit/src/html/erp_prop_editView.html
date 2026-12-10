@@ -1,0 +1,30 @@
+<aw-panel visible-when="conditions.isPPC_Group">
+	<aw-panel-section caption="ERP Properties" collapsed="false">
+		<!-- Update ERP properties -->
+		<div class='sw-button-group sw-column'>
+			<aw-button size='stretched' action='updateAwcToP99'>Update Properties</aw-button>
+		</div>
+		<aw-listbox prop="data.awc_ERP_MatCat"></aw-listbox>
+		<aw-listbox prop="data.awc_ERP_TaxCat"></aw-listbox>
+		<aw-widget prop="data.awc_ERP_MOQ"></aw-widget>
+		<aw-widget prop="data.awc_ERP_PackQty"></aw-widget>
+		<aw-listbox prop="data.awc_Traceability"></aw-listbox>
+		<aw-listbox prop="data.awc_ServicePart"></aw-listbox>
+		<aw-break> </aw-break>
+		<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.bl_P99_CommonItemRevision_p99_ERP_MatCat"></aw-widget>
+		<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.bl_P99_CommonItemRevision_p99_ERP_TaxCat"></aw-widget>
+		<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.bl_P99_CommonItemRevision_p99_ERP_MOQ"></aw-widget>
+		<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.bl_P99_CommonItemRevision_p99_ERP_PackQty"></aw-widget>
+		<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.bl_P99_CommonItemRevision_p99_Traceability"></aw-widget>
+		<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.bl_P99_CommonItemRevision_p99_ServicePart"></aw-widget>
+		<aw-separator></aw-separator>
+		<!-- Update Model Suffix -->
+		<div class='sw-button-group sw-column'>
+			<aw-button size='stretched' action='updateColSuff' button-type='accent-mid-contrast'>Update Color Suffix</aw-button>
+		</div>
+		<aw-label prop="data.aw_SelColSuff" ></aw-label>
+		<aw-widget prop="data.awc_ColorSuffix" hint="checkboxoptionlov"></aw-widget>
+		<aw-break> </aw-break>
+		<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.bl_P99_CommonItemRevision_p99_ColorSuffixStr"></aw-widget>
+	</aw-panel-section>
+</aw-panel>

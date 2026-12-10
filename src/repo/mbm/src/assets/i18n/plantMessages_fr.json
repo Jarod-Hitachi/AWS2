@@ -1,0 +1,7 @@
+{
+    "plant":"Usine",
+    "emptyPlant":"Aucune usine sélectionnée",
+    "navigateManageWP":"Aller à Gestion de package de travail",
+    "plantBomNoPlantSelectedMessage": "La tâche Gestion de Nomenclature d'usine est disponible uniquement lorsqu'une usine est sélectionnée.\nSi l'emplacement est changé en 'Aucune usine sélectionnée', la tâche Gestion de nomenclature n'est pas disponible.\n\nVoulez-vous ouvrir la page Gestion de package de travail?",
+    "cancel": "Annuler"
+}

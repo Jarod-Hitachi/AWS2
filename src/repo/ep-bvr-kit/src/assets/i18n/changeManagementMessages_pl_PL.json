@@ -1,0 +1,14 @@
+{
+    "showChangeSummaryCommandTitle": "Pokaż podsumowanie zmiany",
+    "hideChangeSummaryCommandTitle": "Ukryj podsumowanie zmiany",
+    "epShowAssociateCnWpPopupTitle": "Śledzenie własnej pracy",
+    "epShowAssociateCnWpPopupDesc": "Wybierz powiadomienie o zmianie, aby śledzić zmiany wykonane w \"{0}\".",
+    "epWpTrackOptionText": "Śledź za pomocą tego powiadomienia o zmianie:",
+    "epWpWithoutTrackOptionText": "Pracuj bez śledzenia zmian",
+    "epCMImplementsMissingInfoMessage": "Ten MCN jest autonomicznym powiadomieniem o zmianie produkcyjnej, ponieważ nie jest powiązany z powiadomieniem o zmianie technicznej.",
+    "epContinue": "Kontynuuj",
+    "epCancel": "Anuluj",
+    "epReadOnlyChangeNotice": "Wybrane powiadomienie o zmianie jest tylko do odczytu. Zmiany wprowadzane w produkcyjnym zestawieniu materiałów nie będą śledzone.",
+    "epContinueWithoutTrackingButtonTitle": "Kontynuuj bez śledzenia",
+    "activeMcnNotExist": "Powiadomienie o zmianie \"{0}\" nie może być użyte do śledzenia zmian, ponieważ nie jest określona jego relacja 'Implementuje'."
+}

@@ -1,0 +1,418 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "addPanelState": {
+            "initialValues": {
+                "creationType": "",
+                "sourceObjects": "",
+                "selectedTab": ""
+            },
+            "meta": {}
+        },
+        "activeState": {
+            "initialValues": {
+                "activeView": "AddObjectPrimarySub",
+                "context": {}
+            },
+            "meta": {}
+        },
+        "xrtState": {
+            "initialValues": {},
+            "meta": {
+                "xrtVMO": {
+                    "field": "true",
+                    "type": "viewModelObject"
+                }
+            }
+        },
+        "projectState": {
+            "initialValues": {
+                "selectedProjects": [],
+                "triggerAssign": false
+            },
+            "meta": {
+                "selectedProjects": {
+                    "field": "true",
+                    "type": "OBJECT"
+                },
+                "triggerAssign": {
+                    "field": "true",
+                    "type": "BOOLEAN"
+                }
+            }
+        }
+    },
+    "editHandlers": {
+        "addPanelEditHandler": {
+            "context": "CREATE_PANEL_CONTEXT",
+            "dataSource": {
+                "xrtVMO": "{{data.xrtState}}"
+            }
+        }
+    },
+    "actions": {
+        "getInfoForSubstituteElementAction": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-ActiveWorkspaceBom-2021-06-OccurrenceManagement",
+            "method": "getInfoForAddElement4",
+            "inputData": {
+                "getInfoForElementIn": {
+                    "fetchAllowedOccRevTypes": false,
+                    "parentElement": {
+                        "uid":"{{ctx.selected.uid}}"
+                    }
+                }
+            },
+            "outputData": {
+                "allowedTypeInfo": "{{function:extractAllowedTypesInfoFromResponse}}"
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "addSubstitute.getItemRevOfSelectedElement"
+                    }
+                ]
+            },
+            "deps": "js/aceSubstitutesService"
+        },
+
+        "getItemFromItemRevAction": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2006-03-DataManagement",
+            "method": "getProperties",
+            "inputData": {
+                "objects": [
+                    {
+                        "uid" : "{{ctx.selected.props.awb0Archetype.dbValues[0]}}",
+                        "type" : "{{ctx.selected.props.awb0UnderlyingObjectType.dbValues[0]}}"
+                    }
+                ],
+                "attributes": [
+                    "items_tag"
+                ]
+            },
+            "policy": {
+                "types": [
+                    {
+                        "name": "ItemRevision",
+                        "properties": [
+                            {
+                                "name": "items_tag"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "outputData": {
+                "preferredBo":"{{function:getSelectedItem}}"
+            },
+            "deps": "js/aceSubstitutesService"
+        },
+        "getItemRevOfSelectedElement": {
+            "actionType": "JSFunction",
+            "method": "getObject",
+            "inputData": {
+                "uid": "{{props.subPanelContext.occContext.selectedModelObjects[0].props.awb0Archetype.dbValues[0]}}"
+            },
+            "outputData": {
+                "itemrev" : ""
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "getItemFromItemRev"
+                    }
+                ]
+            },
+            "deps": "soa/kernel/clientDataModel"
+        },
+        "createSubstitute": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-Core-2012-10-DataManagement",
+            "method": "createRelateAndSubmitObjects",
+            "inputData": {
+                "inputs": "{{function:getCreateInput}}"
+            },
+            "outputData": {
+                "createdMainObject": "output[0].objects[0]",
+                "createdObject": "{{function:getCreatedObject}}"
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "processAddSubstitutesInput"
+                    },
+                    {
+                        "name": "addSubstitute.updateRecentUsedTypes"
+                    }
+                ]
+            },
+            "actionMessages": {
+                "failure": [
+                    {
+                        "message": "addSubstituteFailure"
+                    }
+                ]
+            },
+            "deps": "js/addObjectUtils"
+        },
+        "autoAssignProperty": {
+            "actionType": "JSFunction",
+            "method": "autoAssignProperty",
+            "inputData": {
+                "prop": "{{data.eventData.prop}}",
+                "operationType": "CREATE",
+                "pattern": "{{data.eventData.newPattern}}",
+                "selectedObj": "{{}}",
+                "hasRevRule": "{{data.hasRevRuleAttached}}"
+            },
+
+            "deps": "js/autoAssignService"
+        },
+        "addSubstitute": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-ActiveWorkspaceBom-2018-05-OccurrenceManagement",
+            "method": "addSubstitutes",
+            "inputData": {
+                "inputData": {
+                    "element": {
+                        "uid": "{{ctx.selected.uid}}",
+                        "type": "{{ctx.selected.type}}"
+                    },
+                    "substitutesToBeAdded": "{{data.substitutesToBeAdded}}"
+                }
+            },
+            "outputData": {
+                "partialErrors": "partialErrors",
+                "plain": "plain",
+                "errorMessage": "{{function:processPartialErrors}}"
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "vm3.substituteAdded"
+                    },
+                    {
+                        "name": "complete",
+                        "condition": "!conditions.isPanelPinned",
+                        "eventData": {
+                            "source": "toolAndInfoPanel"
+                        }
+                    },
+                    {
+                        "name": "addSubstitute.clearDataAndLoadNextValues",
+                        "condition": "conditions.isPanelPinned"
+                    }
+                ],
+                "failure": [
+                    {
+                        "name": "cdm.relatedModified",
+                        "eventData": {
+                            "refreshLocationFlag": true,
+                            "relations": "",
+                            "relatedModified": [
+                                "{{props.subPanelContext.occContext.selectedModelObjects[0]}}"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "complete",
+                        "condition": "!conditions.isPanelPinned",
+                        "eventData": {
+                            "source": "toolAndInfoPanel"
+                        }
+                    }
+                ]
+            },
+            "actionMessages": {
+                "failure": [
+                    {
+                        "message": "addSubstituteMultipleFailureMessage",
+                        "condition": "data.substitutes.length > 1  && data.plain.length > 0"
+                    },
+                    {
+                        "message": "addSubstituteFailure"
+                    }
+                ]
+            },
+            "deps": "js/aceSubstitutesService"
+        },
+        "processAddSubstitutesInput": {
+            "actionType": "JSFunction",
+            "method": "processAddSubstitutesInput",
+            "inputData": {
+                "data": "{{data}}",
+                "sourceObjects": "{{addPanelState.sourceObjects}}"
+            },
+            "outputData":{
+                "substitutes":"substitutes",
+                "substitutesToBeAdded":"substitutesToBeAdded"
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "addSubstitute"
+                    }
+                ]
+            },
+            "deps": "js/aceSubstitutesService"
+        },
+        "closePanel": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "complete",
+                        "condition": "!conditions.isPanelPinned",
+                        "eventData": {
+                            "source": "toolAndInfoPanel"
+                        }
+                    }
+                ]
+            }
+        },
+        "clearDataAndLoadNextValues": {
+            "actionType": "JSFunction",
+            "method": "clearCreatedElementField",
+            "inputData": { },
+            "outputData": {
+                "createdMainObject" : "createdMainObject"
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "awPanel.loadNextValues"
+                    }
+                ]
+            },
+            "deps": "js/alternatesService"
+        },
+        "setActiveView":{
+            "actionType": "JSFunction",
+            "method": "resetActiveView",
+            "inputData": {
+                "stateName": "{{data.activeState}}",
+                "destPanelId": "AddObjectPrimarySub"
+            },
+            "outputData": {
+                "activeState": ""
+            },
+            "deps": "js/addObjectUtils"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "getInfoForSubstituteElementAction"
+    },
+    "onEvent": [
+        {
+            "eventId": "getItemFromItemRev",
+            "action": "getItemFromItemRevAction"
+        },
+        {
+            "eventId": "processAddSubstitutesInput",
+            "action": "processAddSubstitutesInput"
+        },
+        {
+            "eventId": "addSubstitute",
+            "action": "addSubstitute"
+        },
+        {
+            "eventId": "primaryWorkArea.selectionChangeEvent",
+            "action": "closePanel",
+            "cacheEventData": true
+        },
+        {
+            "eventId": "addSubstitute.clearDataAndLoadNextValues",
+            "action": "clearDataAndLoadNextValues"
+        },
+        {
+            "eventId": "awPattern.newPatternSelected",
+            "cacheEventData": true,
+            "action": "autoAssignProperty"
+        },
+        {
+            "eventId":"addSubstitute.getItemRevOfSelectedElement",
+            "action": "getItemRevOfSelectedElement"
+        }
+    ],
+    "functions": {
+        "getCreateInput": {
+            "functionName": "getCreateInput",
+            "parameters": [
+                "{{data}}",
+                "",
+                "{{addPanelState.creationType}}",
+                "{{editHandlers.addPanelEditHandler}}"
+            ]
+        },
+        "extractAllowedTypesInfoFromResponse": {
+            "functionName": "extractAllowedTypesInfoFromResponse",
+            "parameters": []
+        },
+        "getSelectedItem": {
+            "functionName": "getSelectedItem",
+            "parameters": [
+                "{{ctx.selected}}"
+            ]
+        }
+    },
+    "conditions": {
+        "shouldShowAddOnNewTab": {
+            "expression": "addPanelState.selectedTab.view==='NewTabPageSub' && addPanelState.creationType"
+        },
+        "shouldbeOnPanelTab":
+        {
+            "expression": "addPanelState.selectedTab.view === 'PaletteTabPageSub'"
+        },
+        "shouldShowAddOnPaletteTab": {
+            "expression": "addPanelState.selectedTab.view==='PaletteTabPageSub' && addPanelState.sourceObjects.length > 0"
+        },
+        "shouldBeOnSearchTab": {
+            "expression": "addPanelState.selectedTab.view==='SearchTabPageSub'"
+        },
+        "shouldShowAddOnSearchTab": {
+            "expression": "addPanelState.selectedTab.view==='SearchTabPageSub' && addPanelState.sourceObjects.length > 0"
+        },
+        "isPanelPinned": {
+            "expression": "subPanelContext.panelPinned"
+        }
+    },
+    "messages": {
+        "addSubstituteMultipleFailureMessage": {
+            "messageType": "ERROR",
+            "messageText": "{{i18n.addSubstituteMultipleFailureMessage}}",
+            "messageTextParams": [
+                "{{data.plain.length}}",
+                "{{data.substitutes.length}}",
+                "{{data.errorMessage}}"
+            ]
+        },
+        "addSubstituteFailure": {
+            "messageType": "ERROR",
+            "messageText": "{{errorCode}}"
+        }
+    },
+    "i18n": {
+        "addElementBtn": [
+            "OccurrenceManagementConstants"
+        ],
+        "addSubstituteMultipleFailureMessage": [
+            "OccurrenceManagementMessages"
+        ],
+        "BACK_BUTTON_TITLE": [
+            "BaseMessages"
+        ],
+        "addSubstitute":[
+            "OccurrenceManagementConstants"
+        ],
+        "toTitle": [
+            "OccurrenceManagementConstants"
+        ]
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    }
+}

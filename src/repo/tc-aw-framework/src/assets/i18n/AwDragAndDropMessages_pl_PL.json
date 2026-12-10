@@ -1,0 +1,4 @@
+{
+    "dropFailed": "Nie można było wgrać \"{0}\". Może być to spowodowane przez inną aplikację używającą pliku lub problem z siecią.",
+    "dropFailureDefaultRelation": "Opcja przeciągania próbuje utworzyć powiązanie za pomocą relacji domyślnej, która nie będzie wyświetlana. Spróbuj użyć polecenia Dodaj, aby wybrać typ relacji, który będzie wyświetlany."
+}

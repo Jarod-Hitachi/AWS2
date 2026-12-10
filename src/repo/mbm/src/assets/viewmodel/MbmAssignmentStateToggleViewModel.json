@@ -1,0 +1,104 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "data": {
+        "assignmentStateToggleCommand": {
+            "type": "BOOLEAN",
+            "isRequired": "false",
+            "isEditable": "true",
+            "dbValue": "{{subPanelContext.mbmOnDemandCompareInfo.OnDemandCompareSelected}}",
+            "labelPosition": "NO_PROPERTY_LABEL"
+        },
+        "assignmentStateToggleLabel": {
+            "displayName": "",
+            "type": "STRING",
+            "dispValue": "{{i18n.mbmShowAssignmentStateCommandTitle}}",
+            "labelPosition": "NO_PROPERTY_LABEL"
+        }
+    },
+    "actions": {
+        "handleToggleStateBatchAction": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "handleToggleStateChange"
+                },
+                {
+                    "action": "saveGlobalAssignmentIndicationToggleValue"
+                }
+            ]
+        },
+        "saveGlobalAssignmentIndicationToggleValue": {
+            "actionType": "JSFunction",
+            "method": "setGlobalAssignmentIndicationToggleValue",
+            "inputData": {
+                "value": "{{data.assignmentStateToggleCommand.dbValue}}"
+            },
+            "deps": "js/epToggleService"
+        },
+        "explicitToggleOffAssignmentStateForAccCheckSelectionChange": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action" : "turnOffAssignmentIndication"
+                },
+                {
+                    "action": "handleToggleStateChange"
+                },
+                {
+                    "action": "turnOnAssignmentIndication"
+                },
+                {
+                    "action": "handleToggleStateChange"
+                }
+            ]
+        },
+        "turnOffAssignmentIndication": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "value": false
+            },
+            "outputData": {
+                "assignmentStateToggleCommand.dbValue": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "turnOnAssignmentIndication": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "value": true
+            },
+            "outputData": {
+                "assignmentStateToggleCommand.dbValue": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "handleToggleStateChange": {
+            "actionType": "JSFunctionAsync",
+            "method": "mbmToggleAssignmentState",
+            "inputData": {
+                "mbmTaskBarContext": "{{subPanelContext}}",
+                "toggleState": "{{data.assignmentStateToggleCommand.dbValue}}"
+            },
+            "deps": "js/mbmOnDemandCompareService"
+        }
+    },
+    "onEvent" : [
+        {
+            "eventId": "ep.explicitToggleOffAndOnAssignmentOrAllocationIndicationEvent",
+            "action": "explicitToggleOffAssignmentStateForAccCheckSelectionChange"
+        }
+    ],
+    "conditions": {},
+    "i18n": {
+        "mbmShowAssignmentStateCommandTitle": [
+            "mbmMessages"
+        ]
+    }
+}

@@ -1,0 +1,20 @@
+{
+    "openValidationsPanelCommandTitle": "Pokaż kontrole poprawności",
+    "closeValidationsPanelCommandTitle": "Ukryj kontrole poprawności",
+    "runValidationsCommandTitle": "Uruchom kontrole poprawności",
+    "runValidationsMessage": "Wybierz zakres i uruchom kontrole poprawności za pomocą następującej ikony:",
+    "resultTableTitle": "Wyniki walidacji",
+    "detailTableTitle": "Szczegóły",
+    "messageTitle": "Kontrole poprawności",
+    "validationDetailNameColumn": "Nazwa walidacji",
+    "validationDetailResultColumn": "Wynik",
+    "validationDetailMessageColumn": "Komunikat walidacji",
+    "validationResultBomlineColumn": "Pozycja BOM",
+    "validationResultSummaryColumn": "Wynik ogólny",
+    "filterPanelMessage": "Wyniki filtra",
+    "clear": "Wyczyść",
+    "noFilteredDataMessage": "Nie znaleziono wyników na podstawie zastosowanych filtrów.",
+    "error": "Błąd",
+    "warning": "Ostrzeżenie",
+    "pass": "Udane"
+}

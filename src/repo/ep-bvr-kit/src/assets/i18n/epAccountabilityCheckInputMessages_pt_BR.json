@@ -1,0 +1,8 @@
+{
+    "compareLabel": "Comparar",
+    "refreshButton": "Atualizar",
+    "cancelButton": "Cancelar",
+    "refreshNotificationMsg": "Para visualizar as alterações feitas, atualize o estado de consumo e impacto. Nota: atualizar o estado de consumo e impacto pode levar um tempo significativo. Você pode atualizar o estado de consumo e impacto posteriormente, ligando e desligando as indicações.",
+    "defaultPreferenceDescription" : "Configuração padrão do Plano Fácil",
+    "defaultPreferenceDisplayName" : "Padrão do Plano Fácil"
+}

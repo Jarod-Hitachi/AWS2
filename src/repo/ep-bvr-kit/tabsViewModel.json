@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "tabs": {
+    "highLevelPlanningMbomTree": {
+      "displayName": "{{i18n.highLevelPlanningMbomTreeTitle}}"
+    },
+    "highLevelPlanningProcessLayoutArea": {
+      "displayName": "{{i18n.highLevelPlanningProcessLayoutAreaTitle}}"
+    }
+  },
+  "tabHandlers": {
+    "highLevelPlanningMbomTreeTabHandler": {
+      "id": "highLevelPlanningMbomTree",
+      "view": "EpHighLevelPlanningMbomTree",
+      "activeWhen": true,
+      "visibleWhen": true
+    },
+    "highLevelPlanningProcessTreeHandler": {
+      "id": "highLevelPlanningProcessLayoutArea",
+      "view": "EpHighLevelPlanningProcessTree",
+      "activeWhen": {
+        "condition": "conditions.showBOPTreeView"
+      },
+      "visibleWhen": true
+    },
+    "highLevelPlanningPertHandler": {
+      "id": "highLevelPlanningProcessLayoutArea",
+      "view": "EpPert",
+      "activeWhen": {
+        "condition": "conditions.showSequenceView"
+      },
+      "visibleWhen": true
+    }
+  },
+  "tabPlacements": {
+    "highLevelPlanningMbomTreePlacement": {
+      "id": "highLevelPlanningMbomTree",
+      "uiAnchor": "highLevelPlanningMbomTreeAnchor",
+      "priority": 1
+    },
+    "highLevelPlanningProcessLayoutAreaPlacement": {
+      "id": "highLevelPlanningProcessLayoutArea",
+      "uiAnchor": "highLevelPlanningProcessLayoutAreaAnchor",
+      "priority": 1
+    }
+  },
+  "actions": {},
+  "onEvent": [],
+  "messages": {},
+  "conditions": {
+    "showBOPTreeView": {
+      "expression": "!tabContext.sharedSelectionData.isPertModeActive"
+    },
+    "showSequenceView": {
+      "expression": "tabContext.sharedSelectionData.isPertModeActive"
+    }
+  },
+  "i18n": {
+    "highLevelPlanningMbomTreeTitle": [
+      "HighLevelPlanningMessages"
+    ],
+    "highLevelPlanningProcessLayoutAreaTitle": [
+      "HighLevelPlanningMessages"
+    ]
+  }
+}

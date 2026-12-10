@@ -1,0 +1,16 @@
+{
+    "copyObjectToClipboard": "{0} скопировано в буфер обмена.",
+    "epCopySingleSuccessful": "\"{0}\" скопировано в буфер обмена.",
+    "epCopyMultipleSuccessful": "{0} выбранных объектов скопировано в буфер обмена.",
+    "epCmdPasteIntoTitle": "Вставить в",
+    "epCmdPasteGroupTitle": "Вставить",
+    "epCmdPasteBeforeTitle": "Вставить до",
+    "epCmdPasteAfterTitle": "Вставить после",
+    "epPasteRefPartsTitle": "Вставить как ссылку",
+    "epPasteRefPartsDescription": "Назначьте объекты как ссылочные детали.",
+    "epPasteRefPartsCriteria": "Перед вставкой необходимо скопировать объекты из структуры MBOM на странице задачи Выравнивание EBOM-MBOM.",
+    "epPasteInspectionDefinitionPartsTitle": "Paste as Inspection",
+    "epPasteInspectionDefinitionPartsDescription": "Assign Inspection Definition object as Inspection parts.",
+    "epPasteInspectionDefinitionPartsCriteria": "Prior to pasting, you should copy the objects from the Control Plan structure in the relevant object page.",
+    "epCutCopyMultipleObjectsMessage": "Objects can be cut or copied only if they have the same parent."
+}

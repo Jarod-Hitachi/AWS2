@@ -1,0 +1,139 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "messages": {},
+    "data": {},
+    "actions": {
+        "closeEffectivityAction": {
+            "actionType": "JSFunction",
+            "method": "closePopup",
+            "inputData": {
+                "popupId": "{{data.popupId}}",
+                "subPanelContext":"{{subPanelContext}}"
+            },
+            "deps": "js/mbmValidateEffectivityService"
+        },
+        "updateValidateEffectivityDataBatchAction": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "endItemSelectionChange",
+                    "condition": "conditions.isEffectivityChanged"
+                },
+                {
+                    "action": "updateValidateEffectivityData",
+                    "condition": "conditions.isEffectivityNotChanged"
+                },
+                {
+                    "action": "endItemSelectionChangeWithoutEdit",
+                    "condition": "conditions.isEffectivityNotChanged"
+                }
+            ]
+        },
+        "updateValidateEffectivityData": {
+            "actionType": "JSFunction",
+            "method": "updateValidateEffectivityData",
+            "deps": "js/mbmValidateEffectivityService",
+            "inputData": {
+                "currentValue": "{{props.subPanelContext.effectivityData.endItem}}",
+                "subPanelContext":"{{subPanelContext}}"
+            }
+        },
+        "updateValidateEffectivityDataAfterConfirmationBatchAction": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "updateValidateEffectivityDataAfterConfirmation"
+                },
+                {
+                    "action": "endItemSelectionChangeAfterConfirmation"
+                }
+            ]
+        },
+        "updateValidateEffectivityDataAfterConfirmation": {
+            "actionType": "JSFunction",
+            "method": "updateValidateEffectivityData",
+            "deps": "js/mbmValidateEffectivityService",
+            "inputData": {
+                "currentValue": "{{props.subPanelContext.effectivityData.endItem}}",
+                "subPanelContext":"{{subPanelContext}}"
+            }
+        },
+        "endItemSelectionChangeWithoutEdit": {
+            "actionType": "JSFunction",
+            "method": "endItemSelectionChangeAfterConfirmation",
+            "deps": "js/epValidateEffectivityService",
+            "inputData": {
+                "currentValue": "{{props.subPanelContext.effectivityData.endItem}}",
+                "validateEffectivityData":"{{props.subPanelContext.effectivityData.validateEffectivityData}}",
+                "configData":"{{subPanelContext.configData}}"
+            }
+        },
+        "endItemSelectionChange": {
+            "actionType": "JSFunction",
+            "method": "endItemSelectionChange",
+            "deps": "js/mbmValidateEffectivityService",
+            "inputData": {
+                "subPanelContext":"{{subPanelContext}}"
+            }
+        },
+        "endItemSelectionChangeAfterConfirmation": {
+            "actionType": "JSFunction",
+            "method": "endItemSelectionChangeAfterConfirmation",
+            "deps": "js/epValidateEffectivityService",
+            "inputData": {
+                "currentValue": "{{props.subPanelContext.effectivityData.endItem}}",
+                "validateEffectivityData":"{{props.subPanelContext.effectivityData.validateEffectivityData}}",
+                "configData":"{{subPanelContext.configData}}"
+            }
+        },
+        "saveEffectivityAction": {
+            "actionType": "JSFunctionAsync",
+            "method": "saveEffectivity",
+            "deps": "js/mbmSaveEffectivityService",
+            "inputData": {
+                "subPanelContext":"{{subPanelContext}}"
+            },
+            "outputData": {
+                "contextData": "contextData"
+            }
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "mfeLargePopup.closeRequest",
+            "action": "closeEffectivityAction"
+        },
+        {
+            "eventId": "epValidateEffectivityPopup.cancelRequest",
+            "action": "closeEffectivityAction"
+        },
+        {
+            "eventId": "ep.endItemSelectionChangeEvent",
+            "action": "updateValidateEffectivityDataAfterConfirmationBatchAction"
+        },
+        {
+            "eventId": "epValidateEffectivity.saveEffectivityRequest",
+            "action": "saveEffectivityAction"
+        }
+    ],
+    "lifecycleHooks": {
+        "onUpdate": [
+            {
+                "action": "updateValidateEffectivityDataBatchAction",
+                "observers": [ "props.subPanelContext.effectivityData.endItem" ]
+            }
+        ]
+    },
+    "i18n": {},
+    "conditions": {
+        "isEffectivityChanged": {
+            "expression": "ctx.epEffectivity.dirty === true"
+        },
+        "isEffectivityNotChanged": {
+            "expression": "ctx.epEffectivity.dirty !== true"
+        }
+    }
+}

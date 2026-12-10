@@ -1,0 +1,9 @@
+{
+  "name": "viewersnapshot",
+  "description": "",
+  "modules": [
+    "viewersnapshot"
+  ],
+  "version": "7.1.7",
+  "OOTB": true
+}

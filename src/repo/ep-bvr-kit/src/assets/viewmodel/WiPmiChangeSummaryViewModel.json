@@ -1,0 +1,152 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "ports": {
+        "WiPmiChangeSummary_inputObject": {
+            "syncObject": {},
+            "onChangeAction": ""
+        }
+    },
+    "data": {
+        "changeSummaryData":[]
+    },
+    "dataProviders": {
+        "pmiChangeSummaryDataProvider": {
+            "response": "{{data.changeSummaryData}}",
+            "totalFound": "{{data.changeSummaryData.length}}",
+            "selectionModelMode": "none"
+        }
+    },
+    "columnProviders": {
+        "pmiChangeSummaryColumnProvider": {
+            "columns": [
+                {
+                    "name": "propertyName",
+                    "displayName": "",
+                    "width": 150
+                },
+                {
+                    "name": "assigned",
+                    "displayName": "{{i18n.assignedPMIValue}}",
+                    "width": 200
+                },
+                {
+                    "name": "changed",
+                    "displayName": "{{i18n.changedPMIValue}}",
+                    "width": 200
+                }
+            ]
+        }
+    },
+    "grids": {
+        "pmiChangeSummaryTable": {
+            "dataProvider": "pmiChangeSummaryDataProvider",
+            "columnProvider": "pmiChangeSummaryColumnProvider",
+            "addIconColumn": false,
+            "gridOptions": {
+                "enablePinning": false,
+                "enableSorting": false
+            }
+        }
+    },
+    "actions": {
+        "getContextAndLoadChangeSummaryData": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "getContext"
+                },
+                {
+                    "action": "loadChangeSummaryData"
+                },
+                {
+                    "action": "initializePmiChangeSummaryDataProvider"
+                }
+            ]
+        },
+        "getContext": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "value": "{{ports.WiPmiChangeSummary_inputObject.syncObject}}"
+            },
+            "outputData": {
+                "contextVmo": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "initializePmiChangeSummaryDataProvider": {
+            "actionType": "dataProvider",
+            "method": "pmiChangeSummaryDataProvider"
+        },
+        "loadChangeSummaryData": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadChangeSummaryData",
+            "inputData": {
+                "contextObject":"{{data.contextVmo.uid}}",
+                "selectedObject":"{{subPanelContext.vmos[0]}}"
+            },
+            "outputData": {
+                "changeSummaryData": ""
+            },
+            "deps": "js/wiPmiService"
+        },
+        "closePmiChangeSummaryPopup": {
+            "actionType": "JSFunction",
+            "method": "closePmiInformationPopup",
+            "deps": "js/wiPmiInfoService"
+        },
+        "updatePmi": {
+            "actionType":"batchJob",
+            "steps": [ {
+                "action": "updateInspectionRevision"
+            },
+            {
+                "action": "closePmiChangeSummaryPopup"
+            }
+        ]
+        },
+        "updateInspectionRevision": {
+            "actionType": "JSFunction",
+            "method": "updateInspectionRevision",
+            "inputData": {
+                "inputObj": "{{data.contextVmo}}",
+                "selectedObjects": "{{subPanelContext.vmos}}"
+            },
+            "events": {
+                "success": [ {
+                    "name": "wiAssignedPmi.pmiUpdate"
+                } ]
+            },
+            "deps": "js/wiPmiService"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "getContextAndLoadChangeSummaryData"
+    },
+    "onEvent": [
+        {
+            "eventId": "mfePopup.closePopupWindow",
+            "action": "closePmiChangeSummaryPopup"
+        }
+    ],
+    "conditions": {
+        "isLoading": {
+            "expression": {
+                "$source": "data.changeSummaryData.length",
+                "$query": {
+                    "$lt": 1
+                }
+            }
+        }
+    },
+    "i18n": {
+        "update":["wiPmiMessages"],
+        "cancel":["wiPmiMessages"],
+        "assignedPMIValue":["wiPmiMessages"],
+        "changedPMIValue":["wiPmiMessages"]
+    }
+}

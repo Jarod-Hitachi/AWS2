@@ -1,0 +1,12 @@
+{
+    "showActions": "메뉴 표시",
+    "switchToToolbar":"메뉴를 도구 모음으로 고정",
+    "switchToMenu": "도구 모음 고정 해제",
+    "mfeMaximizeVerticallyCmdTitle" : "수직으로 최대화",
+    "mfeRestoreVerticallyCmdTitle" : "수직으로 복원",
+    "remove": "제거",
+    "add": "추가",
+    "hideContentPanel": "숨기기",
+    "showHiddenContentPanels": "모든 숨겨진 패널 표시",
+    "restoreLayout": "레이아웃 복원"
+}

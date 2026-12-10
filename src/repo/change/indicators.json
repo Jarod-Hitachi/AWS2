@@ -1,0 +1,19 @@
+{
+  "$schema": "declarativeIndicatorsSchema-1.0.0.json",
+  "indicators": {
+    "cm0AuthoringChangeRevision": {
+      "tooltip": {
+        "showPropDisplayName": true,
+        "propNames": [
+          "cm0AuthoringChangeRevision"
+        ]
+      },
+      "type": {
+        "names": [
+          "WorkspaceObject"
+        ]
+      },
+      "iconId": "indicatorCreateChangeContextActive"
+    }
+  }
+}

@@ -1,0 +1,584 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        },
+        "selection-data": {
+            "type": "object"
+        },
+        "selected-variability": {
+            "type": "object"
+        }
+    },
+    "data": {
+        "variabilityProps": {
+            "initialValues": {
+                "expandAll": true,
+                "resetColumnProperties": true
+            },
+            "meta": {
+                "expandAll": {
+                    "type": "BOOLEAN",
+                    "field": "true"
+                },
+                "resetColumnProperties": {
+                    "type": "BOOLEAN",
+                    "field": "true"
+                },
+                "soaResponse": {
+                    "type": "OBJECT",
+                    "field": "true"
+                }
+            }
+        },
+        "noResultsImage": "graNoSearchResult"
+    },
+    "ctx": {
+        "state": {
+            "type": "object"
+        },
+        "sublocation.clientScopeURI": {
+            "type": "string"
+        }
+    },
+    "actions": {
+        "loadConfigPerspectiveForModules": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2006-03-DataManagement",
+            "method": "getProperties",
+            "inputData": {
+                "objects": [
+                    { "uid": "{{ctx.state.processed.uid}}" }
+                ],
+                "attributes": [
+                    "cfg0ConfigPerspective"
+                ]
+            },
+            "policy": {
+                "types": [
+                    {
+                        "name": "Cfg0ConfiguratorPerspective",
+                        "properties": [
+                            {
+                                "name": "cfg0ProductHierarchyDepth"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "outputData": {
+                "modulePerspective": "{{function:getConfigPerspectiveFromGetProperties}}"
+            },
+            "deps": "js/pca0VariabilityExplorerService"
+        },
+        "setProductHierarchyDepth": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2010-09-DataManagement",
+            "method": "setProperties",
+            "inputData": {
+                "info": [
+                    {
+                        "object": "{{data.modulePerspective}}",
+                        "vecNameVal": [
+                            {
+                                "name": "cfg0ProductHierarchyDepth",
+                                "values": [
+                                    "5"
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            "outputData": {
+                "modulePerspective": "{{function:getConfigPerspectiveFromSetProperties}}"
+            },
+            "deps": "js/pca0VariabilityExplorerService"
+        },
+        "loadVariabilityDataFromServer": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-ProductConfiguratorAw-2024-06-ConfiguratorManagement",
+            "method": "getVariability3",
+            "policy": {
+                "types": "{{function:getConfigPerspectivePolicy}}"
+            },
+            "inputData": {
+                "configPerspective": "{{ctx.ConfiguratorCtx.modulePerspective}}",
+                "configContext": "",
+                "requestType": "{{function:populateRequestType}}",
+                "parentUids": "{{function:populateParentNode}}",
+                "level": -1,
+                "sortCriteria": "{{data.columnProviders.treeColumnProvider.sortCriteria}}",
+                "columnFilters": "{{data.columnProviders.treeColumnProvider.columnFilters}}",
+                "requestInfo": ""
+            },
+            "outputData": {
+                "isModulesVisible": "{{function:getModulesFromResponse}}"
+            },
+            "deps": "js/pca0VariabilityExplorerService"
+        },
+        "loadTreeProviderData": {
+            "actionType": "JSFunction",
+            "method": "loadTreeProviderData",
+            "inputData": {
+                "data": "{{data}}",
+                "viewModelAction": "loadVariabilityDataFromServer"
+            },
+            "outputData": {
+                "treeLoadResult": "result.treeLoadResult",
+                "variabilityProps": "result.variabilityProps"
+            },
+            "deps": "js/Pca0VariabilityTreeDisplayService"
+        },
+        "loadTreeProviderDataBatch": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "loadConfigPerspectiveForModules",
+                    "condition": "conditions.isModulePerspectiveUpdateRequired"
+                },
+                {
+                    "action": "setProductHierarchyDepth",
+                    "condition": "conditions.isModulePerspectiveUpdateRequired"
+                },
+                {
+                    "action": "loadTreeProviderData"
+                }
+            ]
+        },
+        "loadTreeProperties": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadTreeProperties",
+            "inputData": {
+                "methodArgument": {
+                    "propertyLoadInput": "request.propertyLoadInput",
+                    "propertyLoadContext": {
+                        "clientName": "AWClient",
+                        "clientScopeURI": "Pca0VariabilityExplorerModules",
+                        "typesForArrange": "{{data.dataProviders.treeDataProvider.columnConfig.typesForArrange}}"
+                    },
+                    "contextKey": "ConfiguratorCtx",
+                    "declViewModel": "{{data}}",
+                    "uwDataProvider": "{{data.dataProviders.treeDataProvider}}"
+                }
+            },
+            "outputData": {
+                "dataProviders.treeDataProvider.columnConfig": "result.propertyLoadResult.columnConfig",
+                "ctx.searchResponseInfo.columnConfig": "result.propertyLoadResult.columnConfig"
+            },
+            "deps": "js/pca0VariabilityExplorerService"
+        },
+        "loadTreeColumns": {
+            "actionType": "JSFunction",
+            "method": "loadTreeColumns",
+            "outputData": {
+                "dataProviders.treeDataProvider.columnConfig": ""
+            },
+            "deps": "js/pca0VariabilityExplorerService"
+        },
+        "processPartialErrors": {
+            "actionType": "JSFunction",
+            "method": "processPartialErrors",
+            "inputData": {
+                "eventData": "{{parameters.eventData.ServiceData}}"
+            },
+            "deps": "js/pca0CommonUtils"
+        },
+        "addNewModuleToGrid": {
+            "actionType": "JSFunction",
+            "method": "addNewModuleToGrid",
+            "inputData": {
+                "soaResponse": "{{parameters.eventData.soaResponse}}",
+                "selected": "{{data.ctx.selected}}",
+                "treeDataProvider": "{{data.dataProviders.treeDataProvider}}"
+            },
+            "outputData": {
+                "isModulesVisible": ""
+            },
+            "deps": "js/pca0ConfigurationModulesService"
+        },
+        "plTableClientRefresh": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "variabilityExplorerModulesGrid.plTable.clientRefresh"
+                    }
+                ]
+            }
+        },
+        "doArrangeEvent": {
+            "actionType": "JSFunctionAsync",
+            "method": "arrangeColumns",
+            "inputData": {
+                "declViewModel": "{{data}}",
+                "eventData": "{{parameters.eventData}}"
+            },
+            "deps": "js/columnArrangeService"
+        },
+        "saveColumnConfigData": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2023-06-UiConfig",
+            "method": "saveUIColumnConfigs2",
+            "inputData": {
+                "columnConfigurations": [
+                    {
+                        "clientScopeURI": "Pca0VariabilityExplorerModules",
+                        "columnConfigId": "{{data.dataProviders.treeDataProvider.columnConfig.columnConfigId}}",
+                        "columns": "{{data.dataProviders.treeDataProvider.newColumns}}",
+                        "scope": "LoginUser",
+                        "scopeName": ""
+                    }
+                ]
+            },
+            "outputData": {}
+        },
+        "saveColumnConfigLoadData": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2023-06-UiConfig",
+            "method": "saveUIColumnConfigs2",
+            "inputData": {
+                "columnConfigurations": [
+                    {
+                        "clientScopeURI": "Pca0VariabilityExplorerModules",
+                        "columnConfigId": "{{data.dataProviders.treeDataProvider.columnConfig.columnConfigId}}",
+                        "columns": "{{data.dataProviders.treeDataProvider.newColumns}}",
+                        "scope": "LoginUser",
+                        "scopeName": ""
+                    }
+                ]
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "variabilityExplorerGrid.plTable.reload"
+                    }
+                ]
+            }
+        },
+        "resetColumnConfig": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2023-06-UiConfig",
+            "method": "getOrResetUIColumnConfigs4",
+            "inputData": {
+                "getOrResetUiConfigsIn": [
+                    {
+                        "scope": "LoginUser",
+                        "scopeName": "",
+                        "clientName": "AWClient",
+                        "resetColumnConfig": true,
+                        "columnConfigQueryInfos": [
+                            {
+                                "clientScopeURI": "Pca0VariabilityExplorerModules",
+                                "operationType": "union",
+                                "typeNames": "{{data.dataProviders.treeDataProvider.columnConfig.typesForArrange}}",
+                                "columnsToExclude": []
+                            }
+                        ],
+                        "businessObjects": [
+                            {}
+                        ]
+                    }
+                ]
+            },
+            "outputData": {
+                "dataProviders.treeDataProvider.columnConfig": "{{function:postResetFunction}}"
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "variabilityExplorerGrid.plTable.reload"
+                    }
+                ]
+            },
+            "deps": "js/tcarrange.service"
+        },
+        "Pca0DeleteModulesAction": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2006-03-DataManagement",
+            "method": "deleteObjects",
+            "deps": "js/pca0CommonUtils",
+            "inputData": {
+                "objects": "{{function:getObjectsForDelete}}"
+            },
+            "outputData": {
+                "response": ""
+            },
+            "events": {
+                "success": [ {
+                    "name": "Pca0ConfigurationModuleTree.setSelection",
+                    "eventData": {
+                        "ServiceData": "{{data.response}}",
+                        "selectedObjects": "{{data.eventData.selectedObjects}}"
+                    }
+                } ],
+                "failure": [ {
+                    "name": "Pca0ConfigurationModuleTree.processPartialErrors",
+                    "eventData": {
+                        "ServiceData": "{{data.response}}"
+                    }
+                },
+                {
+                    "name": "Pca0ConfigurationModuleTree.setSelection",
+                    "eventData": {
+                        "ServiceData": "{{data.response}}",
+                        "selectedObjects": "{{data.eventData.selectedObjects}}"
+                    }
+                }
+                 ]
+            }
+        },
+        "setSelection": {
+            "actionType": "JSFunction",
+            "method": "setSelectedRowAfterNodesDeletion",
+            "inputData": {
+                "eventData": "{{parameters.eventData}}",
+                "treeDataProvider": "{{data.dataProviders.treeDataProvider}}"
+            },
+            "outputData": {
+                "isModulesVisible": ""
+            },
+            "deps": "js/pca0ConfiguratorExplorerCommonUtils"
+        }
+    },
+    "dataProviders": {
+        "treeDataProvider": {
+            "initializeAction": "loadTreeProviderDataBatch",
+            "action": "loadTreeProviderDataBatch",
+            "editContext": "TABLE_CONTEXT",
+            "treeLoadResult": "{{data.treeLoadResult}}",
+            "selectionModelMode": "multiple",
+            "cacheCollapse": true,
+            "inputData": {
+                "accessMode": "tree",
+                "topNodeUid": "variabilityTreeData",
+                "selectionModel": "{{subPanelContext.selectionModel}}",
+                "selectionData": "{{props.selectionData}}",
+                "editSupportParamKeys": [
+                    "s_uid",
+                    "d_uids"
+                ]
+            },
+            "showDecorators": "true",
+            "contextMenuCommandsAnchor": "pca0ConfigurationModuleGridAnchor",
+            "commandsAnchor": "objNameCellAnchor"
+        },
+        "treePropertyProvider": {
+            "action": "loadTreeProperties",
+            "propertyLoadResult": "action.result.propertyLoadResult"
+        }
+    },
+    "columnProviders": {
+        "treeColumnProvider": {
+            "loadColumnAction": "loadTreeColumns",
+            "columns": "{{data.columns}}",
+            "saveColumnAction": "saveColumnConfigData",
+            "saveColumnAndLoadAction": "saveColumnConfigLoadData",
+            "resetColumnAction": "resetColumnConfig"
+        }
+    },
+    "grids": {
+        "variabilityExplorerModulesGrid": {
+            "dataProvider": "treeDataProvider",
+            "propertyProvider": "treePropertyProvider",
+            "columnProvider": "treeColumnProvider",
+            "enableArrangeMenu": true,
+            "addIconColumn": false,
+            "gridOptions": {
+                "useStaticFirstCol": true,
+                "enableExpandAndPaginationInEdit": true,
+                "enableSorting": true,
+                "isFilteringEnabled": true
+            }
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "columnArrange",
+            "action": "doArrangeEvent",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            },
+            "condition": "name === 'variabilityExplorerModulesGrid'"
+        },
+        {
+            "eventId": "Pca0ConfigurationModuleTree.setSelection",
+            "action": "setSelection",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "Pca0ConfigurationModuleTree.processPartialErrors",
+            "action": "processPartialErrors",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "Pca0ConfigurationModuleTree.addNewModuleToGrid",
+            "action": "addNewModuleToGrid",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "Pca0ConfigurationModuleTree.deleteSingleModule",
+            "message": "Pca0DeleteModulesConfirmationMessageForSingle",
+            "cacheEventData": true
+        },
+        {
+            "eventId": "Pca0ConfigurationModuleTree.deleteMultipleModules",
+            "message": "Pca0DeleteModulesConfirmationMessageForMultiple",
+            "cacheEventData": true
+        },
+        {
+            "eventId": "Pca0ConfigurationModuleTree.deleteSingleModulewithChildren",
+            "message": "Pca0DeleteModulesConfirmationMessageForSingleModuleWithChildren",
+            "cacheEventData": true
+        }
+    ],
+    "functions": {
+        "populateConfigContext": {
+            "functionName": "populateConfigContext",
+            "parameters": [
+                "{{data}}"
+            ]
+        },
+        "populateParentNode": {
+            "functionName": "populateParentNode",
+            "parameters": [
+                "{{data}}"
+            ]
+        },
+        "populateRequestType": {
+            "functionName": "populateRequestType",
+            "parameters": [
+                "{{data}}"
+            ]
+        },
+        "getConfigPerspectivePolicy": {
+            "functionName": "getConfigPerspectivePolicy"
+        },
+        "getConfigPerspectiveFromGetProperties": {
+            "functionName": "getConfigPerspectiveFromServerResponse",
+            "parameters": [
+                "getProperties"
+            ]
+        },
+        "getConfigPerspectiveFromSetProperties": {
+            "functionName": "getConfigPerspectiveFromServerResponse",
+            "parameters": [
+                "setProperties"
+            ]
+        },
+        "getObjectsForDelete": {
+            "functionName": "convertToArray",
+            "parameters": [
+                "{{data.eventData.selectedObjects}}"
+            ]
+        },
+        "getModulesFromResponse": {
+            "functionName": "getModulesFromResponse"
+        },
+        "postResetFunction": {
+            "functionName": "postResetFunction",
+            "parameters": [
+                "{{data.dataProviders.treeDataProvider.columnConfig}}"
+            ]
+        }
+    },
+    "lifecycleHooks": {
+        "onUpdate": [
+            {
+                "action": "plTableClientRefresh",
+                "observers": [
+                    "props.subPanelContext.pwaSelectionModel.multiSelectEnabled"
+                ]
+            }
+        ]
+    },
+    "i18n": {
+        "showNoModulesTitle": [
+            "ConfiguratorExplorerMessages"
+        ],
+        "confirmationToRemoveModuleWithChildren": [
+            "ConfiguratorExplorerMessages"
+        ],
+        "singleObjDeleteConfirmationMessage": [
+            "ZeroCompileCommandMessages"
+        ],
+        "confirmationToRemoveMultipleModules": [
+            "ConfiguratorExplorerMessages"
+        ],
+        "cancel": [
+            "ZeroCompileCommandMessages"
+        ],
+        "delete": [
+            "ZeroCompileCommandMessages"
+        ]
+    },
+    "conditions": {
+        "showNoModules": {
+            "expression": "data.isModulesVisible !== undefined && !data.isModulesVisible"
+        },
+        "isModulePerspectiveUpdateRequired": {
+            "expression": "!ctx.ConfiguratorCtx.modulePerspective"
+        }
+    },
+    "messages": {
+        "Pca0DeleteModulesConfirmationMessageForSingle": {
+            "messageType": "WARNING",
+            "messageText": "{{i18n.singleObjDeleteConfirmationMessage}}",
+            "messageTextParams": [
+                "{{data.eventData.selectedName}}"
+            ],
+            "navigationOptions": [ {
+                    "option": "Cancel",
+                    "text": "{{i18n.cancel}}"
+                },
+                {
+                    "option": "Delete",
+                    "text": "{{i18n.delete}}",
+                    "action": "Pca0DeleteModulesAction"
+                }
+            ]
+        },
+        "Pca0DeleteModulesConfirmationMessageForSingleModuleWithChildren": {
+            "messageType": "WARNING",
+            "messageText": "{{i18n.confirmationToRemoveModuleWithChildren}}",
+            "messageTextParams": [
+                "{{data.eventData.selectedName}}"
+            ],
+            "navigationOptions": [ {
+                    "option": "Cancel",
+                    "text": "{{i18n.cancel}}"
+                },
+                {
+                    "option": "Delete",
+                    "text": "{{i18n.delete}}",
+                    "action": "Pca0DeleteModulesAction"
+                }
+            ]
+        },
+        "Pca0DeleteModulesConfirmationMessageForMultiple": {
+            "messageType": "WARNING",
+            "messageText": "{{i18n.confirmationToRemoveMultipleModules}}",
+            "messageTextParams": [
+                "{{data.eventData.selectionCount}}"
+            ],
+            "navigationOptions": [ {
+                    "option": "Cancel",
+                    "text": "{{i18n.cancel}}"
+                },
+                {
+                    "option": "Delete",
+                    "text": "{{i18n.delete}}",
+                    "action": "Pca0DeleteModulesAction"
+                }
+            ]
+        }
+    }
+}

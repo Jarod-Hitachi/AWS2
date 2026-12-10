@@ -1,0 +1,81 @@
+{
+    "schemaVersion": "1.0.0",
+    "imports": [],
+    "data": {
+        "icon": {
+            "dbValue": "graEmptyReportFaded128"
+        }
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "actions": {
+        "loadPanel": {
+            "actionType": "batchJob",
+            "steps": [ {
+                "action": "openSearchDataDialog",
+                "condition": "!conditions.nullSearchCriteria && conditions.summaryReport"
+            },{
+                "action": "openSearchItemDialog",
+                "condition": "!conditions.nullSearchCriteria && !conditions.summaryReport"
+            } ]
+        },
+        "openSearchDataDialog": {
+            "actionType": "JSFunctionAsync",
+            "deps": "js/command.service",
+            "method": "executeCommandIfVisibleAndEnabled",
+            "inputData": {
+                "commandId": "Rb0ConfigureSearch",
+                "commandContext": {
+                    "reportsState": "{{subPanelContext.provider.reportsState}}"
+                },
+                "runActionWithViewModel": "{{parameters.commandActionExecutor.runActionWithViewModel}}"
+            }
+        },
+        "openSearchItemDialog": {
+            "actionType": "JSFunctionAsync",
+            "deps": "js/command.service",
+            "method": "executeCommandIfVisibleAndEnabled",
+            "inputData": {
+                "commandId": "Rb0ConfigureItemSearch",
+                "commandContext": {
+                    "reportsState": "{{subPanelContext.provider.reportsState}}"
+                },
+                "runActionWithViewModel": "{{parameters.commandActionExecutor.runActionWithViewModel}}"
+            }
+        }
+    },
+    "functions": {
+    },
+    "lifecycleHooks": {
+        "onMount": "loadPanel"
+    },
+    "conditions": {
+        "nullSearchCriteria":{
+            "expression": "ctx.state.params.searchCriteria || ctx.state.params.reportId"
+        },
+        "summaryReport":{
+            "expression": "ctx.state.params.reportType === '4'"
+        }
+    },
+    "i18n": {
+        "noChartData": [ "ReportChartMessages" ],
+        "dataTabName": [
+            "ReportChartMessages"
+        ],
+        "searchItemContext":[
+            "ReportChartMessages"
+        ],
+        "searchItem":[
+            "ReportChartMessages"
+        ],
+        "searchDataContext":[
+            "ReportChartMessages"
+        ],
+        "noItemAvailable":[
+            "ReportChartMessages"
+        ]
+    }
+}

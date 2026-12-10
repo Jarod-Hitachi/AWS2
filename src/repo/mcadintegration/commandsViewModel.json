@@ -1,0 +1,3974 @@
+{
+  "commands": {
+    "cmdOpenInIPEMOneStep": {
+      "iconId": "cmdOpenInHostApplication",
+      "isGroup": false,
+      "title": "{{i18n.Awp0OpenInIPEMTitle}}",
+      "description": "{{i18n.Awp0OpenInIPEMDesc}}"
+    },
+    "cmdOpenInSEECOneStep": {
+      "iconId": "cmdOpenInHostApplication",
+      "isGroup": false,
+      "title": "{{i18n.Awp0OpenInSEECTitle}}",
+      "description": "{{i18n.Awp0OpenInSEECDesc}}"
+    },
+    "cmdOpenInSWIMOneStep": {
+      "iconId": "cmdOpenInHostApplication",
+      "isGroup": false,
+      "title": "{{i18n.Awp0OpenInSWIMTitle}}",
+      "description": "{{i18n.Awp0OpenInSWIMDesc}}"
+    },
+    "cmdOpenInTcAAOneStep": {
+      "iconId": "cmdOpenInHostApplication",
+      "isGroup": false,
+      "title": "{{i18n.Awp0OpenInTcAATitle}}",
+      "description": "{{i18n.Awp0OpenInTcAADesc}}"
+    },
+    "cmdOpenInTcAIOneStep": {
+      "iconId": "cmdOpenInHostApplication",
+      "isGroup": false,
+      "title": "{{i18n.Awp0OpenInTcAITitle}}",
+      "description": "{{i18n.Awp0OpenInTcAIDesc}}"
+    },
+    "cmdOpenInTcICOneStep": {
+      "iconId": "cmdOpenInHostApplication",
+      "isGroup": false,
+      "title": "{{i18n.Awp0OpenInTcICTitle}}",
+      "description": "{{i18n.Awp0OpenInTcICDesc}}"
+    },
+    "cmdOpenInTcISCOneStep": {
+      "iconId": "cmdOpenInHostApplication",
+      "isGroup": false,
+      "title": "{{i18n.Awp0OpenInTcISCTitle}}",
+      "description": "{{i18n.Awp0OpenInTcISCDesc}}"
+    },
+    "Awp0OpenInIPEM": {
+      "iconId": "cmdOpen",
+      "title": "{{i18n.Awp0OpenInIPEMTitle}}",
+      "description": "{{i18n.Awp0OpenInIPEMDesc}}"
+    },
+    "Awp0OpenInSEEC": {
+      "iconId": "cmdOpen",
+      "title": "{{i18n.Awp0OpenInSEECTitle}}",
+      "description": "{{i18n.Awp0OpenInSEECDesc}}"
+    },
+    "Awp0OpenInSESE": {
+      "iconId": "cmdOpen",
+      "title": "{{i18n.Awp0OpenInSESETitle}}",
+      "description": "{{i18n.Awp0OpenInSESEDesc}}"
+    },
+    "Awp0OpenInSWIM": {
+      "iconId": "cmdOpen",
+      "title": "{{i18n.Awp0OpenInSWIMTitle}}",
+      "description": "{{i18n.Awp0OpenInSWIMDesc}}"
+    },
+    "Awp0OpenInTcAA": {
+      "iconId": "cmdOpen",
+      "title": "{{i18n.Awp0OpenInTcAATitle}}",
+      "description": "{{i18n.Awp0OpenInTcAADesc}}"
+    },
+    "Awp0OpenInTcAI": {
+      "iconId": "cmdOpen",
+      "title": "{{i18n.Awp0OpenInTcAITitle}}",
+      "description": "{{i18n.Awp0OpenInTcAIDesc}}"
+    },
+    "Awp0OpenInTcIC": {
+      "iconId": "cmdOpen",
+      "title": "{{i18n.Awp0OpenInTcICTitle}}",
+      "description": "{{i18n.Awp0OpenInTcICDesc}}"
+    },
+    "Awp0OpenInTcISC": {
+      "iconId": "cmdOpen",
+      "title": "{{i18n.Awp0OpenInTcISCTitle}}",
+      "description": "{{i18n.Awp0OpenInTcISCDesc}}"
+    },
+    "Awp0AddToAssm": {
+      "iconId": "cmdOpen",
+      "title": "{{i18n.Awp0AddToAssmTitle}}",
+      "description": "{{i18n.Awp0AddToAssmDesc}}"
+    },
+    "Awp0OpenInSEIL": {
+      "iconId": "cmdOpen",
+      "title": "{{i18n.Awp0OpenInSEILTitle}}",
+      "description": "{{i18n.Awp0OpenInSEILDesc}}"
+    },
+    "Awp0OpenIn3DPUB": {
+      "iconId": "cmdOpen",
+      "title": "{{i18n.Awp0OpenIn3DPUBTitle}}",
+      "description": "{{i18n.Awp0OpenIn3DPUBDesc}}"
+    }
+  },
+  "commandHandlers": {
+    "Awp0OpenHostedHandlerForSupportedMCADIntegrations": {
+      "id": "Awp0OpenHosted",
+      "action": "Awp0OpenHostedAction",
+      "activeWhen": {
+        "condition": "conditions.isCurrentHostSupported"
+      },
+      "visibleWhen": false
+    },
+    "Awp0AddComponentHostedHandlerForSupportedMCADIntegrations": {
+      "id": "Awp0AddComponentHosted",
+      "action": "Awp0AddComponentHostedAction",
+      "activeWhen": {
+        "condition": "conditions.isCurrentHostSupported"
+      },
+      "visibleWhen": false
+    },
+    "Awp0AddComponentCommandHandler": {
+      "id": "Awp0AddToAssm",
+      "action": "addComponentToAssembly",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.mcadAddComponentCommandVisibility"
+      }
+    },
+    "Awp0OpenInIPEMStandAloneNonAceModeCommandHandler": {
+      "id": "Awp0OpenInIPEM",
+      "action": "openInIPEMStandaloneNonAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInIPEMStandAloneNonAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInIPEMStandAloneNonAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInIPEMStandAloneAceModeCommandHandler": {
+      "id": "Awp0OpenInIPEM",
+      "action": "openInIPEMStandaloneAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInIPEMStandAloneAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInIPEMStandAloneAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInIPEMHostedNonAceModeCommandHandler": {
+      "id": "Awp0OpenInIPEM",
+      "action": "openInIPEMHostedNonAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInIPEMHostedNonAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInIPEMHostedNonAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInIPEMHostedAceModeCommandHandler": {
+      "id": "Awp0OpenInIPEM",
+      "action": "openInIPEMHostedAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInIPEMHostedAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInIPEMHostedAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInIPEMHostedOneStepNonAceModeCommandHandler": {
+      "id": "cmdOpenInIPEMOneStep",
+      "action": "openInIPEMHostedNonAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInIPEMHostedNonAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInIPEMHostedNonAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInIPEMHostedOneStepAceModeCommandHandler": {
+      "id": "cmdOpenInIPEMOneStep",
+      "action": "openInIPEMHostedAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInIPEMHostedAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInIPEMHostedAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInSEECStandAloneNonAceModeCommandHandler": {
+      "id": "Awp0OpenInSEEC",
+      "action": "openInSEECStandaloneNonAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInSEECStandAloneNonAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInSEECStandAloneNonAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInSEECStandAloneAceModeCommandHandler": {
+      "id": "Awp0OpenInSEEC",
+      "action": "openInSEECStandaloneAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInSEECStandAloneAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInSEECStandAloneAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInSESEStandAloneNonAceModeCommandHandler": {
+      "id": "Awp0OpenInSESE",
+      "action": "openInSESEStandaloneNonAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInSESEStandAloneNonAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInSESEStandAloneNonAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInSESEStandAloneAceModeCommandHandler": {
+      "id": "Awp0OpenInSESE",
+      "action": "openInSESEStandaloneAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInSESEStandAloneAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInSESEStandAloneAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInSEECHostedNonAceModeCommandHandler": {
+      "id": "Awp0OpenInSEEC",
+      "action": "openInSEECHostedNonAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInSEECHostedNonAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInSEECHostedNonAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInSEECHostedAceModeCommandHandler": {
+      "id": "Awp0OpenInSEEC",
+      "action": "openInSEECHostedAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInSEECHostedAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInSEECHostedAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInSESEHostedNonAceModeCommandHandler": {
+      "id": "Awp0OpenInSESE",
+      "action": "openInSESEHostedNonAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInSESEHostedNonAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInSESEHostedNonAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInSESEHostedAceModeCommandHandler": {
+      "id": "Awp0OpenInSESE",
+      "action": "openInSESEHostedAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInSESEHostedAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInSESEHostedAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInSEECHostedOneStepNonAceModeCommandHandler": {
+      "id": "cmdOpenInSEECOneStep",
+      "action": "openInSEECHostedNonAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInSEECHostedNonAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInSEECHostedNonAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInSEECHostedOneStepAceModeCommandHandler": {
+      "id": "cmdOpenInSEECOneStep",
+      "action": "openInSEECHostedAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInSEECHostedAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInSEECHostedAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInSWIMStandAloneNonAceModeCommandHandler": {
+      "id": "Awp0OpenInSWIM",
+      "action": "openInSWIMStandaloneNonAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInSWIMStandAloneNonAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInSWIMStandAloneNonAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInSWIMStandAloneAceModeCommandHandler": {
+      "id": "Awp0OpenInSWIM",
+      "action": "openInSWIMStandaloneAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInSWIMStandAloneAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInSWIMStandAloneAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInSWIMHostedNonAceModeCommandHandler": {
+      "id": "Awp0OpenInSWIM",
+      "action": "openInSWIMHostedNonAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInSWIMHostedNonAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInSWIMHostedNonAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInSWIMHostedAceModeCommandHandler": {
+      "id": "Awp0OpenInSWIM",
+      "action": "openInSWIMHostedAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInSWIMHostedAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInSWIMHostedAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInSWIMHostedOneStepNonAceModeCommandHandler": {
+      "id": "cmdOpenInSWIMOneStep",
+      "action": "openInSWIMHostedNonAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInSWIMHostedNonAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInSWIMHostedNonAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInSWIMHostedOneStepAceModeCommandHandler": {
+      "id": "cmdOpenInSWIMOneStep",
+      "action": "openInSWIMHostedAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInSWIMHostedAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInSWIMHostedAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInTcAAStandAloneNonAceModeCommandHandler": {
+      "id": "Awp0OpenInTcAA",
+      "action": "openInTCAAStandaloneNonAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInTcAAStandAloneNonAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInTcAAStandAloneNonAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInTcAAStandAloneAceModeCommandHandler": {
+      "id": "Awp0OpenInTcAA",
+      "action": "openInTCAAStandaloneAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInTcAAStandAloneAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInTcAAStandAloneAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInTcAAHostedNonAceModeCommandHandler": {
+      "id": "Awp0OpenInTcAA",
+      "action": "openInTCAAHostedNonAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInTcAAHostedNonAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInTcAAHostedNonAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInTcAAHostedAceModeCommandHandler": {
+      "id": "Awp0OpenInTcAA",
+      "action": "openInTCAAHostedAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInTcAAHostedAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInTcAAHostedAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInTcAAHostedOneStepNonAceModeCommandHandler": {
+      "id": "cmdOpenInTcAAOneStep",
+      "action": "openInTCAAHostedNonAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInTcAAHostedNonAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInTcAAHostedNonAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInTcAAHostedOneStepAceModeCommandHandler": {
+      "id": "cmdOpenInTcAAOneStep",
+      "action": "openInTCAAHostedAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInTcAAHostedAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInTcAAHostedAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInTcAIStandAloneNonAceModeCommandHandler": {
+      "id": "Awp0OpenInTcAI",
+      "action": "openInTCAIStandaloneNonAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInTcAIStandAloneNonAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInTcAIStandAloneNonAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInTcAIStandAloneAceModeCommandHandler": {
+      "id": "Awp0OpenInTcAI",
+      "action": "openInTCAIStandaloneAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInTcAIStandAloneAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInTcAIStandAloneAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInTcAIHostedNonAceModeCommandHandler": {
+      "id": "Awp0OpenInTcAI",
+      "action": "openInTCAIHostedNonAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInTcAIHostedNonAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInTcAIHostedNonAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInTcAIHostedAceModeCommandHandler": {
+      "id": "Awp0OpenInTcAI",
+      "action": "openInTCAIHostedAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInTcAIHostedAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInTcAIHostedAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInTcAIHostedOneStepNonAceModeCommandHandler": {
+      "id": "cmdOpenInTcAIOneStep",
+      "action": "openInTCAIHostedNonAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInTcAIHostedNonAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInTcAIHostedNonAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInTcAIHostedOneStepAceModeCommandHandler": {
+      "id": "cmdOpenInTcAIOneStep",
+      "action": "openInTCAIHostedAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInTcAIHostedAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInTcAIHostedAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInTcICStandAloneNonAceModeCommandHandler": {
+      "id": "Awp0OpenInTcIC",
+      "action": "openInTCICStandaloneNonAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInTcICStandAloneNonAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInTcICStandAloneNonAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInTcICStandAloneAceModeCommandHandler": {
+      "id": "Awp0OpenInTcIC",
+      "action": "openInTCICStandaloneAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInTcICStandAloneAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInTcICStandAloneAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInTcICHostedNonAceModeCommandHandler": {
+      "id": "Awp0OpenInTcIC",
+      "action": "openInTCICHostedNonAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInTcICHostedNonAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInTcICHostedNonAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInTcICHostedAceModeCommandHandler": {
+      "id": "Awp0OpenInTcIC",
+      "action": "openInTCICHostedAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInTcICHostedAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInTcICHostedAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInTcICHostedOneStepNonAceModeCommandHandler": {
+      "id": "cmdOpenInTcICOneStep",
+      "action": "openInTCICHostedNonAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInTcICHostedNonAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInTcICHostedNonAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInTcICHostedOneStepAceModeCommandHandler": {
+      "id": "cmdOpenInTcICOneStep",
+      "action": "openInTCICHostedAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInTcICHostedAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInTcICHostedAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInTcISCStandAloneNonAceModeCommandHandler": {
+      "id": "Awp0OpenInTcISC",
+      "action": "openInTCISCStandaloneNonAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInTcISCStandAloneNonAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInTcISCStandAloneNonAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInTcISCStandAloneAceModeCommandHandler": {
+      "id": "Awp0OpenInTcISC",
+      "action": "openInTCISCStandaloneAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInTcISCStandAloneAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInTcISCStandAloneAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInTcISCHostedNonAceModeCommandHandler": {
+      "id": "Awp0OpenInTcISC",
+      "action": "openInTCISCHostedNonAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInTcISCHostedNonAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInTcISCHostedNonAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInTcISCHostedAceModeCommandHandler": {
+      "id": "Awp0OpenInTcISC",
+      "action": "openInTCISCHostedAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInTcISCHostedAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInTcISCHostedAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInTcISCHostedOneStepNonAceModeCommandHandler": {
+      "id": "cmdOpenInTcISCOneStep",
+      "action": "openInTCISCHostedNonAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInTcISCHostedNonAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInTcISCHostedNonAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInTcISCHostedOneStepAceModeCommandHandler": {
+      "id": "cmdOpenInTcISCOneStep",
+      "action": "openInTCISCHostedAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInTcISCHostedAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInTcISCHostedAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInSEILStandAloneNonAceModeCommandHandler": {
+      "id": "Awp0OpenInSEIL",
+      "action": "openInSEILStandaloneNonAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInSEILStandAloneNonAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInSEILStandAloneNonAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenInSEILStandAloneAceModeCommandHandler": {
+      "id": "Awp0OpenInSEIL",
+      "action": "openInSEILStandaloneAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenInSEILStandAloneAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenInSEILStandAloneAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenIn3DPUBStandAloneNonAceModeCommandHandler": {
+      "id": "Awp0OpenIn3DPUB",
+      "action": "openIn3DPUBStandaloneNonAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenIn3DPUBStandAloneNonAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenIn3DPUBStandAloneNonAceModeCommandCondition"
+      }
+    },
+    "Awp0OpenIn3DPUBStandAloneAceModeCommandHandler": {
+      "id": "Awp0OpenIn3DPUB",
+      "action": "openIn3DPUBStandaloneAceMode",
+      "activeWhen": {
+        "condition": "conditions.Awp0OpenIn3DPUBStandAloneAceModeCommandCondition"
+      },
+      "visibleWhen": {
+        "condition": "conditions.Awp0OpenIn3DPUBStandAloneAceModeCommandCondition"
+      }
+    }
+  },
+  "commandPlacements": {
+    "cmdOpenInIPEMOneStep": {
+      "id": "cmdOpenInIPEMOneStep",
+      "uiAnchor": "aw_rightWall",
+      "priority": 500
+    },
+    "cmdOpenInIPEMOneStep_workarea": {
+      "id": "cmdOpenInIPEMOneStep",
+      "uiAnchor": "aw_workarea_toolbar",
+      "relativeTo": "Awp0OpenGroup",
+      "showTitle": "never"
+    },
+    "cmdOpenInSEECOneStep": {
+      "id": "cmdOpenInSEECOneStep",
+      "uiAnchor": "aw_rightWall",
+      "priority": 500
+    },
+    "cmdOpenInSEECOneStep_workarea": {
+      "id": "cmdOpenInSEECOneStep",
+      "uiAnchor": "aw_workarea_toolbar",
+      "relativeTo": "Awp0OpenGroup",
+      "showTitle": "never"
+    },
+    "cmdOpenInSWIMOneStep": {
+      "id": "cmdOpenInSWIMOneStep",
+      "uiAnchor": "aw_rightWall",
+      "priority": 500
+    },
+    "cmdOpenInSWIMOneStep_workarea": {
+      "id": "cmdOpenInSWIMOneStep",
+      "uiAnchor": "aw_workarea_toolbar",
+      "relativeTo": "Awp0OpenGroup",
+      "showTitle": "never"
+    },
+    "cmdOpenInTcAAOneStep": {
+      "id": "cmdOpenInTcAAOneStep",
+      "uiAnchor": "aw_rightWall",
+      "priority": 500
+    },
+    "cmdOpenInTcAAOneStep_workarea": {
+      "id": "cmdOpenInTcAAOneStep",
+      "uiAnchor": "aw_workarea_toolbar",
+      "relativeTo": "Awp0OpenGroup",
+      "showTitle": "never"
+    },
+    "cmdOpenInTcAIOneStep": {
+      "id": "cmdOpenInTcAIOneStep",
+      "uiAnchor": "aw_rightWall",
+      "priority": 500
+    },
+    "cmdOpenInTcAIOneStep_workarea": {
+      "id": "cmdOpenInTcAIOneStep",
+      "uiAnchor": "aw_workarea_toolbar",
+      "relativeTo": "Awp0OpenGroup",
+      "showTitle": "never"
+    },
+    "cmdOpenInTcICOneStep": {
+      "id": "cmdOpenInTcICOneStep",
+      "uiAnchor": "aw_rightWall",
+      "priority": 500
+    },
+    "cmdOpenInTcICOneStep_workarea": {
+      "id": "cmdOpenInTcICOneStep",
+      "uiAnchor": "aw_workarea_toolbar",
+      "relativeTo": "Awp0OpenGroup",
+      "showTitle": "never"
+    },
+    "cmdOpenInTcISCOneStep": {
+      "id": "cmdOpenInTcISCOneStep",
+      "uiAnchor": "aw_rightWall",
+      "priority": 500
+    },
+    "cmdOpenInTcISCOneStep_workarea": {
+      "id": "cmdOpenInTcISCOneStep",
+      "uiAnchor": "aw_workarea_toolbar",
+      "relativeTo": "Awp0OpenGroup",
+      "showTitle": "never"
+    },
+    "Awp0OpenInIPEMGroupCommand-classic": {
+      "id": "Awp0OpenInIPEM",
+      "uiAnchor": "aw_oneStep",
+      "priority": 8,
+      "parentGroupId": "Awp0OpenGroup"
+    },
+    "Awp0OpenInIPEMGroupCommand": {
+      "id": "Awp0OpenInIPEM",
+      "uiAnchor": "aw_rightWall",
+      "priority": 90,
+      "parentGroupId": "Awp0OpenGroup"
+    },
+    "Awp0OpenInSEECGroupCommand-classic": {
+      "id": "Awp0OpenInSEEC",
+      "uiAnchor": "aw_oneStep",
+      "priority": 9,
+      "parentGroupId": "Awp0OpenGroup"
+    },
+    "Awp0OpenInSEECGroupCommand": {
+      "id": "Awp0OpenInSEEC",
+      "uiAnchor": "aw_rightWall",
+      "priority": 240,
+      "parentGroupId": "Awp0OpenGroup"
+    },
+    "Awp0OpenInSEILGroupCommand": {
+      "id": "Awp0OpenInSEIL",
+      "uiAnchor": "aw_rightWall",
+      "priority": 241,
+      "parentGroupId": "Awp0OpenGroup"
+    },
+    "Awp0OpenIn3DPUBGroupCommand": {
+      "id": "Awp0OpenIn3DPUB",
+      "uiAnchor": "aw_rightWall",
+      "priority": 242,
+      "parentGroupId": "Awp0OpenGroup"
+    },
+    "Awp0OpenInSWIMGroupCommand-classic": {
+      "id": "Awp0OpenInSWIM",
+      "uiAnchor": "aw_oneStep",
+      "priority": 10,
+      "parentGroupId": "Awp0OpenGroup"
+    },
+    "Awp0OpenInSWIMGroupCommand": {
+      "id": "Awp0OpenInSWIM",
+      "uiAnchor": "aw_rightWall",
+      "priority": 260,
+      "parentGroupId": "Awp0OpenGroup"
+    },
+    "Awp0OpenInTcAAGroupCommand-classic": {
+      "id": "Awp0OpenInTcAA",
+      "uiAnchor": "aw_oneStep",
+      "priority": 11,
+      "parentGroupId": "Awp0OpenGroup"
+    },
+    "Awp0OpenInTcAAGroupCommand": {
+      "id": "Awp0OpenInTcAA",
+      "uiAnchor": "aw_rightWall",
+      "priority": 50,
+      "parentGroupId": "Awp0OpenGroup"
+    },
+    "Awp0OpenInTcAIGroupCommand-classic": {
+      "id": "Awp0OpenInTcAI",
+      "uiAnchor": "aw_oneStep",
+      "priority": 12,
+      "parentGroupId": "Awp0OpenGroup"
+    },
+    "Awp0OpenInTcAIGroupCommand": {
+      "id": "Awp0OpenInTcAI",
+      "uiAnchor": "aw_rightWall",
+      "priority": 110,
+      "parentGroupId": "Awp0OpenGroup"
+    },
+    "Awp0OpenInTcICGroupCommand-classic": {
+      "id": "Awp0OpenInTcIC",
+      "uiAnchor": "aw_oneStep",
+      "priority": 13,
+      "parentGroupId": "Awp0OpenGroup"
+    },
+    "Awp0OpenInTcICGroupCommand": {
+      "id": "Awp0OpenInTcIC",
+      "uiAnchor": "aw_rightWall",
+      "priority": 70,
+      "parentGroupId": "Awp0OpenGroup"
+    },
+    "Awp0OpenInSESEGroupCommand": {
+      "id": "Awp0OpenInSESE",
+      "uiAnchor": "aw_rightWall",
+      "priority": 243,
+      "parentGroupId": "Awp0OpenGroup"
+    },
+    "Awp0OpenInTcISCGroupCommand-classic": {
+      "id": "Awp0OpenInTcISC",
+      "uiAnchor": "aw_oneStep",
+      "priority": 14,
+      "parentGroupId": "Awp0OpenGroup"
+    },
+    "Awp0OpenInTcISCGroupCommand": {
+      "id": "Awp0OpenInTcISC",
+      "uiAnchor": "aw_rightWall",
+      "priority": 220,
+      "parentGroupId": "Awp0OpenGroup"
+    },
+    "Awp0AddToAssmGroupCommand-classic": {
+      "id": "Awp0AddToAssm",
+      "uiAnchor": "aw_oneStep",
+      "priority": 15,
+      "parentGroupId": "Awp0OpenGroup"
+    },
+    "Awp0AddToAssmGroupCommand": {
+      "id": "Awp0AddToAssm",
+      "uiAnchor": "aw_rightWall",
+      "priority": 190,
+      "parentGroupId": "Awp0OpenGroup"
+    }
+  },
+  "actions": {
+    "openInHostAction": {
+      "actionType": "Event",
+      "method": "Event",
+      "inputData": {
+        "events": [
+          {
+            "name": "openInHostHandler.openInHostEvent"
+          }
+        ]
+      }
+    },
+    "addComponentToAssembly": {
+      "actionType": "JSFunction",
+      "method": "addComponentToAssembly",
+      "deps": "js/mcadHostOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}"
+      }
+    },
+    "openInIPEMStandaloneNonAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInStandaloneMCADAppInNonAceMode",
+      "deps": "js/mcadStandaloneOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "IPEM",
+        "openSupportedTypes": "{{ctx.preferences.AWC_IPEM_OpenSupportedTypes}}"
+      }
+    },
+    "openInIPEMStandaloneAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInStandaloneMCADAppInAceMode",
+      "deps": "js/mcadStandaloneOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "IPEM",
+        "openSupportedTypes": "{{ctx.preferences.AWC_IPEM_OpenSupportedTypes}}",
+        "topElement": {
+          "$adapt": "{{commandContext.occContext.topElement}}"
+        }
+      }
+    },
+    "openInIPEMHostedNonAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInHostNonAceMode",
+      "deps": "js/mcadHostOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "IPEM",
+        "openSupportedTypes": "{{ctx.preferences.AWC_IPEM_OpenSupportedTypes}}"
+      }
+    },
+    "openInIPEMHostedAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInHostAceMode",
+      "deps": "js/mcadHostOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "IPEM",
+        "openSupportedTypes": "{{ctx.preferences.AWC_IPEM_OpenSupportedTypes}}",
+        "topElement": {
+          "$adapt": "{{commandContext.occContext.topElement}}"
+        }
+      }
+    },
+    "openInSEECStandaloneNonAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInStandaloneMCADAppInNonAceMode",
+      "deps": "js/mcadStandaloneOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "SEEC",
+        "openSupportedTypes": "{{ctx.preferences.AWC_SEEC_OpenSupportedTypes}}"
+      }
+    },
+    "openInSEECStandaloneAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInStandaloneMCADAppInAceMode",
+      "deps": "js/mcadStandaloneOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "SEEC",
+        "openSupportedTypes": "{{ctx.preferences.AWC_SEEC_OpenSupportedTypes}}",
+        "topElement": {
+          "$adapt": "{{commandContext.occContext.topElement}}"
+        }
+      }
+    },
+    "openInSESEStandaloneNonAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInStandaloneMCADAppInNonAceMode",
+      "deps": "js/mcadStandaloneOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "SESE",
+        "openSupportedTypes": "{{ctx.preferences.AWC_SEEC_SESEOpenSupportedTypes}}"
+      }
+    },
+    "openInSESEStandaloneAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInStandaloneMCADAppInAceMode",
+      "deps": "js/mcadStandaloneOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "SESE",
+        "openSupportedTypes": "{{ctx.preferences.AWC_SEEC_SESEOpenSupportedTypes}}",
+        "topElement": {
+          "$adapt": "{{commandContext.occContext.topElement}}"
+        }
+      }
+    },
+    "openInSESEHostedNonAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInHostNonAceMode",
+      "deps": "js/mcadHostOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "SESE",
+        "openSupportedTypes": "{{ctx.preferences.AWC_SEEC_SESEOpenSupportedTypes}}"
+      }
+    },
+    "openInSESEHostedAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInHostAceMode",
+      "deps": "js/mcadHostOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "SESE",
+        "openSupportedTypes": "{{ctx.preferences.AWC_SEEC_SESEOpenSupportedTypes}}",
+        "topElement": {
+          "$adapt": "{{commandContext.occContext.topElement}}"
+        }
+      }
+    },
+    "openInSEECHostedNonAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInHostNonAceMode",
+      "deps": "js/mcadHostOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "SEEC",
+        "openSupportedTypes": "{{ctx.preferences.AWC_SEEC_OpenSupportedTypes}}"
+      }
+    },
+    "openInSEECHostedAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInHostAceMode",
+      "deps": "js/mcadHostOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "SEEC",
+        "openSupportedTypes": "{{ctx.preferences.AWC_SEEC_OpenSupportedTypes}}",
+        "topElement": {
+          "$adapt": "{{commandContext.occContext.topElement}}"
+        }
+      }
+    },
+    "openInSWIMStandaloneNonAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInStandaloneMCADAppInNonAceMode",
+      "deps": "js/mcadStandaloneOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "SWIM",
+        "openSupportedTypes": "{{ctx.preferences.AWC_SWIM_OpenSupportedTypes}}"
+      }
+    },
+    "openInSWIMStandaloneAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInStandaloneMCADAppInAceMode",
+      "deps": "js/mcadStandaloneOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "SWIM",
+        "openSupportedTypes": "{{ctx.preferences.AWC_SWIM_OpenSupportedTypes}}",
+        "topElement": {
+          "$adapt": "{{commandContext.occContext.topElement}}"
+        }
+      }
+    },
+    "openInSWIMHostedNonAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInHostNonAceMode",
+      "deps": "js/mcadHostOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "SWIM",
+        "openSupportedTypes": "{{ctx.preferences.AWC_SWIM_OpenSupportedTypes}}"
+      }
+    },
+    "openInSWIMHostedAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInHostAceMode",
+      "deps": "js/mcadHostOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "SWIM",
+        "openSupportedTypes": "{{ctx.preferences.AWC_SWIM_OpenSupportedTypes}}",
+        "topElement": {
+          "$adapt": "{{commandContext.occContext.topElement}}"
+        }
+      }
+    },
+    "openInTCAAStandaloneNonAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInStandaloneMCADAppInNonAceMode",
+      "deps": "js/mcadStandaloneOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "TCAA",
+        "openSupportedTypes": "{{ctx.preferences.AWC_TCAA_OpenSupportedTypes}}"
+      }
+    },
+    "openInTCAAStandaloneAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInStandaloneMCADAppInAceMode",
+      "deps": "js/mcadStandaloneOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "TCAA",
+        "openSupportedTypes": "{{ctx.preferences.AWC_TCAA_OpenSupportedTypes}}",
+        "topElement": {
+          "$adapt": "{{commandContext.occContext.topElement}}"
+        }
+      }
+    },
+    "openInTCAAHostedNonAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInHostNonAceMode",
+      "deps": "js/mcadHostOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "TCAA",
+        "openSupportedTypes": "{{ctx.preferences.AWC_TCAA_OpenSupportedTypes}}"
+      }
+    },
+    "openInTCAAHostedAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInHostAceMode",
+      "deps": "js/mcadHostOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "TCAA",
+        "openSupportedTypes": "{{ctx.preferences.AWC_TCAA_OpenSupportedTypes}}",
+        "topElement": {
+          "$adapt": "{{commandContext.occContext.topElement}}"
+        }
+      }
+    },
+    "openInTCAIStandaloneNonAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInStandaloneMCADAppInNonAceMode",
+      "deps": "js/mcadStandaloneOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "TCAI",
+        "openSupportedTypes": "{{ctx.preferences.AWC_TCAI_OpenSupportedTypes}}"
+      }
+    },
+    "openInTCAIStandaloneAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInStandaloneMCADAppInAceMode",
+      "deps": "js/mcadStandaloneOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "TCAI",
+        "openSupportedTypes": "{{ctx.preferences.AWC_TCAI_OpenSupportedTypes}}",
+        "topElement": {
+          "$adapt": "{{commandContext.occContext.topElement}}"
+        }
+      }
+    },
+    "openInTCAIHostedNonAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInHostNonAceMode",
+      "deps": "js/mcadHostOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "TCAI",
+        "openSupportedTypes": "{{ctx.preferences.AWC_TCAI_OpenSupportedTypes}}"
+      }
+    },
+    "openInTCAIHostedAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInHostAceMode",
+      "deps": "js/mcadHostOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "TCAI",
+        "openSupportedTypes": "{{ctx.preferences.AWC_TCAI_OpenSupportedTypes}}",
+        "topElement": {
+          "$adapt": "{{commandContext.occContext.topElement}}"
+        }
+      }
+    },
+    "openInTCICStandaloneNonAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInStandaloneMCADAppInNonAceMode",
+      "deps": "js/mcadStandaloneOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "TCIC",
+        "openSupportedTypes": "{{ctx.preferences.AWC_TCIC_OpenSupportedTypes}}"
+      }
+    },
+    "openInTCICStandaloneAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInStandaloneMCADAppInAceMode",
+      "deps": "js/mcadStandaloneOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "TCIC",
+        "openSupportedTypes": "{{ctx.preferences.AWC_TCIC_OpenSupportedTypes}}",
+        "topElement": {
+          "$adapt": "{{commandContext.occContext.topElement}}"
+        }
+      }
+    },
+    "openInTCICHostedNonAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInHostNonAceMode",
+      "deps": "js/mcadHostOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "TCIC",
+        "openSupportedTypes": "{{ctx.preferences.AWC_TCIC_OpenSupportedTypes}}"
+      }
+    },
+    "openInTCICHostedAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInHostAceMode",
+      "deps": "js/mcadHostOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "TCIC",
+        "openSupportedTypes": "{{ctx.preferences.AWC_TCIC_OpenSupportedTypes}}",
+        "topElement": {
+          "$adapt": "{{commandContext.occContext.topElement}}"
+        }
+      }
+    },
+    "openInTCISCStandaloneNonAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInStandaloneMCADAppInNonAceMode",
+      "deps": "js/mcadStandaloneOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "TCISC",
+        "openSupportedTypes": "{{ctx.preferences.AWC_TCISC_OpenSupportedTypes}}"
+      }
+    },
+    "openInTCISCStandaloneAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInStandaloneMCADAppInAceMode",
+      "deps": "js/mcadStandaloneOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "TCISC",
+        "openSupportedTypes": "{{ctx.preferences.AWC_TCISC_OpenSupportedTypes}}",
+        "topElement": {
+          "$adapt": "{{commandContext.occContext.topElement}}"
+        }
+      }
+    },
+    "openInTCISCHostedNonAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInHostNonAceMode",
+      "deps": "js/mcadHostOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "TCISC",
+        "openSupportedTypes": "{{ctx.preferences.AWC_TCISC_OpenSupportedTypes}}"
+      }
+    },
+    "openInTCISCHostedAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInHostAceMode",
+      "deps": "js/mcadHostOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "TCISC",
+        "openSupportedTypes": "{{ctx.preferences.AWC_TCISC_OpenSupportedTypes}}",
+        "topElement": {
+          "$adapt": "{{commandContext.occContext.topElement}}"
+        }
+      }
+    },
+    "openInSEILStandaloneNonAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInStandaloneMCADAppInNonAceMode",
+      "deps": "js/mcadStandaloneOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "SEI",
+        "openSupportedTypes": "{{ctx.preferences.AWC_SEI_OpenSupportedTypes}}"
+      }
+    },
+    "openInSEILStandaloneAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInStandaloneMCADAppInAceMode",
+      "deps": "js/mcadStandaloneOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "SEI",
+        "openSupportedTypes": "{{ctx.preferences.AWC_SEI_OpenSupportedTypes}}",
+        "topElement": {
+          "$adapt": "{{commandContext.occContext.topElement}}"
+        }
+      }
+    },
+    "openIn3DPUBStandaloneNonAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInStandaloneMCADAppInNonAceMode",
+      "deps": "js/mcadStandaloneOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "SEP",
+        "openSupportedTypes": "{{ctx.preferences.AWC_SEP_OpenSupportedTypes}}"
+      }
+    },
+    "openIn3DPUBStandaloneAceMode": {
+      "actionType": "JSFunction",
+      "method": "openInStandaloneMCADAppInAceMode",
+      "deps": "js/mcadStandaloneOpenService",
+      "inputData": {
+        "selectedObjects": "{{ctx.mselected}}",
+        "hostType": "SEP",
+        "openSupportedTypes": "{{ctx.preferences.AWC_SEP_OpenSupportedTypes}}",
+        "topElement": {
+          "$adapt": "{{commandContext.occContext.topElement}}"
+        }
+      }
+    },
+    "openDatasetDelegateAction": {
+      "actionType": "Navigate",
+      "navigateTo": "com_siemens_splm_clientfx_tcui_xrt_showObject",
+      "navigationParams": {
+        "uid": {
+          "$adapt": "{{commandContext.vmo}}",
+          "path": "uid"
+        }
+      }
+    }
+  },
+  "onEvent": [],
+  "messages": {},
+  "preferences": [
+    "AWC_IPEM_OpenSupportedTypes",
+    "AWC_SEEC_OpenSupportedTypes",
+    "AWC_SWIM_OpenSupportedTypes",
+    "AWC_TCAA_OpenSupportedTypes",
+    "AWC_TCAI_OpenSupportedTypes",
+    "AWC_TCIC_OpenSupportedTypes",
+    "AWC_TCISC_OpenSupportedTypes",
+    "AWC_SEI_OpenSupportedTypes",
+    "AWC_SEP_OpenSupportedTypes"
+  ],
+  "functions": {},
+  "conditions": {
+    "mcadOpenHostedVisibility": {
+      "expression": "( conditions.isMcadOpenHosted || conditions.isMcadOpenHostedInAce )"
+    },
+    "mcadAddComponentCommandVisibility": {
+      "expression": "(( conditions.isMcadOpenHosted || conditions.isMcadOpenHostedInAce ) && conditions.isAddComponentInHostAvailable) "
+    },
+    "isAddComponentInHostAvailable": {
+      "expression": "( ctx.aw_hosting_hostServices.HS_HOST_ADD_COMPONENT__VERSION_2014_02 )"
+    },
+    "isMcadOpenHosted": {
+      "expression": "( conditions.isOccMgmtSublocation===false && conditions.isRunningHosted && conditions.isCurrentHostAndSelectedObjectsSupported )"
+    },
+    "isMcadOpenHostedInAce": {
+      "expression": "( conditions.isOpenInHostInAce===true && conditions.isOccMgmtSublocation===true && conditions.isRunningHosted && conditions.isCurrentHostSupported )"
+    },
+    "isOccMgmtSublocation": {
+      "expression": "ctx.sublocation.nameToken==='com.siemens.splm.client.occmgmt:OccurrenceManagementSubLocation'"
+    },
+    "isRunningHosted": {
+      "expression": "(ctx.aw_hosting_enabled===true)"
+    },
+    "isIPEMHostType": {
+      "expression": "(ctx.aw_host_type.toUpperCase() === 'IPEM')"
+    },
+    "isSEECHostType": {
+      "expression": "(ctx.aw_host_type.toUpperCase() === 'SEEC')"
+    },
+    "isSESEHostType": {
+      "expression": "(ctx.aw_host_type.toUpperCase() === 'SESE')"
+    },
+    "isSWIMHostType": {
+      "expression": "(ctx.aw_host_type.toUpperCase() === 'SWIM')"
+    },
+    "isTCAAHostType": {
+      "expression": "(ctx.aw_host_type.toUpperCase() === 'TCAA')"
+    },
+    "isTCAIHostType": {
+      "expression": "(ctx.aw_host_type.toUpperCase() === 'TCAI')"
+    },
+    "isTCICHostType": {
+      "expression": "(ctx.aw_host_type.toUpperCase() === 'TCIC')"
+    },
+    "isTCISCHostType": {
+      "expression": "(ctx.aw_host_type.toUpperCase() === 'TCISC')"
+    },
+    "isSEILHostType": {
+      "expression": "(ctx.aw_host_type.toUpperCase() === 'SEI')"
+    },
+    "is3DPUBHostType": {
+      "expression": "(ctx.aw_host_type.toUpperCase() === 'SEP')"
+    },
+    "isCurrentHostSupported": {
+      "expression": "( conditions.isIPEMHostType || conditions.isSEECHostType || conditions.isSWIMHostType || conditions.isTCAAHostType || conditions.isTCAIHostType || conditions.isTCICHostType || conditions.isTCISCHostType || conditions.isSESEHostType || conditions.isSEILHostType || conditions.is3DPUBHostType)"
+    },
+    "isCurrentHostAndSelectedObjectsSupported": {
+      "expression": "( conditions.isIPEMHost || conditions.isSEECHost || conditions.isSWIMHost || conditions.isTcAAHost || conditions.isTcAIHost || conditions.isTcICHost || conditions.isTcISCHost || conditions.isSESEHost)"
+    },
+    "isIPEMHost": {
+      "expression": "( conditions.isIPEMHostType && ctx.visibleServerCommands.Awp0OpenInIPEM)"
+    },
+    "isSEECHost": {
+      "expression": "( conditions.isSEECHostType && ctx.visibleServerCommands.Awp0OpenInSEEC)"
+    },
+    "isSEILHost": {
+      "expression": "( conditions.isSEILHostType && ctx.visibleServerCommands.Awp0OpenInSEIL)"
+    },
+    "is3DPUBHost": {
+      "expression": "( conditions.is3DPUBHostType && ctx.visibleServerCommands.Awp0OpenIn3DPUB)"
+    },
+    "isSESEHost": {
+      "expression": "( conditions.isSESEHostType && ctx.visibleServerCommands.Awp0OpenInSESE)"
+    },
+    "isSWIMHost": {
+      "expression": "( conditions.isSWIMHostType && ctx.visibleServerCommands.Awp0OpenInSWIM)"
+    },
+    "isTcAAHost": {
+      "expression": "( conditions.isTCAAHostType && ctx.visibleServerCommands.Awp0OpenInTcAA)"
+    },
+    "isTcAIHost": {
+      "expression": "( conditions.isTCAIHostType && ctx.visibleServerCommands.Awp0OpenInTcAI)"
+    },
+    "isTcICHost": {
+      "expression": "( conditions.isTCICHostType && ctx.visibleServerCommands.Awp0OpenInTcIC)"
+    },
+    "isTcISCHost": {
+      "expression": "( conditions.isTCISCHostType && ctx.visibleServerCommands.Awp0OpenInTcISC)"
+    },
+    "isOpenInHostInAce": {
+      "expression": "conditions.isIPEMHostInAce || conditions.isSEECHostInAce || conditions.isSWIMHostInAce || conditions.isTcAAHostInAce || conditions.isTcAIHostInAce ||  conditions.isTcICHostInAce || conditions.isTcISCHostInAce"
+    },
+    "isIPEMHostInAce": {
+      "expression": "( conditions.isIPEMHostType && ctx.preferences.AWC_IPEM_OpenSupportedTypes.indexOf( 'Awb0SavedBookmark' ) > -1)"
+    },
+    "isSEECHostInAce": {
+      "expression": "( conditions.isSEECHostType && ctx.preferences.AWC_SEEC_OpenSupportedTypes.indexOf( 'Awb0SavedBookmark' ) > -1)"
+    },
+    "isSWIMHostInAce": {
+      "expression": "( conditions.isSWIMHostType && ctx.preferences.AWC_SWIM_OpenSupportedTypes.indexOf( 'Awb0SavedBookmark' ) > -1)"
+    },
+    "isTcAAHostInAce": {
+      "expression": "( conditions.isTCAAHostType && ctx.preferences.AWC_TCAA_OpenSupportedTypes.indexOf( 'Awb0SavedBookmark' ) > -1)"
+    },
+    "isTcAIHostInAce": {
+      "expression": "( conditions.isTCAIHostType && ctx.preferences.AWC_TCAI_OpenSupportedTypes.indexOf( 'Awb0SavedBookmark' ) > -1)"
+    },
+    "isTcICHostInAce": {
+      "expression": "( conditions.isTCICHostType && ctx.preferences.AWC_TCIC_OpenSupportedTypes.indexOf( 'Awb0SavedBookmark' ) > -1)"
+    },
+    "isTcISCHostInAce": {
+      "expression": "( conditions.isTCISCHostType && ctx.preferences.AWC_TCISC_OpenSupportedTypes.indexOf( 'Awb0SavedBookmark' ) > -1)"
+    },
+    "isTypeFnd0AppSessionisInCtx": {
+      "expression": "commandContext.occContext.topElement.modelType.typeHierarchyArray.indexOf( 'Fnd0AppSession' ) > -1"
+    },
+    "isSessionWithWorksetOpenInCtx": {
+      "expression": "conditions.isTypeFnd0AppSessionisInCtx && commandContext.occContext.openedObjectType === 'AppSessionWorkset'"
+    },
+    "isAppSessionWorksetIsInTheIPEMUnsupportedPreference": {
+      "expression": "ctx.preferences.AWC_IPEM_OpenUnsupportedTypes.indexOf('AppSessionWorkset') > -1"
+    },
+    "isAppSessionWorksetIsInTheSEECUnsupportedPreference": {
+      "expression": "ctx.preferences.AWC_SEEC_OpenUnsupportedTypes.indexOf('AppSessionWorkset') > -1"
+    },
+    "isAppSessionWorksetIsInTheSEIUnsupportedPreference": {
+      "expression": "ctx.preferences.AWC_SEI_OpenUnsupportedTypes.indexOf('AppSessionWorkset') > -1"
+    },
+    "isAppSessionWorksetIsInTheSEPUnsupportedPreference": {
+      "expression": "ctx.preferences.AWC_SEP_OpenUnsupportedTypes.indexOf('AppSessionWorkset') > -1"
+    },
+    "isAppSessionWorksetIsInTheSWIMUnsupportedPreference": {
+      "expression": "ctx.preferences.AWC_SWIM_OpenUnsupportedTypes.indexOf('AppSessionWorkset') > -1"
+    },
+    "isAppSessionWorksetIsInTheTCAAUnsupportedPreference": {
+      "expression": "ctx.preferences.AWC_TCAA_OpenUnsupportedTypes.indexOf('AppSessionWorkset') > -1"
+    },
+    "isAppSessionWorksetIsInTheTCAIUnsupportedPreference": {
+      "expression": "ctx.preferences.AWC_TCAI_OpenUnsupportedTypes.indexOf('AppSessionWorkset') > -1"
+    },
+    "isAppSessionWorksetIsInTheTCICUnsupportedPreference": {
+      "expression": "ctx.preferences.AWC_TCIC_OpenUnsupportedTypes.indexOf('AppSessionWorkset') > -1"
+    },
+    "isAppSessionWorksetIsInTheTCISCUnsupportedPreference": {
+      "expression": "ctx.preferences.AWC_TCISC_OpenUnsupportedTypes.indexOf('AppSessionWorkset') > -1"
+    },
+    "Awp0OpenInIPEMStandAloneNonAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isIPEMHostType",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": false
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_IPEM_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInIPEM",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheIPEMUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInIPEMStandAloneAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isIPEMHostType",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_IPEM_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.aceActiveContext.context.topElement"
+            },
+            "$query": {
+              "$source": "modelType.typeHierarchyArray",
+              "$query": {
+                "$notin": "{{ctx.preferences.AWC_IPEM_OpenUnsupportedTypes}}"
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInIPEM",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheIPEMUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInIPEMHostedNonAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$and": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": true
+                }
+              },
+              {
+                "$source": "conditions.isIPEMHostType",
+                "$query": {
+                  "$eq": true
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": false
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_IPEM_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInIPEM",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheIPEMUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInIPEMHostedAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$and": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": true
+                }
+              },
+              {
+                "$source": "conditions.isIPEMHostType",
+                "$query": {
+                  "$eq": true
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_IPEM_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.aceActiveContext.context.topElement"
+            },
+            "$query": {
+              "$source": "modelType.typeHierarchyArray",
+              "$query": {
+                "$notin": "{{ctx.preferences.AWC_IPEM_OpenUnsupportedTypes}}"
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInIPEM",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheIPEMUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInSEECStandAloneNonAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSEECHostType",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": false
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_SEEC_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInSEEC",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheSEECUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInSEECStandAloneAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSEECHostType",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_SEEC_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.aceActiveContext.context.topElement"
+            },
+            "$query": {
+              "$source": "modelType.typeHierarchyArray",
+              "$query": {
+                "$notin": "{{ctx.preferences.AWC_SEEC_OpenUnsupportedTypes}}"
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInSEEC",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheSEECUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInSESEStandAloneNonAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSESEHostType",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": false
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_SEEC_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInSESE",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheSEECUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInSESEStandAloneAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSESEHostType",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_SEEC_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.aceActiveContext.context.topElement"
+            },
+            "$query": {
+              "$source": "modelType.typeHierarchyArray",
+              "$query": {
+                "$notin": "{{ctx.preferences.AWC_SEEC_OpenUnsupportedTypes}}"
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInSESE",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheSEECUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInSEECHostedNonAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$and": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": true
+                }
+              },
+              {
+                "$source": "conditions.isSEECHostType",
+                "$query": {
+                  "$eq": true
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": false
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_SEEC_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInSEEC",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheSEECUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInSEECHostedAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$and": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": true
+                }
+              },
+              {
+                "$source": "conditions.isSEECHostType",
+                "$query": {
+                  "$eq": true
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_SEEC_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.aceActiveContext.context.topElement"
+            },
+            "$query": {
+              "$source": "modelType.typeHierarchyArray",
+              "$query": {
+                "$notin": "{{ctx.preferences.AWC_SEEC_OpenUnsupportedTypes}}"
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInSEEC",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheSEECUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInSESEHostedNonAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$and": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": true
+                }
+              },
+              {
+                "$source": "conditions.isSESEHostType",
+                "$query": {
+                  "$eq": true
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": false
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_SEEC_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInSESE",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheSEECUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInSESEHostedAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$and": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": true
+                }
+              },
+              {
+                "$source": "conditions.isSESEHostType",
+                "$query": {
+                  "$eq": true
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_SEEC_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.aceActiveContext.context.topElement"
+            },
+            "$query": {
+              "$source": "modelType.typeHierarchyArray",
+              "$query": {
+                "$notin": "{{ctx.preferences.AWC_SEEC_OpenUnsupportedTypes}}"
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInSESE",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheSEECUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInSWIMStandAloneNonAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSWIMHostType",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": false
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_SWIM_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInSWIM",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheSWIMUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInSWIMStandAloneAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSWIMHostType",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_SWIM_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.aceActiveContext.context.topElement"
+            },
+            "$query": {
+              "$source": "modelType.typeHierarchyArray",
+              "$query": {
+                "$notin": "{{ctx.preferences.AWC_SWIM_OpenUnsupportedTypes}}"
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInSWIM",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheSWIMUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInSWIMHostedNonAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$and": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": true
+                }
+              },
+              {
+                "$source": "conditions.isSWIMHostType",
+                "$query": {
+                  "$eq": true
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": false
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_SWIM_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInSWIM",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheSWIMUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInSWIMHostedAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$and": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": true
+                }
+              },
+              {
+                "$source": "conditions.isSWIMHostType",
+                "$query": {
+                  "$eq": true
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_SWIM_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.aceActiveContext.context.topElement"
+            },
+            "$query": {
+              "$source": "modelType.typeHierarchyArray",
+              "$query": {
+                "$notin": "{{ctx.preferences.AWC_SWIM_OpenUnsupportedTypes}}"
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInSWIM",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheSWIMUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInTcAAStandAloneNonAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isTCAAHostType",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": false
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_TCAA_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInTcAA",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheTCAAUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInTcAAStandAloneAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isTCAAHostType",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_TCAA_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.aceActiveContext.context.topElement"
+            },
+            "$query": {
+              "$source": "modelType.typeHierarchyArray",
+              "$query": {
+                "$notin": "{{ctx.preferences.AWC_TCAA_OpenUnsupportedTypes}}"
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInTcAA",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheTCAAUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInTcAAHostedNonAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$and": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": true
+                }
+              },
+              {
+                "$source": "conditions.isTCAAHostType",
+                "$query": {
+                  "$eq": true
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": false
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_TCAA_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInTcAA",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheTCAAUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInTcAAHostedAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$and": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": true
+                }
+              },
+              {
+                "$source": "conditions.isTCAAHostType",
+                "$query": {
+                  "$eq": true
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_TCAA_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.aceActiveContext.context.topElement"
+            },
+            "$query": {
+              "$source": "modelType.typeHierarchyArray",
+              "$query": {
+                "$notin": "{{ctx.preferences.AWC_TCAA_OpenUnsupportedTypes}}"
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInTcAA",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheTCAAUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInTcAIStandAloneNonAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isTCAIHostType",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": false
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_TCAI_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInTcAI",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheTCAIUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInTcAIStandAloneAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isTCAIHostType",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_TCAI_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.aceActiveContext.context.topElement"
+            },
+            "$query": {
+              "$source": "modelType.typeHierarchyArray",
+              "$query": {
+                "$notin": "{{ctx.preferences.AWC_TCAI_OpenUnsupportedTypes}}"
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInTcAI",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheTCAIUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInTcAIHostedNonAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$and": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": true
+                }
+              },
+              {
+                "$source": "conditions.isTCAIHostType",
+                "$query": {
+                  "$eq": true
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": false
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_TCAI_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInTcAI",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheTCAIUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInTcAIHostedAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$and": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": true
+                }
+              },
+              {
+                "$source": "conditions.isTCAIHostType",
+                "$query": {
+                  "$eq": true
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_TCAI_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.aceActiveContext.context.topElement"
+            },
+            "$query": {
+              "$source": "modelType.typeHierarchyArray",
+              "$query": {
+                "$notin": "{{ctx.preferences.AWC_TCAI_OpenUnsupportedTypes}}"
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInTcAI",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheTCAIUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInTcICStandAloneNonAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isTCICHostType",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": false
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_TCIC_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInTcIC",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheTCICUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInTcICStandAloneAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isTCICHostType",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_TCIC_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.aceActiveContext.context.topElement"
+            },
+            "$query": {
+              "$source": "modelType.typeHierarchyArray",
+              "$query": {
+                "$notin": "{{ctx.preferences.AWC_TCIC_OpenUnsupportedTypes}}"
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInTcIC",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheTCICUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInTcICHostedNonAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$and": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": true
+                }
+              },
+              {
+                "$source": "conditions.isTCICHostType",
+                "$query": {
+                  "$eq": true
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": false
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_TCIC_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInTcIC",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheTCICUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInTcICHostedAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$and": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": true
+                }
+              },
+              {
+                "$source": "conditions.isTCICHostType",
+                "$query": {
+                  "$eq": true
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_TCIC_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.aceActiveContext.context.topElement"
+            },
+            "$query": {
+              "$source": "modelType.typeHierarchyArray",
+              "$query": {
+                "$notin": "{{ctx.preferences.AWC_TCIC_OpenUnsupportedTypes}}"
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInTcIC",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheTCICUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInTcISCStandAloneNonAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isTCISCHostType",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": false
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_TCISC_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInTcISC",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheTCISCUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInTcISCStandAloneAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isTCISCHostType",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_TCISC_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.aceActiveContext.context.topElement"
+            },
+            "$query": {
+              "$source": "modelType.typeHierarchyArray",
+              "$query": {
+                "$notin": "{{ctx.preferences.AWC_TCISC_OpenUnsupportedTypes}}"
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInTcISC",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheTCISCUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInTcISCHostedNonAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$and": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": true
+                }
+              },
+              {
+                "$source": "conditions.isTCISCHostType",
+                "$query": {
+                  "$eq": true
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": false
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_TCISC_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInTcISC",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheTCISCUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInTcISCHostedAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$and": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": true
+                }
+              },
+              {
+                "$source": "conditions.isTCISCHostType",
+                "$query": {
+                  "$eq": true
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_TCISC_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.aceActiveContext.context.topElement"
+            },
+            "$query": {
+              "$source": "modelType.typeHierarchyArray",
+              "$query": {
+                "$notin": "{{ctx.preferences.AWC_TCISC_OpenUnsupportedTypes}}"
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInTcISC",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheTCISCUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInSEILStandAloneNonAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSEILHostType",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": false
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_SEI_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInSEIL",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheSEIUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenInSEILStandAloneAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSEILHostType",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_SEI_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.aceActiveContext.context.topElement"
+            },
+            "$query": {
+              "$source": "modelType.typeHierarchyArray",
+              "$query": {
+                "$notin": "{{ctx.preferences.AWC_SEI_OpenUnsupportedTypes}}"
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenInSEIL",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheSEIUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenIn3DPUBStandAloneNonAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.is3DPUBHostType",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": false
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_SEP_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenIn3DPUB",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheSEPUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Awp0OpenIn3DPUBStandAloneAceModeCommandCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$or": [
+              {
+                "$source": "conditions.isRunningHosted",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.is3DPUBHostType",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          },
+          {
+            "$source": "conditions.isOccMgmtSublocation",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.mselected"
+            },
+            "$query": {
+              "$all": {
+                "$source": "modelType.typeHierarchyArray",
+                "$query": {
+                  "$notin": "{{ctx.preferences.AWC_SEP_OpenUnsupportedTypes}}"
+                }
+              }
+            }
+          },
+          {
+            "$source": {
+              "$adapt": "ctx.aceActiveContext.context.topElement"
+            },
+            "$query": {
+              "$source": "modelType.typeHierarchyArray",
+              "$query": {
+                "$notin": "{{ctx.preferences.AWC_SEP_OpenUnsupportedTypes}}"
+              }
+            }
+          },
+          {
+            "$source": "ctx.visibleServerCommands.Awp0OpenIn3DPUB",
+            "$query": {
+              "$eq": true
+            }
+          },
+          {
+            "$or": [
+              {
+                "$source": "conditions.isAppSessionWorksetIsInTheSEPUnsupportedPreference",
+                "$query": {
+                  "$eq": false
+                }
+              },
+              {
+                "$source": "conditions.isSessionWithWorksetOpenInCtx",
+                "$query": {
+                  "$eq": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "i18n": {
+    "Awp0OpenInHost": [
+      "OpenInMCADMessages"
+    ],
+    "Awp0OpenInIPEMTitle": [
+      "OpenInMCADMessages"
+    ],
+    "Awp0OpenInSEECTitle": [
+      "OpenInMCADMessages"
+    ],
+    "Awp0OpenInSESETitle": [
+      "OpenInMCADMessages"
+    ],
+    "Awp0OpenInSWIMTitle": [
+      "OpenInMCADMessages"
+    ],
+    "Awp0OpenInTcAATitle": [
+      "OpenInMCADMessages"
+    ],
+    "Awp0OpenInTcAITitle": [
+      "OpenInMCADMessages"
+    ],
+    "Awp0OpenInTcICTitle": [
+      "OpenInMCADMessages"
+    ],
+    "Awp0OpenInTcISCTitle": [
+      "OpenInMCADMessages"
+    ],
+    "Awp0AddToAssmTitle": [
+      "OpenInMCADMessages"
+    ],
+    "Awp0OpenIn3DPUBTitle": [
+      "OpenInMCADMessages"
+    ],
+    "Awp0OpenInSEILTitle": [
+      "OpenInMCADMessages"
+    ],
+    "Awp0OpenInIPEMDesc": [
+      "OpenInMCADMessages"
+    ],
+    "Awp0OpenInSEECDesc": [
+      "OpenInMCADMessages"
+    ],
+    "Awp0OpenInSESEDesc": [
+      "OpenInMCADMessages"
+    ],
+    "Awp0OpenInSWIMDesc": [
+      "OpenInMCADMessages"
+    ],
+    "Awp0OpenInTcAADesc": [
+      "OpenInMCADMessages"
+    ],
+    "Awp0OpenInTcAIDesc": [
+      "OpenInMCADMessages"
+    ],
+    "Awp0OpenInTcICDesc": [
+      "OpenInMCADMessages"
+    ],
+    "Awp0OpenInTcISCDesc": [
+      "OpenInMCADMessages"
+    ],
+    "Awp0AddToAssmDesc": [
+      "OpenInMCADMessages"
+    ],
+    "Awp0OpenIn3DPUBDesc": [
+      "OpenInMCADMessages"
+    ],
+    "Awp0OpenInSEILDesc": [
+      "OpenInMCADMessages"
+    ],
+    "dirtySessionWarnMsg": [
+      "OpenInMCADMessages"
+    ],
+    "openUnsavedSession": [
+      "OpenInMCADMessages"
+    ],
+    "saveAndOpen": [
+      "OpenInMCADMessages"
+    ],
+    "cancel": [
+      "ZeroCompileCommandMessages"
+    ]
+  }
+}

@@ -1,0 +1,757 @@
+{
+    "schemaVersion": "1.0.0",
+    "ports": {
+        "EpAllocationIndicationToggle_updateIndicationContext": {
+            "onChangeAction": "setIndicationContext",
+            "syncObject": {}
+        },
+        "EpAllocationIndicationToggle_setBalancingData": {
+            "onChangeAction": "setBalancingData",
+            "syncObject": {}
+        },
+        "EpAllocationIndicationToggle_selectedSourceOperation": {
+            "syncObject": {},
+            "onChangeAction": "handleOperationSelectionFromList"
+        },
+        "EpAllocationIndicationToggle_selectedMissingInSourceOperation": {
+            "syncObject": {},
+            "onChangeAction": "handleOperationSelectionFromMissingInSource"
+        },
+        "EpAllocationIndicationToggle_inScopeSingleSelectionPort": {
+            "syncObject": {}
+        }
+    },
+    "props": {
+        "view-id": {
+            "type": "string"
+        },
+        "selected-dataset-key": {
+            "type": "string"
+        }
+    },
+    "data": {
+        "allocationIndicationToggleCommand": {
+            "type": "BOOLEAN",
+            "isRequired": "false",
+            "dbValue": false,
+            "labelPosition": "PROPERTY_LABEL_AT_RIGHT",
+            "displayName": "{{i18n.allocationIndicationLabel}}"
+        },
+        "allocationChips": [
+            {
+                "icon": "indicatorMultipleAssignmentsError",
+                "value": 0,
+                "tooltip": "{{i18n.multipleAllocationTooltipText}}"
+            },
+            {
+                "icon": "indicatorMissingInSource",
+                "value": 0,
+                "tooltip": "{{i18n.missingInSourceForPlantBopTooltipTitle}}"
+            },
+            {
+                "icon": "indicatorMismatch",
+                "value": "0",
+                "tooltip": "{{i18n.changeIndicationTooltipTitle}}"
+            },
+            {
+                "icon": "indicatorNonAssignedSummary",
+                "value": "0",
+                "tooltip": "{{i18n.newlyAddedTooltipTitle}}"
+            }
+        ]
+    },
+    "actions": {
+        "findInPlantBOPFromAssignmentListAction": {
+            "actionType": "JSFunction",
+            "method": "findInPlantBOPFromAssignmentList",
+            "inputData": {
+                "inputObject": "{{ports.EpAllocationIndicationToggle_selectedSourceOperation.syncObject}}",
+                "balancingData": "{{data.balancingData}}"
+            },
+            "outputData": {
+                "partialMatchSelectInPlantBOP": ""
+            },
+            "deps": "js/epAllocationIndicationService",
+            "events": {
+                "success": [
+                    {
+                        "name": "ep.focusSelectedStation"
+                    }
+                ]
+            }
+        },
+        "handleOperationSelectionFromList": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "findInPlantBOPFromAssignmentListAction",
+                    "outputArg": [
+                        "partialMatchSelectInPlantBOP"
+                    ]
+                },
+                {
+                    "action": "publishInScopeListSelection",
+                    "condition": "data.partialMatchSelectInPlantBOP !== null",
+                    "inputArg": {
+                        "inputObj": "{{actionData.partialMatchSelectInPlantBOP}}"
+                    }
+                }
+            ]
+        },
+        "setIndicationContext": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "value": "{{ports.EpAllocationIndicationToggle_updateIndicationContext.syncObject}}"
+            },
+            "outputData": {
+                "sharedSelectionData": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "setBalancingData": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "value": "{{ports.EpAllocationIndicationToggle_setBalancingData.syncObject}}"
+            },
+            "outputData": {
+                "balancingData": "balancingData"
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "toggleAllocationIndicator": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "saveAllocationIndicationMode"
+                },
+                {
+                    "action": "updateCtxForAllocationIndication"
+                },
+                {
+                    "action": "loadAllocationIndication",
+                    "condition": "conditions.isAllocationIndicationModeOn"
+                },
+                {
+                    "action": "setBalancingStations",
+                    "condition": "conditions.isToggleButtonEnabledForBalancing"
+                },
+                {
+                    "action": "loadStationsAction",
+                    "condition": "conditions.isToggleButtonEnabledForPP"
+                },
+                {
+                    "action": "processAllocationIndicationLoadResponseAndUpdateCache",
+                    "condition": "conditions.isAllocationIndicationModeOn"
+                },
+                {
+                    "action": "updateAllocationIndicationChips",
+                    "condition": "conditions.isAllocationIndicationModeOn"
+                },
+                {
+                    "action": "resetAllocationIndicationCache",
+                    "condition": "!conditions.isAllocationIndicationModeOn"
+                },
+                {
+                    "action": "updateSharedSelectionData"
+                },
+                {
+                    "action": "epBalancingAllocationIndicationAction"
+                }
+            ]
+        },
+        "updateSharedSelectionData": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetAtomicData": "{{data.sharedSelectionData}}",
+                "updatedValues": {
+                    "isAllocationIndicationOn": "{{data.allocationIndicationToggleCommand.dbValue}}"
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "resetAllocationIndicationCache": {
+            "actionType": "JSFunction",
+            "method": "destroy",
+            "deps": "js/epAllocationIndicationService",
+            "outputData": {
+                "stationSelectionData": "",
+                "stationOperationSelectionData": ""
+            }
+        },
+        "epAllocationIndicationToggleUnmountAction": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "resetAllocationIndicationCache"
+                },
+                {
+                    "action": "unregisterCtxForAllocationIndication"
+                }
+            ]
+        },
+        "saveAllocationIndicationMode": {
+            "actionType": "JSFunction",
+            "method": "setGlobalAssignmentIndicationToggleValue",
+            "inputData": {
+                "value": "{{data.allocationIndicationToggleCommand.dbValue}}"
+            },
+            "deps": "js/epToggleService"
+        },
+        "updateCtxForAllocationIndication": {
+            "actionType": "JSFunction",
+            "method": "updatePartialCtx",
+            "inputData": {
+                "name": "epAllocationIndication.isIndicationToggleOn",
+                "value": "{{data.allocationIndicationToggleCommand.dbValue}}"
+            },
+            "deps": "js/appCtxService"
+        },
+        "unregisterCtxForAllocationIndication": {
+            "actionType": "JSFunction",
+            "method": "unRegisterCtx",
+            "inputData": {
+                "name": "epAllocationIndication.isIndicationToggleOn"
+            },
+            "deps": "js/appCtxService"
+        },
+        "loadAllocationIndication": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadIndication",
+            "inputData": {
+                "accountabilityInputObject": {
+                    "checkType": "ProductBopPlantBop",
+                    "currentScope": "{{ctx.epPageContext.loadedObject}}",
+                    "sourceObject": "{{ctx.epPageContext.functionalPlan}}",
+                    "targetObject": "{{ctx.epPageContext.processStructure}}",
+                    "allocationType": "AllocationIndication",
+                    "datasetType": "{{function:getDatasetTypeInfo}}",
+                    "accountabilityCheckType":"AccountabilityMissmatch"
+                }
+            },
+            "outputData": {
+                "response": ""
+            },
+            "deps": "js/epIndicationService"
+        },
+        "processAllocationIndicationLoadResponseAndUpdateCache": {
+            "actionType": "JSFunction",
+            "method": "processAllocationIndicationLoadResponseAndUpdateCache",
+            "inputData": {
+                "relatedObjectsMap": "{{data.response.relatedObjectsMap}}"
+            },
+            "deps": "js/epAllocationIndicationService"
+        },
+        "handleAllocationIndicationClickEvent": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "epBalancingShowProductBOPAction"
+                },
+                {
+                    "action": "handleAllocationIndicationClickAction"
+                },
+                {
+                    "action": "getLoadTypeInputForSelectedOperation",
+                    "condition": "data.sourceObjectToSelect !== null"
+                },
+                {
+                    "action": "loadPackMasterForItem",
+                    "condition": "data.sourceObjectToSelect !== null"
+                },
+                {
+                    "action": "findSelectedItemInProductBOPTree",
+                    "condition": "data.sourceObjectToSelect !== null"
+                },
+                {
+                    "action": "setSelectionPort",
+                    "condition": "data.selectedVmo !== null"
+                },
+                {
+                    "action": "updateSharedSelectionForFindin",
+                    "condition": "data.selectedVmo !== null"
+                }
+            ]
+        },
+        "handleSingleAllocationIndicationProductBOP": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "findInPlantBOPAction",
+                    "outputArg": [
+                        "selectInPlantBOP"
+                    ]
+                },
+                {
+                    "action": "publishInScopeListSelection",
+                    "condition": "data.selectInPlantBOP !== null",
+                    "inputArg": {
+                        "inputObj": "{{actionData.selectInPlantBOP}}"
+                    }
+                }
+            ]
+        },
+        "findInPlantBOPAction": {
+            "actionType": "JSFunction",
+            "method": "findInPlantBOP",
+            "inputData": {
+                "objectUid": "{{parameters.eventData.contextObject.nodeToFindId}}",
+                "balancingData": "{{data.balancingData}}"
+            },
+            "outputData": {
+                "selectInPlantBOP": ""
+            },
+            "deps": "js/epAllocationIndicationService",
+            "events": {
+                "success": [
+                    {
+                        "name": "ep.focusSelectedStation"
+                    }
+                ]
+            }
+        },
+        "publishInScopeListSelection": {
+            "actionType": "Sync",
+            "inputData": {
+                "port": "EpAllocationIndicationToggle_inScopeSingleSelectionPort",
+                "syncObject": "{{parameters.inputObj}}"
+            }
+        },
+        "handleMultipleAllocationIndicationProductBOP": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "findTargetParentsInPlantBOP"
+                },
+                {
+                    "action": "findInAndOutOfScopeObjectsAction",
+                    "condition": "data.targetObjectMap"
+                },
+                {
+                    "action": "showAllocatedInPopup"
+                }
+            ]
+        },
+        "findTargetParentsInPlantBOP": {
+            "actionType": "JSFunction",
+            "method": "getTargetsWithParentsForSource",
+            "inputData": {
+                "objectUid": "{{parameters.eventData.contextObject.nodeToFindId}}"
+            },
+            "outputData": {
+                "targetObjectMap": ""
+            },
+            "deps": "js/epAllocationIndicationService"
+        },
+        "findInAndOutOfScopeObjectsAction": {
+            "actionType": "JSFunction",
+            "method": "findInAndOutOfScopeObjects",
+            "inputData": {
+                "targetObjectMap": "{{data.targetObjectMap}}",
+                "balancingStations": "{{data.stationInfo.balancingStations}}"
+            },
+            "outputData": {
+                "inScope": "inScope",
+                "outOfScope": "outOfScope"
+            },
+            "deps": "js/epAllocationIndicationService"
+        },
+        "showAllocatedInPopup": {
+            "actionType": "JSFunction",
+            "method": "show",
+            "inputData": {
+                "options": {
+                    "view": "EpAssignmentIndicationAssignedInListPopup",
+                    "placement": "bottom-start",
+                    "whenParentScrolls": "close",
+                    "reference": "{{parameters.eventData.contextObject.popupReferenceElement}}",
+                    "draggable": false,
+                    "subPanelContext": {
+                        "contextObject": "{{parameters.eventData.contextObject}}",
+                        "inScope": "{{data.inScope}}",
+                        "outOfScope": "{{data.outOfScope}}",
+                        "disableAssignedToOutOfScopeList": true
+                    }
+                }
+            },
+            "outputData": {
+                "indicationPopupId": "id"
+            },
+            "deps": "js/popupService"
+        },
+        "handleAllocationIndicationClickAction": {
+            "actionType": "JSFunction",
+            "method": "getSourceForTarget",
+            "inputData": {
+                "objectUid": "{{parameters.eventData.contextObject.nodeToFindId}}"
+            },
+            "outputData": {
+                "sourceObjectToSelect": ""
+            },
+            "deps": "js/epAllocationIndicationService"
+        },
+        "setSelectionPort": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetAtomicData": "{{data.balancingData}}",
+                "updatedValues": {
+                    "findIn": {
+                        "findInProductBOP": "{{data.selectedVmo}}"
+                    }
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "updateSharedSelectionForFindin": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetAtomicData": "{{data.sharedSelectionData}}",
+                "updatedValues": {
+                    "findIn": {
+                        "findInProductBOP": "{{data.selectedVmo}}"
+                    }
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "findSelectedItemInProductBOPTree": {
+            "actionType": "JSFunction",
+            "method": "findSelectedItemByUIDInTree",
+            "inputData": {
+                "vmoObj": "{{data.sourceObjectToSelect}}",
+                "loadedObjectResponse": "{{data.loadedPackMasterObjResponse}}"
+            },
+            "outputData": {
+                "selectedVmo": ""
+            },
+            "deps": "js/epStructureSearchService"
+        },
+        "loadPackMasterForItem": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadObject",
+            "inputData": {
+                "loadTypeInputs": "{{data.loadTypeInputs}}"
+            },
+            "outputData": {
+                "loadedPackMasterObjResponse": ""
+            },
+            "deps": "js/epLoadService"
+        },
+        "getLoadTypeInputForSelectedOperation": {
+            "actionType": "JSFunction",
+            "method": "getLoadTypeInputs",
+            "inputData": {
+                "loadType": [
+                    "getProperties"
+                ],
+                "objectUid": "{{data.sourceObjectToSelect}}",
+                "props": [
+                    "bl_pack_master"
+                ]
+            },
+            "outputData": {
+                "loadTypeInputs": ""
+            },
+            "deps": "js/epLoadInputHelper"
+        },
+        "cleanUpAllocationIndicationAssignedInDataFromCache": {
+            "actionType": "JSFunction",
+            "method": "cleanUpAssignmentIndicationAssignedInDataFromCache",
+            "inputData": {
+                "inputObjectUid": "{{parameters.eventData.contextObject.nodeToFindId}}"
+            },
+            "deps": "js/epAssignmentIndicationService"
+        },
+        "loadAssignmentIndicationAssignedInData": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadAssignmentIndicationAssignedInData",
+            "inputData": {
+                "findNodeInContextInputObject": {
+                    "searchType": "FindProductInProcessBop",
+                    "currentScope": "{{ctx.epPageContext.loadedObject}}",
+                    "nodeToFind": "{{data.eventMap['ep.allocationIndicationIconClickEvent'].contextObject.nodeToFindId}}",
+                    "contextObject": "{{ctx.epPageContext.processStructure}}"
+                }
+            },
+            "outputData": {
+                "inScope": "inScopeNodes",
+                "outOfScope": "outOfScopeNodes"
+            },
+            "deps": "js/epAssignmentIndicationService"
+        },
+        "setBalancingStations": {
+            "actionType": "JSFunction",
+            "method": "setBalancingStations",
+            "inputData": {
+                "balancingData": "{{ports.EpAllocationIndicationToggle_setBalancingData.syncObject.balancingData.loadedData}}"
+            },
+            "deps": "js/epAllocationIndicationService"
+        },
+        "loadStationsAction": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadStations",
+            "inputData": {
+                "objectUid": "{{ctx.epPageContext.loadedObject.uid}}"
+            },
+            "outputData": {
+                "balancingStations": "balancingStations",
+                "balancingScope": "balancingScope"
+            },
+            "deps": "js/epAllocationIndicationService"
+        },
+        "epBalancingAllocationIndicationAction": {
+            "actionType": "JSFunction",
+            "method": "updateCtx",
+            "inputData": {
+                "name": "ep.assignmentIndicationMode",
+                "value": "{{data.allocationIndicationToggleCommand.dbValue}}"
+            },
+            "deps": "js/appCtxService"
+        },
+        "epBalancingShowProductBOPAction": {
+            "actionType": "JSFunction",
+            "method": "updateCtx",
+            "inputData": {
+                "name": "ep.balancingShowProductBOP",
+                "value": true
+            },
+            "deps": "js/appCtxService"
+        },
+        "handleAllocationIndicationSaveEvent": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "updateIndications"
+                },
+                {
+                    "action": "updateAllocationIndicationChips"
+                }
+            ]
+        },
+        "updateIndications": {
+            "actionType": "JSFunctionAsync",
+            "method": "updateAccountabilityResponseCache",
+            "inputData": {
+                "saveEvents": "{{parameters.eventData}}"
+            },
+            "deps": "js/epAllocationIndicationService"
+        },
+        "handleOperationSelectionFromMissingInSource": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "findMissingInSourceInPlantBOPAction",
+                    "condition": "conditions.isToggleButtonEnabledForBalancing"
+                },
+                {
+                    "action": "updateSelectionInPlantBOP",
+                    "condition": "conditions.isToggleButtonEnabledForPP"
+                }
+            ]
+        },
+        "findMissingInSourceInPlantBOPAction": {
+            "actionType": "JSFunction",
+            "method": "findMissingInSourceInPlantBOP",
+            "inputData": {
+                "missingInSourceObject": "{{ports.EpAllocationIndicationToggle_selectedMissingInSourceOperation.syncObject[0]}}",
+                "balancingData": "{{data.balancingData}}"
+            },
+            "deps": "js/epAllocationIndicationService",
+            "events": {
+                "success": [
+                    {
+                        "name": "ep.focusSelectedStation"
+                    }
+                ]
+            }
+        },
+        "updateSelectionInPlantBOP": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetAtomicData": "{{data.sharedSelectionData}}",
+                "updatedValues": {
+                    "findInPlantBOP": "{{ports.EpAllocationIndicationToggle_selectedMissingInSourceOperation.syncObject[0]}}"
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "updateAllocationIndicationChips": {
+            "actionType": "JSFunction",
+            "method": "getAllocationIndicationChipsValues",
+            "outputData": {
+                "allocationChips[0].value": "multipleAllocations",
+                "allocationChips[1].value": "missingInSource",
+                "allocationChips[2].value": "mismatchedAllocation",
+                "allocationChips[3].value": "newAdditionsCount"
+            },
+            "deps": "js/epAllocationIndicationService"
+        },
+        "explicitToggleOffAllocationIndicationForAccCheckSelectionChange": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "turnOffAllocationIndication"
+                },
+                {
+                    "action": "toggleAllocationIndicator"
+                },
+                {
+                    "action": "turnOnAllocationIndication"
+                },
+                {
+                    "action": "toggleAllocationIndicator"
+                }
+            ]
+        },
+        "turnOffAllocationIndication": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "value": false
+            },
+            "outputData": {
+                "allocationIndicationToggleCommand.dbValue": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "turnOnAllocationIndication": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "value": true
+            },
+            "outputData": {
+                "allocationIndicationToggleCommand.dbValue": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        }
+    },
+    "functions": {
+        "getDatasetTypeInfo": {
+            "functionName": "getDatasetTypeInfo",
+            "parameters": [
+                "{{ctx.ep.scopeObject.modelType.typeHierarchyArray}}",
+                "{{props.selectedDatasetKey}}"
+            ],
+            "deps": "js/epIndicationService"
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "ep.allocationIndicationIconClickEvent",
+            "action": "handleAllocationIndicationClickEvent",
+            "condition": "contextObject.structureType === 'Mfg0BvrPlantBOP' && (contextObject.indicationMatchType === 'SINGLE_MATCH' || contextObject.indicationMatchType === 'MULTIPLE_MATCH' || contextObject.indicationMatchType === 'PARTIAL_SINGLE_MATCH' || contextObject.indicationMatchType === 'PARTIAL_MULTIPLE_MATCH')",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "ep.allocationIndicationIconClickEvent",
+            "action": "handleSingleAllocationIndicationProductBOP",
+            "condition": "contextObject.structureType === 'Mfg0BvrProductBOP' && (contextObject.indicationMatchType === 'PARTIAL_SINGLE_MATCH' || contextObject.indicationMatchType === 'SINGLE_MATCH')",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "ep.allocationIndicationIconClickEvent",
+            "action": "handleMultipleAllocationIndicationProductBOP",
+            "condition": "contextObject.structureType === 'Mfg0BvrProductBOP' && (contextObject.indicationMatchType === 'PARTIAL_MULTIPLE_MATCH' || contextObject.indicationMatchType === 'MULTIPLE_MATCH')",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "ep.findMismatchInProductBOP",
+            "action": "handleAllocationIndicationClickEvent",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "ep.allocationIndicationEvents",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            },
+            "action": "handleAllocationIndicationSaveEvent",
+            "condition": "conditions.isAllocationIndicationModeOn"
+        },
+        {
+            "eventId": "ep.explicitToggleOffAndOnAssignmentOrAllocationIndicationEvent",
+            "action": "explicitToggleOffAllocationIndicationForAccCheckSelectionChange"
+        },
+        {
+            "eventId": "epObjectPropertyCache.mismatchedAllocationUpdated",
+            "action": "updateAllocationIndicationChips"
+        }
+    ],
+    "conditions": {
+        "isAllocationIndicationModeOn": {
+            "expression": "data.allocationIndicationToggleCommand.dbValue"
+        },
+        "isToggleButtonEnabledForBalancing": {
+            "expression": "data.balancingData.loadedData.balancingStations.length > 0"
+        },
+        "isEP_ShowProductBOPInProcessPlanningPrefEnabled": {
+            "expression": "ctx.preferences.EP_ShowProductBOPInProcessPlanning[0] === 'true' "
+        },
+        "isToggleButtonEnabledForPP": {
+            "expression": {
+                "$and": [
+                    {
+                        "$source": "ctx.preferences.EP_ShowProductBOPInProcessPlanning",
+                        "$query": {
+                            "$notNull": true
+                        }
+                    },
+                    {
+                        "$source": "ctx.preferences.EP_ShowProductBOPInProcessPlanning[0]",
+                        "$query": {
+                            "$eq": "true"
+                        }
+                    },
+                    {
+                        "$source": "ctx.epTaskPageContext.functionalPlan.uid",
+                        "$query": {
+                            "$notNull": true
+                        }
+                    },
+                    {
+                        "$source": "ctx.sublocation.nameToken",
+                        "$query": {
+                            "$eq": "assemblyPlanning"
+                        }
+                    }
+                ]
+            }
+        },
+        "isToggleButtonEnabled": {
+            "expression": "conditions.isToggleButtonEnabledForBalancing || conditions.isToggleButtonEnabledForPP"
+        }
+    },
+    "i18n": {
+        "allocationIndicationLabel": [
+            "allocationIndicationMessages"
+        ],
+        "missingInSourceForPlantBopTooltipTitle": [
+            "allocationIndicationMessages"
+        ],
+        "multipleAllocationTooltipText": [
+            "allocationIndicationMessages"
+        ],
+        "changeIndicationTooltipTitle": [
+            "changeIndicationMessages"
+        ],
+        "newlyAddedTooltipTitle": [
+            "changeIndicationMessages"
+        ]
+    },
+    "lifecycleHooks": {
+        "onUnmount": "epAllocationIndicationToggleUnmountAction"
+    }
+}

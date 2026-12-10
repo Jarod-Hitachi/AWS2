@@ -1,0 +1,10 @@
+{
+    "cancel": "キャンセル",
+    "clone": "クローン",
+    "pasteSuccessMessage": "\"{0}\"は、{1}に追加されました",
+    "pasteMultipleSuccessMessage": "{0}選択が、\"{1}\"に追加されました",
+    "pasteBeforeSuccessMessage": "\"{0}\"は、{1}の前に追加されました",
+    "pasteAfterSuccessMessage": "\"{0}\"は、{1}後に追加されました",
+    "pasteAfterMultipleSuccessMessage": "{0}個の選択が\"{1}\"後に追加されました",
+    "pasteBeforeMultipleSuccessMessage": "{0}選択が\"{1}\"の前に追加されました"
+}

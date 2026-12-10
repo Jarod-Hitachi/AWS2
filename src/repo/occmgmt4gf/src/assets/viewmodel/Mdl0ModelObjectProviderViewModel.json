@@ -1,0 +1,51 @@
+{
+    "schemaVersion": "1.0.0",
+    "actions":
+    {
+        "initialize": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "initializeModelObjectProvider"
+                },
+                {
+                    "action": "updateDataSource"
+                }
+            ]
+        },
+        "initializeModelObjectProvider": {
+            "actionType": "JSFunction",
+            "method": "initializeModelObjectProvider",
+            "inputData": {
+                "data" : "{{data}}"
+            },
+            "outputData": {
+                "mdl0model_object.dbValue":""
+            },
+            "deps": "js/fgf0AttrGroupService"
+        },
+    
+        "updateDataSource": {
+            "actionType": "JSFunction",
+            "method": "addHtmlPanelInDataSource",
+            "inputData": {
+                "data": "{{data}}",
+                "type": "{{data.subPanelContext.xrtType}}",
+                "panelID": "Mdl0ModelObjectProvider"
+            },
+            "deps": "js/addObjectUtils"
+        }
+    },
+    "data":
+    {
+        "mdl0model_object":
+        {
+            "type": "STRING",
+            "isEditable": true,
+            "dbValue": ""
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initialize"
+    }
+}

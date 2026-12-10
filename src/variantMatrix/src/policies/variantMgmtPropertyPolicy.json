@@ -1,0 +1,309 @@
+{
+    "types": [{
+        "name": "Awb0Element",
+        "properties": [
+            {
+                "name":"awb0DisplayedName"
+            },
+            {
+                "name":"awb0PendingAction"
+            },
+            {
+                "name":"awb0CopyStableId"
+            },
+            {
+                "name":"awb0ArchetypeId"
+            },
+            {
+                "name":"awb0ArchetypeRevId"
+            },
+            {
+                "name":"awb0Quantity"
+            },
+            {
+                "name": "awb0UnderlyingObject"                     
+            },
+            {
+                "name": "awb0TraceLinkFlag"                    
+            },
+            {
+                "name": "awb0UnderlyingObjectType"                 
+            },
+            {
+                "name":"awb0BreadcrumbAncestor",
+                "modifiers": [
+                    {
+                        "name": "withProperties",
+                        "Value": "true"
+                    }
+                ]
+                
+            },         
+            {
+                "name":"vm3_substitute_list",
+                "modifiers": [
+                    {
+                        "name": "withProperties",
+                        "Value": "true"
+                    }
+                ]
+                
+            },         
+            {
+                "name":"awb0Parent",
+                "modifiers": [
+                    {
+                        "name": "withProperties",
+                        "Value": "true"
+                    }
+                ]
+                
+            },
+            {
+                "name": "awb0NumberOfChildren"
+            }
+         ]
+        },
+		{
+            "name": "Awb0ConditionalElement",
+            "properties": [ {
+                    "name": "awb0MarkupPropertyNames"
+                },
+                {
+                    "name": "awb0MarkupPropertyValues"
+                },
+                {
+                    "name": "awb0MarkupType"
+                },
+                {
+                    "name": "awb0ArchetypeRevRelStatus",
+                    "modifiers": [ {
+                        "name": "withProperties",
+                        "Value": "true"
+                    } ]
+                },
+                {
+                    "name": "awb0AssemblyIndicator"
+                },
+                {
+                    "name": "is_modifiable"
+                },
+                {
+                    "name": "awb0Sequence"
+                }
+            ]
+        },
+        {
+            "name": "RevisionRule",
+            "properties": [
+                {
+                    "name":"object_desc"
+                },
+                {
+                    "name":"suppressed"
+                }
+             ]
+        },  
+        {
+            "name": "ClosureRule",
+            "properties": [
+                {
+                    "name":"name"
+                }
+             ]
+        },
+        {
+            "name": "Awb0ProductContextInfo",
+            "properties": [
+                {
+                    "name": "awb0Product",
+                    "modifiers": [
+                        {
+                            "name": "withProperties",
+                            "Value": "true"
+                        }
+                    ]
+                },
+                {
+                    "name": "awb0CurrentRevRule",
+                    "modifiers": [
+                        {
+                            "name": "withProperties",
+                            "Value": "true"
+                        }
+                    ]
+                },
+                {
+                    "name":"awb0SupportedFeatures",
+                    "modifiers": [
+                        {
+                            "name": "withProperties",
+                            "Value": "true"
+                        }
+                    ]
+                },
+                {
+                    "name":"awb0AutoBookmark"
+                },
+                {
+                    "name":"awb0ContextObject",
+                    "modifiers": [
+                        {
+                            "name": "withProperties",
+                            "Value": "true"
+                        }
+                    ]
+                },                                              
+                {
+                    "name":"awb0EffDate"                    
+                },
+                {
+                    "name":"awb0EffUnitNo"                    
+                },
+                {
+                    "name":"awb0IndexUpdateDate"
+                },  
+                {
+                    "name":"awb0StartEffDates"                    
+                },
+                {
+                    "name":"awb0EndEffDates"                    
+                },
+                {
+                    "name":"awb0StartEffUnits"                    
+                },
+                {
+                    "name":"awb0EndEffUnits"                    
+                },
+                {
+                    "name":"awb0EffEndItem",
+                    "modifiers": [
+                        {
+                            "name": "withProperties",
+                            "Value": "true"
+                        }
+                    ]
+                },
+                {
+                    "name":"awb0CurrentVariantRule",
+                    "modifiers": [
+                        {
+                            "name": "withProperties",
+                            "Value": "true"
+                        }
+                    ]                    
+                },
+                {
+                    "name":"awb0CurrentVariantRules",
+                    "modifiers": [
+                        {
+                            "name": "withProperties",
+                            "Value": "true"
+                        }
+                    ]                    
+                },     
+                {
+                    "name":"awb0VariantRules",
+                    "modifiers": [
+                        {
+                            "name": "withProperties",
+                            "Value": "true"
+                        }
+                    ]                    
+                },                 
+                {
+                    "name":"awb0VariantRuleOwningRev",
+                    "modifiers": [
+                        {
+                            "name": "withProperties",
+                            "Value": "true"
+                        }
+                    ]
+                },
+                {
+                    "name": "awb0ClosureRule",
+                    "modifiers": [
+                        {
+                            "name": "withProperties",
+                            "Value": "true"
+                        }
+                    ]
+                },
+                {
+                    "name":"awb0UseGlobalRevisionRule"
+                },
+                {
+                    "name":"awb0PackSimilarElements"
+                },
+                {
+                    "name": "awb0EffectivityGroups",
+                    "modifiers": [ {
+                        "name": "withProperties",
+                        "Value": "true"
+                    } ]
+                }
+                
+             ]
+        },  
+        {
+            "name": "Awb0SaveWorkingContextFeature",
+            "properties": [
+                {
+                    "name": "awb0ContainerNames"
+                }
+             ]
+        },
+        {
+            "name": "Awb0FeatureList",
+            "properties": [
+                {
+                    "name": "awb0AvailableFeatures"
+                },
+                {
+                    "name": "awb0NonModifiableFeatures"
+                }
+             ]
+        },
+        {
+            "name":"Awb0SavedBookmark",
+            "properties": [
+                {
+                    "name": "awb0PendingChanges"
+                },
+                {
+                    "name": "owning_user"
+                },
+                {
+                    "name": "awb0AllowReadShare"
+                },
+                {
+                    "name": "awb0AllowWriteShare"
+                }                
+            ]
+        },
+        {
+            "name": "ItemRevision",
+            "properties": [{
+                "name": "item_id"
+            }, {
+                "name": "item_revision_id"
+            }, {
+                "name": "object_name"
+            }, {
+                "name": "object_desc"
+            }, {
+                "name": "items_tag"
+            }, {
+                "name": "awp0ThumbnailImageTicket"
+                },
+                {
+                    "modifiers": [{
+                        "Value": "true",
+                        "name": "withProperties"
+                    }],
+                    "name": "revision_list"
+                }
+            ]
+        }      
+    ]
+}

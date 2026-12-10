@@ -1,0 +1,6 @@
+{
+    "cmd_generate_ctt_summaryTitle": "Generate Summary",
+    "cmd_generate_ctt_summaryDescription": "Generates an Excel summary of all child parts under this product document.",
+    "cmd_generate_ctt_reportTitle": "Generate Report",
+    "cmd_generate_ctt_reportDescription": "Generates a consolidated PDF report from all signed Excels under this product document."
+}

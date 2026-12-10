@@ -1,0 +1,7 @@
+{
+    "epGlobalSearchCommandTitle": "Find",
+    "epGlobalSearchCommandDesc": "Find objects under the selected row.",
+    "epSearchResultsOutOfScopeInfo": "Some of the find results might be out of scope for this page.",
+    "epSearchNotSupportedInfo": "A find under a process resource is not supported.",
+    "epOutOfScope": "Out of Scope"
+}

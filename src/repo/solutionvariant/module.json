@@ -1,0 +1,11 @@
+{
+  "name": "solutionvariant",
+  "description": "",
+  "pathOffset": ".",
+  "skipAudit": true,
+  "version": "7.1.7",
+  "author": "Siemens Product Lifecycle Management Software Inc.",
+  "themeExtensions": [
+    "solutionVariantTheme"
+  ]
+}

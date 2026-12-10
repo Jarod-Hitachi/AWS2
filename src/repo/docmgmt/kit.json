@@ -1,0 +1,13 @@
+{
+  "name": "docmgmt",
+  "description": "",
+  "modules": [
+    "docmgmt"
+  ],
+  "version": "7.1.7",
+  "OOTB": true,
+  "soaDeps": [
+    "Teamcenter.Soa.DocumentManagement",
+    "Dma1.Soa.DocMgmtAw"
+  ]
+}

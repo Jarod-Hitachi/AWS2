@@ -1,0 +1,87 @@
+<div class="sw-column">
+    <div class="aw-cfg-fullScreenPage" exist-when="conditions.isFscInListView">
+        <!-- keep this aw-column, otherwise sometimes the command bar dissapears entirely -->
+        <aw-column id="fscColumnWrapper">
+            <div class="sw-row flex-shrink">
+                <aw-server-visibility-toolbar id="fscToolbar" exist-when="!conditions.isOpenedFromConfiguratorCtx" first-anchor="aw_altPWADisplay,aw_fscCommandBar" second-anchor="aw_toolbarRight,aw_fullScreen" context="{fscState: data.fscState, variantRuleData: data.variantRuleData, ...props.subPanelContext,rootModuleHasChildren:data.rootModuleHasChildren }" orientation="HORIZONTAL"></aw-server-visibility-toolbar>
+                <aw-server-visibility-toolbar id="fscToolbar" exist-when="conditions.isOpenedFromConfiguratorCtx" first-anchor="aw_altPWADisplay,aw_fscCommandBar" second-anchor="aw_toolbarRight" context="{fscState: data.fscState, variantRuleData: data.variantRuleData, ...props.subPanelContext,rootModuleHasChildren:data.rootModuleHasChildren }" orientation="HORIZONTAL"></aw-server-visibility-toolbar>
+            </div>
+            <div class="sw-row demo-h-3f">
+                <div class="sw-column">
+                    <pca0-summary summarystate="data.fscState" variant-rule-data="data.variantRuleData" ></pca0-summary>
+                </div>
+            </div>
+            <aw-separator></aw-separator>
+            <aw-row class="aw-cfg-selections-docked" height="fill" id="fscRowWrapper" exist-when="conditions.CfgHorizontalLayout && data.fscInitialized && conditions.showGroupAsTab">
+                <div class="sw-column w-3" visible-when="conditions.shouldShowConfigurationModules">
+                    <pca0-fsc-configuration-module-tree sub-panel-context="subPanelContext"></pca0-fsc-configuration-module-tree>
+                </div>
+                <div class="sw-column aw-cfg-columnWithoutPadding pca0features" width="fill">
+                    <div class="sw-row flex-shrink">
+                        <pca0-scopes class="aw-splm-tableCellText"
+                        fsc-state="data.fscState"
+                        variant-rule-data="data.variantRuleData"
+                        config-ctx="props.subPanelContext.configCtx" show-tab=true></pca0-scopes>
+                    </div>
+                    <div class="sw-row">
+                        <pca0-features fsc-state="data.fscState"
+                        variant="data.variantRuleData"
+                        config-ctx="props.subPanelContext.configCtx"></pca0-features>
+                    </div>
+                </div>
+            </aw-row>
+            <aw-row class="aw-cfg-selections-docked" height="fill" id="fscRowWrapper" exist-when="conditions.CfgHorizontalLayout && data.fscInitialized && !conditions.showGroupAsTab">
+                <div class="sw-column w-3" visible-when="conditions.shouldShowConfigurationModules">
+                    <pca0-fsc-configuration-module-tree sub-panel-context="subPanelContext"></pca0-fsc-configuration-module-tree>
+                </div>
+                <aw-splitter id="splitter1" direction="Vertical" visible-when="conditions.shouldShowConfigurationModules"></aw-splitter>
+
+                <aw-column class="aw-cfg-columnWithoutPadding  pca0scopes" id="fscColumnScopes" width="{{conditions.CfgHorizontalLayout ? conditions.CfgLayoutWithSummary?'30%' : '35%': 'fill'}}">
+                    <pca0-scopes class="aw-splm-tableCellText"
+                    fsc-state="data.fscState"
+                    variant-rule-data="data.variantRuleData"
+                    config-ctx="props.subPanelContext.configCtx"
+                    ></pca0-scopes>
+                </aw-column>
+                <aw-splitter id="splitter1" direction="Vertical"></aw-splitter>
+
+                <aw-column id="fscColumnFeatures" class="aw-cfg-columnWithoutPadding pca0features" width="{{conditions.CfgHorizontalLayout ? conditions.CfgLayoutWithSummary?'40%' : '65%': 'fill'}}">
+                    <pca0-features class="aw-splm-tableCellText"
+                    fsc-state="data.fscState"
+                    variant="data.variantRuleData"
+                    config-ctx="props.subPanelContext.configCtx"
+                    ></pca0-features>
+                </aw-column>
+            </aw-row>
+
+            <!-- continuing to use aw-row and col because divs like div class="sw-row h-3" will jump after selecting anything in the table or the groups and increase the size past the available container size.
+        One fix would be to have a sw-row with a calc fixed size, but we'll do it later as it needs more time to get it right -->
+            <aw-row height="fill" exist-when="!conditions.CfgHorizontalLayout && data.fscInitialized && !conditions.showGroupAsTab">
+                <aw-column class="aw-cfg-selections-docked">
+                    <aw-row class="" visible-when="conditions.shouldShowConfigurationModules" height="35%">
+                        <pca0-fsc-configuration-module-tree sub-panel-context="subPanelContext"></pca0-fsc-configuration-module-tree>
+                    </aw-row>
+                    <aw-splitter direction="HORIZONTAL" visible-when="conditions.shouldShowConfigurationModules"></aw-splitter>
+                    <aw-row class="" height="35%">
+                        <pca0-scopes class="aw-splm-tableCellText"
+                        fsc-state="data.fscState"
+                        variant-rule-data="data.variantRuleData"
+                        config-ctx="props.subPanelContext.configCtx"
+                        ></pca0-scopes>
+                    </aw-row>
+                    <aw-splitter direction="HORIZONTAL"></aw-splitter>
+                    <aw-row height="35%">
+                        <aw-panel-body>
+                            <pca0-features class="aw-splm-tableCellText"
+                            fsc-state="data.fscState"
+                            variant="data.variantRuleData"
+                            config-ctx="props.subPanelContext.configCtx"
+                           ></pca0-features>
+                        </aw-panel-body>
+                    </aw-row>
+                </aw-column>
+            </aw-row>
+        </aw-column>
+    </div>
+    <pca0-variant-configuration-grid config-ctx="props.subPanelContext.configCtx" fscstate="data.fscState" variant="data.variantRuleData" context="props.subPanelContext" exist-when="!conditions.isFscInListView"></pca0-variant-configuration-grid>
+</div>

@@ -1,0 +1,777 @@
+{
+    "schemaVersion": "1.0.0",
+    "actions": {
+        "loadData": {
+            "actionType": "JSFunctionAsync",
+            "method": "loadMatrixData",
+            "inputData": {
+                "dataProvider": "{{data.dataProviders.vmTableDataProvider}}"
+            },
+            "outputData": {
+                "dataProviders.vmTableDataProvider.columnConfig.columns": "columns",
+                "searchResults": "response",
+                "totalFound": "response.length",
+                "allChildOccurrences": "allChildOccurrences",
+                "columns": "columns",
+                "underlyingToOccMap": "underlyingToOccMap",
+                "editableOccs": "editableOccs"
+            },
+            "deps": "js/variantMatrixService"
+        },
+        "loadColumns": {
+            "actionType": "JSFunction",
+            "method": "loadColumns",
+            "inputData": {
+                "data": "{{data}}"
+            },
+            "outputData": {
+              "dataProviders.vmTableDataProvider.columnConfig": "columnConfig"
+           },            
+            "deps": "js/variantMatrixService"
+        },
+        "startEditAction": {
+            "actionType": "dataProvider",
+            "method": "vmTableDataProvider",
+            "inputData": {
+                "action": "startEdit"
+            }
+        },
+        "splmTableStartEdit": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2017-12-DataManagement",
+            "method": "loadViewModelForEditing2",
+            "inputData": {
+                "inputs": [
+                    {
+                        "objs": "{{data.editableOccs}}",
+                        "propertyNames": [
+                            "awb0Quantity",
+                            "is_modifiable"
+                        ],
+                        "isPessimisticLock": false
+                    }
+                ]
+            },
+            "outputData": {
+                "lsd": ""
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "startEdit.success",
+                        "eventData": {}
+                    }
+                ]
+            },
+            "deps": "js/variantMatrixService"
+        },
+        "loadTableInEditMode": {
+            "actionType": "JSFunction",
+            "method": "loadTableInEditMode",
+            "inputData": {
+                "data": "{{data}}"
+            },
+            "deps": "js/variantMatrixService"
+        },
+        "cancelEditAction": {
+            "actionType": "dataProvider",
+            "method": "vmTableDataProvider",
+            "inputData": {
+                "action": "cancelEdits"
+            }
+        },
+        "saveEditsConfirmation": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {}
+                ]
+            },
+            "actionMessages": {
+                "success": [
+                    {
+                        "message": "SaveEditsConfirmationMessage"
+                    }
+                ]
+            }
+        },
+        "saveSkusRearrangementConfirmation": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {}
+                ]
+            },
+            "actionMessages": {
+                "success": [
+                    {
+                        "message": "SaveSkusRearrangementConfirmationMessage"
+                    }
+                ]
+            }
+        },
+        "saveEdits": {
+            "actionType": "dataProvider",
+            "method": "vmTableDataProvider",
+            "inputData": {
+                "action": "saveEdits"
+            }
+        },
+        "reloadPLTable": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "variantMatrixTable.plTable.reload"
+                    }
+                ]
+            }
+        },
+        "saveEditAction": {
+            "actionType": "JSFunction",
+            "method": "prepareDataForSaveOperation",
+            "inputData": {
+                "data": "{{data}}"
+            },
+            "outputData": {
+                "occToCreate": "occToCreate",
+                "occToUpdate": "occToUpdate",
+                "occToDelete": "occToDelete",
+                "subToAdd": "subToAdd",
+                "subToRemove":"subToRemove"
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "saveAllData"
+                    }
+                ]
+            },
+            "deps": "js/variantMatrixService"
+        },
+        "saveAllData": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "addSubstitutes"
+                },
+                {
+                    "action": "removeSubstitutes"
+                },
+                {
+                    "action": "addNewOccurrences"
+                },
+                {
+                    "condition": "data.occToDelete.length >0",
+                    "action": "removeOccurences"
+                },
+                {
+                    "action": "modifyExistingOccurrences"
+                },
+                {
+                    "action": "saveEdits"
+                }
+            ]
+        },
+        "addSubstitutes": {
+            "actionType": "JSFunctionAsync",
+            "method": "addOrRemoveSubstitutes",
+            "inputData": {
+                "subToAdd": "{{data.subToAdd}}",
+                "method": "addSubstitutes"
+            },
+            "deps": "js/variantMatrixService"
+        },
+        "removeSubstitutes": {
+            "actionType": "JSFunctionAsync",
+            "method": "addOrRemoveSubstitutes",
+            "inputData": {
+                "subToRemove": "{{data.subToRemove}}",
+                "method": "removeSubstitutes"
+            },
+            "deps": "js/variantMatrixService"
+        },
+        "addNewOccurrences": {
+            "actionType": "JSFunctionAsync",
+            "method": "addNewOccurrences",
+            "inputData": {
+                "occToCreate": "{{data.occToCreate}}"
+            },
+            "deps": "js/variantMatrixService"
+        },
+        "removeOccurences": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-ActiveWorkspaceBom-2021-12-OccurrenceManagement",
+            "method": "removeElements2",
+            "inputData": {
+                "input": "{{function:getRemoveElements2Input}}"
+            },
+            "outputData": {
+                "soaResponse": ""
+            },
+            "events": {
+                "failure": [
+                    {
+                        "name": "showErrorMsg",
+                        "eventData": {
+                            "msg": "Remove Operation failed",
+                            "soaResponse": "{{data.soaResponse}}"
+                        }
+                    }
+                ],
+                "success": [
+                    {
+                        "name": "variantMatrix.saveCompleted"
+                    }
+                ]
+            },
+            "deps": "js/variantMatrixService"
+        },
+        "modifyExistingOccurrences": {
+            "actionType": "JSFunctionAsync",
+            "method": "modifyExistingOccurrences",
+            "inputData": {
+                "occToModify": "{{data.occToUpdate}}"
+            },
+            "deps": "js/variantMatrixService"
+        },
+        "showErrorMsg": {
+            "actionType": "JSFunction",
+            "method": "showErrorMsg",
+            "inputData": {
+                "eventData": "{{parameters.eventData}}"
+            },
+            "deps": "js/variantMatrixService"
+        },
+        "registerWbsScrollEvent": {
+            "actionType": "JSFunction",
+            "method": "registerWbsScrollEvent",
+            "deps": "js/variantMatrixService"
+        },
+        "refreshTable2AfterSave": {
+            "actionType": "JSFunction",
+            "method": "doRefreshTable2AfterSave",
+            "inputData": {
+                "eventData": "{{data.eventData}}"
+            },
+            "deps": "js/variantMatrixPrepareDataService"
+        },
+        "processNewColumnForPL": {
+            "actionType": "JSFunction",
+            "method": "processNewColumnForPL",
+            "deps": "js/variantMatrixPrepareDataService"
+        },
+        "processColumnsAfterCut": {
+            "actionType": "JSFunction",
+            "method": "processColumnsAfterCut",
+            "inputData": {
+                "eventData": "{{parameters.eventData}}"
+            },
+            "deps": "js/variantMatrixPrepareDataService"
+        },
+        "performProductSelect": {
+            "actionType": "JSFunction",
+            "method": "performProductSelect",
+            "inputData": {
+                "uid": "{{parameters.eventData.uid}}",
+                "subPanelContext": "{{props.subPanelContext}}"
+            },
+            "deps": "js/variantMatrixTable2HeaderService"
+        },
+        "storeColumnConfig": {
+            "actionType": "JSFunction",
+            "method": "storeUnsavedArrangements",
+            "inputData": {
+                "value": "{{data.dataProviders.vmTableDataProvider.cols}}"
+            },
+            "deps": "js/variantMatrixColumnArrangeService"
+        },
+        "clearStoreColumnConfig": {
+            "actionType": "JSFunction",
+            "method": "setDataStuctureForColumnArrangementInfo",
+            "inputData": {
+                "mode": "UnsavedSKUHeaderArragement",
+                "columnArrangement": []
+            },
+            "deps": "js/variantMatrixColumnArrangeService"
+        },
+        "updateColumMovingContext": {
+            "actionType": "JSFunction",
+            "method": "registerCtx",
+            "inputData": {
+                "name": "SkuColumMovingEnabled",
+                "value": true
+            },
+            "deps": "js/appCtxService"
+        },
+        "clearSkuColumMovingContext": {
+            "actionType": "JSFunction",
+            "method": "unRegisterCtx",
+            "deps": "js/appCtxService",
+            "inputData": {
+                "path": "SkuColumMovingEnabled"
+            }
+        },
+        "cancelSkuColumArrangementSaved": {
+            "actionType": "batchJob",
+            "steps": [               
+                {
+                    "action": "clearSkuColumMovingContext"
+                },
+                {
+                    "action": "clearSkuColumArrangementSavedContext"
+                },
+                {
+                    "action": "clearStoreColumnConfig"
+                }
+            ]
+        },
+        "saveColumnRearrangeWithoutConfirmation": {
+            "actionType": "batchJob",
+            "steps": [               
+                {
+                    "action": "variantMatrixTable2ColumnArrange"
+                },
+                {
+                    "action": "updateSkuColumArrangementSaved"
+                }
+            ]
+
+        },
+        "clearSkuColumArrangementSavedContext": {
+            "actionType": "JSFunction",
+            "method": "unRegisterCtx",
+            "deps": "js/appCtxService",
+            "inputData": {
+                "path": "isSkuColumArrangementSaved"
+            }
+        },
+        "clearSkuColumArrangementSaved": {
+            "actionType": "JSFunction",
+            "method": "setDataStuctureForColumnArrangementInfo",
+            "inputData": {
+                "mode": "SkuColumArrangementSaved",
+                "columnArrangement": []
+            },
+            "deps": "js/variantMatrixColumnArrangeService"
+        },
+        "updateSkuColumArrangementSaved": {
+            "actionType": "JSFunction",
+            "method": "setDataStuctureForColumnArrangementInfo",
+            "inputData": {
+                "mode": "SkuColumArrangementSaved",
+                "columnArrangement": "{{data.dataProviders.vmTableDataProvider.cols}}"
+            },
+            "deps": "js/variantMatrixColumnArrangeService"
+        },
+        "updateSkuColumArrangementSavedContext": {
+            "actionType": "JSFunction",
+            "method": "registerCtx",
+            "inputData": {
+                "name": "isSkuColumArrangementSaved",
+                "value": true
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "disableSkuColumMoving"
+                    }     
+                ]
+            },
+            "deps": "js/appCtxService"
+        },
+        "cancelColumnMovingForSKUS": {
+            "actionType": "JSFunction",
+            "method": "enableDisableColumnMovingForSKUS",
+            "inputData": {
+                "data": "{{data}}",
+                "dataProvider": "{{data.dataProviders.vmTableDataProvider}}",
+                "enable": false,
+                "iscancelled": true
+            },
+            "outputData": {
+                "newColumnConfig": "result.newColumnConfig",
+                "dataProviders.vmTableDataProvider.columnConfig.columns": "result.columnConfig.columns",
+                "dataProviders.vmTableDataProvider.cols": "result.cols",
+                "columns": "result.columnConfig.columns"
+            },
+            "deps": "js/variantMatrixColumnArrangeService"
+        },
+        "startSkuColumArrangement": {
+            "actionType": "batchJob",
+            "steps": [               
+                {
+                    "action": "updateColumMovingContext"
+                },
+                {
+                    "action": "enableSkuColumMoving"
+                }
+            ]
+        },
+        "enableSkuColumMoving": {
+            "actionType": "JSFunction",
+            "method": "enableDisableColumnMovingForSKUS",
+            "inputData": {
+                "data": "{{data}}",
+                "dataProvider": "{{data.dataProviders.vmTableDataProvider}}",
+                "enable": true,
+                "iscancelled": false
+            },
+            "outputData": {
+                "newColumnConfig": "result.newColumnConfig",
+                "dataProviders.vmTableDataProvider.columnConfig.columns": "result.columnConfig.columns",
+                "dataProviders.vmTableDataProvider.cols": "result.cols",
+                "columns": "result.columnConfig.columns"
+            },
+            "deps": "js/variantMatrixColumnArrangeService"
+        },
+        "disableSkuColumMoving": {
+            "actionType": "JSFunction",
+            "method": "enableDisableColumnMovingForSKUS",
+            "inputData": {
+                "data": "{{data}}",
+                "dataProvider": "{{data.dataProviders.vmTableDataProvider}}",
+                "enable": false,
+                "iscancelled": false
+            },
+            "outputData": {
+                "newColumnConfig": "result.newColumnConfig",
+                "dataProviders.vmTableDataProvider.columnConfig.columns": "result.cols",
+                "dataProviders.vmTableDataProvider.cols": "result.cols",
+                "columns": "result.cols"
+            },
+            "deps": "js/variantMatrixColumnArrangeService"
+        },
+        "variantMatrixTable2ColumnArrange":{
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2018-05-DataManagement",
+            "method": "saveViewModelEditAndSubmitWorkflow2",
+            "inputData": {
+                "inputs": "{{function:generateUpdateColumnSequenceInput}}"           
+            },
+            "outputData": {
+                "soaResponse": ""
+            },
+            "events": {
+                "failure": [
+                    {
+                        "name": "showErrorMsg",
+                        "eventData": {
+                            "msg": "Save Column Arrangement Failed",
+                            "soaResponse": "{{data.soaResponse}}"
+                        }
+                    }
+                ],
+                "success": [
+                    {
+                       "name": "clearSkuColumArrangementSaved"
+                    },
+                    {
+                        "name": "updateSkuColumArrangementSavedContext"
+                    }    
+                ]
+            },
+            "deps": "js/variantMatrixColumnArrangeService"   
+        },
+        "saveColumnConfig": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2023-06-UiConfig",
+            "method": "saveUIColumnConfigs2",
+            "inputData": {
+                "columnConfigurations": [
+                    {
+                        "clientScopeURI": "{{ctx.sublocation.clientScopeURI}}",
+                        "columnConfigId": "contentColConfig",
+                        "columns": "{{data.dataProviders.vmTableDataProvider.newColumns}}",
+                        "scope": "LoginUser",
+                        "scopeName": ""
+                    }
+                ]
+            },
+            "outputData": {}
+        },
+        "resetColumnConfig": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2023-06-UiConfig",
+            "method": "getOrResetUIColumnConfigs4",
+            "inputData": {
+                "getOrResetUiConfigsIn": [
+                    {
+                        "scope": "LoginUser",
+                        "scopeName": "",
+                        "clientName": "AWClient",
+                        "resetColumnConfig": true,
+                        "columnConfigQueryInfos": [
+                            {
+                                "clientScopeURI": "{{ctx.sublocation.clientScopeURI}}",
+                                "operationType": "intersection",
+                                "typeNames": "{{function:getTypeNames}}",
+                                "columnsToExclude": []
+                            }
+                        ],
+                        "businessObjects": [
+                            {}
+                        ]
+                    }
+                ]
+            },
+            "outputData": {
+                "dataProviders.vmTableDataProvider.columnConfig": "columnConfigurations[0].columnConfigurations[0]",
+                "dataProviders.vmTableDataProvider.columnConfig.typesForArrange": "{{function:getTypeNames}}"
+            },
+            "deps": "js/tcarrange.service"
+        }
+    },
+    "data": {
+        "allChildOccurrences": [],
+        "columns": [],
+        "underlyingToOccMap": {},
+        "editableOccs": [],
+        "occToCreate": {},
+        "occToUpdate": [],
+        "occToDelete": []
+    },
+    "dataProviders": {
+        "vmTableDataProvider": {
+            "action": "loadData",
+            "response": "{{data.searchResults}}",
+            "columnMenuCommandsAnchor": "aw_vm3_matrixTable_columnMenu",
+            "totalFound": "{{data.totalFound}}",
+            "editContext": "TABLE_CONTEXT",
+            "enablePropEdit": false,
+            "editConfig": {
+                "startEditAction": "loadTableInEditMode",
+                "saveEditAction": "saveEditAction",
+                "identifier": "uid"
+            }
+        }
+    },
+    "columnProviders": {
+        "vmTableTableColumnProvider": {
+            "loadColumnAction": "loadColumns",
+            "columns": "{{data.columns}}",
+            "resetColumnAction": "resetColumnConfig",
+            "saveColumnAndLoadAction": "saveColumnConfig",
+            "frozenColumnIndex": -1,
+            "sortCriteria": []
+        }
+    },
+    "grids": {
+        "variantMatrixTable": {
+            "dataProvider": "vmTableDataProvider",
+            "columnProvider": "vmTableTableColumnProvider",
+            "addIconColumn": false,
+            "gridOptions": {
+                "enablePinning": false,
+                "enableSorting": false,
+                "enableCellHeaderSelection": true,
+                "enableColumnSelection": true,
+                "headerHeight": 150
+            }
+        }
+    },
+    "i18n": {
+        "position": [
+            "variantMatrixMessages"
+        ],
+        "nation": [
+            "variantMatrixMessages"
+        ],
+        "gamesPlayed": [
+            "variantMatrixMessages"
+        ],
+        "gamesWon": [
+            "variantMatrixMessages"
+        ],
+        "gamesDrawn": [
+            "variantMatrixMessages"
+        ],
+        "gamesLost": [
+            "variantMatrixMessages"
+        ],
+        "izSaveSkusTitle": [
+            "variantMatrixMessages"
+        ],
+        "VMSave": [
+            "variantMatrixMessages"
+        ],
+        "VMCancel": [
+            "variantMatrixMessages"
+        ],
+        "izSaveRearrangeSkusTitle": [
+            "variantMatrixMessages"
+        ]
+    },
+    "onEvent": [
+        {
+            "eventId": "columnArrange",
+            "action": "storeColumnConfig"
+        },
+        {
+            "eventId": "cancelCoulmnArrangement",
+            "action": "cancelSkuColumArrangementSaved"
+        },
+        {
+            "eventId": "skus.updateColumMovingContext",
+            "action": "updateColumMovingContext"
+        },
+        {
+            "eventId": "skus.clearSkuColumMovingContext",
+            "action": "clearSkuColumMovingContext"
+        },
+        {
+            "eventId": "vm3.skus.startColumnRearrange",
+            "action": "startSkuColumArrangement"
+        },
+        {
+            "eventId": "vm3.skus.cancelColumnRearrange",
+            "action": "cancelColumnMovingForSKUS"
+        },
+        {
+            "eventId": "vm3.skus.saveColumnRearrange",
+            "action": "saveSkusRearrangementConfirmation"
+        },
+        {
+            "eventId": "skus.saveColumnRearrangeWithoutConfirmation",
+            "action": "saveColumnRearrangeWithoutConfirmation",
+            "cacheEventData": true
+        },
+        {
+            "eventId": "disableSkuColumMoving",
+            "action": "disableSkuColumMoving"
+        },
+        {
+            "eventId": "updateSkuColumArrangementSavedContext",
+            "action": "updateSkuColumArrangementSavedContext"
+        },
+        { 
+            "eventId": "clearSkuColumArrangementSaved",
+            "action": "clearSkuColumArrangementSaved"
+        },
+        {
+            "eventId": "awp.startEdit",
+            "action": "startEditAction"
+        },
+        {
+            "eventId": "awp.cancelEdit",
+            "action": "cancelEditAction"
+        },
+        {
+            "eventId": "awp.saveEdit",
+            "action": "saveEditsConfirmation"
+        },
+        {
+            "eventId": "awp.saveEditWithoutConfirmation",
+            "action": "saveEdits",
+            "cacheEventData": true
+        },
+        {
+            "eventId": "startEdit.success",
+            "action": "loadTableInEditMode"
+        },
+        {
+            "eventId": "saveAllData",
+            "action": "saveAllData"
+        },
+        {
+            "eventId": "reloadPLTable",
+            "action": "reloadPLTable"
+        },
+        {
+            "eventId": "showErrorMsg",
+            "action": "showErrorMsg",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "variantMatrix.saveCompleted",
+            "action": "refreshTable2AfterSave"
+        },
+        {
+            "eventId": "cdm.relatedModified",
+            "action": "processNewColumnForPL"
+        },
+        {
+            "eventId": "Awp0ShowSaveAs.saveAsComplete",
+            "action": "processNewColumnForPL"
+        },
+        {
+            "eventId": "variantMatrix.cutSuccessful",
+            "action": "processColumnsAfterCut",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "vm.selectColumn",
+            "action": "performProductSelect",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "submissionSuccessful",
+            "action": "reloadPLTable"
+        }
+    ],
+    "functions": {
+        "getRemoveElements2Input": {
+            "functionName": "getRemoveElements2Input",
+            "parameters": [
+                "{{data.occToDelete}}",
+                "{{data.updateSuccess}}"
+            ]
+        },
+        "generateUpdateColumnSequenceInput": {
+            "functionName": "generateUpdateColumnSequenceInput",
+            "parameters":[
+                "{{data.dataProviders.vmTableDataProvider.cols}}",
+                "{{eventData}}"
+            ]
+        }
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "messages": {
+        "SaveEditsConfirmationMessage": {
+            "messageType": "WARNING",
+            "messageText": "{{i18n.izSaveSkusTitle}}",
+            "navigationOptions": [
+                {
+                    "option": "Save",
+                    "text": "{{i18n.VMSave}}",
+                    "action": "saveEdits"
+                },
+                {
+                    "option": "Cancel",
+                    "text": "{{i18n.VMCancel}}",
+                    "action": ""
+                }
+            ]
+        },
+        "SaveSkusRearrangementConfirmationMessage": {
+            "messageType": "WARNING",
+            "messageText": "{{i18n.izSaveRearrangeSkusTitle}}",
+            "navigationOptions": [
+                {
+                    "option": "Save",
+                    "text": "{{i18n.VMSave}}",
+                    "action": "variantMatrixTable2ColumnArrange"
+                },
+                {
+                    "option": "Cancel",
+                    "text": "{{i18n.VMCancel}}",
+                    "action": ""
+                }
+            ]
+        }
+    }
+    
+}

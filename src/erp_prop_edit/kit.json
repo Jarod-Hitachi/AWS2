@@ -1,0 +1,13 @@
+{
+    "name": "erp_prop_edit",
+    "level": 7,
+    "kitDeps": [
+        "cost_weight",
+        "gmc_detail",
+        "tc-aw-solution",
+        "variantMatrix"
+    ],
+    "modules": [
+        "erp_prop_edit"
+    ]
+}

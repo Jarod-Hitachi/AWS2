@@ -1,0 +1,7 @@
+{
+    "plant":"Plant",
+    "emptyPlant":"No plant selected",
+    "navigateManageWP":"Go to Manage Work Package",
+    "plantBomNoPlantSelectedMessage": "Manage Plant BOM task is available only when a plant is selected.\nIf the location is changed to ‘No Plant Selected’, the Manage Plant BOM task is not available.\n\nDo you want to open the Manage Work Package page?",
+    "cancel": "Cancel"
+}

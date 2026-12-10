@@ -1,0 +1,80 @@
+<ep-configuration-chip-area configuration-chips-data="data.configurationChipsData"></ep-configuration-chip-area>
+<aw-sublocation sub-location-preference="data.awSubLocationPref"
+    sub-panel-context="{provider : {...ctx.aceActiveContext.key === 'ebomContext' ? data._ebomSublocation : data._mbomSublocation}, occContext: ctx.aceActiveContext.key === 'ebomContext' ? fields.eBomContext : fields.mBomContext, inactiveContext : ctx.aceActiveContext.key === 'ebomContext' ? fields.mBomContext : fields.eBomContext}">
+    <div class="sw-column w-3" exist-when="conditions.isChangeManagementPanelViewAllowed"
+        show-when="conditions.showChangeSummaryPanelCondition">
+        <mbm-change-summary
+            sub-panel-context="{cnObject:subPanelContext.cnObject, cspContext:data.cspContext, mbmContext:subPanelContext.mbmContext , mbmTaskBarContext: subPanelContext.mbmTaskBarContext}">
+        </mbm-change-summary>
+    </div>
+    <aw-splitter min-size-1="200" min-size-2="0" direction="vertical"
+        exist-when="conditions.isChangeManagementPanelViewAllowed"
+        show-when="conditions.showChangeSummaryPanelCondition">
+    </aw-splitter>
+    <div class="sw-row"
+        aw-class="[(conditions.showChangeSummaryPanelCondition && conditions.isChangeManagementPanelViewAllowed) ? 'w-9 flex-auto':'w-12 flex-auto']">
+        <div class="w-6 h-12 aw-mbm-ebomContent" aw-class="[{'hidden' : conditions.isPanelActive}]"
+            aw-click="actions.activateEbomView">
+            <div class="h-12 w-12"
+                aw-class="[{'sw-column': conditions.showEbomDetailsOnBottom}, {'sw-row':conditions.showEbomDetailsOnSide}]">
+                <div class="aw-mbm-gridContent flex-grow"
+                    aw-class="[{'h-12 w-12':conditions.hideEbomDetails},{'h-6 w-12': conditions.showEbomDetailsOnBottom}, {'h-12 w-5':conditions.showEbomDetailsOnSide}, {'hidden':conditions.hideEbomGridContent}]">
+                    <mfe-bom-panel view-id="MfeBomPanel_ebomContext"
+                        configuration-chips-data="data.configurationChipsData"
+                        sub-panel-context="{provider:data._ebomSublocation, baseSelection:subPanelContext.modelObjectsToOpen.ebomContextInfo, occContext: data.eBomContext, cspContext:data.cspContext,  mbmContext:subPanelContext.mbmContext, mbmTaskBarContext: subPanelContext.mbmTaskBarContext}">
+                    </mfe-bom-panel>
+                </div>
+                <aw-splitter min-size-1="0" min-size-2="0" direction="HORIZONTAL"
+                    aw-class="[{'hidden':conditions.hideEbomGridContent}]"
+                    exist-when="conditions.showEbomDetailsOnBottom" class="aw-mfe-transparentSplitter"></aw-splitter>
+                <aw-splitter min-size-1="0" min-size-2="0" direction="VERTICAL"
+                    aw-class="[{'hidden':conditions.hideEbomGridContent}]"
+                    exist-when="conditions.showEbomDetailsOnSide"></aw-splitter>
+                <div class="flex-auto"
+                    aw-class="[{'sw-flex-row h-6 w-12': conditions.showEbomDetailsOnBottom}, {'h-12 w-6':conditions.showEbomDetailsOnSide}]"
+                    exist-when="conditions.isEbom3DViewerInitialize && conditions.showEbomDetails"
+                    show-when="conditions.showEbomDetails">
+                    <mbm-detail-content-panel tab-config="data.ebomDetailsContentConfig" view-id="MbmEbomDetail"
+                        mbm-context="subPanelContext.mbmContext" occ-context="data.eBomContext">
+                    </mbm-detail-content-panel>
+                </div>
+            </div>
+        </div>
+        <aw-splitter min-size-1="0" min-size-2="0" direction="vertical"
+            exist-when="!conditions.isPanelActive"></aw-splitter>
+        <div class="h-12 w-6 aw-mbm-mbomContent flex-auto" aw-click="actions.activateMbomView">
+            <div class="h-12 w-12"
+                aw-class="[{'sw-column': conditions.showMbomDetailsOnBottom}, {'sw-row':conditions.showMbomDetailsOnSide}]">
+                <div class="aw-mbm-gridContent flex-grow"
+                    aw-class="[{'h-12 w-12':conditions.hideMbomDetails},{'h-6 w-12': conditions.showMbomDetailsOnBottom}, {'h-12 w-5':conditions.showMbomDetailsOnSide}, {'hidden':conditions.hideMbomGridContent}]">
+                    <mfe-bom-panel view-id="MfeBomPanel_mbomContext"
+                        configuration-chips-data="data.configurationChipsData"
+                        sub-panel-context="{provider:data._mbomSublocation,  baseSelection:subPanelContext.modelObjectsToOpen.mbomContextInfo, occContext: data.mBomContext,cspContext:data.cspContext, mbmContext:subPanelContext.mbmContext, mbmTaskBarContext: subPanelContext.mbmTaskBarContext}">
+                    </mfe-bom-panel>
+                </div>
+                <aw-splitter min-size-1="0" min-size-2="0" direction="HORIZONTAL"
+                    aw-class="[{'hidden':conditions.hideMbomGridContent}]"
+                    exist-when="conditions.showMbomDetailsOnBottom" class="aw-mfe-transparentSplitter"></aw-splitter>
+                <aw-splitter min-size-1="0" min-size-2="0" direction="VERTICAL"
+                    aw-class="[{'hidden':conditions.hideMbomGridContent}]"
+                    exist-when="conditions.showMbomDetailsOnSide"></aw-splitter>
+                <div class="flex-auto"
+                    aw-class="[{'sw-flex-row h-6 w-12': conditions.showMbomDetailsOnBottom}, {'h-12 w-6':conditions.showMbomDetailsOnSide}]"
+                    exist-when="conditions.isMbom3DViewerInitialize && conditions.showMbomDetails"
+                    show-when="conditions.showMbomDetails">
+                    <mbm-detail-content-panel tab-config="data.mbomDetailsContentConfig" view-id="MbmMbomDetail"
+                        mbm-context="subPanelContext.mbmContext" occ-context="data.mBomContext">
+                    </mbm-detail-content-panel>
+                </div>
+            </div>
+        </div>
+        <aw-splitter min-size-1="0" min-size-2="0" direction="vertical"
+            exist-when="conditions.isPanelActive"></aw-splitter>
+        <div class="h-12 w-6 aw-mbm-mbomContent" exist-when="conditions.isValidationMode">
+            <ep-validation></ep-validation>
+        </div>
+        <div class="h-12 w-6 aw-mbm-mbomContent" exist-when="conditions.isVariantConfigurationMode">
+            <ep-variant-configuration-area></ep-variant-configuration-area>
+        </div>
+    </div>
+</aw-sublocation>

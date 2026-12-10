@@ -1,0 +1,8 @@
+{
+  "bmx0ExportTitle": "Cost Export",
+  "bmx0ExportDescription": "Excel cost export and import for the selected top-level BOM.",
+  "bmx0ExportToExcelTitle": "Export To Excel",
+  "bmx0ExportToExcelDescription": "Export the selected top-level BOM to Excel.",
+  "bmx0ImportFromExcelTitle": "Import From Excel",
+  "bmx0ImportFromExcelDescription": "Import Excel data into the selected top-level BOM."
+}

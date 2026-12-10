@@ -1,0 +1,18 @@
+{
+    "epShowActivitiesToggleCommandTitle": "Afficher la Gestion du temps",
+    "epHideActivitiesToggleCommandTitle": "Masquer la Gestion du temps",
+    "activitiesTitle": "Gestion du temps",
+    "noActivities": "Il n'y a pas d'activités.",
+    "processDisplayName": "Processus",
+    "operationDisplayName": "Opération",
+    "durationDataDisplayName": "Durée",
+    "activityDetailsTitle": " ({0} sur {1} activités)",
+    "selectOperation": "Sélectionner une opération pour voir ses activités.",
+    "cancelButton": "Annuler",
+    "deleteButton": "Détruire",
+    "deleteButtonTitle": "Détruire",
+    "deleteActivities": "Détruire définitivement ces {0} objets ?",
+    "deleteActivite": "Détruire définitivement \"{0}\"?",
+    "createClassicActivityCmdTitle": "Créer une activité",
+    "createClassicActivityCmdDescription": "Créez une nouvelle activité et créez ses propriétés."
+}

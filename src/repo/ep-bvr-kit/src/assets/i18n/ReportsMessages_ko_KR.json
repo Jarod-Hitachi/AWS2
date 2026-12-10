@@ -1,0 +1,10 @@
+{
+    "createReportCommandTitle": "보고서",
+    "cancelReportBtn": "취소",
+    "createReportBtn": "생성",
+    "selectReportTypeLabel": "보고서 유형 선택",
+    "createReportPopupTitle": "보고서 생성",
+    "reportCommandSelectionBasedDesc": "선택한 노드에 대한 보고서를 생성합니다.",
+    "reportCommandDesc": "범위에 대한 보고서를 생성합니다.",
+    "runInBackGroundActionBox": "백그라운드에 생성"
+}

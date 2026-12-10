@@ -1,0 +1,9 @@
+{
+  "name": "viewertool",
+  "description": "",
+  "modules": [
+    "viewertool"
+  ],
+  "version": "7.1.7",
+  "OOTB": true
+}

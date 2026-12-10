@@ -1,0 +1,20 @@
+{
+    "productBOPTitle": "Výrobní technologický postup",
+    "backToBalancingTitle": "Zpět k balancování",
+    "epHostedClassificationCommandTitle": "Definovat schopnosti",
+    "epHostedClassificationCommandDescription": "Definujte schopnosti pro vybranou operaci.",
+    "capabilitiesTitle": "Přiřadit schopnosti operaci",
+    "capabilitiesSubTitle": "Hledat, přidat a upravit schopnosti z klasifikovaných dovedností",
+    "structureTitle": "Struktura",
+    "operationsTableTitle": "Operace",
+    "searchProcessorOperation": "Proces nebo operace vyhledávání",
+    "noOperations": "Neexistují žádné operace",
+    "selectProcess": "Výběrem procesu zobrazíte operace",
+    "search": "Hledat",
+    "productBOPAuthoringTaskTitle": "Tvorba technologického postupu výrobku",
+    "productBOPAuthoringTileDescription": "Definujte strukturu technologického postupu výrobku, vytvořte funkční skupiny a přidejte operace.",
+    "productBOPAuthoringTileCriteria": "Tato funkce je dostupná pro pracovní balíky, které mají specifikovaný technologický postup výrobku.",
+    "mbomTitle": "MBOM",
+    "ShareIndicationColumnName": "Sdílené",
+    "shareIndicationTitle": "Sdílené"
+}

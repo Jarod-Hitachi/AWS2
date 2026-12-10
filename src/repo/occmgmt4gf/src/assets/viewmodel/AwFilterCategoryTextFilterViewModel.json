@@ -1,0 +1,93 @@
+{
+    "schemaVersion": "1.0.0",
+    "data":
+    {
+        "categoryValue": {
+            "displayName": "",
+            "type": "STRING",
+            "isRequired": "false",
+            "isEditable": "true",
+            "propertyDisplayName": "",
+            "dbValue": ""
+        },
+        "proximityTooltip": {
+            "view": "ProximityTooltip"
+        }
+    },
+    "actions":
+    {
+        "render": {
+            "method": "awFilterCategoryTextFilterRenderFunction",
+            "deps": "js/AwFilterCategoryTextFilterService"
+        },
+
+        "categoryValueChanged": {
+            "actionType": "JSFunction",
+            "method": "createInputFilters",
+            "inputData": {
+                "category":"{{props.category}}",
+                "categoryValue": "{{data.data.categoryValue}}",
+                "sharedData":"{{props.subPanelContext.sharedData}}"
+            },
+            "deps": "js/subsetPanelService"
+        },
+
+        "getCategoryValue": {
+            "actionType": "JSFunction",
+            "method": "getCategoryValue",
+            "inputData": {
+                "data":"{{data}}",
+                "category":"{{props.category}}",
+                "searchState":"{{props.context.searchState}}"
+            },
+            "deps": "js/subsetPanelService"
+        },
+
+        "clearCategoryValue":{
+            "actionType": "JSFunction",
+            "method": "clearCategoryValue",
+            "inputData": {
+                "data":"{{data.data.categoryValue}}",
+                "category":"{{props.category}}"
+            },
+            "deps": "js/AwFilterCategoryTextFilterService"
+        }
+
+    },
+    "onEvent": [
+        {
+            "eventId": "categoryValueChanged",
+            "action": "clearCategoryValue"
+        }
+    ],
+
+    "props": {
+        "category": {
+            "type": "object"
+        },
+        "context": {
+            "type": "object"
+        }
+    },
+
+    "conditions": {
+        "categoryValueChangedCondition": {
+            "expression": "data.category.dbValue",
+            "trackValues": true
+        }
+    },
+
+    "lifecycleHooks": {
+      "render": "render",
+      "onUpdate": [
+        {
+            "observers": ["fields.categoryValue.value"],
+            "action": "getCategoryValue"
+
+        }
+    ]
+    },
+    "i18n": {
+
+    }
+}

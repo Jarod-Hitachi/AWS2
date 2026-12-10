@@ -1,0 +1,105 @@
+{
+  "typeProperties": {
+    "Mdl0ApplicationModel": {
+      "displayProperty": "object_name",
+      "additionalProperties": []
+    },
+    "Awb0ProductContextInfo": {
+      "additionalProperties": [
+        {
+          "name": "fgf0EffectivityDisplay"
+        },
+        {
+          "name": "fgf0EffContextId"
+        },
+        {
+          "name": "fgf0EffContextNamespace"
+        },
+        {
+          "name": "fgf0IntentFormulaList"
+        },
+        {
+          "name": "fgf0ModelConfigContext",
+          "modifiers": [
+            {
+              "name": "withProperties",
+              "Value": "true"
+            }
+          ]
+        },
+        {
+          "name": "fgf0PartitionConfigContext",
+          "modifiers": [
+            {
+              "name": "withProperties",
+              "Value": "true"
+            }
+          ]
+        },
+        {
+          "name": "fgf0PartitionScheme",
+          "modifiers": [
+            {
+              "name": "withProperties",
+              "Value": "true"
+            }
+          ]
+        },
+        {
+          "name": "fgf0CurrentSourceContext",
+          "modifiers": [
+            {
+              "name": "withProperties",
+              "Value": "true"
+            }
+          ]
+        },
+        {
+          "name": "fgf0ChangeContext",
+          "modifiers": [
+            {
+              "name": "withProperties",
+              "Value": "true"
+            }
+          ]
+        },
+        {
+          "name": "fgf0ViewList"
+        }
+      ]
+    },
+    "Fnd0ChangeContext": {
+      "additionalProperties": [
+        {
+          "name": "fnd0ConfigurationMode"
+        },
+        {
+          "name": "fnd0ChangeObject"
+        }
+      ]
+    },
+    "Ptn0PartitionScheme": {
+      "additionalProperties": [
+        {
+          "name": "object_name"
+        }
+      ]
+    },
+    "Ptn0Partition": {
+      "additionalProperties": [
+        {
+          "name": "ptn0partition_id"
+        },
+        {
+          "name": "release_status_list",
+          "modifiers": [
+            {
+              "name": "withProperties",
+              "Value": "true"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

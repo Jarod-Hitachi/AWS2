@@ -1,0 +1,371 @@
+{
+    "schemaVersion": "1.0.0",
+    "imports": [
+        "js/aw-panel-body.directive",
+        "js/aw-widget.directive",
+        "js/aw-panel-section.directive",
+        "js/aw-panel-footer.directive",
+        "js/aw-button.directive"
+    ],
+    "data": {
+		"awc_Base_Cost_Timing_Proj": {
+			"displayName": "Base Cost Timing",
+			"labelPosition": "PROPERTY_LABEL_AT_SIDE",
+            "type": "STRING",
+            "isRequired": "false",
+            "isEditable": "true",
+            "dbValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_Base_Cost_Timing_Proj.value}}",
+			"uiValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_Base_Cost_Timing_Proj.value}}",
+            "dispValue": ""
+		},
+		"awc_cer_MYR": {
+			"displayName": "MYR Exchange Rate",
+			"labelPosition": "PROPERTY_LABEL_AT_SIDE",
+            "type": "DOUBLE",
+            "isRequired": "false",
+            "isEditable": "true",
+            "dbValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_cer_MYR.value}}",
+			"uiValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_cer_MYR.value}}",
+            "dispValue": ""
+		},
+		"awc_cer_USD": {
+			"displayName": "USD Exchange Rate",
+			"labelPosition": "PROPERTY_LABEL_AT_SIDE",
+			"type": "DOUBLE",
+			"isRequired": "false",
+			"isEditable": "true",
+			"dbValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_cer_USD.value}}",
+			"uiValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_cer_USD.value}}",
+			"dispValue": ""
+		},
+		"awc_cer_JPY": {
+			"displayName": "JPY Exchange Rate",
+			"labelPosition": "PROPERTY_LABEL_AT_SIDE",
+			"type": "DOUBLE",
+			"isRequired": "false",
+			"isEditable": "true",
+			"dbValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_cer_JPY.value}}",
+			"uiValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_cer_JPY.value}}",
+			"dispValue": ""
+		},
+		"awc_cer_THB": {
+			"displayName": "THB Exchange Rate",
+			"labelPosition": "PROPERTY_LABEL_AT_SIDE",
+			"type": "DOUBLE",
+			"isRequired": "false",
+			"isEditable": "true",
+			"dbValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_cer_THB.value}}",
+			"uiValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_cer_THB.value}}",
+			"dispValue": ""
+		},
+		"awc_cer_IDR": {
+			"displayName": "IDR Exchange Rate",
+			"labelPosition": "PROPERTY_LABEL_AT_SIDE",
+			"type": "DOUBLE",
+			"isRequired": "false",
+			"isEditable": "true",
+			"dbValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_cer_IDR.value}}",
+			"uiValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_cer_IDR.value}}",
+			"dispValue": ""
+		},
+		"awc_cer_SGD": {
+			"displayName": "SGD Exchange Rate",
+			"labelPosition": "PROPERTY_LABEL_AT_SIDE",
+			"type": "DOUBLE",
+			"isRequired": "false",
+			"isEditable": "true",
+			"dbValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_cer_SGD.value}}",
+			"uiValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_cer_SGD.value}}",
+			"dispValue": ""
+		},
+		"awc_cer_CNY": {
+			"displayName": "CNY Exchange Rate",
+			"labelPosition": "PROPERTY_LABEL_AT_SIDE",
+			"type": "DOUBLE",
+			"isRequired": "false",
+			"isEditable": "true",
+			"dbValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_cer_CNY.value}}",
+			"uiValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_cer_CNY.value}}",
+			"dispValue": ""
+		},
+		"awc_cer_EUR": {
+			"displayName": "EUR Exchange Rate",
+			"labelPosition": "PROPERTY_LABEL_AT_SIDE",
+			"type": "DOUBLE",
+			"isRequired": "false",
+			"isEditable": "true",
+			"dbValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_cer_EUR.value}}",
+			"uiValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_cer_EUR.value}}",
+			"dispValue": ""
+		},
+		"awc_cer_KRW": {
+			"displayName": "KRW Exchange Rate",
+			"labelPosition": "PROPERTY_LABEL_AT_SIDE",
+			"type": "DOUBLE",
+			"isRequired": "false",
+			"isEditable": "true",
+			"dbValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_cer_KRW.value}}",
+			"uiValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_cer_KRW.value}}",
+			"dispValue": ""
+		},
+		"awc_cer_PHP": {
+			"displayName": "PHP Exchange Rate",
+			"labelPosition": "PROPERTY_LABEL_AT_SIDE",
+			"type": "DOUBLE",
+			"isRequired": "false",
+			"isEditable": "true",
+			"dbValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_cer_PHP.value}}",
+			"uiValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_cer_PHP.value}}",
+			"dispValue": ""
+		},
+		"awc_cer_INR": {
+			"displayName": "INR Exchange Rate",
+			"labelPosition": "PROPERTY_LABEL_AT_SIDE",
+			"type": "DOUBLE",
+			"isRequired": "false",
+			"isEditable": "true",
+			"dbValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_cer_INR.value}}",
+			"uiValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_cer_INR.value}}",
+			"dispValue": ""
+		},
+		"awc_cer_VND": {
+			"displayName": "VND Exchange Rate",
+			"labelPosition": "PROPERTY_LABEL_AT_SIDE",
+			"type": "DOUBLE",
+			"isRequired": "false",
+			"isEditable": "true",
+			"dbValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_cer_VND.value}}",
+			"uiValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_cer_VND.value}}",
+			"dispValue": ""
+		},
+		"awc_cer_TWD": {
+			"displayName": "TWD Exchange Rate",
+			"labelPosition": "PROPERTY_LABEL_AT_SIDE",
+			"type": "DOUBLE",
+			"isRequired": "false",
+			"isEditable": "true",
+			"dbValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_cer_TWD.value}}",
+			"uiValue": "{{props.subPanelContext.xrtState.xrtVMO.props.p99_cer_TWD.value}}",
+			"dispValue": ""
+		}
+	},
+    "actions": {
+		"updateCostCurrency": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "enableBypass"
+                },
+                {
+                    "action": "setCurrencyProperty"
+                },
+				{
+                    "action": "SetCurrencyAsStr"
+                },
+				{
+                    "action": "copyStrToDouble"
+                },
+                {
+                    "action": "disableBypass"
+                }
+            ]
+		},
+		"setCurrencyProperty": {
+			"actionType": "TcSoaService",
+			"serviceName": "Core-2010-09-DataManagement",
+			"method": "setProperties",
+			"inputData": {
+				"info": [
+					{
+						"object": {
+							"uid": "{{props.subPanelContext.xrtState.xrtVMO.uid}}",
+							"type": "{{props.subPanelContext.xrtState.xrtVMO.type}}"
+						},
+						"vecNameVal": [
+							{
+								"name": "p99_Base_Cost_Timing_Proj",
+								"values": [
+									"{{data.awc_Base_Cost_Timing_Proj.dbValue}}"
+								]
+							}
+						]
+					}
+				]
+			},
+			"events": {
+				"success": [
+					{
+						"name": "currencyPropertyUpdated"
+					}
+				]
+			}
+		},
+		"SetCurrencyAsStr": {
+			"actionType": "JSFunction",
+			"method": "setCurrencyValue",
+			"inputData": {
+				"data": "{{data}}"
+			},
+			"outputData": {
+				"myr": "myr",
+				"usd": "usd",
+				"jpy": "jpy",
+				"thb": "thb",
+				"idr": "idr",
+				"sgd": "sgd",
+				"cny": "cny",
+				"eur": "eur",
+				"krw": "krw",
+				"php": "php",
+				"inr": "inr",
+				"vnd": "vnd",
+				"twd": "twd"
+			},
+			"deps": "js/costeditUtils"
+		},
+		"copyStrToDouble": {
+			"actionType": "TcSoaService",
+			"serviceName": "Core-2010-09-DataManagement",
+			"method": "setProperties",
+			"inputData": {
+				"info": [
+					{
+						"object": {
+							"uid": "{{props.subPanelContext.xrtState.xrtVMO.uid}}",
+							"type": "{{props.subPanelContext.xrtState.xrtVMO.type}}"
+						},
+						"vecNameVal": [
+							{
+								"name": "p99_cer_MYR",
+								"values": ["{{data.myr}}"]
+							},
+							{
+								"name": "p99_cer_USD",
+								"values": ["{{data.usd}}"]
+							},
+							{
+								"name": "p99_cer_JPY",
+								"values": ["{{data.jpy}}"]
+							},
+							{
+								"name": "p99_cer_THB",
+								"values": ["{{data.thb}}"]
+							},
+							{
+								"name": "p99_cer_IDR",
+								"values": ["{{data.idr}}"]
+							},
+							{
+								"name": "p99_cer_SGD",
+								"values": ["{{data.sgd}}"]
+							},
+								{
+								"name": "p99_cer_CNY",
+								"values": ["{{data.cny}}"]
+							},
+							{
+								"name": "p99_cer_EUR",
+								"values": ["{{data.eur}}"]
+							},
+							{
+								"name": "p99_cer_KRW",
+								"values": ["{{data.krw}}"]
+							},
+							{
+								"name": "p99_cer_PHP",
+								"values": ["{{data.php}}"]
+							},
+							{
+								"name": "p99_cer_INR",
+								"values": ["{{data.inr}}"]
+							},
+							{
+								"name": "p99_cer_VND",
+								"values": ["{{data.vnd}}"]
+							},
+							{
+								"name": "p99_cer_TWD",
+								"values": ["{{data.twd}}"]
+							}
+						]
+					}
+				]
+			}
+		},
+        "enableBypass": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2007-12-Session",
+            "method": "setUserSessionState",
+            "inputData": {
+                "pairs": [
+					{
+						"name": "fnd0bypassflag",
+						"value": "1"
+					}
+				]
+            }
+        },
+        "disableBypass": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2007-12-Session",
+            "method": "setUserSessionState",
+            "inputData": {
+                "pairs": [
+					{
+						"name": "fnd0bypassflag",
+						"value": "0"
+					}
+				]
+            }
+        },
+        "reloadPage": {
+            "actionType": "JSFunction",
+            "method": "reloadPage",
+            "inputData": {},
+            "deps": "js/workspaceService"
+        },
+        "remindUpdate": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "InfoMessageForCurrencyEnterKeyEvent"
+                    }
+                ]
+            }
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "InfoMessageForCurrencyEnterKeyEvent",
+            "message": "InfoMessageForCurrencyEnterKey"
+        },
+		{
+            "eventId": "currencyPropertyUpdated",
+            "message": "currencyPropertyUpdatedMsg"
+        }
+    ],
+    "messages": {
+        "InfoMessageForCurrencyEnterKey": {
+            "messageType": "INFO",
+            "messageText": "Please select CONFIRM UPDATE to proceed."
+        },
+        "currencyPropertyUpdatedMsg": {
+            "messageType": "INFO",
+            "messageText": "Succesfully Update Values"
+        }
+    },
+    "conditions": {
+        "isEditing": {
+            "expression": "ctx.editInProgress",
+            "trackValues": true
+        },
+        "disableNull": {
+            "expression": "props.subPanelContext.xrtState.xrtVMO.props.p99_Base_Cost_Timing_Proj.value === ''",
+            "trackValues": true
+        }
+	},
+    "lifecycleHooks": {},
+    "i18n": {}
+}

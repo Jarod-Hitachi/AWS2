@@ -1,0 +1,37 @@
+<aw-advanced-bar type="TOOLBAR" negative class="aw-epStructureConfiguration-bar">
+    <div class="sw-row afx-content-background">
+        <div class='sw-column flex-grow align-right'>
+            <aw-command-bar anchor="ep_timeStudyPageCommandBar" alignment="HORIZONTAL" overflow="false">
+            </aw-command-bar>
+        </div>
+    </div>
+</aw-advanced-bar>
+<aw-sublocation sub-location-preference="data.awSubLocationPref" sub-panel-context="{provider : data.provider, occContext:data.occContext, sharedSelectionData:data.sharedSelectionData}" class="afx-content-background">
+    <mfe-loading-message exist-when="!ctx.epPageContext.loadedObject.uid"></mfe-loading-message>
+    <mfe-content-container container-direction="HORIZONTAL" container-name="TimeStudyPage" class="h-12" exist-when="ctx.epTaskPageContext.loadedObject.uid">
+        <mfe-content-container container-direction="VERTICAL" container-name="TimeStudyPageLeftArea" class="w-3">
+            <mfe-content-panel occ-context="{...data.occContext,  customDialogAction: actions.customDialogAction}" sub-panel-context="{...data.leftAreaTabs, sharedSelectionData:data.sharedSelectionData}"></mfe-content-panel>
+        </mfe-content-container>
+        <mfe-content-container container-direction="VERTICAL" container-name="TimeStudyPageMiddleArea" class="w-4">
+            <mfe-content-container container-direction="HORIZONTAL" container-name="TimeStudyPageLeftTopArea" class="h-7">
+                <mfe-content-panel exist-when="conditions.showStudyTreeView" occ-context="{...data.occContext,  customDialogAction: actions.customDialogAction}" sub-panel-context="{...data.timeStudyContext, sharedSelectionData:data.sharedSelectionData}"></mfe-content-panel>
+                <mfe-content-panel exist-when="conditions.showPERTSequenceView" occ-context="{...data.occContext,  customDialogAction: actions.customDialogAction}" sub-panel-context="{...data.pertContext, sharedSelectionData:data.sharedSelectionData}"></mfe-content-panel>
+                <mfe-content-panel exist-when="conditions.showPRISequenceView" occ-context="{...data.occContext,  customDialogAction: actions.customDialogAction}" sub-panel-context="{...data.priContext, sharedSelectionData:data.sharedSelectionData}"></mfe-content-panel>
+            </mfe-content-container>
+            <mfe-content-container container-direction="HORIZONTAL" container-name="TimeStudyPageLeftButtomArea" class="h-5">
+                <ep-details-area sub-panel-context="{sharedSelectionData:data.sharedSelectionData}" occ-context="data.occContext" details-tabs-config="data.detailsTabsConfig"></ep-details-area>
+            </mfe-content-container>
+        </mfe-content-container>
+        <mfe-content-container container-direction="VERTICAL" container-name="TimeStudyPageRightArea" class="flex-auto">
+            <mfe-content-container container-direction="HORIZONTAL" container-name="TimeStudyPageActivitiesArea" class="aw-epTimeStudy-activities flex-auto">
+                <ep-activities-area></ep-activities-area>
+            </mfe-content-container>
+            <mfe-content-container container-direction="HORIZONTAL" container-name="TimeStudyPageTilesArea" class="aw-epTimeStudy-utilization">
+                <ep-time-utilization-area sub-panel-context="{sharedSelectionData:data.sharedSelectionData}"></ep-time-utilization-area>
+            </mfe-content-container>
+        </mfe-content-container>
+    </mfe-content-container>
+    <mfe-sync-manager view-id="EpSelectedProcessInAssemblyPlanningPageSyncMgr"></mfe-sync-manager>
+    <aw-dialog action="actions.customDialogAction" sub-panel-context="{provider : props.provider, occContext:props.occContext, customDialogAction: actions.customDialogAction}">
+    </aw-dialog>
+</aw-sublocation>

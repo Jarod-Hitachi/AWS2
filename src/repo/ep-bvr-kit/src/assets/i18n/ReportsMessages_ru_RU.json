@@ -1,0 +1,10 @@
+{
+    "createReportCommandTitle": "Отчеты",
+    "cancelReportBtn": "Отмена",
+    "createReportBtn": "Создать",
+    "selectReportTypeLabel": "Выберите тип отчета",
+    "createReportPopupTitle": "Создать отчет",
+    "reportCommandSelectionBasedDesc": "Generate report for the selected node.",
+    "reportCommandDesc": "Generate report for the scope.",
+    "runInBackGroundActionBox": "Create in background"
+}

@@ -1,0 +1,21 @@
+<aw-panel>
+    <aw-panel-body>
+        <aw-command-panel-section caption="i18n.selectedSectionTitle" anchor="data.sectionCommandsSelectedEvents">
+            <div class="sw-column">
+                <aw-scrollpanel>
+                    <aw-list dataprovider="data.dataProviders.configuredEventTypesProvider">
+                        <aw-default-cell vmo="item"></aw-default-cell>
+                    </aw-list>
+                </aw-scrollpanel>
+            </div>
+        </aw-command-panel-section>
+        <aw-command-panel-section caption="i18n.availableSectionTitle" anchor="data.sectionCommandsAvailableEvents"
+            class="subscription-event-section h-12">
+            <aw-scrollpanel>
+                <aw-list-filter prop="data.filterBox" dataprovider="data.dataProviders.availableEventTypesProvider">
+                    <aw-default-cell vmo="item"></aw-default-cell>
+                </aw-list-filter>
+            </aw-scrollpanel>
+        </aw-command-panel-section>
+    </aw-panel-body>
+</aw-panel>

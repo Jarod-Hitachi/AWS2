@@ -1,0 +1,14 @@
+<aw-command-panel panel-id="Fgf0AddAttrGroupPanel" caption="i18n.addPanelTitle" context="subPanelContext">
+    <aw-add target-object="ctx.selected"
+            include-types="Mdl0ManagedAttrGroup,Mdl0AttributeGroup"
+            visible-tabs="new" max-recent-count="5" preferred-type="{{data.preferredType}}"
+            type-filter="Mdl0ManagedAttrGroup" load-sub-types="true" add-panel-state="fields.addPanelState"
+            xrt-state="data.xrtState"
+            edit-handler="editHandlers.addPanelEditHandler">
+    </aw-add>
+    <aw-panel-footer>
+      <aw-button action="createAndAddAttrGroup" size="auto" visible-when="conditions.isAttrGroupAddButtonVisible" enable-when="formProp.attributes.valid && conditions.isAttrGroupAddButtonVisible" >
+         <aw-i18n>i18n.addButtonTitle</aw-i18n>
+      </aw-button>
+    </aw-panel-footer>
+</aw-command-panel>

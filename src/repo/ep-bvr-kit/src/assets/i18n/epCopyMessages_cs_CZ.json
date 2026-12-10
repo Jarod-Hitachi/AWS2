@@ -1,0 +1,16 @@
+{
+    "copyObjectToClipboard": "{0} bylo zkopírováno do schránky.",
+    "epCopySingleSuccessful": "\"{0}\" bylo zkopírováno do schránky.",
+    "epCopyMultipleSuccessful": "{0} výběrů bylo zkopírovány do schránky.",
+    "epCmdPasteIntoTitle": "Vložit do",
+    "epCmdPasteGroupTitle": "Vložit",
+    "epCmdPasteBeforeTitle": "Vložit před",
+    "epCmdPasteAfterTitle": "Vložit za",
+    "epPasteRefPartsTitle": "Vložit jako referenci",
+    "epPasteRefPartsDescription": "Přiřadit objekty jako referenční součásti.",
+    "epPasteRefPartsCriteria": "Před vložením byste měli zkopírovat objekty ze struktury MBOM na stránku zarovnání EBOM-MBOM.",
+    "epPasteInspectionDefinitionPartsTitle": "Vložit jako kontrolu",
+    "epPasteInspectionDefinitionPartsDescription": "Přiřaďte objekt Definice kontroly jako součásti kontroly.",
+    "epPasteInspectionDefinitionPartsCriteria": "Před vložením byste měli kopírovat objekty ze struktury Control Plan na relevantní stránce objektu.",
+    "epCutCopyMultipleObjectsMessage": "Objekty je možné vyjmout nebo kopírovat pouze v případě, že mají stejnou nadřazenou položku."
+}

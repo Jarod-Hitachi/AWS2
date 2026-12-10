@@ -1,0 +1,54 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "capacityData": {
+            "displayName": "{{i18n.epBalancingCapacityDatadisplayName}}",
+            "type": "STRING",
+            "hasLov": true
+        }
+    },
+    "actions": {
+        "getAllowedProcessResourceCapacities": {
+            "actionType": "JSFunction",
+            "method": "getAllowedProcessResourceCapacities",
+            "inputData": {
+                "preferenceValues": "{{ctx.preferences.EP_ProcessResourceCapacityValues}}"
+            },
+            "outputData": {
+                "capacityDataList": "capacityDataList"
+            },
+            "deps": "js/epBalancingService"
+        },
+        "closePopupWindow": {
+            "actionType": "JSFunction",
+            "method": "hide",
+            "deps": "js/popupService"
+        },
+        "epBalancingEditPrCapacityAction": {
+            "actionType": "JSFunctionAsync",
+            "method": "setPrCapacity",
+            "inputData": {
+                "selectedPr": "{{subPanelContext.scopeObject}}",
+                "capacityValue": "{{data.capacityData.dbValue}}"
+            },
+            "deps": "js/epBalancingService"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "getAllowedProcessResourceCapacities"
+    },
+    "i18n": {
+        "epBalancingProcessResourceCapacityText": [
+            "BalancingMessages"
+        ],
+        "epBalancingCapacityDatadisplayName": [
+            "BalancingMessages"
+        ],
+        "cancel": [
+            "BalancingMessages"
+        ],
+        "done": [
+            "BalancingMessages"
+        ]
+    }
+}

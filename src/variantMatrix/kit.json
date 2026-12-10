@@ -1,0 +1,14 @@
+{
+    "name": "variantMatrix",
+    "level": 7,
+    "kitDeps": [
+		"afx",
+		"occmgmt",
+		"ps",
+		"tc-aw-framework",
+		"tc-aw-solution"
+    ],
+    "modules": [
+        "variantMatrix"
+    ]
+}

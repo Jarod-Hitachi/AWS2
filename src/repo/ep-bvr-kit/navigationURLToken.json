@@ -1,0 +1,42 @@
+{
+  "$schema": "declarativeNavigationURLTokenSchema-1.0.0.json",
+  "navigationHandlers": {
+    "manageWorkPackageNewHandler": {
+      "action": "manageWorkPackageNew",
+      "activeWhen": {
+        "condition": "conditions.isManageWorkPackageNew"
+      }
+    }
+  },
+  "conditions": {
+    "isManageWorkPackageNew": {
+      "expression": {
+        "$and": [
+          {
+            "$source": "localContext.vmo.modelType.typeHierarchyArray",
+            "$query": {
+              "$in": [
+                "MECollaborationContext"
+              ]
+            }
+          },
+          {
+            "$source": "ctx.preferences.EP_ShowOnlyEWI",
+            "$query": {
+              "$eq": "false"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "actions": {
+    "manageWorkPackageNew": {
+      "actionType": "Navigate",
+      "navigateTo": "manageWorkPackageNew",
+      "navigationParams": {
+        "uid": "{{localContext.vmo.uid}}"
+      }
+    }
+  }
+}

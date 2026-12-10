@@ -1,0 +1,29 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "chip-data": {
+            "type": "object"
+        }
+    },
+
+    "actions": {
+        "render":{
+            "method": "epConfigurationChipBtnRender",
+            "deps": "js/epStructureConfigurationChipService"
+        }
+    },
+
+    "lifecycleHooks": {
+        "render": "render",
+        "onUpdate": [ {
+            "action": "render",
+            "observers": [
+                "viewModel.ctx.sidenavCommandId"
+            ]
+        } ]
+    },
+
+    "i18n": {
+        "configurationPanelTitle": ["structureConfigurationMessages"]
+    }
+}

@@ -1,0 +1,56 @@
+{
+    "schemaVersion" : "1.0.0",
+    "data" : {
+        "addElementState":{
+            "initialValues":{
+                "AddOccurrencePropertiesOnCreate" : false,
+                "parentElement" : null,
+                "parentToLoadAllowedTypes" : null,
+                "siblingElement" : null,
+                "elementCreateInput" : null,
+                "fetchPagedOccurrences" : null,
+                "isCopyButtonEnabled" : false,
+                "previousSelectionUid" : "",
+                "Awb0ElementCreateSubView" : false,
+                "numberOfElements" : 1,
+                "occurrenceTypeName": "PSOccurrence"
+            },
+            "meta": {
+
+            }
+        }
+    },
+    "actions" : {
+        "setStateAddElementInputParentElementToSelectedElement": {
+            "actionType": "JSFunction",
+            "method": "setStateAddElementInputParentElementToSelectedElement",
+            "inputData":
+            {
+                "parentUid" : "{{ctx.locationContext.modelObject.uid}}",
+                "data" : "{{data}}",
+                "parentToLoadAllowedTypes" :"{{ctx.locationContext.modelObject.uid}}"
+            },
+            "outputData": {
+                "addElementState" : ""
+            },
+
+            "deps": "js/aceAddElementService"
+        }
+    },
+    "conditions" :{
+        "isParentValid" : {
+            "expression" : "addElementState.parentElement"
+        }
+    },
+    "i18n":
+    {
+       "addElementBtn": ["OccurrenceManagementConstants"]
+    },
+    "lifecycleHooks": {
+        "onMount": "setStateAddElementInputParentElementToSelectedElement"
+    },
+    "onEvent":
+    [
+
+    ]
+}

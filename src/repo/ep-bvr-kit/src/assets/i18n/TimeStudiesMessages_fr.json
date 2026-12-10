@@ -1,0 +1,14 @@
+{
+    "showTimeStudiesCmdTitle": "Afficher les études de temps",
+    "hideTimeStudiesCmdTitle": "Masquer les études de temps",
+    "noStudiesInStation": "Il n'existe aucune étude de temps pour la station sélectionnée.",
+    "selectStation": "Sélectionner une station de processus pour afficher ses études de temps.",
+    "timeStudiesTitle": "Etudes de temps",
+    "timeStudyTitlePageTitle": "Etude de temps",
+    "utilization": "Utilisation",
+    "createTimeStudyCmdTitle": "Créer une étude du temps",
+    "createTimeStudyCmdDescription": "Créer une nouvelle étude de temps et créer ses propriétés.",
+    "publishFromTimeStudyCmdTitle": "Publier depuis l'étude",
+    "synchronizeToTimeStudyCmdTitle": "Synchroniser vers l'étude"
+}
+

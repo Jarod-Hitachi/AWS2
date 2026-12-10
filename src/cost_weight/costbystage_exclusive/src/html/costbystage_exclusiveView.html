@@ -1,0 +1,202 @@
+<aw-panel>
+
+    <aw-panel-body>
+        <aw-break></aw-break>
+		<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_Cost_Change_Factor" enable-when="conditions.isEditing"></aw-widget>
+		<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_ECN_ID" enable-when="conditions.isEditing"></aw-widget>
+		<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_Comments" enable-when="conditions.isEditing"></aw-widget>
+		<aw-break></aw-break>
+        <aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_Cost_Stage" enable-when="conditions.isEditing"></aw-widget>
+		<aw-textbox prop="data.awc_Currency" enable-when="conditions.TVnull" visible-when="conditions.isTVLVNonEditing"></aw-textbox>
+		<aw-textbox prop="data.awc_Currency" enable-when="conditions.TVnull" visible-when="conditions.tarval"></aw-textbox>
+		<aw-textbox prop="data.awc_Currency" enable-when="conditions.TVnull" visible-when="conditions.intest"></aw-textbox>
+		<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_Currency" enable-when="conditions.TVnull" visible-when="conditions.isLVVNonEditing"></aw-widget>
+		<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_CP_Vendor" enable-when="conditions.isEditing" visible-when="conditions.venquo"></aw-widget>
+        <aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_Currency" enable-when="conditions.isEditing" visible-when="conditions.venquo"></aw-widget>
+        <aw-break></aw-break>
+
+        <aw-panel-section caption="Cost Value:" name="PanelTVSectionProperties">
+			<div class='sw-button-group sw-column'>
+				<aw-button size='stretched' action='copyReferenceCostToStage' enable-when="conditions.isEditing">CONFIRM COST INPUT (Before SAVE)</aw-button>
+			</div>
+            <aw-flex-row height="fill" justify="space-between">
+				<aw-flex-column width="fill" >
+					<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_Total_Cost" enable-when="conditions.TVnull"></aw-widget>
+				</aw-flex-column>
+				<aw-flex-column width="fill">
+					<span style="color:blue;">
+						<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_Total_Cost_RM" enable-when="conditions.TVnull"></aw-widget>
+					</span>
+				</aw-flex-column>
+			</aw-flex-row>
+				<aw-separator></aw-separator>
+				<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_VarCost_Delta" caption="Variable Cost Change (Enter -> Update)" visible-when="conditions.tarval" aw-enter="actions.applyVariableCostDelta"></aw-widget>
+				<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_VarCost_Delta" caption="Variable Cost Change (Enter -> Update)" visible-when="conditions.intest" aw-enter="actions.applyVariableCostDelta"></aw-widget>
+            <aw-flex-row height="fill" justify="space-between">
+				<aw-flex-column width="fill">
+					<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_Variable_Cost" enable-when="conditions.venquo" aw-enter="actions.remindSave"></aw-widget>
+				</aw-flex-column>
+				<aw-flex-column width="fill">
+					<span style="color:blue;">
+						<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_Variable_Cost_RM" enable-when="conditions.TVnull"></aw-widget>
+					</span>
+				</aw-flex-column>
+			</aw-flex-row>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_ToolCost_Delta" caption="Tooling Cost Change (Enter -> Update)" visible-when="conditions.tarval" aw-enter="actions.applyToolingCostDelta"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_ToolCost_Delta" caption="Tooling Cost Change (Enter -> Update)" visible-when="conditions.intest" aw-enter="actions.applyToolingCostDelta"></aw-widget>
+            <aw-flex-row height="fill" justify="space-between">
+				<aw-flex-column width="fill">
+					<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_Tooling_Cost" enable-when="conditions.venquo" aw-enter="actions.remindSave"></aw-widget>
+				</aw-flex-column>
+				<aw-flex-column width="fill">
+					<span style="color:blue;">
+						<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_Tooling_Cost_RM" enable-when="conditions.TVnull"></aw-widget>
+					</span>
+				</aw-flex-column>
+			</aw-flex-row>
+			<aw-separator></aw-separator>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_TotalToolCost_Delta" caption="Total Tooling Cost Change (Enter -> Update)" visible-when="conditions.tarval" aw-enter="actions.applyTotalToolingCostDelta"></aw-widget>
+			<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_TotalToolCost_Delta" caption="Total Tooling Cost Change (Enter -> Update)" visible-when="conditions.intest" aw-enter="actions.applyTotalToolingCostDelta"></aw-widget>
+            <aw-flex-row height="fill" justify="space-between">
+				<aw-flex-column width="fill">
+					<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_Total_Tooling_Cost" enable-when="conditions.venquo" aw-enter="actions.remindSave"></aw-widget>
+				</aw-flex-column>
+				<aw-flex-column width="fill">
+					<span style="color:blue;">
+						<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_Total_Tooling_Cost_RM" enable-when="conditions.TVnull"></aw-widget>
+					</span>
+				</aw-flex-column>
+			</aw-flex-row>
+        </aw-panel-section>
+
+        <aw-panel-section caption="Target Value:" name="PanelTVSectionProperties" collapsed="true">
+            <aw-flex-row height="fill" justify="space-between">
+				<aw-flex-column width="fill" >
+					<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_TV_With_Tooling_Cost" enable-when="conditions.TVnull"></aw-widget>
+				</aw-flex-column>
+				<aw-flex-column width="fill">
+					<span style="color:blue;">
+						<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_TV_With_Tool_Cost_RM" enable-when="conditions.TVnull"></aw-widget>
+					</span>
+				</aw-flex-column>
+			</aw-flex-row>
+            <aw-flex-row height="fill" justify="space-between">
+				<aw-flex-column width="fill">
+					<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_TV_Variable_Cost" enable-when="conditions.TVnull" aw-enter="actions.remindSave"></aw-widget>
+				</aw-flex-column>
+				<aw-flex-column width="fill">
+					<span style="color:blue;">
+						<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_TV_Variable_Cost_RM" enable-when="conditions.TVnull"></aw-widget>
+					</span>
+				</aw-flex-column>
+			</aw-flex-row>
+            <aw-flex-row height="fill" justify="space-between">
+				<aw-flex-column width="fill">
+					<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_TV_Tooling_Cost" enable-when="conditions.TVnull" aw-enter="actions.remindSave"></aw-widget>
+				</aw-flex-column>
+				<aw-flex-column width="fill">
+					<span style="color:blue;">
+						<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_TV_Tool_Cost_RM" enable-when="conditions.TVnull"></aw-widget>
+					</span>
+				</aw-flex-column>
+			</aw-flex-row>
+            <aw-flex-row height="fill" justify="space-between">
+				<aw-flex-column width="fill">
+					<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_TV_Total_Tooling_Cost" enable-when="conditions.TVnull" aw-enter="actions.remindSave"></aw-widget>
+				</aw-flex-column>
+				<aw-flex-column width="fill">
+					<span style="color:blue;">
+						<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_TV_Total_Tool_Cost_RM" enable-when="conditions.TVnull"></aw-widget>
+					</span>
+				</aw-flex-column>
+			</aw-flex-row>
+        </aw-panel-section>
+
+        <aw-panel-section caption="Latest Value - Internal Estimation:" name="PanelLVISectionProperties" collapsed="true">
+            <aw-flex-row height="fill" justify="space-between">
+				<aw-flex-column width="fill">
+					<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_LVI_With_Tooling_Cost" enable-when="conditions.LVInull"></aw-widget>
+				</aw-flex-column>
+				<aw-flex-column width="fill">
+					<span style="color:blue;">
+						<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_LVI_With_Tool_Cost_RM" enable-when="conditions.LVInull"></aw-widget>
+					</span>
+				</aw-flex-column>
+			</aw-flex-row>
+            <aw-flex-row height="fill" justify="space-between">
+				<aw-flex-column width="fill">
+					<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_LVI_Variable_Cost" enable-when="conditions.LVInull" aw-enter="actions.remindSave"></aw-widget>
+				</aw-flex-column>
+				<aw-flex-column width="fill">
+					<span style="color:blue;">
+						<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_LVI_Variable_Cost_RM" enable-when="conditions.LVInull"></aw-widget>
+					</span>
+				</aw-flex-column>
+			</aw-flex-row>
+            <aw-flex-row height="fill" justify="space-between">
+				<aw-flex-column width="fill">
+					<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_LVI_Tooling_Cost" enable-when="conditions.LVInull" aw-enter="actions.remindSave"></aw-widget>
+				</aw-flex-column>
+				<aw-flex-column width="fill">
+					<span style="color:blue;">
+						<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_LVI_Tool_Cost_RM" enable-when="conditions.LVInull"></aw-widget>
+					</span>
+				</aw-flex-column>
+			</aw-flex-row>
+            <aw-flex-row height="fill" justify="space-between">
+				<aw-flex-column width="fill">
+					<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_LVI_Total_Tooling_Cost" enable-when="conditions.LVInull" aw-enter="actions.remindSave"></aw-widget>
+				</aw-flex-column>
+				<aw-flex-column width="fill">
+					<span style="color:blue;">
+						<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_LVI_Total_Tool_Cost_RM" enable-when="conditions.LVInull"></aw-widget>
+					</span>
+				</aw-flex-column>
+			</aw-flex-row>
+        </aw-panel-section>
+
+        <aw-panel-section caption="Latest Value - Vendor Quotation:" name="PanelLVVSectionProperties" collapsed="true">
+            <aw-flex-row height="fill" justify="space-between">
+				<aw-flex-column width="fill">
+					<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_LVV_With_Tooling_Cost" enable-when="conditions.LVVnull"></aw-widget>
+				</aw-flex-column>
+				<aw-flex-column width="fill">
+					<span style="color:blue;">
+						<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_LVV_With_Tool_Cost_RM" enable-when="conditions.LVVnull"></aw-widget>
+					</span>
+				</aw-flex-column>
+			</aw-flex-row>
+            <aw-flex-row height="fill" justify="space-between">
+				<aw-flex-column width="fill">
+					<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_LVV_Variable_Cost" enable-when="conditions.LVVnull" aw-enter="actions.remindSave"></aw-widget>
+				</aw-flex-column>
+				<aw-flex-column width="fill">
+					<span style="color:blue;">
+						<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_LVV_Variable_Cost_RM" enable-when="conditions.LVVnull"></aw-widget>
+					</span>
+				</aw-flex-column>
+			</aw-flex-row>
+            <aw-flex-row height="fill" justify="space-between">
+				<aw-flex-column width="fill">
+					<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_LVV_Tooling_Cost" enable-when="conditions.LVVnull" aw-enter="actions.remindSave"></aw-widget>
+				</aw-flex-column>
+				<aw-flex-column width="fill">
+					<span style="color:blue;">
+						<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_LVV_Tool_Cost_RM" enable-when="conditions.LVVnull"></aw-widget>
+					</span>
+				</aw-flex-column>
+			</aw-flex-row>
+            <aw-flex-row height="fill" justify="space-between">
+				<aw-flex-column width="fill">
+					<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_LVV_Total_Tooling_Cost" enable-when="conditions.LVVnull" aw-enter="actions.remindSave"></aw-widget>
+				</aw-flex-column>
+				<aw-flex-column width="fill">
+					<span style="color:blue;">
+						<aw-widget prop="props.subPanelContext.xrtState.xrtVMO.props.p99_LVV_Total_Tool_Cost_RM" enable-when="conditions.LVVnull"></aw-widget>
+					</span>
+				</aw-flex-column>
+			</aw-flex-row>
+        </aw-panel-section>
+
+    </aw-panel-body>
+</aw-panel>

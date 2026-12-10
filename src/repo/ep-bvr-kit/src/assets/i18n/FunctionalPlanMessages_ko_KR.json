@@ -1,0 +1,20 @@
+{
+    "productBOPTitle": "제품 BOP",
+    "backToBalancingTitle": "밸런싱으로 돌아가기",
+    "epHostedClassificationCommandTitle": "기능 정의",
+    "epHostedClassificationCommandDescription": "선택된 작업에 대한 기능을 정의합니다.",
+    "capabilitiesTitle": "작업에 기능 할당",
+    "capabilitiesSubTitle": "분류된 기술에서 기능 검색, 추가 및 편집",
+    "structureTitle": "구조",
+    "operationsTableTitle": "오퍼레이션",
+    "searchProcessorOperation": "프로세스 또는 작업 검색",
+    "noOperations": "작업이 없습니다.",
+    "selectProcess": "오퍼레이션을 표시할 프로세스를 선택합니다.",
+    "search": "검색",
+    "productBOPAuthoringTaskTitle": "제품 BOP 저작",
+    "productBOPAuthoringTileDescription": "제품 BOP 구조를 정의하고 기능 그룹을 생성하고 작업을 추가합니다.",
+    "productBOPAuthoringTileCriteria": "이 기능은 제품 BOP가 지정된 작업 패키지에 사용할 수 있습니다.",
+    "mbomTitle": "MBOM",
+    "ShareIndicationColumnName": "공유됨",
+    "shareIndicationTitle": "공유됨"
+}

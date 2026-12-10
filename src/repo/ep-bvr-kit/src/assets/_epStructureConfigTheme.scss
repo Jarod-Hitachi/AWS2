@@ -1,0 +1,35 @@
+// @<COPYRIGHT>@
+// ==================================================
+// Copyright 2022.
+// Siemens Product Lifecycle Management Software Inc.
+// All Rights Reserved.
+// ==================================================
+// @<COPYRIGHT>@
+
+/*========================================================================*/
+/*=================== MFE Configuration Chip ========================*/
+/*========================================================================*/
+@import 'mixins/mixins';
+
+.aw-epConfigurationChip-container {
+    background-color: $brand_table_header_background;
+    border-color: transparent;
+
+    &:hover {
+        background-color: $Siemens_Blue_29;
+    }
+
+    .aw-epConfigurationChip-label,
+    .aw-epConfigurationChip-data {
+        color: $brand_secondary_content_text;
+    }
+
+    &.aw-epConfigurationChip-containerSelected {
+        background-color: $Siemens_Blue_28;
+        border-color: $Siemens_Blue_7;
+
+        &:hover {
+            background-color: $Natural_Blue_9_5;
+        }
+    }
+}

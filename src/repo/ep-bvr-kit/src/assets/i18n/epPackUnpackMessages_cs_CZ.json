@@ -1,0 +1,12 @@
+{
+    "epPack" : "Sbalit",
+    "epUnpack" : "Rozbalit",
+    "epPackAll" : "Sbalit níže",
+    "epUnpackAll" : "Rozbalit níže",
+    "epUnpackAllDesc":"Rozbalte vybraný uzel a úrovně níže.",
+    "epPackAllDesc":"Sbalte vybraný uzel a úrovně níže.",
+    "epPackAllPartsTable":"Sbalit spotřebované součásti",
+    "epUnpackAllPartsTable":"Rozbalit spotřebované součásti",
+    "epPackAllPartsTableDesc":"Sbalte součásti spotřebované ve vybraném uzlu.",
+    "epUnpackAllPartsTableDesc":"Rozbalíte součásti spotřebované ve vybraném uzlu."
+}

@@ -1,0 +1,180 @@
+{
+    "schemaVersion": "1.0.0",
+
+    "ports": {
+        "changeScopeLabel_inputObject": {
+            "onChangeAction": "setLabelValue",
+            "syncObject": {}
+        }
+    },
+    "data": {
+        "inputObjectName": {
+            "displayName": "{{i18n.selected}}",
+            "type": "STRING"
+        },
+        "datasetType" : "ProductBOP-PlantBOP"
+    },
+    "actions": {
+        "setLabelValue": {
+            "actionType": "JSFunction",
+            "method": "updateDisplayValue",
+            "inputData": {
+                "vmProp": "{{data.inputObjectName}}",
+                "displayValues": [
+                    "{{ports.changeScopeLabel_inputObject.syncObject.props.object_string.displayValues ? ports.changeScopeLabel_inputObject.syncObject.props.object_string.displayValues[0] : ports.changeScopeLabel_inputObject.syncObject.props.object_string.uiValues[0]}}"
+                ]
+            },
+            "outputData": {
+                "inputObjectName": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        }
+
+    },
+    "conditions": {
+        "isTrackingCn": {
+            "expression": {
+                "$and": [
+                    {
+                        "$source": "ctx.state.params.tracking_cn",
+                        "$query": {
+                            "$notNull": true
+                        }
+                    },
+                    {
+                        "$source": "conditions.isProductBOPEnabledForPPAndWI",
+                        "$query": {
+                            "$eq": false
+                        }
+                    }
+                ]
+            }
+        },
+        "isTrackingCnEnabled": {
+            "expression": {
+                "$and": [
+                    {
+                        "$source": "ctx.state.params.tracking_cn",
+                        "$query": {
+                            "$notNull": true
+                        }
+                    }
+                ]
+            }
+        },
+        "hasInputObjectName": {
+            "expression": {
+                "$and": [ {
+                        "$source": "data.inputObjectName.uiValue",
+                        "$query": {
+                            "$notNull": true
+                        }
+                    },
+                    {
+                        "$source": "data.inputObjectName.uiValue",
+                        "$query": {
+                            "$ne": ""
+                        }
+                    }
+                ]
+            }
+        },
+        "showAssignmentIndication": {
+            "expression": {
+                "$or": [
+                    {
+                        "$and": [ {
+                                "$source": "ctx.sublocation.nameToken",
+                                "$query": {
+                                    "$in": [
+                                        "assemblyPlanning",
+                                        "workInstructions"
+                                        ]
+                                }
+                            },
+                            {
+                                "$source": "ctx.epTaskPageContext.processStructure.uid",
+                                "$query": {
+                                    "$notNull": true
+                                }
+                            },
+                            {
+                                "$source": "conditions.isProductBOPEnabledForPPAndWI",
+                                "$query": {
+                                    "$eq": false
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "$and": [ {
+                                "$source": "ctx.sublocation.nameToken",
+                                "$query": {
+                                    "$eq": "functionalPlan"
+                                }
+                            },
+                            {
+                                "$source": "ctx.epTaskPageContext.functionalPlan.uid",
+                                "$query": {
+                                    "$notNull": true
+                                }
+                            }
+                        ]
+
+                    }
+                ]
+            }
+        },
+        "isProductBOPEnabledForPPAndWI": {
+            "expression": {
+                "$and": [
+                    {
+                        "$source": "ctx.sublocation.nameToken",
+                        "$query": {
+                            "$in": [
+                                "assemblyPlanning",
+                                "workInstructions"
+                            ]
+                        }
+                    },
+                    {
+                        "$source": "ctx.preferences.EP_ShowProductBOPInProcessPlanning",
+                        "$query": {
+                            "$notNull": true
+                        }
+                    },
+                    {
+                        "$source": "ctx.preferences.EP_ShowProductBOPInProcessPlanning[0]",
+                        "$query": {
+                            "$eq": "true"
+                        }
+                    },
+                    {
+                        "$source": "ctx.epTaskPageContext.functionalPlan.uid",
+                        "$query": {
+                            "$notNull": true
+                        }
+                    }
+                ]
+            }
+        },
+        "isAllocationIndicationAllowed": {
+            "expression": {
+                "$and": [
+                    {
+                        "$source": "ctx.sublocation.nameToken",
+                        "$query": {
+                            "$eq": "assemblyPlanning"
+                        }
+                    },
+                    {
+                        "$source": "conditions.isProductBOPEnabledForPPAndWI",
+                        "$query": {
+                            "$eq": true
+                        }
+                    }
+                ]
+            }
+        }
+    }
+}

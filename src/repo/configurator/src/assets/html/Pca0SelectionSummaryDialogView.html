@@ -1,0 +1,29 @@
+<aw-command-panel caption="i18n.selectionSummaryTitle" context="subPanelContext">
+    <aw-panel-header>
+        <div class="sw-row">
+            <aw-guidance-message message="refreshToViewSystemSelections" visible-when="data.isStale && conditions.isInGuidedMode && conditions.isInSelectionTypeAll" closable="false" banner-style="true" show-icon="true" show-type="false" icon="indicatorInfo">
+            </aw-guidance-message>
+            <aw-guidance-message message="expandToViewSystemSelections" visible-when="data.isStale && !conditions.isInGuidedMode && conditions.isInSelectionTypeAll" closable="false" banner-style="true" show-icon="true" show-type="false" icon="indicatorInfo">
+            </aw-guidance-message>
+            <aw-guidance-message message="refreshToViewIncompleteFamilies" visible-when="data.isStale && conditions.isInGuidedMode && conditions.isInSelectionTypeIncomplete" closable="false" banner-style="true" show-icon="true" show-type="false" icon="indicatorInfo">
+            </aw-guidance-message>
+            <aw-guidance-message message="expandToViewIncompleteFamilies" visible-when="data.isStale && !conditions.isInGuidedMode && conditions.isInSelectionTypeIncomplete" closable="false" banner-style="true" show-icon="true" show-type="false" icon="indicatorInfo">
+            </aw-guidance-message>
+        </div>
+        <aw-break></aw-break>
+        <div class="sw-row align-center">
+            <div class="sw-column w-8">
+                <aw-listbox prop="data.typeOfSelectionList" list="data.typeOfSelectionListValues.dbValue" action="handleTypeOfSelectionChange"></aw-listbox>
+            </div>
+            <div class="sw-column w-4" visible-when="conditions.isInGuidedMode" >
+                <div class="sw-row justify-right align-center">
+                    <aw-icon-button command="data.refreshSelectionList"></aw-icon-button>
+                </div>
+            </div>
+        </div>
+    </aw-panel-header>
+    <aw-panel-body>
+        <aw-splm-table gridid="selectionSummaryTable" exist-when="conditions.showSelectionSummaryTable"></aw-splm-table>
+        <aw-splm-table class="aw-cfg-incompleteFamiliesTable" exist-when="conditions.isInSelectionTypeIncomplete" gridid="incompleteFamiliesTable"></aw-splm-table>
+    </aw-panel-body>
+</aw-command-panel>

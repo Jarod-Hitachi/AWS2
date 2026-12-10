@@ -1,0 +1,7 @@
+{
+    "clientBuildTime": "Tiempo de construcción del cliente",
+    "clientFramework": "Estructura de soporte del cliente",
+    "clientViewer": "Visualizador cliente",
+    "buildId": "Id de construcción",
+    "sessionLog": "Registro de la sesión"
+}

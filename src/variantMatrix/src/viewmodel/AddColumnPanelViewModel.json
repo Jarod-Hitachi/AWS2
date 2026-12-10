@@ -1,0 +1,228 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "addPanelState": {
+            "initialValues": {
+                "creationType": "",
+                "sourceObjects": "",
+                "selectedTab": ""
+            },
+            "meta": {}
+        },
+        "activeState": {
+            "initialValues": {
+                "activeView": "AddObjectPrimarySub",
+                "context": {}
+            },
+            "meta": {}
+        },
+        "projectState": {
+            "initialValues": {
+                "selectedProjects": [],
+                "triggerAssign": false
+            },
+            "meta": {
+                "selectedProjects": {
+                    "field": "true",
+                    "type": "OBJECT"
+                },
+                "triggerAssign": {
+                    "field": "true",
+                    "type": "BOOLEAN"
+                }
+            }
+        },
+        "xrtState": {
+            "initialValues": {},
+            "meta": {
+                "xrtVMO": {
+                    "field": "true",
+                    "type": "viewModelObject"
+                }
+            }
+        }
+    },
+    "editHandlers": {
+        "addPanelEditHandler": {
+            "context": "CREATE_PANEL_CONTEXT",
+            "dataSource": {
+                "xrtVMO": "{{data.xrtState}}"
+            }
+        }
+    },
+    "actions": {
+        "createObject": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "generic.createObject"
+                    }
+                ]
+            }
+        },
+        "createRelationForPaletteOrSearch": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "addObject.startCreateRelation"
+                    }
+                ]
+            }
+        },
+        "autoAssignProperty": {
+            "actionType": "JSFunction",
+            "method": "autoAssignProperty",
+            "inputData": {
+                "prop": "{{parameters.prop}}",
+                "operationType": "CREATE",
+                "pattern": "{{parameters.newPattern}}",
+                "selectedObj": "{{}}",
+                "hasRevRule": "{{data.hasRevRuleAttached}}"
+            },
+
+            "deps": "js/autoAssignService"
+        },
+        "clearAddContext": {
+            "actionType": "JSFunction",
+            "deps": "js/appCtxService",
+            "method": "unRegisterCtx",
+            "inputData": {
+                "0": "addObject"
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "complete",
+                        "condition": "!data.isDestroyed()",
+                        "eventData": {
+                            "source": "toolAndInfoPanel"
+                        }
+                    }
+                ]
+            }
+        },
+        "updateCtxVariable": {
+            "actionType": "JSFunction",
+            "method": "registerCtx",
+            "inputData": {
+                "name": "addItemEventProgressing",
+                "value": true
+            },
+            "deps": "js/appCtxService"
+        },
+        "clearAddEventProgContext": {
+            "actionType": "JSFunction",
+            "method": "unRegisterCtx",
+            "inputData": {
+                "0": "addItemEventProgressing"
+            },
+            "deps": "js/appCtxService"
+        },
+        "updateAddContextClosePanel": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "complete",
+                        "eventData": {
+                            "source": "toolAndInfoPanel"
+                        }
+                    }
+                ]
+            }
+        },
+        "closePanelContextRegister": {
+            "actionType": "JSFunction",
+            "method": "registerCtx",
+            "inputData": {
+                "name": "closePanel",
+                "value": false
+            },
+            "deps": "js/appCtxService"
+        },
+        "closePanelContextUnRegister": {
+            "actionType": "JSFunction",
+            "method": "registerCtx",
+            "inputData": {
+                "name": "closePanel",
+                "value": true
+            },
+            "deps": "js/appCtxService"
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "awPattern.newPatternSelected",
+            "inputArgs": {
+                "prop": "{{eventData.prop}}",
+                "newPattern": "{{eventData.newPattern}}"
+            },
+            "action": "autoAssignProperty"
+        },
+        {
+            "eventId": "appCtx.register",
+            "condition": "ctx.closePanel && name === 'serverCommandVisibility'",
+            "action": "updateAddContextClosePanel"
+        },
+        {
+            "eventId": "appCtx.register",
+            "condition": "name === 'activeToolsAndInfoCommand'",
+            "action": "closePanelContextUnRegister"
+        },
+        {
+            "eventId": "Awp0ShowCreateObject.contentUnloaded",
+            "condition": "!data.pinnedToForm.dbValue",
+            "action": "clearAddContext"
+        },
+        {
+            "eventId": "addObject.startCreateObject",
+            "condition": "!data.pinnedToForm.dbValue",
+            "action": "updateCtxVariable"
+        },
+        {
+            "eventId": "Awp0AddObject.contentUnloaded",
+            "action": "clearAddEventProgContext",
+            "condition": "data.pinnedToForm.dbValue"
+        },
+        {
+            "eventId": "addObjectPanelCommand.addObjectPanelSetPin",
+            "action": "closePanelContextRegister"
+        },
+        {
+            "eventId": "addObjectPanelCommand.addObjectPanelSetUnPin",
+            "action": "closePanelContextUnRegister"
+        }
+    ],
+    "conditions": {
+        "shouldShowAddButtonInNewTab": {
+            "expression": "addPanelState.creationType"
+        },
+        "shouldShowAddButtonInPaletteTab": {
+            "expression": "addPanelState.selectedTab.view==='PaletteTabPageSub' && addPanelState.sourceObjects.length > 0 "
+        },
+        "shouldShowAddButtonInSearchTab": {
+            "expression": "addPanelState.selectedTab.view!='NewTabPageSub' && addPanelState.selectedTab.view!='PaletteTabPageSub' && addPanelState.sourceObjects.length  > 0"
+        },
+        "isPanelPinned": {
+            "expression": "subPanelContext.panelPinned"
+        }
+    },
+    "i18n": {
+        "addPanelTitle": [
+            "TCUICommandPanelsMessages"
+        ],
+        "addButtonTitle": [
+            "TCUICommandPanelsMessages"
+        ]
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    }
+}

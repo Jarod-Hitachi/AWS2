@@ -1,0 +1,11 @@
+{
+    "awb0SplitToolTip": "Dividir Contexto",
+    "awb0SplitView": "Dividir Visualização",
+    "openInView": "Abrir na Visualização",
+    "openInViewBtn": "Abrir",
+    "awb0OpenInViewCommandDesc": "Abra outra estrutura na visualização no lugar da atual.",
+    "awb0SplitRootCmdDesc": "Abra ou feche a vista dividida para a estrutura.",
+    "exitSplitViewCommandTitle": "Sair de Dividir",
+    "exitSplitViewCommandDesc": "Saia da vista dividida. Quando você sair da vista dividida, a última vista selecionada permanecerá aberta e a outra vista será fechada.",
+    "SplitLocationBrowserSubtitle":"Dividir"
+}

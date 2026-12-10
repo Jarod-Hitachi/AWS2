@@ -1,0 +1,12 @@
+[
+  {
+    "view": "FgfHeaderContribution",
+    "visibleWhen": "!ctx.splitView.mode && subPanelContext.occContext.supportedFeatures.Fgf0EnableConfigurationPanelFeature != undefined && subPanelContext.occContext.supportedFeatures.Fgf0EnableConfigurationPanelFeature===true",
+    "priority": 300
+  },
+  {
+    "view": "FgfMSMHeaderContribution",
+    "visibleWhen": "ctx.splitView.mode && subPanelContext.occContext.supportedFeatures.Fgf0EnableConfigurationPanelFeature != undefined && subPanelContext.occContext.supportedFeatures.Fgf0EnableConfigurationPanelFeature===true",
+    "priority": 300
+  }
+]

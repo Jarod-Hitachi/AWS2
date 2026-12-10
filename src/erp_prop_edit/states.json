@@ -1,0 +1,8 @@
+{
+    "erp_prop_edit": {
+        "url": "/erp_prop_edit",
+        "data": {},
+        "view": "erp_prop_edit",
+        "dependencies": []
+    }
+}

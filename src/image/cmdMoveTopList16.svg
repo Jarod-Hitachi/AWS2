@@ -1,0 +1,8 @@
+<svg id="cmdMoveTopList16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <g id="cmdMoveUpTopList24">
+    <g id="move_up" data-name="move up">
+      <path d="M15,10h0L8,3.2,1,10H1v1H4v4h8V11h3Zm-3,0H11v4H5V10H2.4L8,4.6,13.6,10Z" fill="#464646"/>
+      <rect x="3" y="1" width="10" height="1" fill="#464646"/>
+    </g>
+  </g>
+</svg>

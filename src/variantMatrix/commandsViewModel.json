@@ -1,0 +1,1736 @@
+{
+  "commands": {
+    "vm3Awp0NewWorkflowProcess": {
+      "iconId": "cmdSubmitToWorkflow",
+      "isGroup": false,
+      "title": "{{i18n.Workflow_Title}}",
+      "description": "{{i18n.Workflow_Title}}"
+    },
+    "vm3RemoveElement": {
+      "iconId": "cmdRemove",
+      "title": "{{i18n.Awb0RemoveForPtn}}",
+      "description": "{{i18n.Awb0RemoveElementDescForPtn}}",
+      "isToggle": false
+    },
+    "vm3SummaryDialogCmd": {
+      "iconId": "cmdSummaryView",
+      "title": "Summary",
+      "description": "Summary",
+      "isToggle": true
+    },
+    "vm3variantMatrixPageCmd": {
+      "iconId": "cmdMatrixView",
+      "title": "{{i18n.VMVariantMatrix}}",
+      "description": "{{i18n.VMVariantMatrix}}",
+      "isToggle": true
+    },
+    "vm3Configuration": {
+      "iconId": "cmdConfiguration",
+      "title": "{{i18n.configurationTitle}}",
+      "description": "{{i18n.configurationTitle}}"
+    },
+    "vm3SKUFilter": {
+      "iconId": "cmdFilterActive",
+      "title": "{{i18n.vSKUFilterTitle}}",
+      "description": "{{i18n.vSKUFilterTitle}}",
+      "template": {
+        "text": "{{ctx.searchResponseInfo.activeFilters.length}}"
+      }
+    },
+    "vm3HideSubstitutes": {
+      "iconId": "miscExpandedTree",
+      "title": "{{i18n.Awp0HideSubstitutesTitle}}",
+      "description": "{{i18n.Awp0HideSubstitutesTitle}}"
+    },
+    "vm3ExpandBelow": {
+      "iconId": "cmdExpandBelow",
+      "title": "{{i18n.Awp0ExpandBelowTitle}}",
+      "description": "{{i18n.Awp0ExpandBelowTitle}}"
+    },
+    "vm3AddSubstitute": {
+      "iconId": "cmdAdd",
+      "title": "{{i18n.Awp0AddSubstituteTitle}}",
+      "description": "{{i18n.Awp0AddSubstituteTitle}}"
+    },
+    "vm3UseModuleVariantsInPL": {
+      "iconId": "cmdReplace",
+      "title": "{{i18n.useModuleVariantsInPL}}",
+      "description": "{{i18n.useModuleVariantsInPL}}"
+    },
+    "vm3ShowChildOccurrences": {
+      "iconId": "miscCollapsedTree",
+      "title": "{{i18n.Awp0ShowChildOccurrencesTitle}}",
+      "description": "{{i18n.Awp0ShowChildOccurrencesTitle}}"
+    },
+    "vm3OpenModule": {
+      "iconId": "cmdOpen",
+      "title": "{{i18n.Awp0OpenModuleTitle}}",
+      "description": "{{i18n.Awp0OpenModuleTitle}}"
+    },
+    "vm3SortAsc": {
+      "iconId": "cmdUp",
+      "title": "{{i18n.sortingTitle}}",
+      "description": "{{i18n.sortingTitle}}"
+    },
+    "vm3SortDesc": {
+      "iconId": "cmdDown",
+      "title": "{{i18n.sortDecendingTitle}}",
+      "description": "{{i18n.sortDecendingTitle}}"
+    },
+    "vm3ExportToExcel": {
+      "iconId": "cmdExport",
+      "title": "{{i18n.exportToExcelTitle}}",
+      "description": "{{i18n.exportToExcelTitle}}"
+    },
+    "vm3ValidateColumn": {
+      "iconId": "cmdValidate",
+      "title": "{{i18n.izValidateTitle}}",
+      "description": "{{i18n.izValidateTitle}}"
+    },
+    "Awp0ShowMatrixView": {
+      "iconId": "cmdTableView",
+      "title": "{{i18n.matrixViewTitle}}",
+      "description": "{{i18n.matrixViewTitle}}"
+    },
+    "Awp0ShowMatrixWithSummaryView": {
+      "iconId": "cmdTableView",
+      "title": "{{i18n.matrixWithSummaryViewTitle}}",
+      "description": "{{i18n.matrixWithSummaryViewTitle}}"
+    },
+    "vm3ResetVariantMatrix": {
+      "iconId": "cmdReset",
+      "title": "{{i18n.resetVariantMatrixTitle}}",
+      "description": "{{i18n.resetVariantMatrixTitle}}"
+    },
+    "vm3HideUnusedRow": {
+      "iconId": "cmdMatrixView",
+      "title": "{{i18n.hideUnusedRowTitle}}",
+      "description": "{{i18n.hideUnusedRowTitle}}"
+    },
+    "vm3ShowUnusedRow": {
+      "iconId": "cmdMatrixView",
+      "title": "{{i18n.vm3ShowUnusedRowTitle}}",
+      "description": "{{i18n.vm3ShowUnusedRowDescription}}"
+    },
+    "vm3ValidateSkus": {
+      "iconId": "cmdCompare",
+      "title": "{{i18n.izValidateTitle}}",
+      "description": "{{i18n.izValidateTitle}}"
+    },
+    "vm3MatrixControls": {
+      "iconId": "cmdMatrixView",
+      "title": "{{i18n.matrixControls}}",
+      "isGroup": true,
+      "description": "{{i18n.matrixControls}}"
+    },
+    "vm3NewColumn": {
+      "iconId": "cmdAdd",
+      "title": "{{i18n.VMNew}}",
+      "description": "{{i18n.VMNew}}"
+    },
+    "vm3PasteColumn": {
+      "iconId": "cmdPaste",
+      "title": "{{i18n.VMPaste}}",
+      "description": "{{i18n.VMPaste}}"
+    },
+    "vm3CopyColumn": {
+      "iconId": "cmdCopy",
+      "title": "{{i18n.VMCopy}}",
+      "description": "{{i18n.VMCopy}}"
+    },
+    "vm3OpenColumn": {
+      "iconId": "cmdOpen",
+      "title": "{{i18n.Awp0OpenInNewTabTitle}}",
+      "description": "{{i18n.Awp0OpenInNewTabTitle}}"
+    },
+    "vm3UnSelectColumn": {
+      "iconId": "miscUiCheckboxUnselectedPressed",
+      "title": "{{i18n.VMUnSelect}}",
+      "description": "{{i18n.VMUnSelect}}"
+    },
+    "vm3SelectColumn": {
+      "iconId": "cmdSelect",
+      "title": "{{i18n.VMSelect}}",
+      "description": "{{i18n.VMSelect}}"
+    },
+    "vm3RemoveColumn": {
+      "iconId": "cmdRemove",
+      "title": "{{i18n.Awb0RemoveForPtn}}",
+      "description": "{{i18n.Awb0RemoveForPtn}}"
+    },
+    "vm3SaveAsColumn": {
+      "iconId": "cmdSaveAs",
+      "title": "{{i18n.VMSaveAs}}",
+      "description": "{{i18n.VMSaveAs}}"
+    },
+    "vm3ReviseColumn": {
+      "iconId": "cmdRevise",
+      "title": "{{i18n.Awp0ShowReviseTitle}}",
+      "description": "{{i18n.Awp0ShowReviseTitle}}"
+    },
+    "variantMatrixEditGroup": {
+      "iconId": "cmdEdit",
+      "title": "{{i18n.izEditGroupTitle}}",
+      "isGroup": true,
+      "description": "{{i18n.izEditGroupTitle}}"
+    },
+    "EditSkus": {
+      "iconId": "cmdEdit",
+      "title": "{{i18n.izEditMatrixTitle}}",
+      "description": "{{i18n.izEditMatrixTitle}}"
+    },
+    "izCancleEditSkus": {
+      "iconId": "cmdCancelEdit",
+      "title": "{{i18n.izCancleEditSkusTitle}}",
+      "description": "{{i18n.izCancleEditSkusTitle}}"
+    },
+    "izSaveSkus": {
+      "iconId": "cmdSave",
+      "title": "{{i18n.izSaveSkusTitle}}",
+      "description": "{{i18n.izSaveSkusTitle}}"
+    },
+    "vm3RearrangeSkus": {
+      "iconId": "cmdArrange",
+      "title": "{{i18n.izRearrangeMatrixTitle}}",
+      "description": "{{i18n.izRearrangeMatrixTitle}}"
+    },
+    "vm3CancleRearrangeSkus": {
+      "iconId": "cmdCancel",
+      "title": "{{i18n.izCancleRearranngeSkusTitle}}",
+      "description": "{{i18n.izCancleRearranngeSkusTitle}}"
+    },
+    "vm3SaveRearrangeSkus": {
+      "iconId": "cmdMoveSavePosition",
+      "title": "{{i18n.izSaveRearrangeSkusTitle}}",
+      "description": "{{i18n.izSaveRearrangeSkusTitle}}"
+    },
+    "EditParts": {
+      "iconId": "cmdEdit",
+      "title": "{{i18n.izEditPartsTitle}}",
+      "description": "{{i18n.izEditPartsTitle}}"
+    },
+    "variantMatrixSaveGroup": {
+      "iconId": "cmdSave",
+      "title": "{{i18n.VMSave}}",
+      "isGroup": true,
+      "description": "{{i18n.VMSave}}"
+    },
+    "Awb0Authorization": {
+      "iconId": "cmdAdd",
+      "title": "{{i18n.matrixAuthorization}}",
+      "isGroup": true,
+      "description": "{{i18n.matrixAuthorization}}"
+    },
+    "Awp0AddPart": {
+      "iconId": "cmdAdd",
+      "title": "{{i18n.rowTitle}}",
+      "description": "{{i18n.rowTitle}}"
+    },
+    "Awp0AddModule": {
+      "iconId": "cmdAdd",
+      "title": "{{i18n.addModuleTitle}}",
+      "description": "{{i18n.addModuleTitle}}"
+    },
+    "Awp0AddColumn": {
+      "iconId": "cmdAdd",
+      "title": "{{i18n.coloumnTitle}}",
+      "description": "{{i18n.coloumnTitle}}"
+    }
+  },
+  "commandHandlers": {
+    "vm3Awp0NewWorkflowProcessHandler": {
+      "id": "vm3Awp0NewWorkflowProcess",
+      "action": "vm3WorkflowBatchAction",
+      "activeWhen": true,
+      "visibleWhen": true
+    },
+    "AwFullScreenEnterHandlerForVariantMatrix": {
+      "id": "AwFullScreenEnter",
+      "action": "vm3FullScreenToggleBatchAction",
+      "activeWhen": {
+        "condition": "conditions.isApplicableOnlyOnMatrixView"
+      },
+      "visibleWhen": {
+        "condition": "conditions.AwFullScreenEnterCmdCondition"
+      }
+    },
+    "vm3RemoveElementCommandHandler": {
+      "id": "vm3RemoveElement",
+      "action": "vm3ShowConfirmationMessageForRemove",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.vm3RemoveElementCondition"
+      }
+    },
+    "vm3SummaryDialogCmdHandler": {
+      "id": "vm3SummaryDialogCmd",
+      "action": "launchVMSummaryDialog",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "selectWhen": {
+        "condition": "conditions.isSummaryDialogActive"
+      }
+    },
+    "vm3variantMatrixPageCmdHandler": {
+      "id": "vm3variantMatrixPageCmd",
+      "action": "setVariantMatrixView",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.showVariantMatrixPageCmd"
+      },
+      "selectWhen": { "condition": "conditions.isVariantMatrixAlternatePWA" }
+    },
+    "vm3ConfigurationHandler": {
+      "id": "vm3Configuration",
+      "action": "activateconfiguration",
+      "activeWhen": true,
+      "visibleWhen": false
+    },
+    "vm3SKUFilterViewHandler": {
+      "id": "vm3SKUFilter",
+      "action": "loadSKUFilters",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isApplicableOnlyOnMatrixView"
+      }
+    },
+    "vm3HideSubstitutesHandler": {
+      "id": "vm3HideSubstitutes",
+      "action": "hideChildrenFromPwaActioncustom",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isHideSubstitute"
+      }
+    },
+    "vm3ExpandBelowHandler": {
+      "id": "vm3ExpandBelow",
+      "action": "activateAwp0ExpandBelow",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.showAllSubstitute"
+      }
+    },
+    "vm3AddSubstituteHandler": {
+      "id": "vm3AddSubstitute",
+      "action": "activateAwp0AddSubstitute",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.showAddSubstitute"
+      }
+    },
+    "vm3UseModuleVariantsCmdHandler": {
+      "id": "vm3UseModuleVariantsInPL",
+      "action": "useModuleVariants",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isUseModuleVariantsSupported"
+      }
+    },
+    "vm3ShowChildOccurrencesHandler": {
+      "id": "vm3ShowChildOccurrences",
+      "action": "showChildrenFromPwaActioncustom",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isShowSubstitute"
+      }
+    },
+    "vm3OpenModuleHandler": {
+      "id": "vm3OpenModule",
+      "action": "performOpenmodule",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isShowOnModule"
+      }
+    },
+    "vm3SortDescHandler": {
+      "id": "vm3SortDesc",
+      "action": "activateSortDecending",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isSortDec"
+      }
+    },
+    "vm3SortAscHandler": {
+      "id": "vm3SortAsc",
+      "action": "activateSorting",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isSortAce"
+      }
+    },
+    "vm3ExportToExcelHandler": {
+      "id": "vm3ExportToExcel",
+      "action": "activateExportToExcel",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isApplicableOnlyOnMatrixView"
+      }
+    },
+    "vm3ValidateColumnHandler": {
+      "id": "vm3ValidateColumn",
+      "action": "vm3ValidateColumnBatch",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isApplicableOnlyOnMatrixView"
+      }
+    },
+    "Awp0ShowMatrixViewHandler": {
+      "id": "Awp0ShowMatrixView",
+      "action": "switchToMatrixView",
+      "activeWhen": true,
+      "visibleWhen": false,
+      "selectWhen": {
+        "condition": "conditions.isMatrixView"
+      }
+    },
+    "Awp0ShowMatrixWithSummaryViewHandler": {
+      "id": "Awp0ShowMatrixWithSummaryView",
+      "action": "switchToMatrixSummaryView",
+      "activeWhen": true,
+      "visibleWhen": false,
+      "selectWhen": {
+        "condition": "conditions.isMatrixSummaryView"
+      }
+    },
+    "vm3ResetVariantMatrixHandler": {
+      "id": "vm3ResetVariantMatrix",
+      "action": "activateResetVariantMatrix",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isApplicableOnlyOnMatrixView"
+      }
+    },
+    "vm3HideUnusedRowHandler": {
+      "id": "vm3HideUnusedRow",
+      "action": "activateHideUnusedRow",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isApplicableOnlyOnMatrixView"
+},
+      "selectWhen": {
+      "condition": "conditions.isUsedFilterSelected"
+      }
+    },
+    "vm3ShowUnusedRowHandler": {
+      "id": "vm3ShowUnusedRow",
+      "action": "activatevm3ShowUnusedRow",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.true"
+},
+      "selectWhen": {
+      "condition": "conditions.isUnusedFilterSelected"
+      }
+    },
+    "vm3ValidateSkusHandler": {
+      "id": "vm3ValidateSkus",
+      "action": "activateValidateSkus",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isApplicableOnlyOnMatrixView"
+      }
+    },
+    "vm3MatrixControlsHandler": {
+      "id": "vm3MatrixControls",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isApplicableOnlyOnMatrixView"
+      }
+    },
+    "vm3NewColumnHandler": {
+      "id": "vm3NewColumn",
+      "action": "Awp0AddColumnPanel",
+      "activeWhen": true,
+      "visibleWhen": true
+    },
+    "vm3PasteColumnHandler": {
+      "id": "vm3PasteColumn",
+      "action": "vm3PasteColumnActionBatch",
+      "activeWhen": true,
+      "visibleWhen": true
+    },
+    "vm3CopyColumnHandler": {
+      "id": "vm3CopyColumn",
+      "action": "vm3CopyColumnActionBatch",
+      "activeWhen": true,
+      "visibleWhen": true
+    },
+    "vm3OpenColumnHandler": {
+      "id": "vm3OpenColumn",
+      "action": "vm3OpenColumnAction",
+      "activeWhen": true,
+      "visibleWhen": true
+    },
+    "vm3UnSelectColumnHandler": {
+      "id": "vm3UnSelectColumn",
+      "action": "vm3UnSelectColumnActionBatch",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.showUnSelectColumn"
+      }
+    },
+    "vm3SelectColumnHandler": {
+      "id": "vm3SelectColumn",
+      "action": "vm3SelectColumnActionBatch",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.showSelectColumn"
+      }
+    },
+    "vm3RemoveColumnHandler": {
+      "id": "vm3RemoveColumn",
+      "action": "vm3RemoveColumnActionBatch",
+      "activeWhen": true,
+      "visibleWhen": true
+    },
+    "vm3SaveAsColumnHandler": {
+      "id": "vm3SaveAsColumn",
+      "action": "vm3SaveAsColumnActionBatch",
+      "activeWhen": true,
+      "visibleWhen": true
+    },
+    "vm3ReviseColumnHandler": {
+      "id": "vm3ReviseColumn",
+      "action": "vm3ReviseColumnActionBatch",
+      "activeWhen": true,
+      "visibleWhen": true
+    },
+    "variantMatrixEditGroupHandler": {
+      "id": "variantMatrixEditGroup",
+      "action": "",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.visibleStratEditGroup"
+      }
+    },
+    "EditSkusHandler": {
+      "id": "EditSkus",
+      "action": "activateEditSkus",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.visibleStratEditGroup"
+      }
+    },
+    "variantMatrixSaveGroupHandler": {
+      "id": "variantMatrixSaveGroup",
+      "action": "",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.visibleSaveSkusGroup"
+      }
+    },
+    "izCancleEditSkusHandler": {
+      "id": "izCancleEditSkus",
+      "action": "activateizCancleEditSkus",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.visibleCancleEditSku"
+      }
+    },
+    "izSaveSkusHandler": {
+      "id": "izSaveSkus",
+      "action": "activateizSaveSkus",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.visibleSaveSkus"
+      }
+    },
+    "vm3RearrangeSkusHandler": {
+      "id": "vm3RearrangeSkus",
+      "action": "activateRearrangeSkus",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.visibleStratEditGroup"
+      }
+    },
+    "vm3CanclRearrangeSkusHandler": {
+      "id": "vm3CancleRearrangeSkus",
+      "action": "activateizCancleRearrangeSkus",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.visibleCancleRearrangeColumnSku"
+      }
+    },
+    "vm3SaveRearrangeSkusHandler": {
+      "id": "vm3SaveRearrangeSkus",
+      "action": "activateizSaveRearrangeSkus",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.visibleSaveRearrangeColumnSkus"
+      }
+    },
+    "StartEditCommandHandlerVM": {
+      "id": "EditParts",
+      "action": "startEditTableForMatrix",
+      "activeWhen": {
+        "condition": "conditions.isApplicableOnlyOnMatrixView"
+      },
+      "visibleWhen": false
+    },
+    "Awb0AuthorizationHandlerVM": {
+      "id": "Awb0Authorization",
+      "activeWhen": {
+        "condition": "conditions.isMatrixSubLocation"
+      },
+      "visibleWhen": {
+        "condition": "conditions.isMatrixSubLocation"
+      }
+    },
+    "Awp0AddPartHandler": {
+      "id": "Awp0AddPart",
+      "action": "Awp0AddPartPanelBatch",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isMatrixSubLocation"
+      }
+    },
+    "Awp0AddModuleHadler": {
+      "id": "Awp0AddModule",
+      "action": "activateAwp0AddModuleBatch",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isMatrixSubLocation"
+      }
+    },
+    "Awp0AddColumnHandler": {
+      "id": "Awp0AddColumn",
+      "action": "Awp0AddColumnPanel",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isMatrixSubLocation"
+      }
+    }
+  },
+  "actions": {
+    "vm3WorkflowBatchAction": {
+      "actionType": "batchJob",
+      "steps": [
+        {
+          "action": "selectTableColumn"
+        },
+        {
+          "action": "vm3SelectColumnAction"
+        },
+        {
+          "action": "vm3GetColumnObject"
+        },
+        {
+          "action": "vm3GetSubmitToWorkflowInputs"
+        },
+        {
+          "action": "closeColumnMenu"
+        }
+      ]
+    },
+    "vm3GetColumnObject": {
+      "actionType": "JSFunction",
+      "method": "getColumnObject",
+      "deps": "js/variantMatrixTable2HeaderService",
+      "inputData": {
+         "uid": "{{commandContext.gridContext.columnDef.field}}",
+         "commandContext": "{{commandContext}}"
+        },
+      "outputData": {
+        "columnObject": ""
+      }
+     },
+     "vm3GetSubmitToWorkflowInputs": {
+      "actionType": "JSFunction",
+      "method": "getAdaptedObjectsSync",
+      "inputData": {
+        "sourceObjects": ["{{data.columnObject}}"]
+      },
+      "outputData": { "submitWorkflowInput": "" },
+      "events": {
+        "success": [
+          { "name": "submitWorkflow.adaptedInputs" },
+          { "name": "workflow.collapseFutureTaskTable" }
+        ]
+      },
+      "deps": "js/adapterService"
+    },
+    "vm3FullScreenToggleBatchAction": {
+      "actionType": "batchJob",
+      "steps": [
+        {
+          "action": "Awp0DeselectAllCommandAction"
+        },
+        {
+          "action": "AwFullScreenToggleAction"
+        }
+      ]
+    },
+    "vm3RemoveElementsFromLeftTable": {
+      "actionType": "TcSoaService",
+      "serviceName": "Internal-ActiveWorkspaceBom-2021-12-OccurrenceManagement",
+      "method": "removeElements2",
+      "inputData": { "input": "{{function:getRemoveElements2InputForVM}}" },
+      "outputData": {
+        "removedElementsFromResponse": "{{function:getRemovedElements}}",
+        "removePartialErrors": "{{function:getCountOfSelected}}",
+        "errorMessage": "{{function:processPartialErrors}}"
+      },
+      "events": {
+        "success": [{ "name": "performPostRemoveAction" }],
+        "failure": [{ "name": "performPostRemoveAction" }]
+      },
+      "actionMessages": {
+        "failure": [
+          {
+            "condition": "(ctx.mselected && ctx.mselected.length === 1)",
+            "message": "removeFailure"
+          },
+          {
+            "condition": "(ctx.mselected && ctx.mselected.length > 1)",
+            "message": "removeMultipleFailureMessages"
+          }
+        ]
+      },
+      "deps": "js/variantMatrixTableDataService"
+    },
+    "vm3ShowConfirmationMessageForRemove": {
+      "actionType": "JSFunction",
+      "method": "getDisplayName",
+      "deps": "js/typeDisplayName.service",
+      "inputData": {
+        "modelObject": "{{commandContext.selected[0]}}"
+      },
+      "outputData": { "displayNameOfSelectedElement": "" },
+      "actionMessages": {
+        "success": [
+          {
+            "condition": "commandContext.selected.length === 1",
+            "message": "vm3RemoveSingle"
+          },
+          {
+            "condition": "commandContext.selected.length > 1",
+            "message": "vm3RemoveMultiple"
+          }
+        ]
+      }
+    },
+    "launchVMSummaryDialog": {
+      "actionType": "JSFunction",
+      "method": "toggleVMSummaryDialogStatus",
+      "deps": "js/variantMatrixTableDataService"
+    },
+    "setVariantMatrixView": {
+      "actionType": "JSFunction",
+      "method": "changeViewMode",
+      "deps": "js/pageLayoutService",
+      "inputData": {
+        "viewTupleState": "{{commandContext.viewTuple}}",
+        "viewTuple": { "alternatePWA": "matrixSublocation" },
+        "sublocationState": "{{commandContext.pageContext.sublocationState}}",
+        "title": "Variant Matrix"
+      }
+    },
+    "activateconfiguration": {
+      "actionType": "Event",
+      "method": "Event",
+      "inputData": {
+        "events": [
+          {
+            "name": "ace.activateWindow",
+            "eventData": {
+              "key": "{{commandContext.viewKey}}"
+            }
+          },
+          {
+            "name": "acePwaCommand.launchConfigurationPanelAction"
+          }
+        ]
+      }
+    },
+    "loadSKUFilters": {
+      "actionType": "dialog",
+      "inputData": {
+        "options": {
+          "view": "vSKUFilter",
+          "parent": ".vm-layout-workarea",
+          "placement": "left",
+          "width": "STANDARD",
+          "height": "FULL",
+          "push": true,
+          "isCloseVisible": false,
+          "subPanelContext": "{{commandContext}}"
+        }
+      }
+    },
+    "hideChildrenFromPwaActioncustom": {
+      "actionType": "JSFunction",
+      "method": "hideChildOccurencessub",
+      "inputData": {
+        "vmo": "{{commandContext.vmo}}"
+      },
+      "deps": "js/variantMatrixsubstitutesService"
+    },
+    "activateAwp0ExpandBelow": {
+      "actionType": "JSFunction",
+      "method": "showExpandAll",
+      "deps": "js/variantMatrixsubstitutesService",
+      "inputData": {
+        "text": "Show all Substitute!"
+      }
+    },
+    "activateAwp0AddSubstitute": {
+      "actionType": "activateCommandPanel",
+      "inputData": {
+        "commandId": "vm3AddSubstitute",
+        "location": "aw_toolsAndInfo",
+        "config": {
+          "isPinUnpinEnabled": true
+        }
+      }
+    },
+    "useModuleVariants": {
+      "actionType": "JSFunction",
+      "method": "useModuleVariantsInPL",
+      "inputData": {
+        "commandContext":"{{commandContext}}"
+      },
+      "deps": "js/variantMatrixPrepareDataService"
+    },
+    "performOpenmodule": {
+      "actionType": "Navigate",
+      "navigateTo": "com_siemens_splm_clientfx_tcui_xrt_showObject",
+      "navigationParams": {
+        "uid": "{{commandContext.vmo.props.awb0UnderlyingObject.dbValues[0]}}"
+      },
+      "navigateIn": "newTab"
+    },
+    "showChildrenFromPwaActioncustom": {
+      "actionType": "JSFunction",
+      "method": "showChildOccurencessub",
+      "inputData": {
+        "vmo": "{{commandContext.vmo}}"
+      },
+      "deps": "js/variantMatrixsubstitutesService"
+    },
+    "activateSortDecending": {
+      "actionType": "JSFunction",
+      "method": "performSort",
+      "inputData": {
+        "sortDirection": "DESC"
+      },
+      "deps": "js/variantMatrixPrepareDataService"
+    },
+    "activateSorting": {
+      "actionType": "JSFunction",
+      "method": "performSort",
+      "inputData": {
+        "sortDirection": "ASC"
+      },
+      "deps": "js/variantMatrixPrepareDataService"
+    },
+    "activateExportToExcel": {
+      "actionType": "JSFunction",
+      "method": "doExportToExcel",
+      "deps": "js/variantMatrixPrepareDataService"
+    },
+    "vm3ValidateColumnBatch": {
+      "actionType": "batchJob",
+      "steps": [
+        {
+          "action": "vm3ValidateColumnAction"
+        },
+        {
+          "action": "closeColumnMenu"
+        }
+      ]
+    },
+    "vm3ValidateColumnAction": {
+      "actionType": "JSFunction",
+      "method": "validateColumn",
+      "deps": "js/variantMatrixTable2HeaderService",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      }
+    },
+    "switchToMatrixView": {
+      "actionType": "JSFunction",
+      "method": "changeViewMode",
+      "deps": "js/viewMode.service",
+      "inputData": {
+        "viewMode": "MatrixView"
+      }
+    },
+    "switchToMatrixSummaryView": {
+      "actionType": "JSFunction",
+      "method": "changeViewMode",
+      "deps": "js/viewMode.service",
+      "inputData": {
+        "viewMode": "MatrixSummaryView"
+      }
+    },
+    "activateResetVariantMatrix": {
+      "actionType": "JSFunction",
+      "method": "resetVariantMatrix",
+      "deps": "js/variantMatrixPrepareDataService"
+    },
+    "activateHideUnusedRow": {
+      "actionType": "JSFunction",
+      "method": "showAndHideItemConsumedOnVariantsCheckEdit",
+      "deps": "js/variantMatrixPrepareDataService"
+    },
+    "activatevm3ShowUnusedRow": {
+      "actionType": "JSFunction",
+      "method": "showAndHideItemNotConsumedOnVariantsCheckEdit",
+      "deps": "js/variantMatrixPrepareDataService"
+    },
+    "activateValidateSkus": {
+      "actionType": "JSFunction",
+      "method": "validateVariantTableData",
+      "deps": "js/variantMatrixTable2DataService"
+    },
+    "vm3PasteColumnActionBatch": {
+      "actionType": "batchJob",
+      "steps": [
+        {
+          "action": "vm3PasteColumnAction"
+        },
+        {
+          "action": "closeColumnMenu"
+        }
+      ]
+    },
+    "vm3PasteColumnAction": {
+      "actionType": "JSFunction",
+      "method": "performProductPaste",
+      "deps": "js/variantMatrixTable2HeaderService",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      }
+    },
+    "vm3CopyColumnActionBatch": {
+      "actionType": "batchJob",
+      "steps": [
+        {
+          "action": "vm3CopyColumnAction"
+        },
+        {
+          "action": "closeColumnMenu"
+        }
+      ]
+    },
+    "vm3CopyColumnAction": {
+      "actionType": "JSFunction",
+      "method": "setContents",
+      "deps": "js/tcClipboardService",
+      "inputData": {
+        "contentsToSet": ["{{commandContext.gridContext.columnDef.field}}"]
+      }
+    },
+    "vm3OpenColumnAction": {
+      "actionType": "Navigate",
+      "navigateTo": "com_siemens_splm_clientfx_tcui_xrt_showObject",
+      "navigationParams": {
+        "uid": "{{commandContext.gridContext.columnDef.field}}"
+      },
+      "navigateIn": "newTab"
+    },
+    "vm3UnSelectColumnActionBatch": {
+      "actionType": "batchJob",
+      "steps": [
+        {
+          "action": "vm3UnSelectColumnAction"
+        },
+        {
+          "action": "closeColumnMenu"
+        }
+      ]
+    },
+    "vm3UnSelectColumnAction": {
+      "actionType": "JSFunction",
+      "method": "performProductUnSelect",
+      "deps": "js/variantMatrixTable2HeaderService",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      }
+    },
+    "vm3SelectColumnActionBatch": {
+      "actionType": "batchJob",
+      "steps": [
+        {
+          "action": "selectTableColumn"
+        },
+        {
+          "action": "vm3SelectColumnAction"
+        },
+        {
+          "action": "closeColumnMenu"
+        }
+      ]
+    },
+    "vm3SelectColumnAction": {
+      "actionType": "JSFunction",
+      "method": "performProductSelect",
+      "deps": "js/variantMatrixTable2HeaderService",
+      "inputData": {
+        "input": {
+          "commandContext": "{{commandContext}}"
+        }
+      }
+    },
+    "vm3RemoveColumnActionBatch": {
+      "actionType": "batchJob",
+      "steps": [
+        {
+          "action": "vm3RemoveColumnAction"
+        },
+        {
+          "action": "closeColumnMenu"
+        }
+      ]
+    },
+    "vm3RemoveColumnAction": {
+      "actionType": "JSFunction",
+      "method": "performProductCut",
+      "deps": "js/variantMatrixTable2HeaderService",
+      "inputData": {
+        "input": {
+          "selectedObjUid": "{{commandContext.gridContext.columnDef.field}}"
+        }
+      }
+    },
+    "vm3SaveAsColumnActionBatch": {
+      "actionType": "batchJob",
+      "steps": [
+        {
+          "action": "vm3SelectColumnAction"
+        },
+        {
+          "action": "vm3SaveAsColumnAction"
+        },
+        {
+          "action": "closeColumnMenu"
+        }
+      ]
+    },
+    "vm3ReviseColumnActionBatch": {
+      "actionType": "batchJob",
+      "steps": [
+        {
+          "action": "vm3SelectColumnAction"
+        },
+        {
+          "action": "vm3ReviseColumnAction"
+        },
+        {
+          "action": "closeColumnMenu"
+        }
+      ]
+    },
+    "vm3SaveAsColumnAction": {
+      "actionType": "JSFunction",
+      "method": "activateSaveAsCommandPanelForProduct",
+      "deps": "js/variantMatrixTable2HeaderService",
+      "inputData": {
+        "input": {
+          "selectedObjUid": "{{commandContext.gridContext.columnDef.field}}",
+          "commandId": "Awp0ShowSaveAs",
+          "location": "aw_toolsAndInfo",
+          "copyOverEnabled": "true",
+          "OpenNewRevision": false,
+          "showOpenNewRevisionCheckbox": true
+        }
+      }
+    },
+    "vm3ReviseColumnAction": {
+      "actionType": "JSFunction",
+      "method": "activateSaveAsCommandPanelForProduct",
+      "deps": "js/variantMatrixTable2HeaderService",
+      "inputData": {
+        "input": {
+          "selectedObjUid": "{{commandContext.gridContext.columnDef.field}}",
+          "commandId": "Awp0ShowRevision",
+          "location": "aw_toolsAndInfo",
+          "copyOverEnabled": "true",
+          "OpenNewRevision": false,
+          "showOpenNewRevisionCheckbox": true
+        }
+      }
+    },
+    "activateEditSkus": {
+      "actionType": "Event",
+      "method": "Event",
+      "inputData": {
+        "events": [
+          {
+            "name": "awp.startEdit"
+          }
+        ]
+      }
+    },
+    "activateizCancleEditSkus": {
+      "actionType": "Event",
+      "method": "Event",
+      "inputData": {
+        "events": [
+          {
+            "name": "awp.cancelEdit"
+          }
+        ]
+      }
+    },
+    "activateRearrangeSkus": {
+      "actionType": "Event",
+      "method": "Event",
+      "inputData": {
+        "events": [
+          {
+            "name": "vm3.skus.startColumnRearrange"
+          }
+        ]
+      }
+    },
+    "activateizCancleRearrangeSkus": {
+      "actionType": "Event",
+      "method": "Event",
+      "inputData": {
+        "events": [
+          {
+            "name": "vm3.skus.cancelColumnRearrange"
+          }
+        ]
+      }
+    },
+    "activateizSaveRearrangeSkus": {
+      "actionType": "Event",
+      "method": "Event",
+      "inputData": {
+        "events": [
+          {
+            "name": "vm3.skus.saveColumnRearrange"
+          }
+        ]
+      }
+    },
+    "activateizSaveSkus": {
+      "actionType": "Event",
+      "method": "Event",
+      "inputData": {
+        "events": [
+          {
+            "name": "awp.saveEdit"
+          }
+        ]
+      }
+    },
+    "saveEdits": {
+      "actionType": "JSFunctionAsync",
+      "method": "saveEdits",
+      "deps": "js/editHandlerService",
+      "inputData": {}
+    },
+    "isDirtyOnCancelEdits": {
+      "actionType": "JSFunctionAsync",
+      "method": "isDirty",
+      "outputData": {
+        "dirty": "isDirty"
+      },
+      "events": {
+        "success": [
+          {
+            "condition": "!data.dirty",
+            "name": "cancelEdits"
+          },
+          {
+            "condition": "data.dirty",
+            "name": "cancelEditsPreferenceCheck"
+          }
+        ]
+      },
+      "deps": "js/editHandlerService"
+    },
+    "cancelEdits": {
+      "actionType": "JSFunction",
+      "method": "cancelEdits",
+      "deps": "js/editHandlerService"
+    },
+    "Awp0AddPartPanelBatch": {
+      "actionType": "batchJob",
+      "steps": [
+        {
+          "action": "Awp0DeselectAllCommandAction"
+        },
+        {
+          "action": "Awp0AddPartPanel"
+        }
+      ]
+    },
+    "Awp0AddPartPanel": {
+      "actionType": "activateCommandPanel",
+      "inputData": {
+        "commandId": "variantMatrixAddModule",
+        "location": "aw_toolsAndInfo",
+        "config": {
+          "isPinUnpinEnabled": true
+        },
+        "context": {
+          "includeTypes": "",
+          "loadSubTypes": "true",
+          "typeFilter": "",
+          "preferredType": ""
+        }
+      }
+    },
+    "activateAwp0AddModuleBatch": {
+      "actionType": "batchJob",
+      "steps": [
+        {
+          "action": "Awp0DeselectAllCommandAction"
+        },
+        {
+          "action": "activateAwp0AddModule"
+        }
+      ]
+    },
+    "activateAwp0AddModule": {
+      "actionType": "activateCommandPanel",
+      "inputData": {
+        "commandId": "variantMatrixAddModule",
+        "location": "aw_toolsAndInfo",
+        "config": {
+          "isPinUnpinEnabled": true
+        },
+        "context": {
+          "includeTypes": "{{ctx.vmQualifyProductLineItem}}",
+          "loadSubTypes": "false",
+          "typeFilter": "{{ctx.vmQualifyProductLineItem}},{{ctx.vmQualifyProductLine}}",
+          "preferredType": "{{ctx.vmQualifyProductLineItem}}"
+        }
+      }
+    },
+    "Awp0AddColumnPanel": {
+      "actionType": "activateCommandPanel",
+      "inputData": {
+        "commandId": "AddColumnPanel",
+        "location": "aw_toolsAndInfo",
+        "config": {
+          "isPinUnpinEnabled": true
+        }
+      }
+    }
+  },
+  "commandPlacements": {
+    "vm3Awp0NewWorkflowProcessPlacement": {
+      "id": "vm3Awp0NewWorkflowProcess",
+      "uiAnchor": "aw_vm3_matrixTable_columnMenu",
+      "priority": 11
+    },
+    "vm3RemoveElementCommandPlacement": {
+      "id": "vm3RemoveElement",
+      "uiAnchor": "vm3_context_commands",
+      "priority": 10
+    },
+    "vm3SummaryDialogCmdPlacement": {
+      "id": "vm3SummaryDialogCmd",
+      "uiAnchor": "vm3_workArea_right",
+      "priority": 10
+    },
+    "vm3variantMatrixPageCmdPlacement": {
+      "id": "vm3variantMatrixPageCmd",
+      "parentGroupId": "Awp0DisplayToggles",
+      "priority": 1000
+    },
+    "vm3variantMatrixPageCmdSummaryPlacement": {
+      "id": "vm3variantMatrixPageCmd",
+      "parentGroupId": "Awp0DisplayTogglesSummary",
+      "priority": 1000
+    },
+    "vm3Configurationaw_primaryWorkArea": {
+      "id": "vm3Configuration",
+      "uiAnchor": "vm3_workArea_left",
+      "priority": 100
+    },
+    "vm3SKUFilterCommandPlacement": {
+      "id": "vm3SKUFilter",
+      "uiAnchor": "vm3_workArea_left",
+      "priority": 1080
+    },
+    "vm3HideSubstitutesCommandPlacement": {
+      "id": "vm3HideSubstitutes",
+      "uiAnchor": "vm3_cell_commands",
+      "priority": 1,
+      "cellDisplay": {
+        "position": "BOTTOM_RIGHT"
+      }
+    },
+    "vm3ExpandBelowaw_primaryWorkArea": {
+      "id": "vm3ExpandBelow",
+      "uiAnchor": "vm3_workArea_left",
+      "priority": 40
+    },
+    "vm3AddSubstituteaw_rightWall": {
+      "id": "vm3AddSubstitute",
+      "uiAnchor": "vm3_workArea_right",
+      "priority": 100,
+      "parentGroupId": "Awb0Authorization"
+    },
+    "vm3UseModuleVariantsCmdPlacement": {
+      "id": "vm3UseModuleVariantsInPL",
+      "uiAnchor": "aw_objectSet_right",
+      "priority": 20
+    },
+    "vm3ShowChildOccurrencesCommandPlacement": {
+      "id": "vm3ShowChildOccurrences",
+      "uiAnchor": "vm3_cell_commands",
+      "priority": 1,
+      "cellDisplay": {
+        "position": "BOTTOM_RIGHT"
+      }
+    },
+    "vm3OpenModuleCommandPlacement": {
+      "id": "vm3OpenModule",
+      "uiAnchor": "vm3_cell_commands",
+      "priority": 1,
+      "cellDisplay": {
+        "position": "BOTTOM_RIGHT"
+      }
+    },
+    "vm3SortDescaw_rightWall": {
+      "id": "vm3SortDesc",
+      "uiAnchor": "vm3_workArea_right",
+      "priority": 1,
+      "parentGroupId": "vm3MatrixControls"
+    },
+    "vm3SortAscaw_rightWall": {
+      "id": "vm3SortAsc",
+      "uiAnchor": "vm3_workArea_right",
+      "priority": 2,
+      "parentGroupId": "vm3MatrixControls"
+    },
+    "vm3ExportToExcelaw_rightWall": {
+      "id": "vm3ExportToExcel",
+      "uiAnchor": "vm3_workArea_right",
+      "priority": 5,
+      "parentGroupId": "vm3MatrixControls"
+    },
+    "AwFullScreenEnterPlacement": {
+      "id": "AwFullScreenEnter",
+      "uiAnchor": "vm3_workArea_right",
+      "priority": 50
+    },
+    "vm3ValidateColumnForColumnMenu": {
+      "id": "vm3ValidateColumn",
+      "uiAnchor": "aw_vm3_matrixTable_columnMenu",
+      "priority": 8
+    },
+    "Awp0ShowMatrixViewDisplay": {
+      "id": "Awp0ShowMatrixView",
+      "uiAnchor": "aw_primaryWorkArea",
+      "priority": 9,
+      "parentGroupId": "Awp0ModelObjListDisplayToggles"
+    },
+    "Awp0ShowMatrixWithSummaryViewDisplay": {
+      "id": "Awp0ShowMatrixWithSummaryView",
+      "uiAnchor": "aw_primaryWorkArea",
+      "priority": 10,
+      "parentGroupId": "Awp0ModelObjListDisplayToggles"
+    },
+    "vm3ResetVariantMatrixaw_rightWall": {
+      "id": "vm3ResetVariantMatrix",
+      "uiAnchor": "vm3_workArea_left",
+      "priority": 1090
+    },
+    "vm3HideUnusedRowaw_rightWall": {
+      "id": "vm3HideUnusedRow",
+      "uiAnchor": "vm3_workArea_right",
+      "priority": 2,
+      "parentGroupId": "vm3MatrixControls"
+    },
+    "vm3ShowUnusedRowaw_rightWall": {
+      "id": "vm3ShowUnusedRow",
+      "uiAnchor": "aw_rightWall",
+      "priority": 6,
+      "parentGroupId": "vm3MatrixControls"
+    },
+    "vm3ValidateSkus_rightWall": {
+      "id": "vm3ValidateSkus",
+      "uiAnchor": "vm3_workArea_right",
+      "priority": 4,
+      "parentGroupId": "vm3MatrixControls"
+    },
+    "vm3MatrixControls_rightWall": {
+      "id": "vm3MatrixControls",
+      "uiAnchor": "vm3_workArea_right",
+      "priority": 30
+    },
+    "vm3PasteForColumnMenu": {
+      "id": "vm3PasteColumn",
+      "uiAnchor": "aw_vm3_matrixTable_columnMenu",
+      "priority": 7
+    },
+    "vm3CopyForColumnMenu": {
+      "id": "vm3CopyColumn",
+      "uiAnchor": "aw_vm3_matrixTable_columnMenu",
+      "priority": 6
+    },
+    "vm3OpenForColumnMenu": {
+      "id": "vm3OpenColumn",
+      "uiAnchor": "aw_vm3_matrixTable_columnMenu",
+      "priority": 3
+    },
+    "vm3UnSelectForColumnMenu": {
+      "id": "vm3UnSelectColumn",
+      "uiAnchor": "aw_vm3_matrixTable_columnMenu",
+      "priority": 2
+    },
+    "vm3SelectForColumnMenu": {
+      "id": "vm3SelectColumn",
+      "uiAnchor": "aw_vm3_matrixTable_columnMenu",
+      "priority": 1
+    },
+    "vm3CutForColumnMenu": {
+      "id": "vm3RemoveColumn",
+      "uiAnchor": "aw_vm3_matrixTable_columnMenu",
+      "priority": 9
+    },
+    "vm3SaveAsColumnForColumnMenu": {
+      "id": "vm3SaveAsColumn",
+      "uiAnchor": "aw_vm3_matrixTable_columnMenu",
+      "priority": 4
+    },
+    "vm3ReviseColumnForColumnMenu": {
+      "id": "vm3ReviseColumn",
+      "uiAnchor": "aw_vm3_matrixTable_columnMenu",
+      "priority": 4
+    },
+    "variantMatrixEditGroupaw_rightWall": {
+      "id": "variantMatrixEditGroup",
+      "uiAnchor": "vm3_workArea_right",
+      "priority": 40
+    },
+    "EditSkusaw_rightWall": {
+      "id": "EditSkus",
+      "uiAnchor": "vm3_workArea_right",
+      "priority": 4,
+      "parentGroupId": "variantMatrixEditGroup"
+    },
+    "vm3RearrangeSkusaw_rightWall": {
+      "id": "vm3RearrangeSkus",
+      "uiAnchor": "vm3_workArea_right",
+      "priority": 3,
+      "parentGroupId": "variantMatrixEditGroup"
+    },
+    "vm3CancleRearrangeSkusaw_rightWall": {
+      "id": "vm3CancleRearrangeSkus",
+      "uiAnchor": "vm3_workArea_right",
+      "priority": 3,
+      "parentGroupId": "variantMatrixSaveGroup"
+    },
+    "vm3SaveRearrangeSkusaw_rightWall": {
+      "id": "vm3SaveRearrangeSkus",
+      "uiAnchor": "vm3_workArea_right",
+      "priority": 4,
+      "parentGroupId": "variantMatrixSaveGroup"
+    },
+    "EditPartsaw_rightWall": {
+      "id": "EditParts",
+      "uiAnchor": "vm3_workArea_right",
+      "priority": 2,
+      "parentGroupId": "variantMatrixEditGroup"
+    },
+    "variantMatrixSaveGroupaw_rightWall": {
+      "id": "variantMatrixSaveGroup",
+      "uiAnchor": "vm3_workArea_right",
+      "priority": 40
+    },
+    "izCancleEditSkusaw_rightWall": {
+      "id": "izCancleEditSkus",
+      "uiAnchor": "vm3_workArea_right",
+      "priority": 5,
+      "parentGroupId": "variantMatrixSaveGroup"
+    },
+    "izSaveSkusaw_rightWall": {
+      "id": "izSaveSkus",
+      "uiAnchor": "vm3_workArea_right",
+      "priority": 6,
+      "parentGroupId": "variantMatrixSaveGroup"
+    },
+    "Awb0Authorization_rightWall": {
+      "id": "Awb0Authorization",
+      "uiAnchor": "vm3_workArea_right",
+      "priority": 20
+    },
+    "Awp0AddPartPlacement": {
+      "id": "Awp0AddPart",
+      "uiAnchor": "vm3_workArea_right",
+      "priority": 5,
+      "parentGroupId": "Awb0Authorization"
+    },
+    "Awp0AddModulePlacement": {
+      "id": "Awp0AddModule",
+      "uiAnchor": "vm3_workArea_right",
+      "priority": 4,
+      "parentGroupId": "Awb0Authorization"
+    },
+    "Awp0AddColumnPlacement": {
+      "id": "Awp0AddColumn",
+      "uiAnchor": "vm3_workArea_right",
+      "priority": 6,
+      "parentGroupId": "Awb0Authorization"
+    },
+    "vm3NewColumnPlacementForColumnMenu": {
+      "id": "vm3NewColumn",
+      "uiAnchor": "aw_vm3_matrixTable_columnMenu",
+      "priority": 5
+    },
+    "Awp0AddSubstituteaw_toolsAndInfo": {
+      "id": "Awp0AddSubstitute",
+      "uiAnchor": "vm3_workArea_right",
+      "priority": 100,
+      "parentGroupId": "Awb0Authorization"
+    }
+  },
+  "conditions": {
+    "vm3RemoveElementCondition": {
+      "expression": {
+        "$and": [
+          {
+            "$source": "commandContext.selected.length",
+            "$query": { "$gt": 0 }
+          },
+          {
+            "$source": "commandContext.selected",
+            "$query": {
+              "$all": {
+                "$source": "isSubstitute",
+                "$query": { "$isNull": true }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "showVariantMatrixPageCmd": {
+      "expression": "ctx.sublocation.clientScopeURI === 'Awb0OccurrenceManagement'"
+    },
+    "showAllSubstitute": {
+      "expression": "conditions.isApplicableOnlyOnMatrixView"
+    },
+    "showAddSubstitute": {
+      "expression": "conditions.isApplicableOnlyOnMatrixView && ctx.visibleServerCommands.Awb0AddSubstitutes && ctx.vmLicenceAvailability"
+    },
+    "isUseModuleVariantsSupported": {
+      "expression": "conditions.isMatrixSubLocation  && commandContext.objectSetSource==='Vm3HasVariants.ItemRevision' && commandContext.selectionModel.selectionData.selected.length > 0"
+    },
+    "isShowSubstitute": {
+      "expression": "(commandContext.vmo.type ==='Awb0PartElement' || commandContext.vmo.type ==='Awb0DesignElement') && commandContext.vmo.props.vm3_substitute_list.dbValues.length>0 && !conditions.isHideSubstitute"
+    },
+    "isShowOnModule": {
+      "expression": "ctx.vmQualifyProductLine.indexOf( commandContext.vmo.props.awb0UnderlyingObjectType.dbValue ) > -1"
+    },
+    "isSortDec": {
+      "expression": "conditions.isApplicableOnlyOnMatrixView && !ctx.sorting && ctx.vmLicenceAvailability"
+    },
+    "isSortAce": {
+      "expression": "conditions.isApplicableOnlyOnMatrixView && ctx.sorting && ctx.vmLicenceAvailability"
+    },
+    "isMatrixView": {
+      "expression": "conditions.isMatrixSubLocation && ctx.ViewModeContext.ViewModeContext === 'MatrixView'"
+    },
+    "isMatrixSummaryView": {
+      "expression": "conditions.isMatrixSubLocation && ctx.ViewModeContext.ViewModeContext === 'MatrixSummaryView'"
+    },
+    "isNoneContextActiveVM": {
+      "expression": "ctx.NONE && !ctx['NONE'].editInProgress()"
+    },
+    "isNoneContextNotActiveVM": {
+      "expression": "ctx.NONE && ctx['NONE'].editInProgress()"
+    },
+    "isStartEditSummaryAllowedVM": {
+      "expression": "conditions.isStartEditGroupCommandAllowedVM && conditions.isNoneContextActiveVM && ctx.visibleServerCommands.Awp0StartEdit && ctx['NONE'].canStartEdit()"
+    },
+    "isStartEditGroupCommandAllowedVM": {
+      "expression": "1==1"
+    },
+    "isTreeSummaryViewVM": {
+      "expression": "ctx.ViewModeContext.ViewModeContext === 'MatrixTreeSummaryView'"
+    },
+    "isTableSummaryViewVM": {
+      "expression": "ctx.ViewModeContext.ViewModeContext === 'MatrixSummaryView'"
+    },
+    "isEditAccessGrantedVM": {
+      "expression": "ctx['NONE'].canStartEdit() || ctx['TABLE_CONTEXT'].canStartEdit()"
+    },
+    "isEditInProgressInTableOrTreeWithSummaryVM": {
+      "expression": "!ctx['NONE'].editInProgress() && !ctx['TABLE_CONTEXT'].editInProgress()"
+    },
+    "saveEditsCommandActiveVM": {
+      "expression": "conditions.isNoneContextNotActiveVM"
+    },
+    "cancelEditsCommandActiveVM": {
+      "expression": "conditions.isNoneContextNotActiveVM"
+    },
+    "isMatrixSubLocation": {
+      "expression": "ctx.state.params.altPwa === 'matrixSublocation'"
+    },
+    "isApplicableOnlyOnMatrixView": {
+      "expression": "ctx.state.params.altPwa === 'matrixSublocation'"
+    },
+    "visibleStartRearrangeColumnSkus": {
+      "expression": "conditions.isMatrixSubLocation && conditions.vmLicenceAvailability && !ctx.SkuColumMovingEnabled"
+    },
+    "visibleStratRearrangeColumnGroup": {
+      "expression": "conditions.isMatrixSubLocation && conditions.vmLicenceAvailability && !ctx.SkuColumMovingEnabled"
+    },
+    "visibleStratEditGroup": {
+      "expression": "!ctx.SkuColumMovingEnabled && ctx.state.params.altPwa === 'matrixSublocation' && !ctx.vmTableDataProvider_editInProgress && ctx.vmLicenceAvailability"
+    },
+    "visibleStratEditSkus": {
+      "expression": "conditions.isMatrixSubLocation && !ctx.vmTableDataProvider_editInProgress && !ctx.editInProgress && conditions.vmLicenceAvailability && conditions.visibleStratRearrangeColumnSkus"
+    },
+    "visibleCancleEditSku": {
+      "expression": "conditions.isMatrixSubLocation && ctx.vmTableDataProvider_editInProgress && conditions.vmLicenceAvailability"
+    },
+    "visibleSaveSkusGroup": {
+      "expression": "conditions.isMatrixSubLocation && ctx.vmTableDataProvider_editInProgress && conditions.vmLicenceAvailability && conditions.visibleSaveRearrangeColumnSkus"
+    },
+    "visibleSaveSkus": {
+      "expression": "conditions.isMatrixSubLocation && ctx.vmTableDataProvider_editInProgress && conditions.vmLicenceAvailability"
+    },
+    "visibleSaveRearrangeColumnSkus": {
+      "expression": "conditions.isMatrixSubLocation && conditions.vmLicenceAvailability && ctx.SkuColumMovingEnabled"
+    },
+    "visibleCancleRearrangeColumnSku": {
+      "expression": "conditions.isMatrixSubLocation && conditions.vmLicenceAvailability && ctx.SkuColumMovingEnabled"
+    },
+    "vmLicenceAvailability": {
+      "expression": "ctx.vmLicenceAvailability"
+    },
+    "showUnSelectColumn": {
+      "expression": "ctx.occmgmtContext.selectedColumn === commandContext.gridContext.columnDef.field"
+    },
+    "showSelectColumn": {
+      "expression": "ctx.occmgmtContext.selectedColumn !== commandContext.gridContext.columnDef.field"
+    },
+    "isHideSubstitute": {
+      "expression": "commandContext.vmo.isExpanded > 0"
+    },
+    "isVariantMatrixAlternatePWA": {
+      "expression": "commandContext.viewTuple.alternatePWA === 'matrixSublocation'"
+    },
+    "isUnusedFilterSelected":{
+        "expression": "ctx.isUnusedFilterSelected"
+    },
+    "isUsedFilterSelected":{
+       "expression": "ctx.isUsedFilterSelected"
+    },
+    "isSummaryDialogActive": {
+      "expression": "ctx.launchVMSummaryDialog"
+    }
+
+  },
+  "i18n": {
+    "VMVariantMatrix": ["variantMatrixMessages"],
+    "matrixViewTitle": ["variantMatrixMessages"],
+    "matrixWithSummaryViewTitle": ["variantMatrixMessages"],
+    "rowTitle": ["variantMatrixMessages"],
+    "coloumnTitle": ["variantMatrixMessages"],
+    "rowcoloumnTitle": ["variantMatrixMessages"],
+    "izValidateTitle": ["variantMatrixMessages"],
+    "izEditGroupTitle": ["variantMatrixMessages"],
+    "izEditMatrixTitle": ["variantMatrixMessages"],
+    "izRearrangeGroupTitle":["variantMatrixMessages"],
+    "izRearrangeMatrixTitle": ["variantMatrixMessages"],
+    "izEditPartsTitle": ["variantMatrixMessages"],
+    "izCancleEditSkusTitle": ["variantMatrixMessages"],
+    "izSaveSkusTitle": ["variantMatrixMessages"],
+    "izCancleRearranngeSkusTitle": ["variantMatrixMessages"],
+    "izSaveRearrangeSkusTitle": ["variantMatrixMessages"],
+    "hideUnusedRowTitle": ["variantMatrixMessages"],
+    "showUnusedRowTitle": ["variantMatrixMessages"],
+    "sortingTitle": ["variantMatrixMessages"],
+    "sortDecendingTitle": ["variantMatrixMessages"],
+    "resetVariantMatrixTitle": ["variantMatrixMessages"],
+    "vSKUFilterTitle": ["variantMatrixMessages"],
+    "vRevisionRuleTitle": ["variantMatrixMessages"],
+    "exportToExcelTitle": ["variantMatrixMessages"],
+    "configurationTitle": ["variantMatrixMessages"],
+    "Awp0ShowChildOccurrencesTitle": ["variantMatrixMessages"],
+    "Awp0AddSubstituteTitle": ["variantMatrixMessages"],
+    "Awp0ExpandBelowTitle": ["variantMatrixMessages"],
+    "useModuleVariantsInPL": ["variantMatrixMessages"],
+    "Awp0OpenModuleTitle": ["variantMatrixMessages"],
+    "Awp0HideSubstitutesTitle": ["variantMatrixMessages"],
+    "matrixTreeTitle": ["variantMatrixMessages"],
+    "matrixTreeWithSummaryTitle": ["variantMatrixMessages"],
+    "SavePartsTreeTitle": ["variantMatrixMessages"],
+    "VMSave": ["variantMatrixMessages"],
+    "matrixAuthorization": ["variantMatrixMessages"],
+    "matrixControls": ["variantMatrixMessages"],
+    "addModuleTitle": ["variantMatrixMessages"],
+    "Awp0StartEditSummaryTitle": ["ZeroCompileCommandMessages"],
+    "saveEditsTitle": ["ZeroCompileCommandMessages"],
+    "cancelEditsTitle": ["ZeroCompileCommandMessages"],
+    "resetSessionTooltip": ["OccurrenceManagementSubsetConstants"],
+    "ResetSessionCmd": ["OccurrenceManagementSubsetConstants"],
+    "Awp0ReplaceElementDeclarativeDesc": ["variantMatrixMessages"],
+    "replaceBtn": ["variantMatrixMessages"],
+    "VMSaveAs": ["variantMatrixMessages"],
+    "VMCut": ["variantMatrixMessages"],
+    "VMSelect": ["variantMatrixMessages"],
+    "VMUnSelect": ["variantMatrixMessages"],
+    "VMOpen": ["variantMatrixMessages"],
+    "VMCopy": ["variantMatrixMessages"],
+    "VMPaste": ["variantMatrixMessages"],
+    "VMNew": ["variantMatrixMessages"],
+    "vm3ShowUnusedRowTitle": ["variantMatrixMessages"],
+    "vm3ShowUnusedRowDescription": ["variantMatrixMessages"],
+    "removeFailureMsgWithCount":["variantMatrixMessages"]
+  },
+  "messages": {
+    "vm3RemoveSingle": {
+      "messageType": "WARNING",
+      "messageText": "{{i18n.removeSingleConfirmation}}",
+      "navigationOptions": [
+        { "option": "Cancel", "text": "{{i18n.cancel}}" },
+        {
+          "option": "Remove",
+          "text": "{{i18n.aceRemove}}",
+          "action": "vm3RemoveElementsFromLeftTable"
+        }
+      ],
+      "messageTextParams": ["{{data.displayNameOfSelectedElement}}"]
+    },
+    "vm3RemoveMultiple": {
+      "messageType": "WARNING",
+      "messageText": "{{i18n.removeMultipleConfirmation}}",
+      "navigationOptions": [
+        { "option": "Cancel", "text": "{{i18n.cancel}}" },
+        {
+          "option": "Remove",
+          "text": "{{i18n.aceRemove}}",
+          "action": "vm3RemoveElementsFromLeftTable"
+        }
+      ],
+      "messageTextParams": ["{{ctx.mselected.length}}"]
+},
+    "removeMultipleFailureMessages": {
+      "expression": {
+        "successCount": "data.removedElementsFromResponse.length",
+        "length": "data.removePartialErrors.selectedObjects.length"
+      },
+      "messageType": "ERROR",
+      "messageText": "{{i18n.removeFailureMsgWithCount}}",
+      "messageTextParams": [
+        "{{expression.successCount}}",
+        "{{expression.length}}",
+        "{{data.errorMessage.name}}",
+        "{{data.errorMessage.msg}}"
+      ]
+    }
+  },
+  "functions": {
+    "getRemoveElements2InputForVM": {
+      "functionName": "getRemoveElements2InputForVM",
+      "parameters": ["{{commandContext}}"]
+},
+    "getCountOfSelected":{
+      "functionName": "getCountOfSelected",
+      "parameters": ["{{commandContext}}"]
+    }
+  }
+}

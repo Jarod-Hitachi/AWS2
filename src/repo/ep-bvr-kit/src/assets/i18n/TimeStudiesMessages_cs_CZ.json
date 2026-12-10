@@ -1,0 +1,14 @@
+{
+    "showTimeStudiesCmdTitle": "Zobrazit časové studie",
+    "hideTimeStudiesCmdTitle": "Skrýt časové studie",
+    "noStudiesInStation": "Pro vybranou stanici neexistují žádné časové studie.",
+    "selectStation": "Výběrem místa procesu zobrazte jeho časové studie.",
+    "timeStudiesTitle": "Časové studie",
+    "timeStudyTitlePageTitle": "Časová studie",
+    "utilization": "Použití",
+    "createTimeStudyCmdTitle": "Vytvořit časovou studii",
+    "createTimeStudyCmdDescription": "Vytvořte novou časovou studii a její vlastnosti.",
+    "publishFromTimeStudyCmdTitle": "Publikovat ze studie",
+    "synchronizeToTimeStudyCmdTitle": "Synchronizovat do studie"
+}
+

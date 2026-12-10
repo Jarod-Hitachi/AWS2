@@ -1,0 +1,6 @@
+<div class="sw-column h-12 w-12 justify-center">
+    <aw-splm-table class="aw-ep-treeTable" gridid="EpDetailsTable" table-context="{ columnsData: fields.columnsData }" show-when="conditions.showTable"></aw-splm-table>
+    <mfe-message exist-when="!conditions.hasInput" sub-panel-context="subPanelContext.messages.noElementSelected"></mfe-message>
+    <mfe-loading-message exist-when="conditions.isLoading"></mfe-loading-message>
+    <mfe-message exist-when="conditions.noAssigned" sub-panel-context='conditions.showFilterNoDataMessage ? subPanelContext.messages.noFilterResultsMessage : subPanelContext.messages.noAssigned'></mfe-message>
+</div>

@@ -1,0 +1,20 @@
+{
+    "productBOPTitle": "产品 BOP",
+    "backToBalancingTitle": "返回至平衡",
+    "epHostedClassificationCommandTitle": "定义功能",
+    "epHostedClassificationCommandDescription": "定义选定工序的功能。",
+    "capabilitiesTitle": "向工序指派功能",
+    "capabilitiesSubTitle": "搜索、添加和编辑分类技能的功能",
+    "structureTitle": "结构",
+    "operationsTableTitle": "工序",
+    "searchProcessorOperation": "搜索工艺或工序",
+    "noOperations": "不存在工序",
+    "selectProcess": "选择工艺以查看其工序",
+    "search": "搜索",
+    "productBOPAuthoringTaskTitle": "产品 BOP 编创",
+    "productBOPAuthoringTileDescription": "定义产品 BOP 结构，创建功能组并添加操作。",
+    "productBOPAuthoringTileCriteria": "此功能可用于指定了产品 BOP 的工作包。",
+    "mbomTitle": "MBOM",
+    "ShareIndicationColumnName": "共享",
+    "shareIndicationTitle": "共享"
+}

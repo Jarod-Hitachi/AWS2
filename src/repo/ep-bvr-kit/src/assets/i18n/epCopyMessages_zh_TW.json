@@ -1,0 +1,16 @@
+{
+    "copyObjectToClipboard": "{0} 已複製到剪貼簿。",
+    "epCopySingleSuccessful": "\"{0}\" 已複製到剪貼簿。",
+    "epCopyMultipleSuccessful": "{0} 個選定物件已複製到剪貼簿。",
+    "epCmdPasteIntoTitle": "貼至",
+    "epCmdPasteGroupTitle": "貼上",
+    "epCmdPasteBeforeTitle": "之前貼上",
+    "epCmdPasteAfterTitle": "之後貼上",
+    "epPasteRefPartsTitle": "貼上為參考",
+    "epPasteRefPartsDescription": "將物件作為參考零件指派。",
+    "epPasteRefPartsCriteria": "貼上前，應先從 EBOM-MBOM 對應任務頁中的 MBOM 結構中複製物件。",
+    "epPasteInspectionDefinitionPartsTitle": "貼上為檢查",
+    "epPasteInspectionDefinitionPartsDescription": "將檢查定義物件指派為檢查零件。",
+    "epPasteInspectionDefinitionPartsCriteria": "貼上之前，應從相關物件頁面的“控制計劃”結構中複製物件。",
+    "epCutCopyMultipleObjectsMessage": "僅當物件具有相同的父項時，才能剪下或複製物件。"
+}

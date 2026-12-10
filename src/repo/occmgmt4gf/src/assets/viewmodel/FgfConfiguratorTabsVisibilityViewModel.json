@@ -1,0 +1,21 @@
+{
+    "schemaVersion": "1.0.0",
+    "actions": {
+        "evaluateConfiguratorTabsVisibility": {
+            "actionType": "JSFunction",
+            "method": "evaluateConfiguratorTabsVisibility",
+            "deps": "js/fgfConfiguratorService",
+            "inputData": {
+                "selections": "{{data.eventData.selections}}",
+                "occContext": "{{data.eventData.occContext}}"
+            }
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "ace.evaluateConfiguratorTabsVisibility",
+            "action": "evaluateConfiguratorTabsVisibility",
+            "cacheEventData": true
+        }
+    ]
+}

@@ -1,0 +1,73 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "helloText": {
+            "type": "STRING",
+            "uiValue": "{{i18n.helloText}}"
+        }
+    },
+    "actions": {
+		"cm_del": {
+			"actionType": "TcSoaService",
+			"serviceName": "Core-2006-03-DataManagement",
+			"method": "deleteObjects",
+			"inputData": {
+			"objects": {
+				"$adapt": "{{ctx.mselected}}"
+			}
+			},
+			"outputData": {
+				"deleteObjectsPartialErrors": "partialErrors"
+			},
+			"events": {
+			"success": [
+				{
+					"name": "primaryWorkarea.reset"
+				}
+			]
+			},
+			"actionMessages": {
+			"failure": [
+				{
+					"condition": "(ctx.mselected && ctx.mselected.length === 1)",
+					"message": "deleteObjectsSingleFailureMessage"
+				},
+				{
+					"condition": "(ctx.mselected && ctx.mselected.length > 1)",
+					"message": "deleteObjectsMultipleFailureMessage"
+				}
+			]
+			}
+		}
+	
+    },
+	"messages":{
+		"deleteObjectsSingleFailureMessage": {
+			"messageType": "ERROR",
+			"messageText": "{{i18n.deleteSingleFailureMessage}}",
+			"messageTextParams": [
+				"{{ctx.mselected[0].props.object_string.uiValues[0]}}",
+				"{{data.deleteObjectsPartialErrors[0].errorValues[0].message}}"
+			]
+		},
+		"deleteObjectsMultipleFailureMessage": {
+			"expression": {
+				"failureCount": "objectsFailedToDelete.totalDeleted"
+			},
+			"messageType": "ERROR",
+			"messageKey": "deleteObjectsNotyError",
+			"messageTextParams": [
+				"{{expression.failureCount}}",
+				"{{ctx.mselected.length}}"
+			],
+			"messageData": {
+			"partialErrors": "{{data.deleteObjectsPartialErrors}}"
+			}
+		}
+	},
+    "i18n": {
+        "helloText": [ "conf_module_delMessages" ],
+		"deleteObjectsSingleFailureMessage": [ "conf_module_delMessages" ],
+		"deleteObjectsMultipleFailureMessage": [ "conf_module_delMessages" ]
+    }
+}

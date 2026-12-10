@@ -1,0 +1,20 @@
+{
+    "productBOPTitle": "BOP prodotto",
+    "backToBalancingTitle": "Torna a bilanciamento",
+    "epHostedClassificationCommandTitle": "Definire capacità",
+    "epHostedClassificationCommandDescription": "Definire capacità per l'operazione selezionata.",
+    "capabilitiesTitle": "Assegnare capacità all'operazione",
+    "capabilitiesSubTitle": "Cercare, aggiungere e modificare capacità da competenze classificate",
+    "structureTitle": "Struttura",
+    "operationsTableTitle": "Operazioni",
+    "searchProcessorOperation": "Ricerca di un processo od operazione",
+    "noOperations": "Non sono presenti operazioni",
+    "selectProcess": "Selezionare un processo per visualizzare le relative operazioni",
+    "search": "Ricerca",
+    "productBOPAuthoringTaskTitle": "Creazione e modifica BOP prodotto",
+    "productBOPAuthoringTileDescription": "Consente di definire la struttura della BOP prodotto, creare gruppi funzionali ed aggiungere operazioni.",
+    "productBOPAuthoringTileCriteria": "Questa funzionalità è disponibile per pacchetti di lavoro con una BOP prodotto specificata.",
+    "mbomTitle": "MBOM",
+    "ShareIndicationColumnName": "Condiviso",
+    "shareIndicationTitle": "Condiviso"
+}

@@ -1,0 +1,70 @@
+{
+    "schemaVersion": "1.0.0",
+    "imports": [],
+    "data": {
+        "effectivityInfo": {},
+        "currentEffectivity": {
+            "uiValue": "{{data.currentEffectivity}}",
+            "type": "STRING"
+        },
+        "isEffectivityReadOnly": {
+            "dbValue": false,
+            "type": "BOOLEAN"
+        }
+    },
+    "actions": {
+        "initializeDateEffSection": {
+            "actionType": "JSFunction",
+            "method": "getEffectivityDisplayInfo",
+            "inputData": {
+                "featureName": "Awb0DateRangeEffectivityFeature",
+                "occContext": "{{props.subPanelContext.occContext}}"
+            },
+            "outputData": {
+                "effectivityInfo": "effectivityInfo",
+                "currentEffectivity": "currentEffectivity",
+                "isEffectivityReadOnly.dbValue": "featureReadOnly"
+            },
+            "deps": "js/fgfConfigurationService"
+        },
+        "openEffectivityDateRangeSubView": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [
+                    {
+                        "name": "awPanel.navigate",
+                        "eventData": {
+                            "destPanelId": "EffectivityDateRangeCommandSub",
+                            "subPanelContext": "{{props.subPanelContext}}",
+                            "title": "{{i18n.dateEffectivitySubPanelTitle}}",
+                            "recreatePanel": true,
+                            "supportGoBack": true
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initializeDateEffSection",
+        "onUpdate": [
+            {
+                "action": "initializeDateEffSection",
+                "observers": [
+                    "props.subPanelContext.occContext.productContextInfo"
+                ]
+            }
+        ]
+    },
+    "i18n": {
+        "dateEffectivitySubPanelTitle": [
+            "EffectivityMessages"
+        ]
+    }
+}

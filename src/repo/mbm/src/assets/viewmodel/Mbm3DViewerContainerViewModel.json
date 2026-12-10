@@ -1,0 +1,74 @@
+{
+    "schemaVersion": "1.0.0",
+    "ports": {
+        "Mbm3DViewerContainer_inputContext": {
+            "onChangeAction": "update3DViewerContext",
+            "syncObject": {}
+        }
+    },
+    "data": {
+        "startLoading": false,
+        "viewerStateProp": {
+            "initialValues": {
+                "isViewerRevealed": false,
+                "viewerViewMode": "NOVIEWER",
+                "loadingViewer": true,
+                "subCommandToolbarState": {},
+                "viewerMeasurement": {},
+                "hasPMIData": false,
+                "allowSectionCreation": false,
+                "enableSectionCommandPanel": false,
+                "showViewerEmmProgress": true,
+                "showViewerProgress": false
+            },
+            "meta": {}
+        }
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "actions": {
+        "render3DViewer": {
+            "method": "render3DViewer",
+            "deps": "js/mbm3DViewerService"
+        },
+        "update3DViewerContext": {
+            "actionType": "JSFunction",
+            "method": "update3DViewerContext",
+            "inputData": {
+                "mbmCotext": "{{subPanelContext.mbmContext}}",
+                "occCotext": "{{ports.Mbm3DViewerContainer_inputContext.syncObject}}",
+                "contextKey": "{{subPanelContext.contextKey}}",
+                "viewerSecurityMarkerHandlerFnKey": "{{subPanelContext.viewerSecurityMarkerHandlerFnKey}}",
+                "showGraphics": false
+            },
+            "outputData": {
+                "viewerContext": ""
+            },
+            "deps": "js/mbm3DViewerService"
+        },
+        "cleanup3DView": {
+            "actionType": "JSFunction",
+            "method": "cleanup3DViewer",
+            "inputData": {
+                "isViewerLoading": "{{fields.viewerStateProp.loadingViewer}}",
+                "viewerStateProp": "{{fields.viewerStateProp}}",
+                "mbmCotext": "{{subPanelContext.mbmContext}}"
+            },
+            "deps": "js/mbm3DViewerService"
+        }
+    },
+    "lifecycleHooks": {
+        "render": "render3DViewer",
+        "onUpdate": [
+            {
+                "action": "cleanup3DView",
+                "observers": [
+                    "fields.viewerStateProp.loadingViewer"
+                ]
+            }
+        ]
+    }
+}

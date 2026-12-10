@@ -1,0 +1,20 @@
+{
+    "openValidationsPanelCommandTitle": "Show Validation Checks",
+    "closeValidationsPanelCommandTitle": "Hide Validation Checks",
+    "runValidationsCommandTitle": "Запустить проверки",
+    "runValidationsMessage": "Выбрать область и запустить проверки, используя следующий значок:",
+    "resultTableTitle": "Результаты проверки",
+    "detailTableTitle": "Сведения",
+    "messageTitle": "Проверки",
+    "validationDetailNameColumn": "Имя проверки",
+    "validationDetailResultColumn": "Результат",
+    "validationDetailMessageColumn": "Validation Message",
+    "validationResultBomlineColumn": "Строка структуры",
+    "validationResultSummaryColumn": "Overall Result",
+    "filterPanelMessage": "Filter Results",
+    "clear": "Очистить",
+    "noFilteredDataMessage": "No results found based on the applied filters.",
+    "error": "Ошибка",
+    "warning": "Предупреждение",
+    "pass": "Выполнено"
+}

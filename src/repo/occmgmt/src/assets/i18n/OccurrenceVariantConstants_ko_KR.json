@@ -1,0 +1,8 @@
+{
+    "awb0_variantCommands": "파생 모델 명령",
+    "showExcludedByVariants": "파생 모델을 기준으로 제외된 항목 보기",
+    "Awb0AddNewVariantRuleCmdDesc": "다른 파생 모델 규칙을 추가하여 구조를 구성합니다.",
+    "Awb0ShowUnconfiguredByVariantsDesc": "토글을 사용하여, 현재 적용된 파생 모델 구성에 의해 제외된 어커런스를 표시하거나 숨깁니다.",
+    "Awb0SaveVariantRuleDesc": "파생 모델 규칙에 대한 변경사항을 저장합니다.",
+    "configure":"구성"
+}

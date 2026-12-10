@@ -1,0 +1,20 @@
+{
+    "openValidationsPanelCommandTitle": "検証チェックを表示",
+    "closeValidationsPanelCommandTitle": "検証チェックを非表示",
+    "runValidationsCommandTitle": "検証チェックを実行",
+    "runValidationsMessage": "次のアイコンを使用して、範囲を選択し検証チェックを実行:",
+    "resultTableTitle": "検証結果",
+    "detailTableTitle": "詳細",
+    "messageTitle": "検証チェック",
+    "validationDetailNameColumn": "検証名",
+    "validationDetailResultColumn": "結果",
+    "validationDetailMessageColumn": "検証メッセージ",
+    "validationResultBomlineColumn": "BOM行",
+    "validationResultSummaryColumn": "全体の結果",
+    "filterPanelMessage": "結果をフィルタ",
+    "clear": "クリア",
+    "noFilteredDataMessage": "適用されたフィルタにベースとして結果が見つかりません。",
+    "error": "エラー",
+    "warning": "警告",
+    "pass": "成功"
+}

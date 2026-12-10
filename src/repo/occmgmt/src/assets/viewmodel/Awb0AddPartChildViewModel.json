@@ -1,0 +1,53 @@
+{
+    "schemaVersion" : "1.0.0",
+    "i18n": {
+        "addRevisionTitle": [
+            "OccmgmtRevOccConstants"
+        ]
+    },
+    "data" : {
+        "addElementState":{
+            "initialValues":{
+                "AddOccurrencePropertiesOnCreate" : false,
+                "parentElement" : null,
+                "parentToLoadAllowedTypes" : null,
+                "siblingElement" : null,
+                "elementCreateInput" : null,
+                "fetchPagedOccurrences" : null,
+                "previousSelectionUid" : "",
+                "Awb0ElementCreateSubView" : false,
+                "numberOfElements" : 1
+            },
+            "meta": {
+            }
+        }
+    },
+    "actions" : {
+        "initialize":
+        {
+            "actionType": "JSFunction",
+            "method": "setStateAddElementInputParentElementToSelectedElement",
+            "inputData":
+            {
+                "parentUid" : "{{subPanelContext.occContext.currentState.c_uid}}",
+                "data" : "{{data}}",
+                "parentToLoadAllowedTypes" :"{{subPanelContext.occContext.currentState.c_uid}}"
+            },
+            "outputData": {
+                "addElementState" : ""
+            },
+            "deps": "js/aceAddElementService"
+        }
+    },
+    "conditions" :{
+        "isParentValid" : {
+            "expression" : "addElementState.parentElement"
+        },
+        "isAddChildPanelTitleAvailable":{
+            "expression":"subPanelContext.provider.addPanel && subPanelContext.provider.addPanel.addChildPanelHeaderTitle"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initialize"
+    }
+}

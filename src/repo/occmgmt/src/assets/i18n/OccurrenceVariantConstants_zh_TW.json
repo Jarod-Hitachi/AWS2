@@ -1,0 +1,8 @@
+{
+    "awb0_variantCommands": "變型指令",
+    "showExcludedByVariants": "顯示變型排除的內容",
+    "Awb0AddNewVariantRuleCmdDesc": "新增另一變型規則以配置結構。",
+    "Awb0ShowUnconfiguredByVariantsDesc": "切換以顯示或隱藏按目前套用的變型組態所排除的事例。",
+    "Awb0SaveVariantRuleDesc": "將變更儲存至變型規則。",
+    "configure":"配置"
+}

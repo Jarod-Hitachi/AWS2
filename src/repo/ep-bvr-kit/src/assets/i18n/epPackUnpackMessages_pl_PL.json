@@ -1,0 +1,12 @@
+{
+    "epPack" : "Spakuj",
+    "epUnpack" : "Rozpakuj",
+    "epPackAll" : "Spakuj poniżej",
+    "epUnpackAll" : "Rozpakuj poniżej",
+    "epUnpackAllDesc":"Rozpakuj wybrany węzeł i poziomy poniżej.",
+    "epPackAllDesc":"Spakuj wybrany węzeł i poziomy poniżej.",
+    "epPackAllPartsTable":"Spakuj wykorzystane części",
+    "epUnpackAllPartsTable":"Rozpakuj wykorzystane części",
+    "epPackAllPartsTableDesc":"Spakuj wykorzystane części w wybranym węźle.",
+    "epUnpackAllPartsTableDesc":"Rozpakuj wykorzystane części w wybranym węźle."
+}

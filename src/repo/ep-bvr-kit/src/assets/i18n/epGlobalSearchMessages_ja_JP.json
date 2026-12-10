@@ -1,0 +1,7 @@
+{
+    "epGlobalSearchCommandTitle": "検索",
+    "epGlobalSearchCommandDesc": "選択した行の下のオブジェクトを検索します。",
+    "epSearchResultsOutOfScopeInfo": "検索結果の一部は、このページの範囲外である可能性があります。",
+    "epSearchNotSupportedInfo": "プロセスリソース下での検索はサポートされていません。",
+    "epOutOfScope": "範囲外"
+}

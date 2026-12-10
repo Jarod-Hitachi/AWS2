@@ -1,0 +1,81 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "showCheckBox": false,
+        "currentDisplayField": {
+            "initialValues": {
+                "activeDisplay": "tableDisplay"
+            },
+            "meta": {}
+        },
+        "displayModesCount": 4,
+        "displayModes": {
+            "tableDisplay": true,
+            "listDisplay": true,
+            "thumbnailDisplay": true,
+            "compareDisplay": false
+        },
+        "currentDisplay": "tableDisplay",
+        "searchFolder": {
+            "initialValues": {},
+            "meta": {}
+        },
+        "contentsText": "{{i18n.Contents}}"
+    },
+    "selectionModels": {
+        "projectSelectionModel": {
+            "selectionMode": "multiple"
+        }
+    },
+    "actions": {
+        "updateProjectDataWithAddedProject":{
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [ {
+                    "name": "cdm.relatedModified",
+                    "eventData": {
+                        "relatedModified": [ "{{ctx.pselected}}" ]
+                    }
+                } ]
+            }
+        },
+        "updateResultsCaption": {
+            "actionType": "JSFunction",
+            "method": "updateResultsCaption",
+            "inputData": {
+                "resultsText": "{{i18n.Contents}}",
+                "searchState": "{{data.searchFolder}}"
+            },
+            "outputData": {
+                "contentsText": "resultsText"
+            },
+            "deps": "js/advancedSearchService"
+        }
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "functions": {
+    },
+    "i18n": {
+        "Contents": [ "SearchMessages" ]
+    },
+    "lifecycleHooks": {
+        "onUpdate": [
+            {
+                "action": "updateResultsCaption",
+                "observers": [ "viewModel.searchFolder.cursorInfoString" ]
+            }
+        ]
+    },
+    "onEvent": [
+        {
+            "eventId": "addProject.projectCreated",
+            "cacheEventData": true,
+            "action": "updateProjectDataWithAddedProject"
+        }
+    ]
+}

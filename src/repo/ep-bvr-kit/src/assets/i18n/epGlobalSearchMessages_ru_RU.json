@@ -1,0 +1,7 @@
+{
+    "epGlobalSearchCommandTitle": "Найти",
+    "epGlobalSearchCommandDesc": "Найти объекты в выбранной строке.",
+    "epSearchResultsOutOfScopeInfo": "Some of the find results might be out of scope for this page.",
+    "epSearchNotSupportedInfo": "A find under a process resource is not supported.",
+    "epOutOfScope": "Вне области"
+}

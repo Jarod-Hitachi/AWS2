@@ -1,0 +1,87 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "reportTypes": {
+            "type": "STRING",
+            "isRequired": "false",
+            "isEditable": "true",
+            "dbValue": "",
+            "vertical": true,
+            "displayName": "{{i18n.selectReportTypeLabel}}"
+        },
+        "runInBackGroundActionBox": {
+            "displayName": "{{i18n.runInBackGroundActionBox}}",
+            "type": "BOOLEAN",
+            "labelPosition": "PROPERTY_LABEL_AT_RIGHT",
+            "isRequired": "false",
+            "isEditable": "true",
+            "dbValue": false,
+            "dispValue": ""
+        },
+        "reportData": {
+            "reportObjectUid":"{{ctx.reportData.reportObjectUid}}",
+            "reportObjectType": "{{ctx.reportData.reportObjectType}}",
+            "reportTypesList": "{{ctx.reportData.reportTypesList}}"
+        }
+    },
+    "actions": {
+        "closePopupWindow": {
+            "actionType": "JSFunction",
+            "method": "close",
+            "inputData": {
+                "popupId": null,
+                "targetEvent": "{{$event}}"
+            },
+            "deps": "js/declpopupService"
+        },
+        "createReportAction": {
+            "actionType": "JSFunction",
+            "method": "generateReport",
+            "inputData": {
+                "reportdata": "{{data.reportData}}",
+                "reportType": "{{data.reportTypes.dbValue}}",
+                "runInBackground" : "{{data.runInBackGroundActionBox.dbValue}}"
+            },
+            "deps": "js/epBvrReportsService"
+        },
+        "clearCtxReportList": {
+            "actionType": "JSFunction",
+            "method": "unRegisterCtx",
+            "inputData": {
+                "name": "reportData"
+            },
+            "deps": "js/appCtxService"
+        }
+    },
+    "conditions": {
+        "isEnabledCreateBtn": {
+            "expression": "data.reportTypes.dbValue"
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "reports.closePopup",
+            "action": "closePopupWindow"
+        }
+    ],
+    "i18n": {
+        "cancelReportBtn": [
+            "ReportsMessages"
+        ],
+        "createReportBtn": [
+            "ReportsMessages"
+        ],
+        "selectReportTypeLabel": [
+            "ReportsMessages"
+        ],
+        "createReportPopupTitle": [
+            "ReportsMessages"
+        ],
+        "runInBackGroundActionBox": [
+            "ReportsMessages"
+        ]
+    },
+    "lifecycleHooks": {
+        "onUnmount": "clearCtxReportList"
+    }
+}

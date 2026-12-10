@@ -1,0 +1,7 @@
+{
+    "plant":"플랜트",
+    "emptyPlant":"선택된 플랜트 없음",
+    "navigateManageWP":"작업 패키지 관리로 이동",
+    "plantBomNoPlantSelectedMessage": "플랜트 BOM 관리 타스크는 플랜트를 선택한 경우에만 사용할 수 있습니다.\n위치가 '선택된 플랜트 없음'으로 변경되면 플랜트 BOM 관리 작업을 사용할 수 없습니다.\n\n작업 패키지 관리 페이지를 여시겠습니까?",
+    "cancel": "취소"
+}

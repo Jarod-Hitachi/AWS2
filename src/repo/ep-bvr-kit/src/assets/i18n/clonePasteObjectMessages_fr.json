@@ -1,0 +1,10 @@
+{
+    "cancel": "Annuler",
+    "clone": "Cloner",
+    "pasteSuccessMessage": "\"{0}\" a été ajouté à {1}",
+    "pasteMultipleSuccessMessage": "{0} sélections ont été ajoutées à \"{1}\"",
+    "pasteBeforeSuccessMessage": "\"{0}\" a été ajouté avant {1}",
+    "pasteAfterSuccessMessage": "\"{0}\" a été ajouté après {1}",
+    "pasteAfterMultipleSuccessMessage": "{0} sélections ont été ajoutées après \"{1}\"",
+    "pasteBeforeMultipleSuccessMessage": "{0} sélections ont été ajoutées avant \"{1}\""
+}

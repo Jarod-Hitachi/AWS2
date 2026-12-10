@@ -1,0 +1,10 @@
+<div class="sw-column h-12">
+    <div class="aw-mbm-mfeHeaderPanel">
+        <header-config-panel sub-panel-context="subPanelContext"></header-config-panel>
+    </div>
+    <ace-data-navigator sub-panel-context="{...subPanelContext, contextKey:subPanelContext.provider.contextKey,  selectionQueryParamKey :subPanelContext.provider.selectionQueryParamKey}"
+        provider="subPanelContext.provider"
+        contextKey="subPanelContext.provider.contextKey"
+        baseSelection="subPanelContext.baseSelection"
+        use-ace-default-initialization-service = false></ace-data-navigator>
+</div>

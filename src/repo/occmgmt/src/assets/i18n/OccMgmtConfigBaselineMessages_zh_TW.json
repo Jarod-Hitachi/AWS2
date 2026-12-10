@@ -1,0 +1,22 @@
+{
+    "createConfigurationBaselineTooltip" : "建立組態基線以擷取結構及其組態準則。",
+    "creationOfConfigurationBaselineSuccessful" : "\"{0}\" 已建立。可以在「組態基線」標籤中檢視它。",
+    "saveConfigurationBaselineTooltip":"將組態和篩選準則的變更儲存到組態基線。",
+    "saveConfigurationBaselineInfoMsg":"\"{0}\" 已儲存。",
+    "replayConfigurationBaselineTooltip" : "重播儲存的準則以更新組態基線的內容。",
+    "closeConfigurationBaselineCommandTooltip": "將組態基線的狀態設為「關閉」時將阻止對組態和過濾準則進行任何修改，並會阻止重播更新內容。",
+    "closeConfigurationBaselineWarning": "\"{0}\" 將關閉。",
+    "closeConfigurationBaselineInfoMsg": "\"{0}\" 已成功設為關閉狀態。",
+    "closeConfigBaselineInfoWithRunInBgMsg": "正在將 \"{0}\" 設為關閉狀態。完成後您將收到「提醒」通知。",
+    "createConfigurationBaselinePrefix" : "\"{0}\" 的組態基線",
+    "genericServerError": "{0}",
+    "validateConfigurationBaselineTooltipMsg": "驗證組態基線是否可以關閉。",
+    "closeAsyncConfigurationBaselineInfoMsg": "組態基線關閉將在背景執行。",
+    "validateConfigurationBaselineSuccessMsg": "\"{0} {1}\" 已成功驗證。它現在已準備好關閉。",
+    "validationRuleTooltipMsg": "選取適當的驗證規則，稍後在關閉組態基線之前將根據該規則對組態基線進行驗證。",
+    "configBaselineCreateRunInBgSuccessMsg": "建立組態基線 \"{0}\"。完成後您將收到「提醒」通知。",
+    "aggregateConfigBaselineTooltip": "為關聯建立聚合基線。聚合基線需要與為 BOM 中的較低層結構建立的基線相關聯。",
+    "closeConfigurationBaselineCheckboxTooltip": "將組態基線的狀態設為「關閉」時將阻止對組態和過濾準則進行任何修改，並會阻止重播更新內容。在將狀態設為「關閉」之前，將修訂並發佈結構中未發佈的物件或對應的設計版本。",
+    "manageConfigurationBaselineTooltip": "管理組態基線。",
+    "compareConfigurationBaselineTooltip": "比較組態基線。"
+}

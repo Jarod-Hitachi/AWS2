@@ -1,0 +1,64 @@
+<aw-panel-body>
+    <aw-server-visibility-toolbar first-anchor="aw_featuresWhereUsed_CommandBar"
+        second-anchor="aw_featuresWhereUsed_CommandBarRight"
+        context="{ settings: data.settings, ...props.subPanelContext  }"
+        alignment="HORIZONTAL"></aw-server-visibility-toolbar>
+    <aw-scrollpanel>
+
+        <!--Contexts and Dictionaries-->
+        <aw-panel-section name="where_used_in_contexts" caption="i18n.section_showContexts"
+            context="{{props.subPanelContext}}" exist-when="conditions.showContexts"
+            collapsed="{{!data.sectionExpStatusCache.contextsExpanded}}">
+            <aw-full-screen include-component-name="Pca0WhereUsedObjectSet"
+                exist-when="conditions.existComponent_contexts" header-title="{{props.subPanelContext.activeTab.name}}"
+                header-path='{{props.subPanelContext.selection[0].props.object_string.uiValues[0]}}'
+                header-context-title='i18n.section_showContexts'
+                context='{displayTitle: i18n.section_showContexts, ...data.objectSetContexts, ...props.subPanelContext, reloadObjectSetState : data.reloadObjectSetState}'></aw-full-screen>
+        </aw-panel-section>
+
+        <!--Constraints-->
+        <aw-panel-section name="where_used_in_constraints" caption="i18n.section_showConstraints"
+            context="{{props.subPanelContext}}" exist-when="conditions.showConstraints"
+            collapsed="{{!data.sectionExpStatusCache.constraintsExpanded}}">
+            <aw-full-screen include-component-name="Pca0WhereUsedObjectSet"
+                exist-when="conditions.existComponent_constraints"
+                header-title="{{props.subPanelContext.activeTab.name}}"
+                header-path='{{props.subPanelContext.selection[0].props.object_string.uiValues[0]}}'
+                header-context-title='i18n.section_showConstraints'
+                context='{displayTitle: i18n.section_showConstraints, ...data.objectSetConstraints, ...props.subPanelContext, reloadObjectSetState : data.reloadObjectSetState}'></aw-full-screen>
+        </aw-panel-section>
+
+        <!--Variants-->
+        <aw-panel-section name="where_used_in_variants" caption="i18n.section_showVariants"
+            context="{{props.subPanelContext}}" exist-when="conditions.showVariants"
+            collapsed="{{!data.sectionExpStatusCache.variantsExpanded}}">
+            <aw-full-screen include-component-name="Pca0WhereUsedObjectSet"
+                exist-when="conditions.existComponent_variants" header-title="{{props.subPanelContext.activeTab.name}}"
+                header-path='{{props.subPanelContext.selection[0].props.object_string.uiValues[0]}}'
+                header-context-title='i18n.section_showVariants'
+                context='{displayTitle: i18n.section_showVariants, ...data.objectSetVariants, ...props.subPanelContext, reloadObjectSetState : data.reloadObjectSetState}'></aw-full-screen>
+        </aw-panel-section>
+
+        <!-- BELOW: alternative usages
+uncomment or discard when fullScreen in objectSetSection is working-->
+
+        <!-- BELOW: usage of aw-object-set-section
+                    <aw-object-set-section name="where_used_in_variants" caption="i18n.section_showVariants"
+            exist-when="conditions.showVariants" collapsed="{{!data.sectionExpStatusCache.variantsExpanded}}"
+            objsetdata="data.objectSetVariants._objsetdata" xrt-context="data.xrtContext"
+            key="{{data.triggerReloadKey}}" selection-data="props.subPanelContext.selectionData"
+            selection-model="props.subPanelContext.selectionModel" operation-type="union" obj-set-uri="Pca0RefVariants"
+            columns="{{data.objectSetVariants._columns}}" object-set-info="data.objectSetVariants._objectSetInfo"
+            dp-ref="data.objectSetVariants._dpRef" reload="true" vmo="props.subPanelContext.selection[0]"
+            grid-info="data.gridInfo">
+        </aw-object-set-section> -->
+
+        <!-- BELOW: USAGE of COMPONENT
+                    <pca0-where-used-object-set-section exist-when="conditions.showContexts" panel-name="where_used_in_contexts"
+                anchor="aw_fullScreen"
+                panel-caption="i18n.section_showContexts"
+                sub-panel-context="{...data.objectSetContexts, ...props.subPanelContext}">
+                </pca0-where-used-object-set-section> -->
+
+    </aw-scrollpanel>
+</aw-panel-body>

@@ -1,0 +1,79 @@
+{
+    "schemaVersion": "1.0.0",
+    "imports": [
+        "js/aw-panel-body.directive",
+        "js/aw-include.directive",
+        "js/aw-panel-section.directive",
+        "js/aw-widget.directive"
+    ],
+    "data": {
+        "currentSourceContextRevisionRule": {
+            "propertyDisplayName": "",
+            "isEditable": "false",
+            "uiValue": "{{data.currentSourceContextRevisionRule}}",
+            "type": "STRING"
+        },
+        "currentSourceContextEffectivity": {
+            "propertyDisplayName": "",
+            "isEditable": "false",
+            "uiValue": "{{data.currentSourceContextEffectivity}}",
+            "type": "STRING"
+        },
+        "currentSourceContextVariantRule": {
+            "propertyDisplayName": "",
+            "isEditable": "false",
+            "uiValue": "{{data.currentSourceContextVariantRule}}",
+            "type": ""
+        },
+        "panelFlag":{
+            "type":"STRING",
+            "dbValue": "CONFIGURATION"
+        }
+    },
+    "actions": {
+        "initializeSourceContextConfigurationInfo": {
+            "actionType": "JSFunction",
+            "method": "getSourceContextConfigurationInfo",
+            "inputData": {
+                "occContext": "{{props.subPanelContext.occContext}}"
+            },
+            "outputData": {
+                "currentSourceContextRevisionRule": "currentSourceContextRevisionRule",
+                "currentSourceContextEffectivity": "currentSourceContextEffectivity",
+                "currentSourceContextVariantRule": "currentSourceContextVariantRule"
+            },
+            "deps": "js/fgfConfigurationService"
+        }
+    },
+    "i18n": {
+        "ViewSectionName": [
+            "Occmgmt4GFMessages"
+        ],
+        "DateEffectivitySectionName": [
+            "Occmgmt4GFMessages"
+        ],
+        "UnitEffectivitySectionName": [
+            "Occmgmt4GFMessages"
+        ],
+        "OrganizationSchemeSectionName": [
+            "Occmgmt4GFMessages"
+        ],
+        "SourceContextSectionName": [
+            "Occmgmt4GFMessages"
+        ]
+    },
+    "lifecycleHooks": {
+        "onMount": "initializeSourceContextConfigurationInfo",
+        "onUpdate": {
+            "action": "initializeSourceContextConfigurationInfo",
+            "observers": [
+                "props.subPanelContext.occContext.productContextInfo"
+            ]
+        }
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    }
+}

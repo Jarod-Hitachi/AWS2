@@ -1,0 +1,20 @@
+{
+    "openValidationsPanelCommandTitle": "Zobrazit kontroly ověření",
+    "closeValidationsPanelCommandTitle": "Skrýt kontroly ověření",
+    "runValidationsCommandTitle": "Spustit kontroly validace",
+    "runValidationsMessage": "Vyberte rozsah a spusťte kontroly validace pomocí následující ikony:",
+    "resultTableTitle": "Výsledky ověření",
+    "detailTableTitle": "Detaily",
+    "messageTitle": "Kontroly validace",
+    "validationDetailNameColumn": "Název ověření",
+    "validationDetailResultColumn": "Výsledek",
+    "validationDetailMessageColumn": "Zpráva ověření",
+    "validationResultBomlineColumn": "Řádek rozpisky",
+    "validationResultSummaryColumn": "Celkový výsledek",
+    "filterPanelMessage": "Filtrovat výsledky",
+    "clear": "Smazat",
+    "noFilteredDataMessage": "Podle použitých filtrů nebyly nalezeny žádné výsledky.",
+    "error": "Chyba",
+    "warning": "Upozornění",
+    "pass": "Vyhovuje"
+}

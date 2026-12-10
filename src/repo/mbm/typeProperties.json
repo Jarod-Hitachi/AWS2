@@ -1,0 +1,11 @@
+{
+  "typeProperties": {
+    "UserSession": {
+      "additionalProperties": [
+        {
+          "name": "mbc0Plant"
+        }
+      ]
+    }
+  }
+}

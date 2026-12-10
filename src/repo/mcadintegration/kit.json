@@ -1,0 +1,9 @@
+{
+  "name": "mcadintegration",
+  "description": "",
+  "modules": [
+    "mcadintegration"
+  ],
+  "version": "7.1.7",
+  "OOTB": true
+}

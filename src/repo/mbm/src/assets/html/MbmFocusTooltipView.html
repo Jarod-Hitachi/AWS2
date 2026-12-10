@@ -1,0 +1,22 @@
+<div exist-when="!subPanelContext.selected">
+    <div class="aw-extended-tooltipTitle">{{data.focusOffTooltipTitle}}</div>
+    <div class="aw-mfe-focusTooltipDescription">{{data.focusOffTooltipDescription}}<br>
+        {{data.focusOffTooltipInfo}}</div>
+</div>
+
+<div exist-when="subPanelContext.selected">
+    <div class="aw-extended-tooltipTitle">
+        {{data.focusOnTooltipTitle}}
+    </div>
+    <aw-flex-row offset="1f">
+        {{data.focusOnTooltipDescription}}
+    </aw-flex-row>
+    <ul class="aw-mfe-scopeData" >
+        <li exist-when="scope.isScopeLineSelected===true" aw-repeat="scope:ctx.mbomContext.vmc.getLoadedViewModelObjects()">
+            {{scope.props.object_string.uiValues[0]}}
+        </li>
+    </ul>
+     <aw-flex-row class="aw-mbm-italicText" offset="1f">
+        {{data.focusOnTooltipInfo}}
+    </aw-flex-row>
+</div>

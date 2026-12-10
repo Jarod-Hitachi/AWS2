@@ -1,0 +1,12 @@
+<div>
+    <div class="aw-extended-tooltipTitle">
+        {{data[subPanelContext.status].title}}
+    </div>
+    <br/>{{data[subPanelContext.status].description.text}}
+    <div class="aw-mbm-italicText" exist-when="data[subPanelContext.status].clickDescription">
+        <br/>{{data[subPanelContext.status].clickDescription}}
+    </div>
+    <div class="aw-mbm-italicText" exist-when="data[subPanelContext.status].subDescription">
+        <br/>{{data[subPanelContext.status].subDescription}}
+    </div>
+</div>

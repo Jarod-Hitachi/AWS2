@@ -1,0 +1,27 @@
+{
+    "schemaVersion": "1.0.0",
+    "i18n": {
+        "defineVendorsCmd": [
+            "mbmMessages"
+        ],
+        "defineVendorsDesc": [
+            "mbmMessages"
+        ],
+        "noVendordefined": [
+            "mbmMessages"
+        ]
+    },
+    "data": {
+        "commandDisplayCreateVendor": "awb0_commandDisplayCreateVendor",
+        "selectedNode": "{{ctx.mselected[0].props.object_string.uiValues[0]}}"
+    },
+    "messages": {
+        "noVendorMessage": {
+            "messageType": "",
+            "messageText": "{{i18n.noVendordefined}}",
+            "messageTextParams": [
+                "{{ctx.mselected[0].props.object_string.uiValues[0]}}"
+            ]
+        }
+    }
+}

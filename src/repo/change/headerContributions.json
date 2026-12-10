@@ -1,0 +1,7 @@
+[
+  {
+    "view": "Cm1ChangeBomHeader",
+    "visibleWhen": "ctx.locationContext['ActiveWorkspace:SubLocation'] === 'com.siemens.splm.client.changeBomOccmgmt:ChangeBOMSubLocation' && subPanelContext.occContext.supportedFeatures.Awb0EnableConfigurationPanelFeature === true",
+    "priority": "90"
+  }
+]

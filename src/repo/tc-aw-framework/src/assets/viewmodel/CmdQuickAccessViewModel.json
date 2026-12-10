@@ -1,0 +1,50 @@
+{
+    "schemaVersion" : "1.0.0",
+    "imports":
+    [
+        "js/aw-command-panel.directive",
+        "js/aw-panel-body.directive",
+        "js/aw-clipboard.directive",
+        "js/aw-favorite.directive",
+        "js/aw-history.directive"
+    ],
+    "conditions": {
+        "closeQuickAccessDialogCondition": {
+            "expression": "!subPanelContext.panelPinned || ctx.state.params.uid !== data.originalUid"
+        }
+    },
+    "i18n":
+    {   "QuickAccessTitle": [ "ZeroCompileCommandMessages" ]
+    },
+    "onEvent": [ {
+            "eventId": "stateChangeSuccess",
+            "action": "closePanelDialog",
+            "condition": "conditions.closeQuickAccessDialogCondition"
+        }
+    ],
+    "actions": {
+        "closePanelDialog": {
+            "actionType": "JSFunction",
+            "method": "closeDialog",
+            "inputData": {
+                "editContext": "",
+                "popupId": "{{subPanelContext.popupOptions.popupId}}"
+            },
+            "deps": "js/dialogService"
+        },
+        "loadOrigUid": {
+            "actionType": "JSFunction",
+            "method": "initQuickAccessPanel",
+            "inputData": {
+                "originalUid": "{{ctx.state.params.uid}}"
+            },
+            "deps": "js/quickAccessPanelService",
+            "outputData": {
+                "originalUid": "originalUid"
+            }
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "loadOrigUid"
+    }
+}

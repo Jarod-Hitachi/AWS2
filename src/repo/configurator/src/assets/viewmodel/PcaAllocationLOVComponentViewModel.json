@@ -1,0 +1,94 @@
+{
+    "schemaVersion": "1.0.0",
+    "actions": {
+        "render": {
+            "method": "awPcaAllocationLOVComponentRenderFunction",
+            "deps": "js/PcaAllocationLOVComponentService"
+        },
+        "getApplicableAllocations": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2023-06-Finder",
+            "method": "performSearchViewModel5",
+            "inputData": {
+                "searchInput": "{{function:getSearchInput}}",
+                "noServiceData": false,
+                "inflateProperties": true
+            },
+            "outputData": {
+                "searchResults": "{{function:processSoaResponseForBONames}}",
+                "totalFound": "totalFound",
+                "lastLoadedObjectUid": "{{function:getLastUid}}",
+                "searchString": "{{function:getFilterString}}"
+            },
+            "deps": "js/PcaAllocationLOVComponentService"
+        }
+    },
+    "data":{
+        "listBoxName": {
+            "type": "STRINGARRAY",
+            "isArray": true,
+            "dataProvider": "pca0AllocationDataProvider"
+        },
+        "searchColumnName":"",
+        "searchResults": [],
+        "totalFound": 0,
+        "lastLoadedObjectUid": ""
+    },
+    "conditions": {},
+    "onEvent": [],
+    "dataProviders": {
+        "pca0AllocationDataProvider": {
+            "action": "getApplicableAllocations",
+            "initializeAction": "getApplicableAllocations",
+            "nextAction": "getApplicableAllocations",
+            "response": "{{data.searchResults}}",
+            "totalFound": "{{data.totalFound}}"
+        }
+    },
+    "functions": {
+        "getInputForApplicableNames": {
+            "functionName": "getInputForApplicableNames",
+            "parameters": [
+                "{{data.ctx.selected.type}}"
+            ],
+            "deps": "js/pca0InlineAuthoringHandler"
+        },
+        "processSoaResponseForBONames": {
+            "functionName": "processSoaResponseForBONames",
+            "parameters": [
+                "{{data.searchColumnName}}"
+            ]
+        },
+        "getFilterString": {
+            "functionName": "getFilterString",
+            "parameters": [
+                "{{data.ctx.selected.props}}"
+            ]
+        },
+        "getLastUid": {
+            "functionName": "getLastUid",
+            "parameters": []
+        },
+        "getSearchInput": {
+            "functionName": "getSearchInput",
+            "parameters": [
+                "{{data.ctx.selected.props}}",
+                "{{data.searchColumnName}}",
+                "{{data.dataProviders.pca0AllocationDataProvider.startIndex}}",
+                "{{ctx.ConfiguratorCtx.configPerspective.uid}}",
+                "{{props}}",
+                "{{data.lastLoadedObjectUid}}",
+                "{{data.searchString}}"
+            ]
+        }
+    },
+    "lifecycleHooks": {
+        "render": "render"
+
+    },
+    "props": {
+        "prop": {
+            "type": "field"
+        }
+    }
+}

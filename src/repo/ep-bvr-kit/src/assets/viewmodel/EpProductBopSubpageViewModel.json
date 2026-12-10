@@ -1,0 +1,125 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "occContext": {
+            "initialValues": {
+                "viewKey": "",
+                "productContextInfo": null,
+                "elementToPCIMapCount": null,
+                "unifiedInContextSearchTitle":"",
+                "supportedFeatures": {
+                    "Awb0ScopedFindInStructure": true
+                },
+                "skipReloadOnConfigParamChange": true,
+                "unifiedInContextSearchConfig": {
+                    "disableSearchScope": false,
+                    "selectSearchScopeCheckbox": true
+                },
+                "currentState": {
+                    "c_uid": null
+                }
+            },
+            "meta": {}
+        },
+        "provider": {
+            "label": "{{i18n.productBOPTitle}}",
+            "priority": 3,
+            "name": "functionalPlan",
+            "clientScopeURI": "functionalPlan",
+            "nameToken": "functionalPlan",
+            "unifiedInContextSearchTitle": ""
+        },
+        "tabConfig": {
+            "tabTitle": "{{i18n.productBOPTitle}}",
+            "tabKey": "EpProductBopStructureTree"
+        },
+        "assemblyTabsConfig": {
+            "tabs": [
+                {
+                    "name": "{{i18n.mbomTitle}}",
+                    "tabKey": "EpProductBopMbomTree"
+                }
+            ]
+        },
+        "detailsTabsConfig": {
+            "tabs":
+            [
+                {
+                    "name": "{{i18n.partTitle}}",
+                    "tabKey": "WiPartsTable",
+                    "loadInputObject": {
+                        "propertiesToLoad": [ "Mfg0all_material" ]
+                    }
+                },
+                {
+                    "name": "{{i18n.resourcesTitle}}",
+                    "tabKey": "WiResourcesTable",
+                    "loadInputObject": {
+                        "propertiesToLoad": [ "Mfg0used_equipment" ]
+                    }
+                },
+                {
+                    "name": "{{i18n.summaryTitle}}",
+                    "tabKey": "EpInformation",
+                    "xrtType": "SUMMARY",
+                    "noElementSelectedMessageForXRT": [{
+                        "text": "{{i18n.epInformationNoSelectionMessage}}"
+                    }]
+                },
+                {
+                    "name": "{{i18n.filesTitle}}",
+                    "tabKey": "EpFiles",
+                    "xrtType": "SUMMARY",
+                    "loadInputObject": {
+                        "propertiesToLoad": [ "mbc0AttachedFiles" ]
+                    }
+                },
+                {
+                    "name": "{{i18n.documentsTitle}}",
+                    "tabKey": "EpDocuments",
+                    "xrtType": "SUMMARY",
+                    "loadInputObject": {
+                        "loadTypes": [ "GetWeblinks" ],
+                        "propertiesToLoad": [ "mbc0AssignedDocuments" ],
+                        "loadedObjectMapKeys": [ "WebLink" ]
+                    }
+                }
+            ]
+        }
+    },
+    "actions":{
+        "updateSearchCommandTitleInProvider":{
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "unifiedInContextSearchTitle": "{{data.occContext.unifiedInContextSearchTitle}}"
+            },
+            "outputData": {
+                "provider.unifiedInContextSearchTitle": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        }
+    },
+    "lifecycleHooks": {
+        "onUpdate": [
+            {
+                "action":"updateSearchCommandTitleInProvider",
+                "observers":[
+                    "viewModel.atomicData.occContext.unifiedInContextSearchTitle"
+                ]
+            }
+        ]
+    },
+    "i18n": {
+        "productBOPTitle": [ "FunctionalPlanMessages" ],
+        "assemblyTreeTitle": [ "AssemblyMessages" ],
+        "mbomTitle": [ "FunctionalPlanMessages" ],
+        "partTitle": [ "DetailsMessages" ],
+        "resourcesTitle": [ "DetailsMessages" ],
+        "summaryTitle": [ "DetailsMessages" ],
+        "filesTitle": [ "DetailsMessages" ],
+        "documentsTitle": [ "DetailsMessages" ],
+        "assignedPmisTitle": [ "DetailsMessages" ],
+        "epInformationNoSelectionMessage": [ "DetailsMessages" ]
+    }
+}

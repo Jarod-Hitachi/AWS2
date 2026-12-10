@@ -1,0 +1,17 @@
+{
+  "custom_header_template_url": {
+      "grids": [
+          "variantMatrixTable"
+      ],
+      "columns": [],
+      "tooltip": [],
+      "template": "",
+      "templateUrl": "",
+      "renderFunction": "",
+      "deps": "js/VariantMatrixHeaderRenderingService",
+      "dependentServices": [],
+      "headerTemplate": "",
+      "headerTemplateUrl": "",
+      "headerRenderFunction": "showcaseCustomHeaderRender"
+  }
+}

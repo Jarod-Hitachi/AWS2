@@ -1,0 +1,7 @@
+{
+    "occMgmtDuplicateActionValidationMessage" : "Bien que l'action de duplication de certains éléments soit vide, leurs éléments enfant peuvent entraîner une action différente en raison d'une condition prédéfinie. Pour afficher la structure telle qu'elle sera sauvegardée, développez les niveaux que vous souhaitez valider avant la duplication.",
+    "occMgmtDuplicateConfirmation": "La structure ne sera pas dupliquée et les actions Dupliquer définies sur la structure seront éliminées.",
+    "occMgmtDuplicateSyncSuccessMessage": "\"{0}\" a été créé à partir de modifications sauvegardées dans \"{1}\".",
+    "occMgmtDuplicateTitleAsyncSuccessMessage": "La structure dupliquée est en cours de création. Vous recevrez une notification dans les Alertes lorsqu'elle sera prête.",
+    "occMgmtDuplicateOccLevelReusedAssmInfo":"\"{0}\" sera mis à jour selon la dernière action. Toutes les autres instances de cet assemblage ayant des modifications antérieures dans la colonne Action seront remplacées par la dernière action."
+}

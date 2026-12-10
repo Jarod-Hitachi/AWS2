@@ -1,0 +1,7 @@
+<aw-column>
+    <fgf-unit-effectivity-popup-content sub-panel-context="props.subPanelContext"></fgf-unit-effectivity-popup-content>
+    <aps-effectivity-intent-sub sub-panel-context="props.subPanelContext" exist-when="props.subPanelContext.occContext.supportedFeatures.Fgf0AllEffectivityConfigFeature === undefined
+    && props.subPanelContext.occContext.effIntentCtx.effIntentCtxId != undefined
+    && !props.subPanelContext.occContext.effIntentCtx.isReadOnly">
+    </aps-effectivity-intent-sub>
+</aw-column>

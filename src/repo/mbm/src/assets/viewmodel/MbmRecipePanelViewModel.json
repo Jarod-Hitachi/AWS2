@@ -1,0 +1,687 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "data":{
+        "recipeNameTextBox":{
+            "displayName": "{{i18n.name}}",
+            "type": "STRING",
+            "isRequired": "true",
+            "isEditable": "true",
+            "dbValue": ""
+        },
+        "usageAddressTextBox":{
+            "displayName": "{{i18n.mbmUsageAddress}}",
+            "type": "STRING",
+            "isRequired": "false",
+            "isEditable": "true",
+            "requiredText":"{{i18n.mbmUsageAddressHint}}",
+            "dbValue": ""
+        },
+        "positionDesignatorTextBox":{
+            "displayName": "{{i18n.mbmPositionDesignator}}",
+            "type": "STRING",
+            "isRequired": "false",
+            "isEditable": "true",
+            "requiredText":"{{i18n.mbmPositionDesignatorHint}}",
+            "dbValue": "",
+            "labelPosition": "NO_PROPERTY_LABEL"
+        },
+        "filtersDisabledMessage": {
+            "displayName": "",
+            "dbValue": "",
+            "type": "STRING",
+            "dispValue": "{{i18n.filtersDisabledMessage}}",
+            "labelPosition": "NO_PROPERTY_LABEL"
+        },
+        "sharedData": {
+            "initialValues": {
+                "clickedObj": null,
+                "autoApply":false
+            },
+            "meta": {
+            }
+        },
+        "searchState": {
+            "initialValues": {
+                "hideBulkModeActionCommand": true
+            },
+            "meta": {
+                "categories": [ {
+                    "filterValues": [ {
+                        "selected": {
+                            "field": "true",
+                            "type": "ViewModelProperty"
+                        }
+                    } ]
+                } ]
+            }
+        },
+        "recipeState" :{
+            "meta": {
+                "recipe": {
+                    "type": "OBJECTARRAY"
+                },
+                "isClearAll":{
+                    "type" :"BOOLEAN"
+                }
+            },
+            "initialValues": {
+                "recipe": []
+            }
+        }
+    },
+    "actions":{
+        "render":{
+            "method": "recipePanelRenderFunction",
+            "deps": "js/mbmRecipePanelService"
+        },
+        "initializePanel":{
+            "actionType":"batchJob",
+            "steps":[
+                {
+                    "action":"setRecipeContext"
+                },
+                {
+                    "action":"createAndGetOccContextForRecipe"
+                },
+                {
+                    "action":"getSubsetInfo"
+                },
+                {
+                    "action":"updateRecipeName",
+                    "condition":"subPanelContext.isRecipeEdit"
+                },
+                {
+                    "action":"updateUsageAddress",
+                    "condition":"subPanelContext.isRecipeEdit && data.usageAddress"
+                },
+                {
+                    "action":"updatePositionDesignator",
+                    "condition":"subPanelContext.isRecipeEdit && data.positionDesignator"
+                },
+                {
+                    "action":"getSelectedRecipe",
+                    "condition":"subPanelContext.isRecipeEdit"
+                }
+            ]
+        },
+        "setRecipeContext":{
+            "actionType": "JSFunction",
+            "method": "setContextKey",
+            "inputData": {
+                "recipeContext": "{{subPanelContext.recipeContext}}"
+            },
+            "deps": "js/discoveryFilterService"
+        },
+
+        "createAndGetOccContextForRecipe":{
+            "actionType": "JSFunction",
+            "method": "createAndGetOccContextForRecipe",
+            "inputData": {
+                "mbmContext": "{{subPanelContext.mbmContext}}",
+                "recipeContext": "{{subPanelContext.recipeContext}}"
+            },
+            "outputData": {
+                "occContextForRecipe":""
+            },
+            "deps": "js/mbmRecipeService"
+        },
+
+        "getSelectedRecipe":{
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "slectedRecipe": "{{subPanelContext.selectionData.selected[0]}}"
+            },
+            "outputData":{
+                "slectedRecipe":""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+
+        "setProgressStatus":{
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "isProgress":"{{parameters.isProgress}}"
+            },
+            "outputData":{
+                "isProgress":""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "updateRecipeName":{
+            "actionType": "JSFunction",
+            "method": "updateInputField",
+            "inputData": {
+                "inputField":"{{fields.recipeNameTextBox}}",
+                "inputText":"{{data.recipeName}}"
+            },
+            "outputData":{
+                "recipeNameTextBox.value":""
+            },
+            "deps": "js/mbmRecipePanelService"
+        },
+
+        "clearInputField":{
+            "actionType": "JSFunction",
+            "method": "clearInputField",
+            "inputData": {
+                "formProp":"{{formProp}}"
+            },
+            "deps": "js/mbmRecipePanelService"
+        },
+
+        "updateUsageAddress":{
+            "actionType": "JSFunction",
+            "method": "updateInputField",
+            "inputData": {
+                "inputField":"{{fields.usageAddressTextBox}}",
+                "inputText":"{{data.usageAddress.defaultValue}}"
+            },
+            "outputData":{
+                "usageAddressTextBox.value":""
+            },
+            "deps": "js/mbmRecipePanelService"
+        },
+
+
+        "updatePositionDesignator":{
+            "actionType": "JSFunction",
+            "method": "updateInputField",
+            "inputData": {
+                "inputField":"{{fields.positionDesignatorTextBox}}",
+                "inputText":"{{data.positionDesignator.defaultValue}}"
+            },
+            "outputData":{
+                "positionDesignatorTextBox.value":""
+            },
+            "deps": "js/mbmRecipePanelService"
+        },
+        "clearRecipe": {
+            "actionType": "JSFunction",
+            "method": "clearRecipe",
+            "inputData": {
+                "searchState": "{{data.searchState}}",
+                "recipeState":"{{data.recipeState}}",
+                "sharedData": "{{fields.sharedData}}",
+                "updateAtomicData": "{{data.updateAtomicData}}",
+                "occContext": "{{data.occContextForRecipe}}"
+            },
+            "deps": "js/mbmRecipePanelService"
+        },
+
+        "getSubsetInfo": {
+            "actionType": "JSFunctionAsync",
+            "method": "getSubsetInfo",
+            "inputData": {
+                "occContext":"{{data.occContextForRecipe}}",
+                "selectedObjects":"{{subPanelContext.selectionData.selected}}",
+                "isRecipeCreate":"{{subPanelContext.isRecipeCreate}}",
+                "searchState":"{{fields.searchState}}",
+                "recipeState":"{{fields.recipeState}}",
+                "sharedData":"{{fields.sharedData}}"
+            },
+            "outputData": {
+                "searchState": "result.searchState",
+                "recipeState": "result.recipeState",
+                "usageAddress":"result.usageAddress",
+                "positionDesignator":"result.positionDesignator",
+                "recipeName":"result.recipeName"
+            },
+            "deps": "js/mbmRecipeService"
+        },
+        "updateSearchStateAfterFilterAction": {
+            "actionType": "JSFunction",
+            "method": "updateSearchStateAfterFilterAction",
+            "inputData": {
+                "filter": "{{data.appliedFilter.appliedFilterValue}}",
+                "category": "{{data.appliedFilter.appliedFilterCategory}}",
+                "updateAtomicData": "{{data.updateAtomicData}}",
+                "searchState": "{{data.searchState}}",
+                "recipeState":"{{data.recipeState}}",
+                "sharedData": "{{fields.sharedData}}",
+                "occContext": "{{data.occContextForRecipe}}"
+            },
+            "deps": "js/discoveryFilterService"
+        },
+        "updatePartitionSchemeFacet": {
+            "actionType": "JSFunction",
+            "method": "updatePartitionSchemeFacet",
+            "inputData": {
+                "searchState":"{{data.searchState}}",
+                "searchStateUpdater":"{{data.updateAtomicData}}",
+                "categoryForFacetSearchInput":"{{data.facetCategoryInput.categorySearchInput}}",
+                "category":"{{data.facetCategoryInput.facetCategory}}",
+                "pciUid": "{{data.occContextForRecipe.productContextInfo.uid}}"
+            },
+            "deps": "js/discoveryFilterService"
+        },
+        "performFacetSearch": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2018-05-Finder",
+            "method": "performFacetSearch",
+            "inputData": {
+                "facetSearchInput": {
+                    "maxToReturn": 100,
+                    "providerName": "Awb0FullTextSearchProvider",
+                    "searchCriteria": {
+                        "categoryForFacetSearch": "{{data.facetCategoryInput.categorySearchInput.name}}",
+                        "facetSearchString": "{{data.facetCategoryInput.categorySearchInput.facetSearchString}}",
+                        "forceThreshhold": false,
+                        "searchString": "$DefaultSearchProvider_STD$*",
+                        "productContextUids": "{{data.occContextForRecipe.productContextInfo.uid}}"
+                    },
+                    "searchFilterMap": "{{function:getSelectedFilterMapInputForFacetSearch}}",
+                    "startIndex": "{{data.facetCategoryInput.categorySearchInput.startIndex}}"
+                }
+            },
+            "outputData": {
+                "categories": "{{function:updateCategoriesAfterFacetSearch}}"
+            },
+            "events": {
+                "success": [ {
+                    "name": "updateFilterPanel"
+                }]
+            },
+            "deps": "js/mbmRecipePanelService"
+        },
+        "toggleCategoryLogic":{
+            "actionType": "JSFunction",
+            "method": "toggleCategoryLogic",
+            "inputData": {
+                "toggleCategory": "{{data.toggleCategoryInput.excludeCategory}}",
+                "excludeCategoryToggleValue": "{{data.toggleCategoryInput.excludeCategoryToggleValue}}",
+                "updateAtomicData": "{{data.updateAtomicData}}",
+                "searchState": "{{data.searchState}}",
+                "recipeState":"{{data.recipeState}}",
+                "sharedData": "{{fields.sharedData}}",
+                "occContext": "{{data.occContextForRecipe}}"
+            },
+            "deps": "js/discoveryFilterService"
+        },
+        "processRecipeOnUpdate":{
+            "actionType": "JSFunction",
+            "method": "processRecipeOnUpdate",
+            "inputData": {
+                "updatedRecipes": "{{parameters.eventData.updatedRecipe.updatedRecipes}}",
+                "deletedRecipe": "{{parameters.eventData.updatedRecipe.deletedRecipe}}",
+                "updateAtomicData": "{{data.updateAtomicData}}",
+                "searchState": "{{data.searchState}}",
+                "recipeState":"{{data.recipeState}}",
+                "sharedData": "{{fields.sharedData}}",
+                "occContext": "{{data.occContextForRecipe}}"
+            },
+            "deps": "js/discoveryFilterService"
+       },
+
+        "checkRecipeNameUniqueness":{
+            "actionType": "JSFunction",
+            "method": "isUniqueRecipeName",
+            "inputData": {
+                "recipeNames":"{{subPanelContext.recipes}}",
+                "recipeNameToCheck":"{{data.recipeNameTextBox.dbValue}}",
+                "actionType":"{{parameters.actionType}}",
+                "recipeName":"{{data.recipeName}}"
+            },
+            "outputData":{
+                "isRecipeNameUnique":""
+            },
+
+            "deps": "js/mbmRecipeService"
+        },
+        "showRecipeNameAlreadyExistMessage":{
+            "actionType": "Event",
+            "method": "Event",
+            "actionMessages": {
+                "success": [
+                    {
+                        "message": "mbmRecipeNameExistErrorMessage"
+                    }
+                 ]
+            }
+        },
+
+        "createRecipeAction":{
+            "actionType": "batchJob",
+             "steps":[
+                {
+                    "action":"checkRecipeNameUniqueness",
+                    "inputArg":{
+                        "actionType":"CREATE"
+                    }
+                },
+                {
+                    "action":"showRecipeNameAlreadyExistMessage",
+                    "condition":"!data.isRecipeNameUnique"
+                },
+                {
+                    "action":"setProgressStatus",
+                    "inputArg":{
+                        "isProgress":true
+                    },
+                    "condition":"data.isRecipeNameUnique"
+                },
+                {
+                    "action":"createRecipe",
+                    "condition":"data.isRecipeNameUnique"
+                },
+                {
+                    "action":"showErrorMessageOnSave",
+                    "condition":"data.saveResponse.hasPartialError"
+                },
+                {
+                    "action":"closeRecipePanel",
+                    "condition":"data.saveResponse.hasPartialError || !subPanelContext.panelPinned && data.isRecipeNameUnique"
+                },
+                {
+                    "action":"clearInputField",
+                    "condition":"!data.saveResponse.hasPartialError && subPanelContext.panelPinned && data.isRecipeNameUnique"
+                },
+                {
+                    "action":"clearRecipe",
+                    "condition":"subPanelContext.panelPinned && data.isRecipeNameUnique"
+                },
+                {
+                    "action":"setProgressStatus",
+                    "inputArg":{
+                        "isProgress":false
+                    },
+                    "condition":"!data.saveResponse.hasPartialError && subPanelContext.panelPinned && data.isRecipeNameUnique"
+                }
+             ]
+        },
+
+        "createRecipeAndResolveAction":{
+            "actionType": "batchJob",
+            "steps":[
+                {
+                    "action":"checkRecipeNameUniqueness",
+                    "inputArg":{
+                        "actionType":"CREATE"
+                    },
+                    "outputArg": ["isRecipeNameUnique"]
+                },
+                {
+                    "action":"showRecipeNameAlreadyExistMessage",
+                    "condition":"!data.isRecipeNameUnique"
+                },
+                {
+                    "action":"setProgressStatus",
+                    "inputArg":{
+                        "isProgress":true
+                    },
+                    "condition":"subPanelContext.panelPinned && data.isRecipeNameUnique"
+                },
+                {
+                    "action":"createRecipe",
+                    "condition":"data.isRecipeNameUnique"
+                },
+                {
+                    "action":"resolveCreatedRecipe",
+                    "condition":"!data.saveResponse.hasPartialError"
+                },
+                {
+                    "action":"closeRecipePanel",
+                    "condition":"data.saveResponse.hasPartialError || !subPanelContext.panelPinned  && data.isRecipeNameUnique"
+                },
+                {
+                    "action":"setProgressStatus",
+                    "inputArg":{
+                        "isProgress":false
+                    },
+                    "condition":"!data.saveResponse.hasPartialError && subPanelContext.panelPinned  && data.isRecipeNameUnique"
+                }
+            ]
+        },
+
+        "createRecipe":{
+            "actionType": "JSFunctionAsync",
+            "method": "saveRecipe",
+            "inputData": {
+                "mbmContext":"{{subPanelContext.mbmContext}}",
+                "contextObject":"{{subPanelContext.occContext.pwaSelection}}",
+                "actionType":"ADD",
+                "recipeState":"{{data.recipeState}}",
+                "recipeName":"{{data.recipeNameTextBox.dbValue}}",
+                "usageAddress":"{{data.usageAddress}}",
+                "positionDesignator":"{{data.positionDesignator}}"
+            },
+            "outputData":{
+                "saveResponse":""
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "mbm.mbmSaveRecipeSuccess",
+                        "eventData":{
+                            "contextObject":"{{props.subPanelContext.contextObject}}",
+                            "actionType":"ADD"
+                        }
+                    }
+                ]
+            },
+            "deps": "js/mbmRecipeService"
+        },
+        "resolveCreatedRecipe":{
+            "actionType": "JSFunction",
+            "method": "resolveRecipe",
+            "inputData": {
+            },
+            "deps": "js/mbmRecipeService"
+        },
+        "saveRecipeAction":{
+            "actionType": "batchJob",
+             "steps":[
+                {
+                    "action":"checkRecipeNameUniqueness",
+                    "inputArg":{
+                        "actionType":"EDIT"
+                    }
+                },
+                {
+                    "action":"showRecipeNameAlreadyExistMessage",
+                    "condition":"!data.isRecipeNameUnique"
+                },
+                {
+                    "action":"setProgressStatus",
+                    "inputArg":{
+                        "isProgress":true
+                    },
+                    "condition":"data.isRecipeNameUnique"
+                },
+                {
+                    "action":"saveRecipe",
+                    "condition":"data.isRecipeNameUnique"
+                },
+                {
+                    "action":"showErrorMessageOnSave",
+                    "condition":"data.saveResponse.hasPartialError"
+                },
+                {
+                    "action":"closeRecipePanel",
+                    "condition":"data.saveResponse.hasPartialError || data.isRecipeNameUnique"
+                }
+             ]
+        },
+
+        "saveRecipeAndResolveAction":{
+            "actionType": "batchJob",
+            "steps":[
+                {
+                    "action":"checkRecipeNameUniqueness",
+                    "inputArg":{
+                        "actionType":"EDIT"
+                    },
+                    "outputArg": ["isRecipeNameUnique"]
+                },
+                {
+                    "action":"showRecipeNameAlreadyExistMessage",
+                    "condition":"!data.isRecipeNameUnique"
+                },
+                {
+                    "action":"setProgressStatus",
+                    "inputArg":{
+                        "isProgress":true
+                    },
+                    "condition":"data.isRecipeNameUnique"
+                },
+                {
+                    "action":"saveRecipe",
+                    "condition":"data.isRecipeNameUnique"
+                },
+                {
+                    "action":"resolveUpdatedRecipe",
+                    "condition":"!data.saveResponse.hasPartialError && data.isRecipeNameUnique"
+                },
+                {
+                    "action":"closeRecipePanel",
+                    "condition":"data.saveResponse.hasPartialError || data.isRecipeNameUnique"
+                }
+            ]
+        },
+
+        "saveRecipe":{
+            "actionType": "JSFunctionAsync",
+            "method": "saveRecipe",
+            "inputData": {
+                "mbmContext":"{{subPanelContext.mbmContext}}",
+                "contextObject":"{{subPanelContext.selectionData.selected}}",
+                "actionType":"EDIT",
+                "recipeState":"{{data.recipeState}}",
+                "recipeName":"{{data.recipeNameTextBox.dbValue}}",
+                "usageAddress":"{{data.usageAddress}}",
+                "positionDesignator":"{{data.positionDesignator}}"
+            },
+            "outputData":{
+                "saveResponse":""
+            },
+            "events": {
+                "success": [
+                    {
+                        "name": "mbm.mbmSaveRecipeSuccess",
+                        "eventData":{
+                            "contextObject":"{{props.subPanelContext.contextObject}}",
+                            "actionType":"EDIT"
+                        }
+                    }
+                ]
+            },
+            "deps": "js/mbmRecipeService"
+        },
+
+        "closeRecipePanel":{
+            "actionType": "JSFunction",
+            "method": "closeRecipePanel",
+            "inputData": {
+                "popupApi":"{{subPanelContext.popupApi}}"
+            },
+            "deps": "js/mbmRecipePanelService"
+        },
+
+        "closepEditRecipePanelOnSelectionChange":{
+            "actionType":"batchJob",
+            "steps":[
+                {
+                    "action":"closeRecipePanel",
+
+                    "condition":"subPanelContext.isRecipeEdit && data.slectedRecipe && data.slectedRecipe.uid !== subPanelContext.selectionData.selected[0].uid"
+                }
+            ]
+        },
+        "resetRecipeContext":{
+            "actionType": "JSFunction",
+            "method": "setContextKey",
+            "inputData": {
+                "recipeContext": "{{subPanelContext.occContext.viewKey}}"
+            },
+            "deps": "js/discoveryFilterService"
+        },
+        "showErrorMessageOnSave":{
+            "actionType": "Event",
+            "method": "Event",
+            "actionMessages": {
+                "success": [
+                    {
+                        "message": "showErrorMessageOnSave"
+                    }
+                 ]
+            }
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initializePanel",
+        "onUnmount":"resetRecipeContext",
+        "render":"render",
+        "onUpdate":[
+            {
+                "action": "closepEditRecipePanelOnSelectionChange",
+                "observers": [ "props.subPanelContext.selectionData.selected" ]
+            }
+        ]
+    },
+    "messages": {
+        "mbmRecipeNameExistErrorMessage":{
+            "messageType": "ERROR",
+            "messageText": "{{i18n.mbmRecipeNameAlreadyExistMsg}}"
+        },
+        "showErrorMessageOnSave":{
+            "messageType": "ERROR",
+            "messageText": "{{saveResponse.errorMessage}}"
+        }
+    },
+    "functions": {
+        "updateCategoriesAfterFacetSearch": {
+            "functionName": "updateCategoriesAfterFacetSearch",
+            "parameters": [
+                "{{data.searchState}}",
+                "{{data.updateAtomicData}}",
+                "{{data.facetCategoryInput.categorySearchInput}}",
+                "{{data.facetCategoryInput.facetCategory}}",
+                "{{data.occContextForRecipe.productContextInfo.uid}}"
+            ]
+        },
+        "getSelectedFilterMapInputForFacetSearch": {
+            "functionName": "getSelectedFilterMapInputForFacetSearch",
+            "parameters": [
+                "{{data.facetCategoryInput.categorySearchInput}}",
+                "{{fields.recipeState}}"
+            ]
+        }
+    },
+    "onEvent":[
+        {
+            "eventId": "occmgmt.recipeUpdated",
+            "action": "processRecipeOnUpdate",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "navigate.closeMbmRecipePanel",
+            "action": "closeRecipePanel"
+        }
+    ],
+    "i18n": {
+        "mbmCreateBomRecipe":["mbmMessages"],
+        "mbmEditBomRecipe":["mbmMessages"],
+        "mbmCreateRecipeHeaderDesc":["mbmMessages"],
+        "mbmEditRecipeHeaderDesc":["mbmMessages"],
+        "name":["EPMessages"],
+        "mbmCreate":["mbmMessages"],
+        "mbmCreateAndResolveRecipe":["mbmMessages"],
+        "save":["mbmMessages"],
+        "mbmSaveAndResolveRecipe":["mbmMessages"],
+        "mbmUsageAddress":["mbmMessages"],
+        "mbmUsageAddressHint":["mbmMessages"],
+        "mbmPositionDesignator":["mbmMessages"],
+        "mbmPositionDesignatorHint":["mbmMessages"],
+        "filtersDisabledMessage":["OccurrenceManagementSubsetConstants"],
+        "mbmRecipeNameAlreadyExistMsg":["mbmMessages"],
+        "mbmCancel":["mbmMessages"]
+    }
+}

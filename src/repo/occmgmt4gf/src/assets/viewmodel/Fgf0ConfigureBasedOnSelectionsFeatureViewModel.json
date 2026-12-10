@@ -1,0 +1,88 @@
+{
+    "schemaVersion" : "1.0.0",
+    "data":
+    {
+        "configureBasedOnSelectionCommand": 
+        {
+            "action": "applyConfigureBasedOnSelection",
+            "iconName": "ConfigureBasedOnSelection",
+            "tooltip": "{{i18n.ConfigureBasedOnSelectionName}}"
+        },
+        "hasValidSelectionsInPWA":
+        {
+            "dbValue": false,
+            "type": "BOOLEAN"
+        }
+    },
+    "actions":
+    {
+        "initializeConfigBasedOnSelInfo":
+        {
+            "actionType": "JSFunction",
+            "method": "checkValidConditionalElementSelectionsInPWA",
+            "inputData":
+            {
+                "occContext" : "{{subPanelContext.occContext}}"
+            },
+            "outputData":
+            {
+                "hasValidSelectionsInPWA.dbValue": ""
+            },
+            "deps": "js/fgfConfigurationService"
+        },
+        "applyConfigureBasedOnSelection":
+        {
+            "actionType": "JSFunction",
+            "method": "updateValueOnCtxOrState",
+            "inputData": {
+                "path": "",
+                "value": {
+                    "transientRequestPref": {
+                        "configBasedOnSel":"true",
+                        "currentSelections": "{{function:getSelectedObjectUids}}"
+                    },
+                    "configContext": {
+                        "r_uid":null,
+                        "var_uids": null,
+                        "fromUnit": null,
+                        "toUnit": null,
+                        "startDate": null,
+                        "endDate":null
+                    }
+                },
+                "target": "{{subPanelContext.occContext}}"
+            },
+            "deps": "js/occmgmtUtils"
+        }
+    },
+    "functions": {
+        "getSelectedObjectUids": {
+            "functionName": "getSelectedObjectUids",
+            "parameters": [
+                "{{subPanelContext.occContext.pwaSelection}}"
+            ]
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initializeConfigBasedOnSelInfo",
+        "onUpdate":[
+        {
+            "action": "initializeConfigBasedOnSelInfo",
+            "observers": [ "props.subPanelContext.occContext.productContextInfo" ]
+        },
+        {
+            "action": "initializeConfigBasedOnSelInfo",
+            "observers": [ "props.subPanelContext.occContext.pwaSelection" ]
+        }
+    ]
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "i18n":
+    {
+        "ConfigureBasedOnSelectionName":[ "Occmgmt4GFMessages"]
+    }
+}

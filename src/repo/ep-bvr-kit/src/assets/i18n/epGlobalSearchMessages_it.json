@@ -1,0 +1,7 @@
+{
+    "epGlobalSearchCommandTitle": "Trova",
+    "epGlobalSearchCommandDesc": "Trova oggetti sotto la riga selezionata.",
+    "epSearchResultsOutOfScopeInfo": "Alcuni dei risultati della ricerca potrebbero non essere compresi nell'ambito della pagina.",
+    "epSearchNotSupportedInfo": "La ricerca in una risorsa procedura non è supportata.",
+    "epOutOfScope": "Fuori ambito"
+}

@@ -1,0 +1,10 @@
+{
+    "createMappingPanelTitle": "추가",
+    "unMappingCommandTitle": "제거",
+    "createMappingCommandTitle": "추가",
+    "createMappingButtonTitle": "추가",
+    "noTargetPartitionSelected": "타겟을 선택하지 않았으므로 \"{0}\"이(가) 매핑되지 않았습니다.",
+    "noSourcePartitionSelected": "소스 파티션을 선택하지 않았으므로 \"{0}\"이(가) 매핑되지 않았습니다.",
+    "createMappingFailed": "\"{0}\"(으)로 인해 매핑된 타겟 파티션이 추가되지 않았습니다.",
+    "addButtonTitle" : "추가"
+}

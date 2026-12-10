@@ -1,0 +1,12 @@
+{
+    "epPack" : "打包",
+    "epUnpack" : "解包",
+    "epPackAll" : "打包以下层级",
+    "epUnpackAll" : "解包以下层级",
+    "epUnpackAllDesc":"解包选定节点和以下层级。",
+    "epPackAllDesc":"打包选定节点和以下层级。",
+    "epPackAllPartsTable":"打包消耗件",
+    "epUnpackAllPartsTable":"解包消耗件",
+    "epPackAllPartsTableDesc":"打包所选节点中消耗的零件。",
+    "epUnpackAllPartsTableDesc":"解包所选节点中消耗的零件。"
+}

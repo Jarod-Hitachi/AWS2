@@ -1,0 +1,16 @@
+{
+    "copyObjectToClipboard": "{0}はクリップボードにコピーされました。",
+    "epCopySingleSuccessful": "\"{0}\"がクリップボードにコピーされました。",
+    "epCopyMultipleSuccessful": "{0}選択がクリップボードにコピーされました。",
+    "epCmdPasteIntoTitle": "貼付け先",
+    "epCmdPasteGroupTitle": "貼付け",
+    "epCmdPasteBeforeTitle": "前に貼付け",
+    "epCmdPasteAfterTitle": "後に貼付け",
+    "epPasteRefPartsTitle": "参照として貼付け",
+    "epPasteRefPartsDescription": "参照パートとしてオブジェクトを割当てます。",
+    "epPasteRefPartsCriteria": "貼付け前に、EBOM-MBOM整合タスクページにおけるMBOM構成からオブジェクトをコピーする必要があります。",
+    "epPasteInspectionDefinitionPartsTitle": "検査として貼付け",
+    "epPasteInspectionDefinitionPartsDescription": "検査定義オブジェクトを検査パートとして割当てます。",
+    "epPasteInspectionDefinitionPartsCriteria": "貼付ける前に、関係するオブジェクトページのコントロールプラン構成からオブジェクトをコピーする必要があります。",
+    "epCutCopyMultipleObjectsMessage": "オブジェクトは、同じ親である場合にのみ、切取りまたはコピーすることができます。"
+}

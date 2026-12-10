@@ -1,0 +1,16 @@
+{
+    "copyObjectToClipboard": "{0} foi copiado à área de transferência.",
+    "epCopySingleSuccessful": "\"{0}\" foi copiado à área de transferência.",
+    "epCopyMultipleSuccessful": "{0} seleções foram copiadas para a área de transferência.",
+    "epCmdPasteIntoTitle": "Colar em",
+    "epCmdPasteGroupTitle": "Colar",
+    "epCmdPasteBeforeTitle": "Colar antes",
+    "epCmdPasteAfterTitle": "Colar depois",
+    "epPasteRefPartsTitle": "Colar como referência",
+    "epPasteRefPartsDescription": "Atribuição de objetos como peças de referência.",
+    "epPasteRefPartsCriteria": "Antes da colagem, você deve copiar os objetos da estrutura de MBOM na página de tarefa Alinhamento EBOM-MBOM.",
+    "epPasteInspectionDefinitionPartsTitle": "Colar como Inspeção",
+    "epPasteInspectionDefinitionPartsDescription": "Atribua o objeto Definição de inspeção como peças de inspeção.",
+    "epPasteInspectionDefinitionPartsCriteria": "Antes de colar, você deve copiar os objetos da estrutura de Plano de Controle na página do objeto relevante.",
+    "epCutCopyMultipleObjectsMessage": "Os objetos podem ser recortados ou copiados somente se eles têm o mesmo pai."
+}

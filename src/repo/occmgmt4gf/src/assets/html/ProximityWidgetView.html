@@ -1,0 +1,37 @@
+<aw-panel-body>
+    <aw-label prop="data.target"></aw-label>
+    <div exist-when="data.validTargetsForProximity && data.validTargetsForProximity.length >0">
+        <aw-list dataprovider="data.dataProviders.selectedObjects">
+            <aw-default-cell vmo="item"> </aw-default-cell>
+        </aw-list>
+    </div>
+
+    <div exist-when="data.elementNotFound">
+        <aw-break></aw-break>
+        <div class="sw-row">
+            <div class="sw-column">
+                <aw-i18n class= aw-proximity-missingTargetMessage >i18n.elementNotFoundMessage</aw-i18n>
+            </div>
+
+            <div class="sw-column">
+                <aw-icon class="aw-proximity-missingTargetInfo" icon-id="cmdShowInfoPanel" extended-tooltip="data.tooltipForElementNotFound" extended-tooltip-options="data.extendedTooltipOptions" ></aw-icon>
+            </div>
+        </div>
+    </div>
+    <aw-break></aw-break>
+    <div class="sw-row">
+        <aw-numeric prop="data.distance"></aw-numeric>
+        <div class ="aw-subset-spatial">
+            <aw-label prop="data.unitOfMeasurement" ></aw-label>
+        </div>
+    </div>
+</aw-panel-body>
+
+<aw-panel-footer>
+    <aw-button size="auto"  visible-when="props.subPanelContext.sharedData.recipeTermToAdd === undefined" enable-when="conditions.isDistanceSpecified && conditions.areValidTargetsSet" action="invokeProximityAction">
+        <aw-i18n>i18n.Add</aw-i18n>
+    </aw-button>
+    <aw-button size="auto"  visible-when="props.subPanelContext.sharedData.recipeTermToAdd !== undefined" enable-when="(conditions.isDistanceSpecified && conditions.areValidTargetsSet && conditions.isInputChanged) || (conditions.isDistanceSpecified && data.elementNotFound && conditions.isInputChanged)" action="invokeProximityAction">
+        <aw-i18n>i18n.Update</aw-i18n>
+    </aw-button>
+</aw-panel-footer>

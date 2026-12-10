@@ -1,0 +1,16 @@
+{
+    "copyObjectToClipboard": "Se copió {0} en el portapapeles",
+    "epCopySingleSuccessful": "Se copió \"{0}\" en el portapapeles",
+    "epCopyMultipleSuccessful": "Se copiaron {0} selecciones en el portapapeles.",
+    "epCmdPasteIntoTitle": "Pegar en",
+    "epCmdPasteGroupTitle": "Pegar",
+    "epCmdPasteBeforeTitle": "Pegar antes",
+    "epCmdPasteAfterTitle": "Pegar después",
+    "epPasteRefPartsTitle": "Pegar como referencia",
+    "epPasteRefPartsDescription": "Asigna los objetos como piezas de referencia.",
+    "epPasteRefPartsCriteria": "Antes de realizar el pegado, deberá copiar los objetos de la estructura de MBOM en la página de la tarea Asignación de EBOM con MBOM.",
+    "epPasteInspectionDefinitionPartsTitle": "Pegar como inspección",
+    "epPasteInspectionDefinitionPartsDescription": "Asigne el objeto Definición de inspección como piezas de inspección.",
+    "epPasteInspectionDefinitionPartsCriteria": "Antes de pegar, debe copiar los objetos de la estructura del plan de control en la página del objeto relevante.",
+    "epCutCopyMultipleObjectsMessage": "Se pueden cortar o copiar los objetos solamente si tienen el mismo padre."
+}

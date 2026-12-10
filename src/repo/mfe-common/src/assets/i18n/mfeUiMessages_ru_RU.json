@@ -1,0 +1,12 @@
+{
+    "showActions": "Отобразить меню",
+    "switchToToolbar":"Закрепить меню как Панель инструментов",
+    "switchToMenu": "Открепить Панель инструментов",
+    "mfeMaximizeVerticallyCmdTitle" : "Развернуть по вертикали",
+    "mfeRestoreVerticallyCmdTitle" : "Восстановить по вертикали",
+    "remove": "Исключить",
+    "add": "Добавить",
+    "hideContentPanel": "Скрыть",
+    "showHiddenContentPanels": "Show all hidden panels",
+    "restoreLayout": "Restore Layout"
+}

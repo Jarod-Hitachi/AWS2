@@ -1,0 +1,55 @@
+{
+    "schemaVersion": "1.0.0",
+    "props":{
+        "vmo":{
+            "type":"viewModelObject"
+        },
+        "balancing-data": {
+            "type": "object"
+        },
+        "thresholds": {
+            "type": "object"
+        }
+    },
+    "actions":{
+        "render":{
+            "method": "epBalancingProcessResourceTileRender",
+            "deps": "js/epBalancingProcessResourceTileService"
+        },
+        "loadInputObject": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "value": "{{props.vmo}}"
+            },
+            "outputData": {
+                "inputObject": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "updateUtilizedWorkContentByPv": {
+            "actionType": "JSFunction",
+            "method": "getUtilizedTime",
+            "inputData": {
+                "time": "{{props.vmo.props.elb0workContentByPV.displayValues[0]}}",
+                "takTime": "{{props.vmo.props.elb0taktTime.dbValue}}"
+            },
+            "outputData": {
+                "prUtilizedWorkContentByPv": ""
+            },
+            "deps": "js/epBalancingUtilizationService"
+        }
+    },
+    "lifecycleHooks": {
+        "render": "render",
+        "onUpdate": [
+            {
+                "action": "updateUtilizedWorkContentByPv",
+                "observers": [
+                    "props.vmo.props.elb0workContentByPV.displayValues"
+                ]
+            }
+        ],
+        "onMount": "loadInputObject"
+    }
+}

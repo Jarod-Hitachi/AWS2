@@ -1,0 +1,7 @@
+{
+    "plant":"Stabilimento",
+    "emptyPlant":"Nessuno stabilimento selezionato",
+    "navigateManageWP":"Vai a Gestione pacchetto di lavoro",
+    "plantBomNoPlantSelectedMessage": "L'attività Gestione BOM stabilimento è disponibile solo quando è selezionato uno stabilimento.\nSe la posizione viene modificata in 'Nessun stabilimento selezionato', l'attività Gestione BOM stabilimento non è disponibile.\n\nAprire la pagina Gestione BOM stabilimento?",
+    "cancel": "Annulla"
+}

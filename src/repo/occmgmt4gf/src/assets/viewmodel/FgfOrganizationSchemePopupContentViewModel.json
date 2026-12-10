@@ -1,0 +1,264 @@
+{
+    "schemaVersion": "1.0.0",
+    "imports": [],
+    "actions": {
+        "changeOrganizationScheme": {
+            "actionType": "JSFunction",
+            "method": "updateValueOnCtxOrState",
+            "inputData": {
+                "path": null,
+                "value": {
+                    "configContext": {
+                        "org_uid": "{{data.eventMap['getOrganizationSchemes.selectionChangeEvent'].selectedObjects['0'].uid}}"
+                    }
+                },
+                "target": "{{subPanelContext.occContext}}"
+            },
+            "deps": "js/occmgmtUtils"
+        },
+        "exitMarkupModeIfPresent": {
+            "actionType": "JSFunction",
+            "method": "updateCtxWithShowMarkupValue",
+            "deps": "js/showMarkupService",
+            "inputData": {
+                "markupToggleState": "false"
+            }
+        },
+        "setRequestPrefAndApplyNoneScheme": {
+            "actionType": "JSFunction",
+            "method": "updateValueOnCtxOrState",
+            "inputData": {
+                "path": null,
+                "value": {
+                    "configContext": {
+                        "org_uid": "{{data.eventMap['getOrganizationSchemes.selectionChangeEvent'].selectedObjects['0'].uid}}"
+                    },
+                    "transientRequestPref": {
+                        "unsetPartitionScheme": true
+                    }
+                },
+                "target": "{{subPanelContext.occContext}}"
+            },
+            "deps": "js/occmgmtUtils"
+        },
+        "closePopupPanel": {
+            "actionType": "JSFunctionAsync",
+            "method": "close",
+            "deps": "js/popupService"
+        },
+        "getAllPartitionSchemesAction": {
+            "actionType": "dataProvider",
+            "method": "getOrganizationSchemes"
+        },
+        "getOrganizationSchemes": {
+            "actionType": "TcSoaService",
+            "serviceName": "Query-2014-11-Finder",
+            "method": "performSearch",
+            "inputData": {
+                "searchInput": {
+                    "maxToLoad": 50,
+                    "maxToReturn": 50,
+                    "providerName": "Fgf0PartitionSchemeProvider",
+                    "searchCriteria": {
+                        "uid": "{{props.subPanelContext.occContext.productContextInfo.props.awb0Product.dbValues[0]}}",
+                        "searchString": "{{data.organizationSchemefilterBox.dbValue}}"
+                    },
+                    "searchFilterFieldSortType": "Priority",
+                    "startIndex": 0
+                }
+            },
+            "outputData": {
+                "searchResults": "{{function:processOrganizationSchemesResp}}",
+                "totalFound": "totalFound"
+            },
+            "deps": "js/fgfConfigurationService"
+        },
+        "applyScheme": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action":"cacheExpandedNodesOnSchemeSwitch",
+                    "condition": "!conditions.is4GD"
+                },
+                {
+                    "action": "activateCurrentView",
+                    "condition": "conditions.isActiveViewDifferent"
+                },
+                {
+                    "action": "exitMarkupModeIfPresent",
+                    "condition": "conditions.isMarkupEnabled"
+                },
+                {
+                    "action": "changeOrganizationScheme",
+                    "condition": "conditions.isSchemeChanged"
+                },
+                {
+                    "action": "setRequestPrefAndApplyNoneScheme",
+                    "condition": "conditions.isSchemeSetAsNone"
+                },
+                {
+                    "action": "setSchemeChangeUserGesture",
+                    "condition": "!conditions.is4GD"
+                },
+                {
+                    "action": "updateTransientReqPrefWithExpandedNodes",
+                    "condition": "!conditions.is4GD"
+                },
+                {
+                    "action": "closeAllDialogs",
+                    "condition":"conditions.isAddPanelOpen"
+                },
+                {
+                    "action": "closePopupPanel"
+                }
+            ]
+        },
+        "cacheExpandedNodesOnSchemeSwitch": {
+            "actionType": "JSFunction",
+            "method": "cacheExpandedNodesOnSchemeSwitch",
+            "deps": "js/jitterfreeSchemeSwitchCache",
+            "inputData": {
+                "topNodeSruid": "{{subPanelContext.occContext.topElement.uid}}",
+                "orgSchemeBeforeSwitch": "{{subPanelContext.occContext.productContextInfo.props.fgf0PartitionScheme}}",
+                "vmc": "{{subPanelContext.occContext.vmc}}",
+                "selectedObjUid": "{{subPanelContext.occContext.pwaSelection[0].uid}}",
+                "viewKey": "{{subPanelContext.occContext.viewKey}}",
+                "openedObjectType": "{{subPanelContext.occContext.openedObjectType}}"
+
+            }
+        },
+        "updateTransientReqPrefWithExpandedNodes": {
+            "actionType": "JSFunction",
+            "method": "updateTransientReqPrefWithExpandedNodes",
+            "deps": "js/jitterfreeSchemeSwitchCache",
+            "inputData": {
+                "topNodeSruid": "{{subPanelContext.occContext.topElement.uid}}",
+                "changedOrgUid": "{{data.eventMap['getOrganizationSchemes.selectionChangeEvent'].selectedObjects['0'].uid}}",
+                "vmc": "{{subPanelContext.occContext.vmc}}",
+                "selectedObjUid": "{{subPanelContext.occContext.pwaSelection[0].uid}}",
+                "viewKey": "{{subPanelContext.occContext.viewKey}}",
+                "occContext":"{{subPanelContext.occContext}}",
+                "openedObjectType": "{{subPanelContext.occContext.openedObjectType}}"
+            }
+        },
+        "setSchemeChangeUserGesture": {
+            "actionType": "JSFunction",
+            "method": "updateValueOnCtxOrState",
+            "inputData": {
+                "path": null,
+                "value": {
+                    "transientRequestPref": {
+                        "userGesture": "PARTITION_SCHEME_CHANGE",
+                        "startFreshNavigation": true
+                    }
+                },
+                "target": "{{subPanelContext.occContext}}",
+                "mergeValueWithExistingValue": true
+            },
+            "deps": "js/occmgmtUtils"
+        },
+        "closeAllDialogs": {
+            "actionType": "JSFunction",
+            "method": "closeAllDialogs",
+            "inputData": {
+                "editContext": "CREATE_PANEL_CONTEXT"
+            },
+            "deps": "js/dialogServiceInternal"
+        },
+        "activateCurrentView": {
+            "actionType": "JSFunction",
+            "method": "updateActiveContext",
+            "inputData": {
+                "data": "{{props.subPanelContext.contextKey}}"
+            },
+            "deps": "js/aceContextStateMgmtService"
+        },
+        "selectOrganizationScheme": {
+            "actionType": "JSFunction",
+            "method": "selectOrganizationScheme",
+            "inputData": {
+                "occContext": "{{data.subPanelContext.occContext}}",
+                "dataprovider": "{{data.dataProviders.getOrganizationSchemes}}"
+            },
+            "deps": "js/fgfConfigurationService"
+        },
+        "updatePartitionSchemeName": {
+            "actionType": "JSFunction",
+            "method": "updatePartitionSchemeName",
+            "inputData": {
+                "eventData": "{{data.eventMap['getOrganizationSchemes.selectionChangeEvent'].selectedObjects['0']}}",
+                "occContext": "{{data.subPanelContext.occContext}}"
+            },
+            "deps": "js/fgfConfigurationService"
+        }
+    },
+    "functions": {
+        "processOrganizationSchemesResp": {
+            "functionName": "processOrganizationSchemesResp",
+            "parameters": [
+                "{{props.subPanelContext.occContext.supportedFeatures}}"
+            ]
+        }
+    },
+    "dataProviders": {
+        "getOrganizationSchemes": {
+            "action": "getOrganizationSchemes",
+            "response": "{{data.searchResults}}",
+            "totalFound": "{{data.totalFound}}",
+            "selectionModelMode": "single"
+        }
+    },
+    "onEvent": [
+        {
+            "eventId": "getOrganizationSchemes.selectionChangeEvent",
+            "cacheEventData": true,
+            "action": "updatePartitionSchemeName"
+        },
+        {
+            "eventId": "getOrganizationSchemes.modelObjectsUpdated",
+            "cacheEventData": true,
+            "action": "selectOrganizationScheme"
+        },
+        {
+            "eventId": "awConfigPanel.partitionSchemeChanged",
+            "cacheEventData": true,
+            "action": "applyScheme"
+        }
+    ],
+    "messages": {},
+    "data": {
+        "organizationSchemefilterBox": {
+            "displayName": "",
+            "type": "STRING",
+            "dbValue": ""
+        }
+    },
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "getAllPartitionSchemesAction"
+    },
+    "conditions": {
+        "isSchemeChanged": {
+            "expression": "data.eventMap['getOrganizationSchemes.selectionChangeEvent'].selectedObjects.length > 0 && data.eventMap['getOrganizationSchemes.selectionChangeEvent'].selectedObjects[ 0 ].uid !== 'noneObject' && data.eventMap['getOrganizationSchemes.selectionChangeEvent'].selectedObjects[ 0 ].uid !== subPanelContext.occContext.productContextInfo.props.fgf0PartitionScheme.dbValues[ 0 ]"
+        },
+        "isSchemeSetAsNone": {
+            "expression": "data.eventMap['getOrganizationSchemes.selectionChangeEvent'].selectedObjects.length > 0 && data.eventMap['getOrganizationSchemes.selectionChangeEvent'].selectedObjects[ 0 ].uid === 'noneObject' && subPanelContext.occContext.productContextInfo.props.fgf0PartitionScheme !== undefined && subPanelContext.occContext.productContextInfo.props.fgf0PartitionScheme.dbValues[ 0 ]"
+        },
+        "isActiveViewDifferent": {
+            "expression": "props.subPanelContext.contextKey !== ctx.aceActiveContext.key"
+        },
+        "isMarkupEnabled": {
+            "expression": "ctx.occmgmtContext.isMarkupEnabled"
+        },
+        "is4GD": {
+            "expression": "subPanelContext.occContext.supportedFeatures['4GStructureFeature'] === true"
+        },
+        "isAddPanelOpen": {
+            "expression": "ctx.sidenavCommandId === 'Awb0AddChildElementDeclarative'"
+        }
+    }
+}

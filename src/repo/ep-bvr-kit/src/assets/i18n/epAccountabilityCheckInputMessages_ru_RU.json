@@ -1,0 +1,8 @@
+{
+    "compareLabel": "Сравнение",
+    "refreshButton": "Обновить",
+    "cancelButton": "Отмена",
+    "refreshNotificationMsg": "To view the changes made, refresh the consumption and impact state. Note: Updating the consumption and impact state may take significant time. You can refresh the consumption and impact state later, by turning the indications off and on.",
+    "defaultPreferenceDescription" : "Easy Plan default setting",
+    "defaultPreferenceDisplayName" : "Easy Plan Default"
+}

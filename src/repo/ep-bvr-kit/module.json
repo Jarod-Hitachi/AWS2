@@ -1,0 +1,43 @@
+{
+  "name": "ep-bvr-kit",
+  "description": "",
+  "pathOffset": ".",
+  "skipAudit": true,
+  "version": "7.1.7",
+  "author": "Siemens Product Lifecycle Management Software Inc.",
+  "themeExtensions": [
+    "_epAdminUiTheme",
+    "_epBalancingAllocationIndicationTheme",
+    "_epBoeTheme",
+    "_epDragDropTheme",
+    "_epEffectivityTheme",
+    "_epInstructionsEditorTheme",
+    "epActivitiesTheme",
+    "epAssignmentIndicationTheme",
+    "epBalancingTheme",
+    "epBvrGraphicsTheme",
+    "epChangeSummaryTheme",
+    "epHighLevelPlanningTheme",
+    "epMaturityTheme",
+    "epOperationPlanningTheme",
+    "epPageTheme",
+    "epPertTheme",
+    "epPriTheme",
+    "epProductionProgramTheme",
+    "epStructureConfigTheme",
+    "epTablesTheme",
+    "epTimeStudiesTheme",
+    "epValidationUiTheme",
+    "instructionsTheme",
+    "lineLayoutTheme",
+    "pmiTheme"
+  ],
+  "copyAssets": [
+    {
+      "baseDir": "src/static",
+      "fileRegex": "**/*",
+      "destPath": "datacard",
+      "copyDirectory": true
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+    "createMappingPanelTitle": "Dodaj",
+    "unMappingCommandTitle": "Usuń",
+    "createMappingCommandTitle": "Dodaj",
+    "createMappingButtonTitle": "Dodaj",
+    "noTargetPartitionSelected": "Nie przyporządkowano \"{0}\", ponieważ nie wybrano elementu docelowego",
+    "noSourcePartitionSelected": "Nie przyporządkowano \"{0}\", ponieważ nie wybrano podziału źródłowego",
+    "createMappingFailed": "Nie dodano przyporządkowanego podziału docelowego z powodu \"{0}\"",
+    "addButtonTitle" : "Dodaj"
+}

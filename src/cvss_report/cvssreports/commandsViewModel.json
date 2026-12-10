@@ -1,0 +1,169 @@
+{
+    "commands": {
+        "cmd_generate_cvss_report": {
+            "iconId": "cmdReports",
+            "title": "{{i18n.cmd_generate_cvss_reportTitle}}",
+            "extendedTooltip": {
+                "messages": {
+                    "single": "{{i18n.cmd_generate_cvss_reportDescription}}"
+                },
+                "view": "ExtendedTooltipDefault"
+            }
+        },
+        "cmd_generate_cvss_preview": {
+            "iconId": "cmdSearchReport",
+            "title": "{{i18n.cmd_generate_cvss_previewTitle}}",
+            "extendedTooltip": {
+                "messages": {
+                    "single": "{{i18n.cmd_generate_cvss_previewDescription}}"
+                },
+                "view": "ExtendedTooltipDefault"
+            }
+        }
+    },
+    "commandHandlers": {
+        "cmd_generate_cvss_reportHandler": {
+            "id": "cmd_generate_cvss_report",
+            "action": "activatecmd_generate_cvss_report",
+            "activeWhen": true,
+            "visibleWhen": {
+                "condition": "conditions.IsConfiguratorContextSelected"
+            },
+            "enableWhen": {
+                "condition": "conditions.isNotInProcess"
+            }
+        },
+        "cmd_generate_cvss_previewHandler": {
+            "id": "cmd_generate_cvss_preview",
+            "action": "activatecmd_generate_cvss_preview",
+            "activeWhen": true,
+            "visibleWhen": {
+                "condition": "conditions.IsConfiguratorContextSelected"
+            },
+            "enableWhen": {
+                "condition": "conditions.isNotInProcess"
+            }
+        }
+    },
+    "commandPlacements": {
+        "cmd_generate_cvss_reportaw_workarea_toolbar": {
+            "id": "cmd_generate_cvss_report",
+            "priority": 901,
+            "parentGroupId": "Awp0NewGroup"
+        },
+        "cmd_generate_cvss_previewaw_workarea_toolbar": {
+            "id": "cmd_generate_cvss_preview",
+            "priority": 900,
+            "parentGroupId": "Awp0NewGroup"
+        }
+    },
+    "actions": {
+        "activatecmd_generate_cvss_report": {
+            "actionType": "TcSoaService",
+            "serviceName": "Workflow-2008-06-Workflow",
+            "method": "createInstance",
+            "inputData": {
+                "startImmediately": true,
+                "observerKey": "ObserverKey",
+                "name": "Generate CVSS Report",
+                "subject": "Workflow 1",
+                "description": "",
+                "contextData": {
+                    "processTemplate": "{{ctx.preferences.WRKFLW_CVSS_Report_default_template[0]}}",
+                    "attachmentCount": 1,
+                    "attachments": [ "{{ctx.selected.uid}}" ],
+                    "attachmentTypes": [ 1 ]
+                }
+            },
+            "actionMessages": {
+                "success": [ {
+                    "message": "workflowSuccessful"
+                } ],
+                "failure": [ {
+                    "message": "workflowFailed"
+                } ]
+            }
+        },
+        "activatecmd_generate_cvss_preview": {
+            "actionType": "TcSoaService",
+            "serviceName": "Workflow-2008-06-Workflow",
+            "method": "createInstance",
+            "inputData": {
+                "startImmediately": true,
+                "observerKey": "ObserverKey",
+                "name": "Generate CVSS Preview",
+                "subject": "Workflow 2",
+                "description": "",
+                "contextData": {
+                    "processTemplate": "{{ctx.preferences.WRKFLW_CVSS_Preview_default_template[0]}}",
+                    "attachmentCount": 1,
+                    "attachments": [ "{{ctx.selected.uid}}" ],
+                    "attachmentTypes": [ 1 ]
+                }
+            },
+            "actionMessages": {
+                "success": [ {
+                    "message": "previewSuccessful"
+                } ],
+                "failure": [ {
+                    "message": "workflowFailed"
+                } ]
+            }
+        }
+    },
+    "conditions": {
+        "objectIsSelected": {
+            "expression": "ctx.selected"
+        },
+        "IsConfiguratorContextSelected": {
+            "expression": {
+                "$source": "ctx.selected.modelType.typeHierarchyArray",
+                "$query": {
+                    "$in": [
+                        "Cfg0ProductItem"
+                    ]
+                }
+            }
+        },
+        "isNotInProcess": {
+            "expression": {
+                "$source": "ctx.selected.props.fnd0InProcess.dbValue",
+                "$query": {
+                    "$eq": false
+                }
+            }
+        }
+    },
+    "messages": {
+        "previewSuccessful": {
+            "messageType": "INFO",
+            "messageText": "CVSS Preview generated successfully on configurator context."
+        },
+        "workflowSuccessful": {
+            "messageType": "INFO",
+            "messageText": "CVSS Workflow started successfully on configurator context."
+        },
+        "workflowFailed": {
+            "messageType": "ERROR",
+            "messageText": "An error occurred when starting the CVSS workflow on configurator context."
+        }
+    },
+    "preferences": [
+        "WRKFLW_CVSS_Report_default_template",
+        "WRKFLW_CVSS_Preview_default_template"
+    ],
+    "i18n": {
+        "cmd_generate_cvss_reportTitle": [
+            "cvssreportsMessages"
+        ],
+        "cmd_generate_cvss_reportDescription": [
+            "cvssreportsMessages"
+        ],
+        "cmd_generate_cvss_previewTitle": [
+            "cvssreportsMessages"
+        ],
+        "cmd_generate_cvss_previewDescription": [
+            "cvssreportsMessages"
+        ]
+    }
+}

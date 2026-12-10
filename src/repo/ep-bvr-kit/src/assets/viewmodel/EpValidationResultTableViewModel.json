@@ -1,0 +1,251 @@
+{
+    "schemaVersion": "1.0.0",
+    "ports": {
+        "EpValidationResultTable_inputObject": {
+            "onChangeAction": "setInputObject",
+            "syncObject": {}
+        },
+        "EpValidationResultTable_selectedObjects": {
+            "onChangeAction": "setSelection",
+            "syncObject": {}
+        }
+    },
+    "messages": {
+        "filterPanelMessage": {
+            "messageType": "INFO",
+            "messageText": "{{i18n.filterPanelMessage}}"
+        }
+    },
+    "data": {
+        "columns": [{
+            "name": "{{i18n.validationResultBomlineColumn}}",
+            "cellRenderer": false,
+            "minWidth": 200
+        },{
+            "name": "{{i18n.validationResultSummaryColumn}}",
+            "cellRenderer": true,
+            "minWidth": 200
+        }
+    ],
+        "inputObject": "{{ports.EpValidationMessage_inputObject.syncObject[0]}}",
+        "name": {
+            "displayName": "{{i18n.resultTableTitle}}",
+            "type": "STRING",
+            "isRequired": "false",
+            "isEditable": "true",
+            "dbValue": "Test_Value",
+            "dispValue": "string2"
+        },
+        "filterChips": [
+            {
+                "iconId": "indicatorError16",
+                "chipType": "SELECTION",
+                "labelDisplayName": "{{i18n.error}}",
+                "selected": false
+            },
+            {
+                "iconId": "indicatorWarning16",
+                "chipType": "SELECTION",
+                "labelDisplayName": "{{i18n.warning}}",
+                "selected": false
+            },
+            {
+                "iconId": "indicatorInformationSuccess16",
+                "chipType": "SELECTION",
+                "labelDisplayName": "{{i18n.pass}}",
+                "selected": false
+            }
+        ],
+        "activeFilterArray":["Fail"],
+        "clearLink": {
+            "displayName": "{{i18n.clear}}",
+            "type": "STRING"
+        },
+        "messages": {
+            "noFilteredDataMessage": [{
+                "text": "{{i18n.noFilteredDataMessage}}"
+            }]
+        }
+    },
+    "dataProviders": {
+        "epValidationResultDataProvider": {
+            "action": "loadDataForTree",
+            "response": "{{data.rowsObjects}}",
+            "totalFound": "{{data.totalRows}}",
+            "selectionModelMode": "single"
+        },
+        "validationFilterDataProvider": {
+            "type": "Static",
+            "response": "{{data.filterChips}}",
+            "selectionModelMode": "none"
+        }
+    },
+    "columnProviders": {
+        "epValidationResultColumnProvider": {}
+    },
+    "actions": {
+        "setInputObject": {
+            "actionType": "JSFunction",
+            "method": "setInputObject",
+            "inputData": {
+                "objectsSelected": "{{ports.EpValidationResultTable_inputObject.syncObject}}"
+            },
+            "outputData": {
+                "inputObject": ""
+            },
+            "deps": "js/epValidationTableService"
+        },
+        "setSelection": {
+            "actionType": "JSFunction",
+            "method": "setSelection",
+            "inputData": {
+                "dataProvider": "{{data.dataProviders.epValidationResultDataProvider}}",
+                "objectsToSelect": "{{ports.EpValidationResultTable_selectedObjects.syncObject}}"
+            },
+            "deps": "js/mfeSyncUtils"
+        },
+        "updateSelectionPort": {
+            "actionType": "Sync",
+            "inputData": {
+                "port": "EpValidationResultTable_selectedObjects",
+                "syncObject": "{{parameters.eventData.selectedObjects}}"
+            }
+        },
+        "loadDataForTree": {
+            "actionType": "JSFunction",
+            "method": "getColumnsData",
+            "inputData": {
+                "dataProvider": "{{data.dataProviders.epValidationResultDataProvider}}",
+                "columns": "{{data.columns}}",
+                "activeFilters":"{{data.activeFilterArray}}"
+            },
+            "outputData": {
+                "rowsObjects": "filteredRowsObjects",
+                "totalRows": "totalRows"
+            },
+            "deps": "js/epValidationTableService"
+        },
+        "setActiveValueForFilter": {
+            "actionType": "JSFunction",
+            "method": "setActiveValueForFilter",
+            "inputData": {
+                "chipSelected": "{{parameters.chip}}",
+                "activeFilterArray":"{{data.activeFilterArray}}"
+            },
+            "outputData": {
+                "activeFilterArray": ""
+            },
+            "deps": "js/epValidationTableService"
+        },
+        "filterAction": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "setActiveValueForFilter"
+                },
+                {
+                    "action": "loadDataForTree"
+                },
+                {
+                    "action": "clientTableRefresh"
+                }
+            ]
+        },
+        "clientTableRefresh": {
+            "actionType": "JSFunction",
+            "method": "reloadTable",
+            "inputData": {
+                "tableId": "EpValidationResultTable"
+            },
+            "deps": "js/mfeTableService"
+        },
+        "clearAllFilterAction": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "value": []
+            },
+            "outputData": {
+                "activeFilterArray": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "selectErrorAsDefaultFilter": {
+            "actionType": "JSFunction",
+            "method": "getValueInViewModel",
+            "inputData": {
+                "value": true
+            },
+            "outputData": {
+                "filterChips[0].selected": ""
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "clearFilterSelection": {
+            "actionType": "JSFunction",
+            "method": "clearFilterSelection",
+            "inputData": {
+                "filterChips": "{{data.filterChips}}"
+            },
+            "outputData": {
+                "filterChips": ""
+            },
+            "deps": "js/epValidationTableService"
+        },
+        "clearAllFilterAndLoadTreeAction": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "clearAllFilterAction"
+                },
+                {
+                    "action": "loadDataForTree"
+                },
+                {
+                    "action": "clientTableRefresh"
+                },
+                {
+                    "action": "clearFilterSelection"
+                }
+            ]
+        }
+    },
+    "onEvent": [ {
+            "eventId": "epValidationResultDataProvider.selectionChangeEvent",
+            "action": "updateSelectionPort",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        }
+    ],
+    "grids": {
+        "EpValidationResultTable": {
+            "dataProvider": "epValidationResultDataProvider",
+            "columnProvider": "epValidationResultColumnProvider",
+            "addIconColumn": false,
+            "gridOptions": {
+                "enablePinning": true,
+                "enableSorting": false
+            }
+        }
+    },
+    "conditions": {
+        "noFilteredData": {
+            "expression": "data.totalRows === 0"
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "selectErrorAsDefaultFilter"
+    },
+    "i18n": {
+        "validationResultBomlineColumn": [ "epValidationMessages" ],
+        "validationResultSummaryColumn": [ "epValidationMessages" ],
+        "resultTableTitle": [ "epValidationMessages" ],
+        "filterPanelMessage": [ "epValidationMessages" ],
+        "clear": [ "epValidationMessages" ],
+        "noFilteredDataMessage": [ "epValidationMessages" ],
+        "error": [ "epValidationMessages" ],
+        "warning": [ "epValidationMessages" ],
+        "pass": [ "epValidationMessages" ]
+    }
+}

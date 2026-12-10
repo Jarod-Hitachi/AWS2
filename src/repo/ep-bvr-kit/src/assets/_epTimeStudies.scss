@@ -1,0 +1,47 @@
+// @<COPYRIGHT>@
+// ==================================================
+// Copyright 2024.
+// Siemens Product Lifecycle Management Software Inc.
+// All Rights Reserved.
+// ==================================================
+// @<COPYRIGHT>@
+
+.aw-epTimeStudy-utilization {
+    height: rem-calc(234);
+    min-height: rem-calc(234);
+
+    .aw-epBalancing-processResourceTileListPanel {
+        overflow-y: auto;
+    }
+
+    .aw-epBalancing-processResourceTileList {
+        min-height: rem-calc(133);
+        height: fit-content;
+    }
+}
+
+.aw-epTimeStudy-activities {
+    min-height: calc(100% - 250px);
+    max-height: calc(100% - 250px);
+}
+
+.aw-epTimeStudy-dashboardPanel {
+    margin-bottom: 0;
+    padding-left: 0;
+
+    .aw-epBalancing-dashboardProductVariants {
+        margin-left: $margin_normal;
+
+        .sw-property-name {
+            margin-top: $margin_small;
+        }
+    }
+}
+
+.aw-epTimeStudy-headerSubTitle {
+    margin-top: $margin_small;
+}
+
+.aw-epTimeStudy-headerDone {
+    margin-left: $margin_large;
+}

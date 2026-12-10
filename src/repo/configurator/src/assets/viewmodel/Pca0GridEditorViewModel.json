@@ -1,0 +1,653 @@
+{
+    "schemaVersion": "1.0.0",
+    "imports": [
+        "js/aw-splm-table.directive",
+        "js/aw-toolbar.directive"
+    ],
+    "data": {
+        "gridSelectionState": {
+            "initialValues": {
+                "selectionInfo": {},
+                "isFreeFormOptionValueSelected": false
+            },
+            "meta": {
+                "selectionInfo": {
+                    "type": "OBJECT",
+                    "field": "true"
+                },
+                "isFreeFormOptionValueSelected": {
+                    "type": "BOOLEAN",
+                    "field": "true"
+                }
+            }
+        }
+    },
+    "actions": {
+        "loadConstraintsColumns": {
+            "actionType": "JSFunction",
+            "method": "loadConstraintsColumns",
+            "inputData": {
+                "variabilityData": "{{props.variabilityData}}",
+                "gridData": "{{props.topGridProps}}",
+                "gridDataProvider": "{{data.dataProviders.topGridTreeDataProvider}}",
+                "vmGridSelectionState": "{{data.atomicDataRef.gridSelectionState}}",
+                "gridEditorMode": "{{props.gridEditorMode}}"
+            },
+            "outputData": {
+                "dataProviders.topGridTreeDataProvider.columnConfig": ""
+            },
+            "events": {
+                "success": [ {
+                    "name": "Pca0ConstraintsGrid.refreshDataAndLoadPropertyColumns"
+                } ]
+            },
+            "deps": "js/pca0ConstraintsDisplayService"
+        },
+        "loadDataProviderForTopGrid": {
+            "actionType": "JSFunction",
+            "method": "loadGridDataProvider",
+            "inputData": {
+                "treeLoadInput": "{{data.treeLoadInput.parentNode}}",
+                "gridDataProvider": "{{data.dataProviders.topGridTreeDataProvider}}",
+                "variabilityData": "{{props.variabilityData}}",
+                "gridProps": "{{props.topGridProps}}",
+                "columnProvider": "{{data.columnProviders.treeColumnProvider}}",
+                "isTopGrid": true,
+                "gridEditorMode": "{{props.gridEditorMode}}"
+            },
+            "outputData": {
+                "topGridTreeLoadResult": ""
+            },
+            "deps": "js/pca0ConstraintsDisplayService"
+        },
+        "refreshDataAndLoadPropertyColumns": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "refreshTreeData"
+                },
+                {
+                    "action": "loadPropertyColumns",
+                    "condition": "props.loadPropertyColumns"
+                },
+                {
+                    "action": "refreshTopGridHeader"
+                }
+            ]
+        },
+        "refreshTreeData": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [ {
+                    "name": "topConstraintsGrid.plTable.reload"
+                } ]
+            }
+        },
+        "loadPropertyColumns": {
+            "actionType": "TcSoaService",
+            "serviceName": "Internal-AWS2-2023-06-DataManagement",
+            "method": "getTableViewModelProperties2",
+            "inputData": {
+                "input": {
+                    "objectUids": "{{function:getObjectUids}}",
+                    "columnConfigInput": {
+                        "clientName": "AWClient",
+                        "hostingClientName": "",
+                        "clientScopeURI": "Pca0ConstraintsAdditionalColumns",
+                        "operationType": "Union",
+                        "columnsToExclude": []
+                    },
+                    "requestPreference": {
+                        "typesToInclude": []
+                    }
+                }
+            },
+            "outputData": {
+                "dataProviders.topGridTreeDataProvider.columnConfig": "{{function:updateColumnConfig}}"
+            },
+            "events": {
+                "success": [ {
+                    "name": "Pca0ConstraintsGridEditor.refreshTopHeader"
+                } ]
+            },
+            "deps": "js/pca0ConstraintsDisplayService"
+        },
+        "refreshTopGridHeader": {
+            "actionType": "Event",
+            "method": "Event",
+            "inputData": {
+                "events": [ {
+                    "name": "Pca0ConstraintsGridEditor.refreshTopHeader"
+                } ]
+            }
+        },
+        "updateTopTableSummaryAndHeight": {
+            "actionType": "batchJob",
+            "steps": [ {
+                    "action": "updateNodeSummary"
+                },
+                {
+                    "action": "updateTopAndBottomTableHeight"
+                }
+            ]
+        },
+        "updateNodeSummary": {
+            "actionType": "JSFunction",
+            "method": "updateNodeSummary",
+            "inputData": {
+                "viewModelTreeNode": "{{parameters.eventData}}",
+                "treeDataProvider": "{{data.dataProviders.topGridTreeDataProvider}}",
+                "gridData": "{{props.topGridProps}}",
+                "gridEditorMode": "{{props.gridEditorMode}}"
+            },
+            "deps": "js/pca0ConstraintsDisplayService"
+        },
+        "updateTopAndBottomTableHeight": {
+            "actionType": "JSFunction",
+            "method": "updateTopAndBottomTableHeight",
+            "inputData": {
+                "viewModelTreeNode": "{{parameters.eventData}}",
+                "isTopGrid": true,
+                "variabilityProps": "{{props.variabilityData}}"
+            },
+            "deps": "js/pca0ConstraintsDisplayService"
+        },
+        "updateTopTableSummary": {
+            "actionType": "JSFunction",
+            "method": "updateAllNodesSummary",
+            "inputData": {
+                "treeDataProvider": "{{data.dataProviders.topGridTreeDataProvider}}",
+                "selectionMap": "{{props.topGridProps.value.businessObjectToSelectionMap}}",
+                "viewModelObjectMap": "{{props.topGridProps.viewModelObjectMap}}"
+            },
+            "deps": "js/pca0CommonUtils"
+        },
+        "updateColWidth": {
+            "actionType": "JSFunction",
+            "method": "updateColumnWidth",
+            "inputData": {
+                "eventData": "{{parameters.eventData.newColumnWidth}}",
+                "treeDataProviders": "{{data.dataProviders.topGridTreeDataProvider}}",
+                "variabilityData": "{{props.variabilityData}}"
+            },
+            "outputData": {
+                "dataProviders.topGridTreeDataProvider.columnConfig": "columnConfig"
+            },
+            "events": {
+                "success": [ {
+                    "name": "Pca0ConstraintsGridEditor.refreshTopHeader"
+                } ]
+            },
+            "deps": "js/pca0ConstraintsGridService"
+        },
+        "addVariabilityToConstraintTree": {
+            "actionType": "JSFunction",
+            "method": "addVariabilityToConstraintTree",
+            "inputData": {
+                "eventData": "{{parameters.eventData}}",
+                "targetDataProvider": "{{data.dataProviders.topGridTreeDataProvider}}",
+                "gridData": "{{props.topGridProps}}",
+                "variabilityProps": "{{props.variabilityData}}"
+            },
+            "deps": "js/pca0AddVariabilityService"
+        },
+        "addRangeExpressionToConstraintTree": {
+            "actionType": "JSFunction",
+            "method": "addRangeExpressionToConstraintTree",
+            "inputData": {
+                "eventData": "{{parameters.eventData}}",
+                "targetDataProvider": "{{data.dataProviders.topGridTreeDataProvider}}",
+                "gridData": "{{props.topGridProps}}",
+                "variabilityProps": "{{props.variabilityData}}"
+            },
+            "deps": "js/pca0AddVariabilityService"
+        },
+        "initializeAddVariabilityDialogData": {
+            "actionType": "JSFunction",
+            "method": "initializeAddVariabilityDialogData",
+            "inputData": {
+                "eventData": "{{parameters.eventData}}",
+                "dataProvider": "{{data.dataProviders.topGridTreeDataProvider}}",
+                "gridData": "{{props.topGridProps.value}}",
+                "gridEditorMode": "{{props.gridEditorMode}}"
+            },
+            "deps": "js/pca0ConstraintsGridService"
+        },
+        "updateConstraintPropertiesInformation": {
+            "actionType": "JSFunction",
+            "method": "updateConstraintPropertiesInformation",
+            "inputData": {
+                "propertiesInfo": "{{parameters.eventData}}",
+                "treeDataProvider": "{{data.dataProviders.topGridTreeDataProvider}}",
+                "variabilityData": "{{props.variabilityData}}",
+                "gridSettingsData": "{{props.gridSettingsData}}"
+            },
+            "events": {
+                "success": [ {
+                    "name": "Pca0ConstraintsGridEditor.refreshTopHeader"
+                } ]
+            },
+            "deps": "js/pca0ConstraintsGridService"
+        },
+        "updateDirtyVMOs": {
+            "actionType": "JSFunction",
+            "method": "updateDirtyVMOs",
+            "inputData": {
+                "treeDataProvider": "{{data.dataProviders.topGridTreeDataProvider}}",
+                "selectionMap": "{{props.topGridProps.value.businessObjectToSelectionMap}}",
+                "eventData": "{{parameters.eventData.unsavedColumns}}"
+            },
+            "deps": "js/pca0CommonUtils"
+        },
+        "addSplitColumnToGrid": {
+            "actionType": "JSFunction",
+            "method": "addSplitColumnToGrid",
+            "inputData": {
+                "splitColumnUID": "{{parameters.eventData.splitColumnUID}}",
+                "treeDataProvider": "{{data.dataProviders.topGridTreeDataProvider}}",
+                "gridData": "{{props.topGridProps}}",
+                "variabilityData": "{{props.variabilityData}}",
+                "vmGridSelectionState": "{{data.atomicDataRef.gridSelectionState}}"
+            },
+            "outputData": {
+                "dataProviders.topGridTreeDataProvider.columnConfig": "treeColumnConfig"
+            },
+            "events": {
+                "success": [ {
+                        "name": "Pca0ConstraintsGridEditor.refreshTopHeader"
+                    },
+                    {
+                        "name": "Pca0ConstraintsHeader.colorifyHeaderCells"
+                    },
+                    {
+                        "name": "Pca0ConstraintsGridEditor.updateTopTableSummary"
+                    }
+                ]
+            },
+            "deps": "js/pca0ConstraintsDisplayService"
+        },
+        "addNewConstraintToGrid": {
+            "actionType": "JSFunction",
+            "method": "addNewConstraintToGrid",
+            "inputData": {
+                "constraint": "{{parameters.eventData.constraint}}",
+                "treeDataProvider": "{{data.dataProviders.topGridTreeDataProvider}}",
+                "variabilityData": "{{props.variabilityData}}",
+                "gridData": "{{props.topGridProps}}",
+                "vmGridSelectionState": "{{data.atomicDataRef.gridSelectionState}}",
+                "gridEditorMode": "{{props.gridEditorMode}}"
+            },
+            "outputData": {
+                "dataProviders.topGridTreeDataProvider.columnConfig": "treeColumnConfig"
+            },
+            "events": {
+                "success": [ {
+                        "name": "Pca0ConstraintsGridEditor.refreshTopHeader"
+                    },
+                    {
+                        "name": "Pca0ConstraintsHeader.colorifyHeaderCells"
+                    },
+                    {
+                        "name": "Pca0ConstraintsGridEditor.newConstraintAddedToGrid",
+                        "eventData": {
+                            "gridID": "topConstraintsGrid"
+                        }
+                    }
+                ]
+            },
+            "deps": "js/pca0ConstraintsDisplayService"
+        },
+        "colorifyHeaderCells": {
+            "actionType": "JSFunction",
+            "method": "colorifyHeaderCells",
+            "inputData": {
+                "variabilityProps": "{{props.variabilityData}}"
+            },
+            "deps": "js/pca0ConstraintsHeaderService"
+        },
+        "removeSplitColumns": {
+            "actionType": "JSFunction",
+            "method": "removeSplitColumns",
+            "inputData": {
+                "treeDataProvider": "{{data.dataProviders.topGridTreeDataProvider}}",
+                "splitColumnsToRemove": "{{parameters.eventData.splitColumnsToRemove}}",
+                "gridData": "{{props.topGridProps}}"
+            },
+            "outputData": {
+                "dataProviders.topGridTreeDataProvider.columnConfig": "treeColumnConfig"
+            },
+            "events": {
+                "success": [ {
+                    "name": "Pca0ConstraintsGridEditor.refreshTopHeader"
+                } ]
+            },
+            "deps": "js/pca0ConstraintsGridService"
+        },
+        "revertDataProviderToBackupContent": {
+            "actionType": "JSFunction",
+            "method": "setPropertiesToValue",
+            "inputData": {
+                "treeDataProvider": "{{data.dataProviders.topGridTreeDataProvider}}",
+                "reset": true,
+                "needToUpdateSummary": false,
+                "variabilityData": "{{props.topGridProps.value.businessObjectToSelectionMap}}",
+                "viewModelObjectMap": "{{props.topGridProps.viewModelObjectMap}}",
+                "gridEditorMode": "{{props.gridEditorMode}}",
+                "skipDataProviderUpdate": true
+            },
+            "events": {
+                "success": [ {
+                    "name": "Pca0ConstraintsGridEditor.revertDataProviderToBackupContentComplete",
+                    "eventData": {
+                        "gridID": "topConstraintsGrid"
+                    }
+                } ]
+            },
+            "deps": "js/pca0GridAuthoringService"
+        },
+        "markEmptyColumns": {
+            "actionType": "JSFunction",
+            "method": "markEmptyColumns",
+            "inputData": {
+                "treeDataProvider": "{{data.dataProviders.topGridTreeDataProvider}}",
+                "topGridSelectionMap": "{{props.topGridProps.value.businessObjectToSelectionMap}}",
+                "bottomGridSelectionMap": "{{parameters.eventData.bottomGridSelectionMap}}"
+            },
+            "outputData": {
+                "dataProviders.topGridTreeDataProvider.columnConfig": "treeColumnConfig"
+            },
+            "events": {
+                "success": [ {
+                    "name": "Pca0ConstraintsGridEditor.refreshTopHeader"
+                } ]
+            },
+            "deps": "js/pca0ConstraintsGridService"
+        },
+        "clearColumnSelections": {
+            "actionType": "JSFunction",
+            "method": "clearColumnSelections",
+            "inputData": {
+                "variabilityProps": "{{props.variabilityData}}",
+                "gridSettings": "{{props.gridSettingsData}}",
+                "treeDataProvider": "{{data.dataProviders.topGridTreeDataProvider}}",
+                "gridData": "{{props.topGridProps}}",
+                "eventData": "{{parameters.eventData}}",
+                "gridEditorMode": "{{props.gridEditorMode}}"
+            },
+            "deps": "js/pca0ConstraintsGridService"
+        },
+        "pasteSelectionsOnColumn": {
+            "actionType": "JSFunction",
+            "method": "pasteSelectionsOnColumn",
+            "inputData": {
+                "variabilityProps": "{{props.variabilityData}}",
+                "gridSettings": "{{props.gridSettingsData}}",
+                "treeDataProvider": "{{data.dataProviders.topGridTreeDataProvider}}",
+                "gridData": "{{props.topGridProps}}",
+                "eventData": "{{parameters.eventData}}",
+                "gridEditorMode": "{{props.gridEditorMode}}"
+            },
+            "deps": "js/pca0ConstraintsGridService"
+        },
+        "handleColumnArrange": {
+            "actionType": "JSFunction",
+            "method": "handleColumnArrange",
+            "inputData": {
+                "gridDataProvider": "{{data.dataProviders.topGridTreeDataProvider}}",
+                "eventData": "{{parameters.eventData}}"
+            },
+            "outputData": {
+                "dataProviders.topGridTreeDataProvider.columnConfig": "result.columnConfig"
+            },
+            "deps": "js/pca0ConstraintsDisplayService"
+        },
+        "updateGridHeaderOrientationAndSize": {
+            "actionType": "JSFunction",
+            "method": "updateGridHeaderOrientationAndSize",
+            "inputData": {
+                "treeDataProvider": "{{data.dataProviders.topGridTreeDataProvider.columnConfig}}",
+                "gridOptions": "{{data.grids.topConstraintsGrid.gridOptions}}",
+                "useVerticalColumnHeader": "{{props.gridSettingsData.value.useVerticalColumnHeader}}",
+                "gridEditorMode": "{{props.gridEditorMode}}",
+                "gridId": "topConstraintsGrid"
+            },
+            "outputData": {
+                "dataProviders.topGridTreeDataProvider.columnConfig": ""
+            },
+            "deps": "js/pca0ConfiguratorExplorerCommonUtils"
+        },
+        "initGridOptions": {
+            "actionType": "JSFunction",
+            "method": "initializeEnableHeaderResizingOnGrid",
+            "inputData": {
+                "gridId": "topConstraintsGrid",
+                "gridOptions": "{{data.grids.topConstraintsGrid.gridOptions}}",
+                "useVerticalColumnHeader": "{{props.gridSettingsData.value.useVerticalColumnHeader}}"
+            },
+            "deps": "js/pca0ConfiguratorExplorerCommonUtils"
+        }
+    },
+    "dataProviders": {
+        "topGridTreeDataProvider": {
+            "action": "loadDataProviderForTopGrid",
+            "initializeAction": "loadDataProviderForTopGrid",
+            "columnMenuCommandsAnchor": "aw_top_constraintsGridEditor_splmTable_columnMenu",
+            "commandsAnchor": "aw_topGridEditor_splmTable_commandsMenu",
+            "gridId": "topConstraintsGrid",
+            "inputData": {
+                "accessMode": "tree",
+                "topNodeUid": "variabilityTreeData"
+            },
+            "treeLoadResult": "{{data.topGridTreeLoadResult}}"
+        }
+    },
+    "columnProviders": {
+        "treeColumnProvider": {
+            "columns": "{{data.columns}}"
+        }
+    },
+    "grids": {
+        "topConstraintsGrid": {
+            "dataProvider": "topGridTreeDataProvider",
+            "columnProvider": "treeColumnProvider",
+            "addIconColumn": false,
+            "gridOptions": {
+                "headerHeight": "{{props.gridSettingsData.value.useVerticalColumnHeader ? 100 : ( props.gridEditorMode !== 'Cfg0AbsMatrixRule' && 40 )}}",
+                "enableSorting": false,
+                "enableExpansionStateCaching": false,
+                "isFilteringEnabled": true,
+                "enableCellHeaderSelection": true,
+                "enableColumnSelection": true
+            }
+        }
+    },
+    "lifecycleHooks": {
+        "onMount": "initGridOptions",
+        "onUpdate": [ {
+            "action": "refreshTreeData",
+            "observers": [
+                "props.topGridProps.value.expandAll"
+            ]
+        } ]
+    },
+    "conditions": {
+        "isVariabilityDataLoaded": {
+            "expression": "props.variabilityData.soaResponse !== undefined"
+        }
+    },
+    "functions": {
+        "getObjectUids": {
+            "functionName": "getObjectUidsToLoadTreeProps",
+            "parameters": [
+                "{{props.topGridProps.value.viewModelObjectMap}}"
+            ]
+        },
+        "updateColumnConfig": {
+            "functionName": "updateColumnConfig",
+            "parameters": [
+                "{{data.dataProviders.topGridTreeDataProvider}}",
+                "{{data.atomicDataRef.gridSelectionState}}"
+            ]
+        }
+    },
+    "onEvent": [ {
+            "eventId": "Pca0ConstraintsGrid.reloadColumns",
+            "action": "loadConstraintsColumns"
+        },
+        {
+            "eventId": "Pca0ConstraintsGrid.reloadData",
+            "action": "refreshTreeData"
+        },
+        {
+            "eventId": "Pca0ConstraintsGrid.refreshDataAndLoadPropertyColumns",
+            "action": "refreshDataAndLoadPropertyColumns"
+        },
+        {
+            "eventId": "topConstraintsGrid.plTable.toggleTreeNode",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            },
+            "action": "updateTopTableSummaryAndHeight"
+        },
+        {
+            "eventId": "Pca0ConstraintsGrid.updateColumnWidth",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            },
+            "action": "updateColWidth"
+        },
+        {
+            "eventId": "Pca0Constraints.addVariabilityToConstraintTree",
+            "action": "addVariabilityToConstraintTree",
+            "criteria": {
+                "isTopGrid": true
+            },
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "columnArrange",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            },
+            "action": "handleColumnArrange",
+            "criteria": {
+                "name": "topConstraintsGrid"
+            }
+        },
+        {
+            "eventId": "Pca0AddRangeFeaturePanel.addRangeExpressionToConstraintTree",
+            "action": "addRangeExpressionToConstraintTree",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            },
+            "criteria": {
+                "isTopGrid": true
+            }
+        },
+        {
+            "eventId": "editHandlerStateChange",
+            "action": "updateConstraintPropertiesInformation",
+            "criteria": {
+                "state": "saved",
+                "dataSource.context": "INFO_PANEL_CONTEXT"
+            },
+            "inputArgs": {
+                "eventData": "{{eventData.dataSource.atomicData}}"
+            }
+        },
+        {
+            "eventId": "Pca0ConstraintsGrid.updateDirtyVMOs",
+            "action": "updateDirtyVMOs",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "Pca0ConstraintsGrid.addSplitColumnToGrid",
+            "action": "addSplitColumnToGrid",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "Pca0ConstraintsGrid.addNewConstraintToGrid",
+            "action": "addNewConstraintToGrid",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "Pca0ConstraintsHeader.colorifyHeaderCells",
+            "action": "colorifyHeaderCells"
+        },
+        {
+            "eventId": "Pca0ConstraintsGrid.removeSplitColumns",
+            "action": "removeSplitColumns",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "Pca0ConstraintsGrid.revertTopGridToBackupContent",
+            "action": "revertDataProviderToBackupContent"
+        },
+        {
+            "eventId": "Pca0ConstraintsGrid.markEmptyColumns",
+            "action": "markEmptyColumns",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "Pca0ConstraintsGrid.performClearActionInTopGrid",
+            "action": "clearColumnSelections",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "Pca0ConstraintsGrid.performPasteActionInTopGrid",
+            "action": "pasteSelectionsOnColumn",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "Pca0Constraints.initializeAddVariabilityDialogData",
+            "action": "initializeAddVariabilityDialogData",
+            "inputArgs": {
+                "eventData": "{{eventData}}"
+            }
+        },
+        {
+            "eventId": "Pca0ConstraintsGridEditor.updateTopTableSummary",
+            "action": "updateTopTableSummary"
+        },
+        {
+            "eventId": "Pca0ConstraintsGrid.updateHeaderOrientation",
+            "action": "updateGridHeaderOrientationAndSize"
+        }
+    ],
+    "props": {
+        "top-grid-props": {
+            "type": "object"
+        },
+        "variability-data": {
+            "type": "Object"
+        },
+        "grid-settings-data": {
+            "type": "Object"
+        },
+        "parent-data": {
+            "type": "Object"
+        },
+        "load-property-columns": {
+            "type": "Boolean"
+        },
+        "grid-editor-mode": {
+            "type": "String"
+        }
+    }
+}

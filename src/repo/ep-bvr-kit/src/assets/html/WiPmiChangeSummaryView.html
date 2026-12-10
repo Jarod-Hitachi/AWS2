@@ -1,0 +1,10 @@
+<mfe-loading-message exist-when="conditions.isLoading"></mfe-loading-message>
+<aw-panel exist-when="!conditions.isLoading">
+    <aw-panel-body>
+        <aw-splm-table gridid="pmiChangeSummaryTable"></aw-splm-table>
+    </aw-panel-body>
+    <aw-panel-footer>
+        <aw-button class='small' button-type='base' action="closePmiChangeSummaryPopup">{{i18n.cancel}}</aw-button>
+        <aw-button class='small' action="updatePmi">{{i18n.update}}</aw-button>
+    </aw-panel-footer>
+</aw-panel>

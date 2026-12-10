@@ -1,0 +1,359 @@
+{
+    "schemaVersion": "1.0.0",
+    "props": {
+        "sub-panel-context": {
+            "type": "object"
+        },
+        "station": {
+            "type": "object"
+        },
+        "process-resource": {
+            "type": "object"
+        },
+        "operation": {
+            "type": "object"
+        },
+        "selection": {
+            "type": "object"
+        },
+        "hide-pri":{
+            "type": "object"
+        }
+
+    },
+    "actions": {
+        "updateSelectedOperation": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "resetSelectedOperation",
+                    "condition": "props.operation.length === 0 || props.operation.length > 1"
+                },
+                {
+                    "action": "setSelectedOperation",
+                    "condition": "props.operation.length === 1"
+                }
+            ]
+        },
+        "setSelectedOperation": {
+            "actionType": "JSFunction",
+            "method": "setSelectedOperation",
+            "inputData": {
+                "selectedOperationField": "{{fields.selectedOperation}}",
+                "operationSequenceData": "{{data.operationSequenceData}}",
+                "selectedOperation": "{{props.operation}}"
+            },
+            "deps": "js/epPriService"
+        },
+        "resetSelectedOperation": {
+            "actionType": "JSFunction",
+            "method": "resetSelectedOperation",
+            "inputData": {
+                "selectedOperationField": "{{fields.selectedOperation}}"
+            },
+            "deps": "js/epPriService"
+        },
+        "saveInputToData": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "prepareListOfProcessResources"
+                },
+                {
+                    "action": "updateArrowDataToDefault"
+                },
+                {
+                    "action": "prepareOperationsSequenceContainers"
+                },
+                {
+                    "action": "updateCommandContext"
+                },
+                {
+                    "action": "clearCommandContext",
+                    "condition": "!props.station"
+                }
+            ]
+        },
+        "prepareListOfProcessResources": {
+            "actionType": "JSFunction",
+            "method": "prepareListOfProcessResources",
+            "inputData": {
+                "station": "{{props.station}}",
+                "pr": "{{props.processResource}}"
+            },
+            "outputData": {
+                "processResources": ""
+            },
+            "deps": "js/epBalancingService"
+        },
+        "updateCommandContext": {
+            "actionType": "JSFunction",
+            "method": "setCommandContext",
+            "inputData": {
+                "tabModel": "{{subPanelContext}}",
+                "commandContext": {
+                    "contextObject": "{{props.station}}",
+                    "arrowIndications": {}
+                }
+            },
+            "deps": "js/mfeContentPanelUtil"
+        },
+        "clearCommandContext": {
+            "actionType": "JSFunction",
+            "method": "setCommandContext",
+            "inputData": {
+                "tabModel": "{{subPanelContext}}",
+                "commandContext": {
+                    "contextObject": ""
+                }
+            },
+            "deps": "js/mfeContentPanelUtil"
+        },
+        "render": {
+            "method": "epPriRender",
+            "deps": "js/epPriService",
+            "options": {
+                "elementRefList": [
+                    "root"
+                ]
+            }
+        },
+        "initialize": {
+            "actionType": "JSFunction",
+            "method": "initialize",
+            "inputData": {
+                "elementRefList": "{{parameters.elementRefList}}"
+            },
+            "deps": "js/epPriService"
+        },
+        "handleInit": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "initialize"
+                },
+                {
+                    "action": "saveInputToData"
+                }
+            ]
+        },
+
+        "updateArrowDataToDefault": {
+            "actionType": "JSFunction",
+            "method": "mergeValueInAtomicData",
+            "inputData": {
+                "targetAtomicData": "{{fields.arrowData}}",
+                "updatedValues": {
+                    "inportItem": "",
+                    "outportItem": "",
+                    "showUpdateMessage": false,
+                    "arrowIndications": {
+                        "selected": "",
+                        "hovered": ""
+                    }
+                }
+            },
+            "deps": "js/mfeViewModelUtils"
+        },
+        "destroy": {
+            "actionType": "JSFunction",
+            "method": "destroy",
+            "deps": "js/epPriService"
+        },
+        "prepareOperationsSequenceContainers": {
+            "actionType": "JSFunction",
+            "method": "prepareOperationsSequenceContainers",
+            "inputData": {
+                "line": "{{ctx.ep.scopeObject}}",
+                "station": "{{props.station}}",
+                "processResources": "{{data.processResources}}",
+                "selectedProcessResource": "{{props.processResource.uid}}"
+            },
+            "outputData": {
+                "operationSequenceData": ""
+            },
+            "deps": "js/epPriService"
+        },
+        "handleSaveEvent": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "saveInputToData"
+                },
+                {
+                    "action": "render"
+                },
+                {
+                    "action": "updateArrowDataToDefault"
+                }
+            ]
+        },
+        "renderAfterUnsetPri": {
+            "actionType": "batchJob",
+            "steps": [
+                {
+                    "action": "prepareOperationsSequenceContainers"
+                },
+                {
+                    "action": "render"
+                }
+            ]
+        }
+    },
+
+    "data": {
+        "processResources": [],
+        "operationSequenceData": "",
+        "selectedOperation": {
+            "initialValues": {},
+            "meta": {}
+        },
+        "size": {
+            "initialValues": {
+                "width": ""
+            },
+            "meta": {}
+        },
+        "messages": {
+            "updateOperationSequenceMessage": [
+                {
+                    "text": "{{i18n.updatingPRI}}"
+                }
+            ],
+            "noStationSelected": [
+                {
+                    "text": "{{i18n.noStationSelected}}"
+                }
+            ],
+            "noProcessResourceInStation": [
+                {
+                    "text": "{{i18n.noProcessResourceInStation}}"
+                }
+            ],
+            "noTaktTimeInTheLine": [
+                {
+                    "text": "{{i18n.noTaktTimeInTheLine}}"
+                }
+            ]
+        },
+        "arrowData": {
+            "initialValues": {
+                "inportItem": "",
+                "outportItem": "",
+                "showUpdateMessage": false,
+                "arrowIndications": {
+                    "selected": "",
+                    "hovered": ""
+                }
+            },
+            "meta": {}
+        }
+    },
+    "lifecycleHooks": {
+        "render": "render",
+        "onMount": "handleInit",
+        "onUnmount": "destroy",
+        "onUpdate": [
+            {
+                "action": "renderAfterUnsetPri",
+                "observers": [
+                    "props.hidePri"
+                ]
+            },
+            {
+                "action": "saveInputToData",
+                "observers": [
+                    "props.station",
+                    "props.processResource"
+                ]
+            },
+            {
+                "action": "updateSelectedOperation",
+                "observers": [
+                    "props.operation"
+                ]
+            },
+            {
+                "action": "prepareOperationsSequenceContainers",
+                "observers": [
+                    "props.elb0cycleTime.displayValues"
+                ]
+            }
+        ]
+    },
+    "onEvent": [
+        {
+            "eventId": "ep.saveEvents",
+            "action": "handleSaveEvent"
+        },
+        {
+            "eventId": "ep.postProductVariantChanged",
+            "action": "prepareOperationsSequenceContainers"
+        },
+        {
+            "eventId": "ep.postVariantFormulaUpdate",
+            "action": "prepareOperationsSequenceContainers"
+        },
+        {
+            "eventId": "ep.reloadStationPRI",
+            "action": "renderAfterUnsetPri"
+        }
+    ],
+    "i18n": {
+        "updatingPRI": [
+            "PriMessages"
+        ],
+        "noStationSelected": [
+            "PriMessages"
+        ],
+        "noProcessResourceInStation": [
+            "PriMessages"
+        ],
+        "noTaktTimeInTheLine": [
+            "PriMessages"
+        ],
+        "operatorTime": [
+            "PriMessages"
+        ],
+        "time": [
+            "PriMessages"
+        ],
+        "exceedingTime": [
+            "PriMessages"
+        ],
+        "availableTime": [
+            "PriMessages"
+        ],
+        "stationTaktTime": [
+            "PriMessages"
+        ],
+        "cycleTime": [
+            "PriMessages"
+        ]
+    },
+    "conditions": {
+        "isProcessResourceSelected": {
+            "expression": "props.station && props.processResource"
+        },
+        "stationHasProcessResources": {
+            "expression": {
+                "$and": [
+                    {
+                        "$source": "props.station.modelType.typeHierarchyArray",
+                        "$query": {
+                            "$in": [
+                                "Mfg0BvrProcessStation"
+                            ]
+                        }
+                    },
+                    {
+                        "$source": "props.station.props.Mfg0processResources.dbValues.length",
+                        "$query": {
+                            "$gt": 0
+                        }
+                    }
+                ]
+            }
+        }
+    }
+}

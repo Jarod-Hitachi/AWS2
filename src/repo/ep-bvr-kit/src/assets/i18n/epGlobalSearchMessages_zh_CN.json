@@ -1,0 +1,7 @@
+{
+    "epGlobalSearchCommandTitle": "查找",
+    "epGlobalSearchCommandDesc": "在选定行下查找对象。",
+    "epSearchResultsOutOfScopeInfo": "某些查找结果可能超出此页面的范围。",
+    "epSearchNotSupportedInfo": "不支持在工艺资源下进行查找。",
+    "epOutOfScope": "超出范围"
+}

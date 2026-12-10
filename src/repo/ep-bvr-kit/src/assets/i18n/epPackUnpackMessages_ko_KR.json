@@ -1,0 +1,12 @@
+{
+    "epPack" : "압축",
+    "epUnpack" : "압축 풀기",
+    "epPackAll" : "아래 압축",
+    "epUnpackAll" : "아래 압축 풀기",
+    "epUnpackAllDesc":"선택한 노드 및 그 아래 수준의 압축을 풉니다.",
+    "epPackAllDesc":"선택한 노드 및 그 아래 수준을 압축합니다.",
+    "epPackAllPartsTable":"소비한 파트 압축",
+    "epUnpackAllPartsTable":"소비한 파트 압축 풀기",
+    "epPackAllPartsTableDesc":"선택한 노드에서 소비한 파트를 압축합니다.",
+    "epUnpackAllPartsTableDesc":"선택한 노드에서 소비한 파트의 압축을 풉니다."
+}

@@ -1,0 +1,32 @@
+<aw-panel>
+    <div class="sw-column">
+        <div class="aw-mbm-showOpenWorkpackagePanel" exist-when="conditions.isDataPrepared">
+            <div class="aw-mbm-showOpenWorkpackagePanelHeader">{{data.epShowAssociateCnWorkpackageOpenDesc}}</div>
+            <div class="aw-mbm-showOpenWorkpackageOptionPanel">
+                <aw-radiobutton exist-when="!conditions.isCNMandatory" class="sw-column" prop="data.mbmOpenWithCnOption" list="data.mbmOpenWithCnOptionValues"
+                    action="mbmOpenWithCnOptionSelection"></aw-radiobutton>
+                <div class="aw-mbm-showOpenWorkpackagePaneOption">
+                    <aw-listbox prop="data.mbmCnListBox" list="data.associatedCnObjects"
+                        enable-when="conditions.isCnWithTrackOptionSelected" action="selectionChangeForCn"></aw-listbox>
+                    <aw-guidance-message message="mbmReadOnlyMessage" banner-style="true" show-icon="false"
+                        show-type="false" exist-when="conditions.isSelectedCnReadOnly"></aw-guidance-message>
+                    <aw-guidance-message message="epCMImplementsMissingMessage" banner-style="true" show-icon="false"
+                        show-type="false"  exist-when="conditions.isShowCMImplementsMissingMsg"></aw-guidance-message>
+                </div>
+                <aw-radiobutton  exist-when="!conditions.isCNMandatory" class="sw-column" prop="data.mbmOpenWithoutCnOption"
+                    list="data.mbmOpenWithoutCnOptionValues" action="mbmOpenWithoutCnOptionSelection"></aw-radiobutton>
+                <div class="aw-mbm-showOpenWorkpackagePaneOption" exist-when="conditions.isMessageAvailableWithReadOnlyMode">
+                    <mfe-message sub-panel-context="subPanelContext.messages.msgTextWithReadOnly"></mfe-message>
+                </div>
+            </div>
+        </div>
+
+        <div class="sw-row w-12 justify-right">
+            <div class="sw-button-group aw-mbm-showOpenWorkpackageControlPanel">
+                <aw-button class="small" size="auto" button-type="base" action="mbmCancelPopup">{{i18n.epCancel}}</aw-button>
+                <aw-button class="small" size="auto" default="true" action="mbmProcessNavigation" enable-when="conditions.isCnWithoutTrackOptionSelected || conditions.isCnSelected">{{i18n.epContinue}}</aw-button>
+            </div>
+        </div>
+
+    </div>
+</aw-panel>

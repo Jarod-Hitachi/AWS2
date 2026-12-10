@@ -1,0 +1,168 @@
+{
+    "schemaVersion": "1.0.0",
+    "actions": {
+        "render": {
+            "method": "fgfIconAndRecipeChipRenderFunction",
+            "deps": "js/FgfIconAndRecipeChipService",
+            "options": {
+                "elementRefList": [
+                    "chiplist"
+                ]
+            }
+        },
+        "initialize": {
+            "actionType": "JSFunction",
+            "method": "initialize",
+            "inputData": {
+                "chip": "{{props.chip}}",
+                "key": "{{props.key}}"
+            },
+            "outputData": {
+                "recipeItem": "recipeItem",
+                "recipeIndex": "recipeIndex",
+                "recipeOperator": "recipeOperator",
+                "recipeChipModel": "chip",
+                "key":"key"
+            },
+            "deps": "js/FgfIconAndRecipeChipService"
+        },
+
+
+        "removeFilterAction": {
+            "actionType": "JSFunction",
+            "method": "removeSelectedChip",
+            "inputData": {
+                "recipeObject": "{{props.recipeObject}}",
+                "chipToRemove": "{{parameters.chip}}"
+            },
+            "deps": "js/FgfSubsetRecipeChipsUtils"
+        },
+
+        "operatorClickFilter": {
+            "actionType": "popup",
+            "method": "show",
+            "inputData": {
+                "options": {
+                    "view": "RecipeOperatorSelector",
+                    "isModal": false,
+                    "clickOutsideToClose": true,
+                    "draggable": false,
+                    "placement": "bottom-start",
+                    "reference":  "*[icon-id='miscFilter']",
+                    "subPanelContext": {
+                        "recipeItem": "{{data.recipeItem}}",
+                        "currentSelection": "{{data.recipeItem.criteriaOperatorType}}",
+                        "isEditable": "{{!(ctx.occmgmtContext.supportedFeatures.HideRecipeEditFeature_30 !== undefined && ctx.occmgmtContext.supportedFeatures.HideRecipeEditFeature_30===true)}}",
+                        "index": "{{data.recipeIndex}}"
+                    }
+                }
+            },
+            "deps": "js/popupService"
+        },
+        "operatorClickInclude": {
+            "actionType": "popup",
+            "method": "show",
+            "inputData": {
+                "options": {
+                    "view": "RecipeOperatorSelector",
+                    "isModal": false,
+                    "clickOutsideToClose": true,
+                    "draggable": false,
+                    "placement": "bottom-start",
+                    "reference": "*[icon-id='miscFilterInclude']",
+                    "subPanelContext": {
+                        "recipeItem": "{{data.recipeItem}}",
+                        "currentSelection": "{{data.recipeItem.criteriaOperatorType}}",
+                        "isEditable": "{{!(ctx.occmgmtContext.supportedFeatures.HideRecipeEditFeature_30 !== undefined && ctx.occmgmtContext.supportedFeatures.HideRecipeEditFeature_30===true)}}",
+                        "index": "{{data.recipeIndex}}"
+                    }
+                }
+            },
+            "deps": "js/popupService"
+        },
+        "operatorClickExclude": {
+            "actionType": "popup",
+            "method": "show",
+            "inputData": {
+                "options": {
+                    "view": "RecipeOperatorSelector",
+                    "isModal": false,
+                    "clickOutsideToClose": true,
+                    "draggable": false,
+                    "placement": "bottom-start",
+                    "reference": "*[icon-id='miscFilterExclude']",
+                    "subPanelContext": {
+                        "recipeItem": "{{data.recipeItem,}}",
+                        "currentSelection": "{{data.recipeItem.criteriaOperatorType}}",
+                        "isEditable": "{{!(ctx.occmgmtContext.supportedFeatures.HideRecipeEditFeature_30 !== undefined && ctx.occmgmtContext.supportedFeatures.HideRecipeEditFeature_30===true)}}",
+                        "index": "{{data.recipeIndex}}"
+                    }
+                }
+            },
+            "deps": "js/popupService"
+        }
+    },
+    "data": {
+        "recipeItem":"",
+        "recipeIndex":"",
+        "recipeOperator":"",
+        "recipeChipModel": "",
+        "index":"",
+
+        "operatorCommandFilter": {
+            "id": "miscFilter",
+            "action": "operatorClickFilter",
+            "iconName": "miscFilter",
+            "tooltip": "{{i18n.filterButtonTitle}}"
+        },
+        "operatorCommandInclude": {
+            "id": "miscFilterInclude",
+            "action": "operatorClickInclude",
+            "iconName": "miscFilterInclude",
+            "tooltip": "{{i18n.subsetRecipeOperatorInclude}}"
+        },
+        "operatorCommandExclude": {
+            "id": "miscFilterExclude",
+            "action": "operatorClickExclude",
+            "iconName": "miscFilterExclude",
+            "tooltip": "{{i18n.subsetRecipeOperatorExclude}}"
+        }
+    },
+
+    "onEvent": [
+    ],
+
+    "i18n": {
+        "subsetRecipeOperatorInclude": [
+            "OccurrenceManagementSubsetConstants"
+        ],
+        "subsetRecipeOperatorExclude": [
+            "OccurrenceManagementSubsetConstants"
+        ],
+        "filterButtonTitle": [
+            "OccurrenceManagementSubsetConstants"
+        ]
+    },
+
+    "lifecycleHooks": {
+        "render": "render",
+        "onUpdate": [
+            {
+                "action": "initialize",
+                "observers": [ "props.recipeObject.recipe" ]
+            }
+        ]
+    },
+
+    "props": {
+        "chip": {
+            "type": "object"
+        },
+        "key":{
+            "type": "integer"
+        },
+        "recipe-object":{
+            "type": "object"
+        }
+    }
+}

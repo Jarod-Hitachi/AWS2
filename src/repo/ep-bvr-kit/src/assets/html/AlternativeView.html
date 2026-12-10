@@ -1,0 +1,26 @@
+<mfe-loading-message exist-when="conditions.isLoading"></mfe-loading-message>
+<aw-panel exist-when="!conditions.isLoading">
+    <aw-panel-body>
+        <div class="sw-component h-1">
+            <aw-i18n exist-when="conditions.createPartialAlternative">{{i18n.titleDescriptionPartial}} "{{data.currentNode}}".</aw-i18n>
+            <aw-message-params exist-when="conditions.createAlternative" context="ctx.ep.scopeObject" params='["props.object_string.dbValue"]' message="{{i18n.titleDescriptionCreate}}"></aw-message-params>
+            <aw-message-params exist-when="conditions.Clone" context="ctx.ep.scopeObject" params='["props.object_string.dbValue"]' message="{{i18n.titleDescriptionCreate}}"></aw-message-params>
+        </div>
+
+        <aw-textbox prop="data.packageName"></aw-textbox>
+        <aw-textbox prop="data.plantBOPName"></aw-textbox>
+        <aw-textarea prop="data.description"></aw-textarea>
+        <aw-checkbox prop="data.openAlternativeOnActionBox" enable-when="data.runInBackGroundActionBox.dbValue===false"></aw-checkbox>
+        <aw-checkbox prop="data.runInBackGroundActionBox" enable-when="data.openAlternativeOnActionBox.dbValue===false" exist-when="conditions.createAlternative"></aw-checkbox>
+    </aw-panel-body>
+    <aw-panel-footer>
+        <aw-button size="auto" button-type="base" action="AlternativePopupCloseAction">
+            <aw-i18n>i18n.closeBtnText</aw-i18n>
+        </aw-button>
+        <aw-button size="auto" action="createAction" enable-when="conditions.isValidtoCreate">
+            <aw-i18n exist-when="conditions.createAlternative">{{i18n.Create}}</aw-i18n>
+            <aw-i18n exist-when="conditions.Clone">{{i18n.Clone}}</aw-i18n>
+            <aw-i18n exist-when="conditions.createPartialAlternative">{{i18n.Create}}</aw-i18n>
+        </aw-button>
+    </aw-panel-footer>
+</aw-panel>

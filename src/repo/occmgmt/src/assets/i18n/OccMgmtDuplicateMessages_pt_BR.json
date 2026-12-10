@@ -1,0 +1,7 @@
+{
+    "occMgmtDuplicateActionValidationMessage" : "Embora a ação duplicada de alguns elementos esteja em branco, seus elementos filhos podem fazer com que eles tenham uma ação diferente devido a uma condição predefinida. Para ver como a estrutura será salva, expanda os níveis que deseja validar antes da duplicação.",
+    "occMgmtDuplicateConfirmation": "A estrutura não será duplicada e as ações duplicadas definidas na estrutura serão descartadas.",
+    "occMgmtDuplicateSyncSuccessMessage": "\"{0}\" foi criado a partir de alterações salvas em \"{1}\".",
+    "occMgmtDuplicateTitleAsyncSuccessMessage": "A estrutura duplicada está sendo criada. Você receberá uma notificação em Alertas quando estiver pronta.",
+    "occMgmtDuplicateOccLevelReusedAssmInfo":"\"{0}\" será atualizada conforme a ação mais recente. Qualquer outra instância desta montagem com alterações anteriores na coluna Ação será substituída pela ação mais recente."
+}

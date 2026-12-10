@@ -1,0 +1,88 @@
+{
+    "schemaVersion": "1.0.0",
+    "ports":{
+        "MbmFindMultipleAssignedPopup_inputObjectPort": {
+            "onChangeAction": "handleSelectionBatchAction",
+            "syncObject": {}
+        },
+        "MbmFindMultipleAssignedPopup_selectionToFindEbomPort": {
+            "syncObject": {}
+        },
+        "MbmFindMultipleAssignedPopup_selectionToFindMbomPort": {
+            "syncObject": {}
+        }
+    },
+    "actions": {
+        "handleSelectionBatchAction":{
+            "actionType":"batchJob",
+        "steps":[
+            {
+                "action":"updateSelectionToFindEbomPort",
+                "condition":"subPanelContext.viewToReact ==='ebomContext' && ports.MbmFindMultipleAssignedPopup_inputObjectPort.syncObject.objectToFind && (!subPanelContext.isPacked || (subPanelContext.isPacked && ports.MbmFindMultipleAssignedPopup_inputObjectPort.syncObject.isPacked ))"
+            },
+            {
+                "action":"updateSelectionToFindMbomPort",
+                "condition":"subPanelContext.viewToReact ==='mbomContext' && ports.MbmFindMultipleAssignedPopup_inputObjectPort.syncObject.objectToFind && (!subPanelContext.isPacked || (subPanelContext.isPacked && ports.MbmFindMultipleAssignedPopup_inputObjectPort.syncObject.isPacked ))"
+            },
+            {
+                "action":"mbmFindInUpackedNode",
+                "condition":"subPanelContext.isPacked && !ports.MbmFindMultipleAssignedPopup_inputObjectPort.syncObject.isPacked && ports.MbmFindMultipleAssignedPopup_inputObjectPort.syncObject.objectToFind"
+            },
+            {
+                "action":"mbmClosePopup",
+                "condition":"(!subPanelContext.isPacked && ports.MbmFindMultipleAssignedPopup_inputObjectPort.syncObject.objectToFind)|| (subPanelContext.isPacked && ports.MbmFindMultipleAssignedPopup_inputObjectPort.syncObject.isPacked )"
+            }
+        ]
+        },
+
+        "updateSelectionToFindEbomPort":{
+            "actionType": "Sync",
+            "inputData": {
+                "port": "MbmFindMultipleAssignedPopup_selectionToFindEbomPort",
+                "syncObject": "{{ports.MbmFindMultipleAssignedPopup_inputObjectPort.syncObject.objectToFind.uid}}"
+            }
+        },
+        "updateSelectionToFindMbomPort":{
+            "actionType": "Sync",
+            "inputData": {
+                "port": "MbmFindMultipleAssignedPopup_selectionToFindMbomPort",
+                "syncObject": "{{ports.MbmFindMultipleAssignedPopup_inputObjectPort.syncObject.objectToFind.uid}}"
+            }
+        },
+        "mbmFindInUpackedNode": {
+            "actionType": "batchJob",
+            "steps":[
+                {
+                    "action":"updateSelectionToFindEbomPort",
+                    "condition":"subPanelContext.viewToReact ==='ebomContext'"
+                },
+                {
+                    "action":"updateSelectionToFindMbomPort",
+                    "condition":"subPanelContext.viewToReact ==='mbomContext'"
+                },
+                {
+                    "action":"mbmClosePopup"
+                }
+            ]
+
+        },
+        "mbmClosePopup": {
+            "actionType": "JSFunction",
+            "method": "close",
+            "inputData": {
+                "popupEl": "{{data.popupId}}"
+            },
+            "deps": "js/popupService"
+        }
+    },
+
+    "messages": {},
+    "i18n": {
+        "mbmFindInMbomPackedIssuePart": [ "mbmMessages" ],
+        "mbmCancel": [ "mbmMessages" ],
+        "mbmFindOccurrence": [ "mbmMessages" ],
+        "mbmFindAssignmentUnder": [ "mbmMessages" ],
+        "mbmAssignedOutofScope": [ "mbmMessages" ]
+    }
+
+}

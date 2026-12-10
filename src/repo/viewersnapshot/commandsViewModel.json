@@ -1,0 +1,4940 @@
+{
+  "commands": {
+    "snapshotSearchFilter": {
+      "iconId": "cmdfilter",
+      "isGroup": false,
+      "title": "{{i18n.snapshotSearchFilterTitle}}",
+      "description": "{{i18n.snapshotSearchFilterDesc}}"
+    },
+    "SnapshotGroupOneStepCmd": {
+      "iconId": "cmdImage",
+      "isGroup": true,
+      "title": "{{i18n.snapshotGroupCmdTitle}}"
+    },
+    "AddSnapshotOneStepCmd": {
+      "iconId": "cmdImage",
+      "isGroup": false,
+      "title": "{{i18n.addNewSnapshot}}"
+    },
+    "AddProductSnapshotOneStepCmd": {
+      "iconId": "cmdImage",
+      "isGroup": false,
+      "title": "{{i18n.addNewProductSnapshot}}"
+    },
+    "AccessSnapshotOneStepCmd": {
+      "iconId": "cmdImage",
+      "isGroup": false,
+      "title": "{{i18n.accessSnapshotOneStepCmdTitle}}",
+      "hasDialog": true
+    },
+    "deleteSnapshotCellCommand": {
+      "iconId": "cmdDelete",
+      "title": "{{i18n.deleteSnapshot}}",
+      "description": "{{i18n.deleteSnapshotCellCommandDesc}}"
+    },
+    "deleteProductSnapshotPanelCellCommand": {
+      "iconId": "cmdDelete",
+      "title": "{{i18n.deleteSnapshot}}",
+      "description": "{{i18n.deleteProductSnapshotCellCommandDesc}}"
+    },
+    "editSnapshotCellCommand": {
+      "iconId": "cmdEdit",
+      "title": "{{i18n.editSnapshot}}",
+      "description": "{{i18n.editSnapshotCellCommandDesc}}"
+    },
+    "editProductSnapshotCellCommand": {
+      "iconId": "cmdEdit",
+      "title": "{{i18n.editProductSnapshot}}",
+      "description": "{{i18n.editSnapshotCellCommandDesc}}"
+    },
+    "deleteProductSnapshotCellCommand": {
+      "iconId": "cmdDelete",
+      "title": "{{i18n.deleteProductSnapshotCellCommand}}",
+      "description": "{{i18n.deleteProductSnapshotCellCommandDesc}}"
+    },
+    "updateProductSnapshotCellCommand": {
+      "iconId": "cmdUpdate",
+      "title": "{{i18n.updateSnapshot}}",
+      "description": "{{i18n.updateProductSnapshotCellCommandDesc}}"
+    },
+    "updateSnapshotCellCommand": {
+      "iconId": "cmdUpdate",
+      "title": "{{i18n.updateSnapshot}}",
+      "description": "{{i18n.updateProductSnapshotCellCommandDesc}}"
+    },
+    "applySnapshotCellCommand": {
+      "iconId": "cmdApply",
+      "title": "{{i18n.applySnapshot}}",
+      "description": "{{i18n.applySnapshotCommandDesc}}"
+    },
+    "openVVIProductSnapshotCellCommand": {
+      "iconId": "cmdOpen",
+      "title": "{{i18n.openVVICommandTitle}}",
+      "description": "{{i18n.Awp0OpenVVIDesc}}"
+    },
+    "openVVIProductSnapshotThumbnailCommand": {
+      "iconId": "cmdOpen",
+      "title": "{{i18n.openVVICommandTitle}}",
+      "description": "{{i18n.Awp0OpenVVIDesc}}"
+    },
+    "deleteSnapshotThumbnailCommand": {
+      "iconId": "cmdDelete",
+      "title": "{{i18n.deleteSnapshot}}",
+      "description": "{{i18n.deleteSnapshotCellCommandDesc}}"
+    },
+    "deleteProductSnapshotThumbnailCommand": {
+      "iconId": "cmdDelete",
+      "title": "{{i18n.deleteSnapshot}}",
+      "description": "{{i18n.deleteProductSnapshotCellCommandDesc}}"
+    },
+    "editSnapshotThumbnailCommand": {
+      "iconId": "cmdEdit",
+      "title": "{{i18n.editSnapshot}}",
+      "description": "{{i18n.editSnapshotCellCommandDesc}}"
+    },
+    "applySnapshotThumbnailCommand": {
+      "iconId": "cmdApply",
+      "title": "{{i18n.applySnapshot}}",
+      "description": "{{i18n.applySnapshotCommandDesc}}"
+    },
+    "editProductSnapshotThumbnailCommand": {
+      "iconId": "cmdEdit",
+      "title": "{{i18n.editSnapshot}}",
+      "description": "{{i18n.editSnapshotCellCommandDesc}}"
+    },
+    "updateProductSnapshotThumbnailCommand": {
+      "iconId": "cmdUpdate",
+      "title": "{{i18n.updateSnapshot}}",
+      "description": "{{i18n.updateProductSnapshotCellCommandDesc}}"
+    },
+    "updateSnapshotThumbnailCommand": {
+      "iconId": "cmdUpdate",
+      "title": "{{i18n.updateSnapshot}}",
+      "description": "{{i18n.updateProductSnapshotCellCommandDesc}}"
+    },
+    "addNewSnapshotCommand": {
+      "iconId": "cmdCaptureSnapshot",
+      "title": "{{i18n.captureSnapshot}}",
+      "description": "{{i18n.addNewSnapshotCommandDesc}}"
+    },
+    "addNewProductSnapshotCommand": {
+      "iconId": "cmdCaptureSnapshot",
+      "title": "{{i18n.captureSnapshot}}",
+      "description": "{{i18n.addNewProductSnapshotCommandDesc}}"
+    },
+    "deleteAllSnapshots": {
+      "iconId": "cmdDeleteAll",
+      "title": "{{i18n.deleteAll}}",
+      "description": "{{i18n.deleteAllSnapshotsDesc}}"
+    },
+    "Awv0SnapshotListView": {
+      "iconId": "cmdListView",
+      "isGroup": false,
+      "title": "{{i18n.snapshotListView}}"
+    },
+    "Awv0SnapshotThumbnailView": {
+      "iconId": "cmdImage",
+      "isGroup": false,
+      "title": "{{i18n.snapshotImageView}}"
+    },
+    "Awv0SnapshotViewGroup": {
+      "iconId": "cmdRotate",
+      "isShuttle": true,
+      "title": "{{i18n.snapshotView}}"
+    },
+    "3dOnScreenStartMarkup": {
+      "iconId": "cmdMarkup",
+      "title": "{{i18n.3dOnScreenStartMarkup}}",
+      "description": "{{i18n.3dOnScreenStartMarkupDesc}}"
+    },
+    "3dOnScreenEndMarkup": {
+      "iconId": "cmdClose",
+      "isGroup": false,
+      "title": "{{i18n.3dOnScreenClose}}",
+      "description": "{{i18n.3dOnScreenCloseDesc}}"
+    },
+    "3dOnScreenFreehand": {
+      "iconId": "cmdFreehand",
+      "title": "{{i18n.3dOnScreenFreeHandMarkup}}",
+      "description": "{{i18n.3dOnScreenFreeHandMarkupDesc}}"
+    },
+    "3dOnScreenRemoveAllAnnotationsToolbar": {
+      "iconId": "cmdRemove",
+      "title": "{{i18n.3dOnScreenRemove}}",
+      "description": "{{i18n.3dOnScreenRemoveDesc}}"
+    },
+    "3dOnScreenMarkupRectangle": {
+      "iconId": "cmdRectangle",
+      "title": "{{i18n.3dOnScreenRectangle}}",
+      "description": "{{i18n.3dOnScreenRectangleDesc}}"
+    },
+    "3dOnScreenMarkupEllipse": {
+      "iconId": "cmdOval",
+      "title": "{{i18n.3dOnScreenEllipse}}",
+      "description": "{{i18n.3dOnScreenEllipseDesc}}"
+    },
+    "3dOnScreenMarkupArrow": {
+      "iconId": "cmdArrow",
+      "title": "{{i18n.3dOnScreenArrow}}",
+      "description": "{{i18n.3dOnScreenArrowDesc}}"
+    },
+    "3dOnScreenStartMarkupPVW": {
+      "iconId": "cmdMarkup",
+      "title": "{{i18n.3dOnScreenStartMarkup}}",
+      "description": "{{i18n.3dOnScreenStartMarkupDesc}}"
+    },
+    "Awv0SortOrderGroup": {
+      "iconId": "cmdSort",
+      "isShuttle": true,
+      "title": "{{i18n.sort}}",
+      "description": "{{i18n.sortDesc}}"
+    },
+    "Awv0NewestFirst": {
+      "iconId": "cmdUpArrow",
+      "isGroup": false,
+      "title": "{{i18n.newestFirst}}",
+      "description": "{{i18n.newestFirstDesc}}"
+    },
+    "Awv0OldestFirst": {
+      "iconId": "cmdDownArrow",
+      "isGroup": false,
+      "title": "{{i18n.oldestFirst}}",
+      "description": "{{i18n.oldestFirstDesc}}"
+    },
+    "Awv0Ascending": {
+      "iconId": "cmdSortAscending",
+      "isGroup": false,
+      "title": "{{i18n.ascending}}",
+      "description": "{{i18n.ascendingDesc}}"
+    },
+    "Awv0Descending": {
+      "iconId": "cmdSortDecending",
+      "isGroup": false,
+      "title": "{{i18n.descending}}",
+      "description": "{{i18n.descendingDesc}}"
+    },
+    "Awv0deleteProductSnapshotThumbnailGalleryCommand": {
+      "iconId": "cmdDelete",
+      "title": "{{i18n.deleteSnapshot}}",
+      "description": "{{i18n.deleteProductSnapshotCellCommandDesc}}"
+    },
+    "Awv0deleteProductSnapshotThumbnailGalleryCellCommand": {
+      "iconId": "cmdDelete",
+      "title": "{{i18n.deleteSnapshot}}",
+      "description": "{{i18n.deleteProductSnapshotCellCommandDesc}}"
+    },
+    "Awv0CaptureSnapshotOneStepCmd": {
+      "iconId": "cmdCaptureSnapshot",
+      "isGroup": false,
+      "title": "{{i18n.captureSnapshot}}",
+      "description": "{{i18n.captureSnapshotDesc}}"
+    },
+    "Awv0CaptureProductSnapshotOneStepCmd": {
+      "iconId": "cmdCaptureSnapshot",
+      "isGroup": false,
+      "title": "{{i18n.captureProductSnapshot}}",
+      "description": "{{i18n.captureProductSnapshotDesc}}"
+    },
+    "Awv0ProductSnapshotListCommand": {
+      "iconId": "cmdMore",
+      "isGroup": true,
+      "title": "{{i18n.moreCmds}}",
+      "description": "{{i18n.moreCmdsDesc}}"
+    },
+    "Awv0SessionSnapshotListCommand": {
+      "iconId": "cmdMore",
+      "isGroup": true,
+      "title": "{{i18n.moreCmds}}",
+      "description": "{{i18n.moreCmdsDesc}}"
+    },
+    "Awv0AddSnapshotOnDiscussionCommand": {
+      "iconId": "cmdCaptureSnapshot",
+      "isGroup": false,
+      "title": "{{i18n.addSnapshot}}",
+      "description": "{{i18n.addSnapshotDesc}}"
+    },
+    "Awv0RemoveSnapshotOnDiscussionCommand": {
+      "iconId": "cmdRemove",
+      "title": "{{i18n.removeSnapshot}}",
+      "description": "{{i18n.removeSnapshotDesc}}"
+    },
+    "Ac0OpenVVIDiscussion": {
+      "iconId": "cmdOpen",
+      "isGroup": false,
+      "title": "{{i18n.openVVICommandTitle}}",
+      "description": "{{i18n.Awp0OpenVVIDesc}}"
+    },
+    "Awv0ProductSnapshotTileOpenCommand": {
+      "iconId": "cmdOpen",
+      "title": "{{i18n.showObjectCommandTitle}}",
+      "description": "{{i18n.Awp0ShowObjectDesc}}"
+    },
+    "placeholderCmd": {
+      "iconId": "miscImagePlaceholderonHover44",
+      "title": "Placeholder",
+      "description": "Placeholder toolbar to demonstrate the tabbed toolbar concept"
+    },
+    "caretDownCmd": {
+      "iconId": "miscChevronDown24",
+      "title": "{{i18n.caretDownCmd}}"
+    },
+    "caretUpCmd": {
+      "iconId": "miscChevronUp24",
+      "title": "{{i18n.caretUpCmd}}"
+    },
+    "selectMarkupCmd": {
+      "iconId": "cmdSelectParts",
+      "title": "{{i18n.selectMarkupCmd}}"
+    },
+    "freehandMarkupCmd": {
+      "iconId": "cmdFreehand",
+      "title": "{{i18n.freehandMarkupCmd}}"
+    },
+    "rectangleMarkupCmd": {
+      "iconId": "cmdRectangle",
+      "title": "{{i18n.rectangleMarkupCmd}}"
+    },
+    "ellipseMarkupCmd": {
+      "iconId": "cmdOval",
+      "title": "{{i18n.ellipseMarkupCmd}}"
+    },
+    "arrowMarkupCmd": {
+      "iconId": "cmdArrow",
+      "title": "{{i18n.arrowMarkupCmd}}"
+    },
+    "textMarkupCmd": {
+      "iconId": "cmdInsertText",
+      "title": "{{i18n.textMarkupCmd}}"
+    },
+    "hideMarkupCmd": {
+      "iconId": "cmdHide",
+      "title": "{{i18n.hideMarkupCmd}}",
+      "selected": {
+        "iconId": "cmdShow16"
+      }
+    },
+    "anchorMarkupCmd": {
+      "iconId": "cmdSetAnchor",
+      "title": "{{i18n.anchorMarkupCmd}}"
+    },
+    "markupDialogCmd": {
+      "iconId": "homePreferences",
+      "title": "{{i18n.markupDialogCmd}}",
+      "hasDialog": true
+    },
+    "deleteAllMarkupsCmd": {
+      "iconId": "cmdDelete",
+      "title": "{{i18n.deleteAllMarkupsCmd}}"
+    },
+    "clearFiltersCmd": {
+      "iconId": "cmdFilterExclude24",
+      "title": "{{i18n.clearFiltersCmdTitle}}"
+    },
+    "resetViewCmd": {
+      "iconId": "cmdLeftArrow16",
+      "title": "{{i18n.resetViewCmdTitle}}"
+    },
+    "analysisModeCmd": {
+      "iconId": "cmdClearanceAnalysis16",
+      "title": "{{i18n.analysisModeCmdTitle}}"
+    },
+    "crossSectionCmd": {
+      "iconId": "cmdGeometricCrossSection",
+      "title": "{{i18n.crossSectionCmdTitle}}"
+    },
+    "imageGalleryDialogCmd": {
+      "iconId": "cmdOpenGallery",
+      "title": "{{i18n.imageGalleryDialogCmdTitle}}"
+    },
+    "awPvwImageGallaryPopupCloseCmd": {
+      "iconId": "cmdClosePanel",
+      "title": "Close"
+    },
+    "dispositionDialogCmd": {
+      "iconId": "cmdClearanceAnalysisPanel16",
+      "title": "{{i18n.dispositionDialogCmdTitle}}"
+    },
+    "preferencesDialogCmd": {
+      "iconId": "cmdSettings24",
+      "title": "{{i18n.preferencesDialogCmdTitle}}"
+    },
+    "searchCmd": {
+      "iconId": "cmdSearch",
+      "title": "{{i18n.searchCmdTitle}}"
+    },
+    "filterGroupCmd": {
+      "iconId": "cmdFilter4",
+      "title": "{{i18n.filterGroupCmdTitle}}",
+      "description": "{{i18n.filterGroupCmdDesc}}",
+      "isGroup": true
+    },
+    "filterIssuesVisiblePartsCmd": {
+      "iconId": "cmdParts24",
+      "title": "{{i18n.filterIssuesVisiblePartsTitle}}"
+    },
+    "filterIssuesSelectedPartsCmd": {
+      "iconId": "cmdSelectParts24",
+      "title": "{{i18n.filterIssuesSelectedPartsTitle}}"
+    },
+    "filterPartsVisibleIssuesCmd": {
+      "iconId": "homeIssuePR64",
+      "title": "{{i18n.filterPartsVisibleIssuesTitle}}"
+    },
+    "filterPartsSelectedIssuesCmd": {
+      "iconId": "cmdMultiSelect24",
+      "title": "{{i18n.filterPartsSelectedIssuesTitle}}"
+    },
+    "awPvwArrangeCmd": {
+      "iconId": "cmdArrange24",
+      "title": "{{i18n.arrangeCmdTitle}}",
+      "description": "{{i18n.arrangeCmdDesc}}"
+    },
+    "awPvwArrangeCloseCmd": {
+      "iconId": "cmdClosePanel",
+      "title": "{{i18n.close}}"
+    },
+    "awPvwArrangeResetCmd": {
+      "iconId": "cmdReset24",
+      "title": "{{i18n.reset}}"
+    },
+    "awPvwArrangeMoveUpCmd": {
+      "iconId": "cmdMoveUp24",
+      "title": "{{i18n.moveUp}}"
+    },
+    "awPvwArrangeMoveDownCmd": {
+      "iconId": "cmdMoveDown24",
+      "title": "{{i18n.moveDown}}"
+    },
+    "awPvwRefreshTableCmd": {
+      "iconId": "cmdRefresh24",
+      "title": "{{i18n.refreshTable}}"
+    },
+    "analysisPairVisibilityGroupCmd": {
+      "iconId": "cmdPairVisibility16",
+      "title": "{{i18n.analysisPairGroupTitle}}",
+      "description": "{{i18n.analysisPairGroupDescription}}",
+      "isGroup": true
+    },
+    "analysisPairVisibilityBothCmd": {
+      "iconId": "cmdVisibilityShowBoth16",
+      "title": "{{i18n.analysisPairBoth}}"
+    },
+    "analysisPairVisibilityOneCmd": {
+      "iconId": "cmdVisibilityShowElementOne16",
+      "title": "{{i18n.analysisPair1}}"
+    },
+    "analysisPairVisibilityTwoCmd": {
+      "iconId": "cmdVisibilityShowElementTwo16",
+      "title": "{{i18n.analysisPair2}}"
+    },
+    "zoomToResultCmd": {
+      "iconId": "cmdVisibilityIntersection16",
+      "title": "{{i18n.zoomToResult}}"
+    },
+    "hidePMICmd": {
+      "iconId": "cmdHidePMI",
+      "title": "{{i18n.hidePMICmdTitle}}"
+    },
+    "copyMeasCmd": {
+      "iconId": "cmdCopy",
+      "title": "{{i18n.copyMeasurementCmdTitle}}"
+    },
+    "deleteMeasCmd": {
+      "iconId": "miscDeleteMarkup",
+      "title": "{{i18n.deleteMarkupCmdTitle}}"
+    },
+    "editMarkupCmd": {
+      "iconId": "cmdEdit",
+      "title": "{{i18n.editMarkupCmdTitle}}"
+    },
+    "deleteMarkupsCmd": {
+      "iconId": "miscDeleteMarkup",
+      "title": "{{i18n.deleteMarkupCmdTitle}}"
+    },
+    "fitAllCmd": {
+      "iconId": "cmdFit",
+      "title": "{{i18n.fitAllCmdTitle}}"
+    },
+    "showAllCmd": {
+      "iconId": "cmdShow",
+      "title": "{{i18n.showAllCmdTitle}}"
+    },
+    "hideAllCmd": {
+      "iconId": "cmdHide",
+      "title": "{{i18n.hideAllCmdTitle}}"
+    },
+    "showSelectedOnlyCmd": {
+      "iconId": "cmdShowParts",
+      "title": "{{i18n.showSelectedOnlyCmdTitle}}"
+    },
+    "hideSelectedCmd": {
+      "iconId": "cmdHideParts",
+      "title": "{{i18n.hideSelectedCmdTitle}}"
+    },
+    "hideOverPartCmd": {
+      "iconId": "cmdHideParts",
+      "title": "{{i18n.hideOverPartCmdTitle}}"
+    },
+    "showOverPartCmd": {
+      "iconId": "cmdShowParts",
+      "title": "{{i18n.showOverPartCmdTitle}}"
+    },
+    "toggleShadedWithEdgesCmd": {
+      "iconId": "cmdEdge",
+      "title": "{{i18n.toggleShadedWithEdgesCmdTitle}}"
+    },
+    "standardViewsGroupCmd": {
+      "iconId": "cmdOrientISO",
+      "title": "{{i18n.standardViewsGroupCmdTitle}}",
+      "isGroup": true
+    },
+    "topViewCmd": {
+      "iconId": "cmdOrientTop",
+      "title": "{{i18n.topViewCmdTitle}}"
+    },
+    "bottomViewCmd": {
+      "iconId": "cmdOrientBottom",
+      "title": "{{i18n.bottomViewCmdTitle}}"
+    },
+    "leftViewCmd": {
+      "iconId": "cmdOrientLeft",
+      "title": "{{i18n.leftViewCmdTitle}}"
+    },
+    "rightViewCmd": {
+      "iconId": "cmdOrientRight",
+      "title": "{{i18n.rightViewCmdTitle}}"
+    },
+    "frontViewCmd": {
+      "iconId": "cmdOrientFront",
+      "title": "{{i18n.frontViewCmdTitle}}"
+    },
+    "backViewCmd": {
+      "iconId": "cmdOrientBack",
+      "title": "{{i18n.backViewCmdTitle}}"
+    },
+    "positiveIsometricViewCmd": {
+      "iconId": "cmdOrientISO",
+      "title": "{{i18n.positiveIsometricViewCmdTitle}}"
+    },
+    "negativeIsometricViewCmd": {
+      "iconId": "cmdOrientNegative",
+      "title": "{{i18n.negativeIsometricViewCmdTitle}}"
+    },
+    "orientSectionGroupCmd": {
+      "iconId": "cmdMoveToSection",
+      "title": "{{i18n.orientSectionGroupCmdTitle}}",
+      "isGroup": true
+    },
+    "xyOrientSectionCmd": {
+      "iconId": "cmdXyPlanar",
+      "title": "{{i18n.xyOrientSectionCmdTitle}}"
+    },
+    "yzOrientSectionCmd": {
+      "iconId": "cmdYzPlanar",
+      "title": "{{i18n.yzOrientSectionCmdTitle}}"
+    },
+    "xzOrientSectionCmd": {
+      "iconId": "cmdXzPlanar",
+      "title": "{{i18n.xzOrientSectionCmdTitle}}"
+    },
+    "customAngleOrientSectionCmd": {
+      "iconId": "cmdXyPlanar",
+      "title": "{{i18n.customAngleOrientSectionCmdTitle}}"
+    },
+    "clipSectionGroupCmd": {
+      "iconId": "cmdXzPlanar",
+      "title": "{{i18n.clipSectionGroupCmdTitle}}",
+      "isGroup": true
+    },
+    "nearClipSectionCmd": {
+      "iconId": "cmdArrowSouthWest",
+      "title": "{{i18n.nearClipSectionCmdTitle}}"
+    },
+    "farClipSectionCmd": {
+      "iconId": "cmdArrowNorthEast",
+      "title": "{{i18n.farClipSectionCmdTitle}}"
+    },
+    "neitherClipSectionCmd": {
+      "iconId": "cmdSetMeasureableAttributeNone",
+      "title": "{{i18n.neitherClipSectionCmdTitle}}"
+    },
+    "bothClipSectionCmd": {
+      "iconId": "cmdExpandAll",
+      "title": "{{i18n.bothClipSectionCmdTitle}}"
+    },
+    "deleteSectionCmd": {
+      "iconId": "cmdDeleteAnnotation",
+      "title": "{{i18n.deleteSectionCmdTitle}}"
+    },
+    "showSectionManipulatorCmd": {
+      "iconId": "cmdTrihedron24",
+      "title": "{{i18n.showSectionManipulatorCmdTitle}}"
+    },
+    "selectPartsCmd": {
+      "iconId": "cmdParts",
+      "title": "{{i18n.selectPartsCmd}}"
+    },
+    "selectSurfacesCmd": {
+      "iconId": "cmdSurface",
+      "title": "{{i18n.selectSurfacesCmd}}"
+    },
+    "selectEdgesCmd": {
+      "iconId": "cmdEdge",
+      "title": "{{i18n.selectEdgesCmd}}"
+    },
+    "selectPointsCmd": {
+      "iconId": "cmdPoint",
+      "title": "{{i18n.selectPointsCmd}}"
+    },
+    "selectVerticesCmd": {
+      "iconId": "cmdVertex",
+      "title": "{{i18n.selectVerticesCmd}}"
+    },
+    "selectArcCentersCmd": {
+      "iconId": "cmdArcCenter",
+      "title": "{{i18n.selectArcCentersCmd}}"
+    },
+    "deleteAllMeasurementCmd": {
+      "iconId": "cmdDeleteAll",
+      "title": "{{i18n.deleteAllMeasurement}}"
+    },
+    "showOnlyVisualReportCmd": {
+      "iconId": "cmdShow",
+      "title": "{{i18n.showOnlyVisualReportTitle}}"
+    },
+    "selectVisualReportCmd": {
+      "iconId": "cmdShowParts",
+      "title": "{{i18n.selectVisualReportTitle}}"
+    }
+  },
+  "commandHandlers": {
+    "Awv0AddSnapshotCommandHandler": {
+      "id": "Awv0AddSnapshotOnDiscussionCommand",
+      "action": "addNewProductSnapshotOnDiscussionAction",
+      "activeWhen": {
+        "condition": "conditions.ShowCreateSnapshotOnDiscussion"
+      },
+      "visibleWhen": {
+        "condition": "conditions.ShowCreateSnapshotOnDiscussion"
+      }
+    },
+    "Awv0RemoveSnapshotOnDiscussionCommandHandler": {
+      "id": "Awv0RemoveSnapshotOnDiscussionCommand",
+      "action": "removeProductSnapshotCommandOnDiscussionAction",
+      "activeWhen": {
+        "condition": "conditions.ShowDeleteSnapshotOnDiscussion"
+      },
+      "visibleWhen": {
+        "condition": "conditions.ShowDeleteSnapshotOnDiscussion"
+      }
+    },
+    "snapshotSearchFilterCommandHandler": {
+      "id": "snapshotSearchFilter",
+      "action": "snapshotSearchFilterPanel",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.snapshotSearchFilterCmdCond"
+      }
+    },
+    "AddSnapshotOneStepCmdHandler": {
+      "id": "AddSnapshotOneStepCmd",
+      "action": "addNewSnapshotCommandAction",
+      "enableWhen": {
+        "condition": "conditions.isViewerRevealedAndIn3DMode"
+      },
+      "activeWhen": true,
+      "visibleWhen": false
+    },
+    "AddProductSnapshotOneStepCmdHandler": {
+      "id": "AddProductSnapshotOneStepCmd",
+      "action": "addNewProductSnapshotCommandAction",
+      "enableWhen": {
+        "condition": "conditions.isViewerRevealedAndIn3DMode"
+      },
+      "activeWhen": true,
+      "visibleWhen": false
+    },
+    "AccessSnapshotOneStepCmdHandler": {
+      "id": "AccessSnapshotOneStepCmd",
+      "action": "showViewerSnapshotPanel",
+      "enableWhen": {
+        "condition": "conditions.isViewerRevealedAndIn3DMode"
+      },
+      "activeWhen": true,
+      "visibleWhen": false
+    },
+    "addNewSnapshotCommandHandler": {
+      "id": "addNewSnapshotCommand",
+      "action": "addNewSnapshotCommandAction",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isAwv0AppSessionOpenedThumbnailView"
+      }
+    },
+    "addNewProductSnapshotCommandHandler": {
+      "id": "addNewProductSnapshotCommand",
+      "action": "addNewProductSnapshotCommandAction",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isProductSnapshotVisibleCondition"
+      }
+    },
+    "deleteSnapshotHandler": {
+      "id": "deleteSnapshotCellCommand",
+      "action": "deleteSnapshotCellCommandAction",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isAwv0AppSessionOpenedListView"
+      }
+    },
+    "deleteProductSnapshotHandler": {
+      "id": "deleteProductSnapshotPanelCellCommand",
+      "action": "deleteProductSnapshotPanelCellCommandAction",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.hasNoDiscussionProductSnapshotGallery"
+      }
+    },
+    "editSnapshotHandler": {
+      "id": "editSnapshotCellCommand",
+      "action": "editSnapshotCellCommandAction",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isAwv0AppSessionOpenedListView"
+      }
+    },
+    "editProductSnapshotHandler": {
+      "id": "editProductSnapshotCellCommand",
+      "action": "editProductSnapshotCellCommandAction",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.hasNoDiscussionProductSnapshotGallery"
+      }
+    },
+    "deleteProductSnapshotCellCommandHandler": {
+      "id": "deleteProductSnapshotCellCommand",
+      "action": "deleteProductSnapshotCellCommandAction",
+      "activeWhen": true,
+      "visibleWhen": true
+    },
+    "updateProductSnapshotCellHandler": {
+      "id": "updateProductSnapshotCellCommand",
+      "action": "updateProductSnapshotCellCommandAction",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isUpdateVisible"
+      }
+    },
+    "updateProductSnapshotOnDiscHandler": {
+      "id": "updateProductSnapshotThumbnailCommand",
+      "action": "updateProductSnapshotOnDiscCommandAction",
+      "activeWhen": {
+        "condition": "conditions.isCommandActiveOnDisc"
+      },
+      "visibleWhen": {
+        "condition": "conditions.isUpdateVisibleDisc"
+      }
+    },
+    "editProductSnapshotThumbnailOnDiscHandler": {
+      "id": "editProductSnapshotThumbnailCommand",
+      "action": "editProductSnapshotThumbnailOnDiscCommandAction",
+      "activeWhen": {
+        "condition": "conditions.isCommandActiveOnDisc"
+      },
+      "visibleWhen": {
+        "condition": "conditions.hasNoDiscProSnapshotGalleryAndisSnapshotIn3DModeDisc"
+      }
+    },
+    "updateSnapshotCellHandler": {
+      "id": "updateSnapshotCellCommand",
+      "action": "updateSnapshotCellCommandAction",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isAwv0AppSessionOpenedListView"
+      }
+    },
+    "applySnapshotCellCommandHandler": {
+      "id": "applySnapshotCellCommand",
+      "action": "applySnapshotCellCommandAction",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isAwv0AppSessionOpenedListView"
+      }
+    },
+    "openVVIProductSnapshotCellCommandHandler": {
+      "id": "openVVIProductSnapshotCellCommand",
+      "action": "launchProductSnapshotInVisFromCell",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isProductSnapshotVisibleCondition"
+      }
+    },
+    "deleteSnapshotThumbnailHandler": {
+      "id": "deleteSnapshotThumbnailCommand",
+      "action": "deleteSnapshotThumbnailCommandAction",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isAwv0AppSessionOpenedThumbnailView"
+      }
+    },
+    "deleteProductSnapshotThumbnailHandler": {
+      "id": "deleteProductSnapshotThumbnailCommand",
+      "action": "deleteProductSnapshotThumbnailCommandAction",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.hasNoDiscussionProductSnapshotGallery"
+      }
+    },
+    "editSnapshotThumbnailHandler": {
+      "id": "editSnapshotThumbnailCommand",
+      "action": "editSnapshotThumbnailCommandAction",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isAwv0AppSessionOpenedThumbnailView"
+      }
+    },
+    "applySnapshotThumbnailCommandHandler": {
+      "id": "applySnapshotThumbnailCommand",
+      "action": "applySnapshotThumbnailCommandAction",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isAwv0AppSessionOpenedThumbnailView"
+      }
+    },
+    "editProductSnapshotThumbnailHandler": {
+      "id": "editProductSnapshotThumbnailCommand",
+      "action": "editProductSnapshotThumbnailCommandAction",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.hasNoDiscProSnapshotGalleryAndisSnapshotIn3D"
+      }
+    },
+    "updateProductSnapshotThumbnailHandler": {
+      "id": "updateProductSnapshotThumbnailCommand",
+      "action": "updateProductSnapshotThumbnailCommandAction",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isUpdateVisible"
+      }
+    },
+    "updateSnapshotThumbnailHandler": {
+      "id": "updateSnapshotThumbnailCommand",
+      "action": "updateSnapshotThumbnailCommandAction",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isAwv0AppSessionOpenedThumbnailView"
+      }
+    },
+    "openVVIProductSnapshotThumbnailHandler": {
+      "id": "openVVIProductSnapshotThumbnailCommand",
+      "action": "launchProductSnapshotInVis",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isProductSnapshotVisibleCondition"
+      }
+    },
+    "deleteAllSnapshotsHandler": {
+      "id": "deleteAllSnapshots",
+      "action": "deleteAllSnapshotsCommandAction",
+      "enableWhen": {
+        "condition": "conditions.snapshotsAvailableIntheListCond"
+      },
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isAwv0AppSessionOpenedThumbnailView"
+      }
+    },
+    "snapshotListViewCommandHandler": {
+      "id": "Awv0SnapshotListView",
+      "action": "setSnapshotViewToList",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "selectWhen": {
+        "condition": "conditions.snapshotsViewList"
+      }
+    },
+    "snapshotThumbnailViewCommandHandler": {
+      "id": "Awv0SnapshotThumbnailView",
+      "action": "setSnapshotViewToThumbnail",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "selectWhen": {
+        "condition": "conditions.snapshotsViewImage"
+      }
+    },
+    "3dOnScreenStartMarkupCommandHandler": {
+      "id": "3dOnScreenStartMarkup",
+      "action": "3dOnScreenStartMarkupCmdAction",
+      "activeWhen": {
+        "condition": "conditions.3dOnScreenMarkupIsAceSubLocation"
+      },
+      "visibleWhen": {
+        "condition": "conditions.3dOnScreenMarkupIsAceSubLocation"
+      },
+      "selectWhen": {
+        "condition": "conditions.3dOnScreenMarkupStartMarkupActive"
+      },
+      "enableWhen": {
+        "condition": "conditions.3dOnScreenMarkupStartMarkupAvailable"
+      }
+    },
+    "3dOnScreenEndMarkupCommandHandler": {
+      "id": "3dOnScreenEndMarkup",
+      "action": "3dOnScreenStartMarkupCmdAction",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.3dOnScreenMarkupStartMarkupActive"
+      },
+      "enableWhen": true
+    },
+    "3dOnScreenRemoveAllAnnotationsToolbarCommandHandler": {
+      "id": "3dOnScreenRemoveAllAnnotationsToolbar",
+      "action": "3dOnScreenConfirmAllAnnotationDeleteAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": true
+    },
+    "3dOnScreenMarkupFreehandCommandHandler": {
+      "id": "3dOnScreenFreehand",
+      "action": "3dOnScreenNewFreehandMarkupCmdAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "selectWhen": {
+        "condition": "conditions.3dOnScreenMarkupFreehandSelected"
+      },
+      "enableWhen": {
+        "condition": "conditions.3dOnScreenMarkupButtonsEnableAllowed"
+      }
+    },
+    "3dOnScreenMarkupRectangleCommandHandler": {
+      "id": "3dOnScreenMarkupRectangle",
+      "action": "3dOnScreenNewRectangleMarkup",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "selectWhen": {
+        "condition": "conditions.3dOnScreenMarkupRectToolSelected"
+      },
+      "enableWhen": {
+        "condition": "conditions.3dOnScreenMarkupButtonsEnableAllowed"
+      }
+    },
+    "3dOnScreenMarkupEllipseCommandHandler": {
+      "id": "3dOnScreenMarkupEllipse",
+      "action": "3dOnScreenNewEllipseMarkup",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "selectWhen": {
+        "condition": "conditions.3dOnScreenMarkupEllipseToolSelected"
+      },
+      "enableWhen": {
+        "condition": "conditions.3dOnScreenMarkupButtonsEnableAllowed"
+      }
+    },
+    "3dOnScreenMarkupArrowCommandHandler": {
+      "id": "3dOnScreenMarkupArrow",
+      "action": "3dOnScreenNewArrowMarkup",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "selectWhen": {
+        "condition": "conditions.3dOnScreenMarkupArrowToolSelected"
+      },
+      "enableWhen": {
+        "condition": "conditions.3dOnScreenMarkupButtonsEnableAllowed"
+      }
+    },
+    "3dOnScreenStartMarkupPVWCommandHandler": {
+      "id": "3dOnScreenStartMarkupPVW",
+      "action": "3dOnScreenStartMarkupPVWCmdAction",
+      "activeWhen": {
+        "condition": "conditions.3dOnScreenMarkupIsAceSubLocationPVW"
+      },
+      "visibleWhen": {
+        "condition": "conditions.3dOnScreenMarkupIsAceSubLocationPVW"
+      },
+      "selectWhen": {
+        "condition": "conditions.3dOnScreenMarkupStartMarkupActive"
+      },
+      "enableWhen": {
+        "condition": "conditions.3dOnScreenMarkupStartMarkupAvailablePVW"
+      }
+    },
+    "Awv0ShareUrlGalleryCommandHandler": {
+      "id": "Awp0ShareURL",
+      "action": "shareUrlCommandContext",
+      "activeWhen": {
+        "condition": "conditions.isSnapshotSelected"
+      },
+      "visibleWhen": {
+        "condition": "conditions.isSnapshotSelected"
+      }
+    },
+    "viewerAwp0OpenInRACCmdSuppression": {
+      "id": "Awp0OpenInRAC",
+      "activeWhen": {
+        "condition": "conditions.isSnapshotSelected"
+      },
+      "visibleWhen": false
+    },
+    "vieweropenInIllustratorCmdSuppression": {
+      "id": "openInIllustrator",
+      "activeWhen": {
+        "condition": "conditions.isSnapshotSelected"
+      },
+      "visibleWhen": false
+    },
+    "Awv0SortOrderGroupCommandHandler": {
+      "id": "Awv0SortOrderGroup",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.snapshotSortCmdCond"
+      }
+    },
+    "Awv0NewestFirstCommandHandler": {
+      "id": "Awv0NewestFirst",
+      "action": "setNewestFirstSortOrder",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.snapshotSortCmdCond"
+      },
+      "selectWhen": {
+        "condition": "conditions.NewestFirstSelected"
+      }
+    },
+    "Awv0OldestFirstCommandHandler": {
+      "id": "Awv0OldestFirst",
+      "action": "setOldestFirstSortOrder",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.snapshotSortCmdCond"
+      },
+      "selectWhen": {
+        "condition": "conditions.OldestFirstSelected"
+      }
+    },
+    "Awv0AscendingCommandHandler": {
+      "id": "Awv0Ascending",
+      "action": "setAscendingSortOrder",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.snapshotSortCmdCond"
+      },
+      "selectWhen": {
+        "condition": "conditions.AscendingSelected"
+      }
+    },
+    "Awv0DescendingCommandHandler": {
+      "id": "Awv0Descending",
+      "action": "setDescendingSortOrder",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.snapshotSortCmdCond"
+      },
+      "selectWhen": {
+        "condition": "conditions.DescendingSelected"
+      }
+    },
+    "Awv0deleteProductSnapshotThumbnailGalleryCommandHandler": {
+      "id": "Awv0deleteProductSnapshotThumbnailGalleryCommand",
+      "action": "deleteProductSnapshotThumbnailCommandAction",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.hasNoDiscussionGallery"
+      }
+    },
+    "Awv0OpenVVIGalleryCommandHandler": {
+      "id": "Awp0OpenVVI",
+      "action": "launchProductSnapshotInVis",
+      "activeWhen": {
+        "condition": "conditions.isProductSnapshotVisibleGallery"
+      },
+      "visibleWhen": {
+        "condition": "conditions.isProductSnapshotVisibleGallery"
+      }
+    },
+    "Ac0OpenVVIFromDiscussionOrGalleryCommandHandler": {
+      "id": "Ac0OpenVVIDiscussion",
+      "action": "launchProductSnapshotInVis",
+      "activeWhen": true,
+      "visibleWhen": true
+    },
+    "Awv0deleteProductSnapshotThumbnailCellGalleryCommandHandler": {
+      "id": "Awv0deleteProductSnapshotThumbnailGalleryCellCommand",
+      "action": "deleteProductSnapshotThumbnailCellCommandAction",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.hasNoDiscussionGalleryTableCell"
+      }
+    },
+    "Awv0OpenVVIGalleryCellCommandHandler": {
+      "id": "Awp0OpenVVI",
+      "action": "launchProductSnapshotCellInVis",
+      "activeWhen": {
+        "condition": "conditions.isProductSnapshotShownTable"
+      },
+      "visibleWhen": {
+        "condition": "conditions.isProductSnapshotShownTable"
+      }
+    },
+    "Awv0CaptureSnapshotOneStepCmdHandler": {
+      "id": "Awv0CaptureSnapshotOneStepCmd",
+      "action": "addNewSnapshotCommandAction",
+      "activeWhen": {
+        "condition": "conditions.isViewerSnapshotViewerIn3D"
+      },
+      "visibleWhen": {
+        "condition": "conditions.isAwv0AppSessionOpenedThumbnailView"
+      },
+      "enableWhen": {
+        "condition": "conditions.enableSnapshotCmd"
+      }
+    },
+    "Awv0CaptureProductSnapshotOneStepCmdHandler": {
+      "id": "Awv0CaptureProductSnapshotOneStepCmd",
+      "action": "captureProductSnapshot",
+      "activeWhen": true,
+      "visibleWhen": {
+        "condition": "conditions.isProductSnapshotOneStepVisibleCondition"
+      },
+      "enableWhen": {
+        "condition": "conditions.enableSnapshotCmd"
+      }
+    },
+    "productSnapshotPinObjectToHomeCmdHandler": {
+      "id": "Awp0PinObject",
+      "action": "pinProductSnapshotToHomeAction",
+      "activeWhen": {
+        "condition": "conditions.canPinProductSnapshotToHome"
+      },
+      "visibleWhen": {
+        "condition": "conditions.canPinProductSnapshotToHome"
+      }
+    },
+    "placeholderCommandHandler": {
+      "id": "placeholderCmd",
+      "action": "placeholderAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": true
+      }
+    },
+    "caretDownCommandHandler": {
+      "id": "caretDownCmd",
+      "action": "caretAction",
+      "activeWhen": {
+        "condition": "conditions.isToolbarClosed"
+      },
+      "visibleWhen": {
+        "condition": "conditions.isToolbarClosed"
+      },
+      "enableWhen": {
+        "condition": "conditions.isToolbarClosed"
+      }
+    },
+    "caretUpCommandHandler": {
+      "id": "caretUpCmd",
+      "action": "caretAction",
+      "activeWhen": {
+        "condition": "conditions.isToolbarOpen"
+      },
+      "visibleWhen": {
+        "condition": "conditions.isToolbarOpen"
+      },
+      "enableWhen": {
+        "condition": "conditions.isToolbarOpen"
+      }
+    },
+    "selectMarkupCommandHandler": {
+      "id": "selectMarkupCmd",
+      "action": "selectMarkupAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": "conditions.showMarkup"
+      },
+      "selectWhen": {
+        "condition": "conditions.selectMarkup"
+      }
+    },
+    "freehandMarkupCommandHandler": {
+      "id": "freehandMarkupCmd",
+      "action": "freehandMarkupAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": "conditions.showMarkup"
+      },
+      "selectWhen": {
+        "condition": "conditions.freehandMarkup"
+      }
+    },
+    "rectangleMarkupCommandHandler": {
+      "id": "rectangleMarkupCmd",
+      "action": "rectangleMarkupAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": "conditions.showMarkup"
+      },
+      "selectWhen": {
+        "condition": "conditions.rectangleMarkup"
+      }
+    },
+    "ellipseMarkupCommandHandler": {
+      "id": "ellipseMarkupCmd",
+      "action": "ellipseMarkupAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": "conditions.showMarkup"
+      },
+      "selectWhen": {
+        "condition": "conditions.ellipseMarkup"
+      }
+    },
+    "arrowMarkupCommandHandler": {
+      "id": "arrowMarkupCmd",
+      "action": "arrowMarkupAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": "conditions.showMarkup"
+      },
+      "selectWhen": {
+        "condition": "conditions.arrowMarkup"
+      }
+    },
+    "textMarkupCommandHandler": {
+      "id": "textMarkupCmd",
+      "action": "textMarkupAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": "conditions.showMarkup"
+      },
+      "selectWhen": {
+        "condition": "conditions.textMarkup"
+      }
+    },
+    "hideMarkupCommandHandler": {
+      "id": "hideMarkupCmd",
+      "action": "hideMarkupAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": true
+      },
+      "selectWhen": {
+        "condition": "conditions.hideMarkup"
+      }
+    },
+    "anchorMarkupCommandHandler": {
+      "id": "anchorMarkupCmd",
+      "action": "anchorMarkupAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": true
+      },
+      "selectWhen": {
+        "condition": "conditions.anchorMarkup"
+      }
+    },
+    "markupDialogCommandHandler": {
+      "id": "markupDialogCmd",
+      "action": "markupDialogAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": true
+      }
+    },
+    "deleteAllMarkupsCommandHandler": {
+      "id": "deleteAllMarkupsCmd",
+      "action": "deleteAllMarkupsEvent",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": true
+      }
+    },
+    "clearFiltersCmdHandler": {
+      "id": "clearFiltersCmd",
+      "action": "clearFiltersCmdAction",
+      "activeWhen": true,
+      "visibleWhen": true
+    },
+    "resetViewCmdHandler": {
+      "id": "resetViewCmd",
+      "action": "resetViewCmdAction",
+      "activeWhen": true,
+      "visibleWhen": true
+    },
+    "analysisModeCmdHandler": {
+      "id": "analysisModeCmd",
+      "action": "analysisModeCmdAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "selectWhen": {
+        "condition": "conditions.analysisModeCond"
+      }
+    },
+    "crossSectionCmdHandler": {
+      "id": "crossSectionCmd",
+      "action": "crossSectionCmdAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": "conditions.analysisModeCond"
+      },
+      "selectWhen": {
+        "condition": "conditions.sectionModeCond"
+      }
+    },
+    "imageGalleryDialogCmdHandler": {
+      "id": "imageGalleryDialogCmd",
+      "action": "imageGalleryDialogCmdAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": "conditionis.isSingleClearanceResultSelected"
+      }
+    },
+    "awPvwImageGalleryPopupCloseCmdHandler": {
+      "id": "awPvwImageGalleryPopupCloseCmd",
+      "action": "closePopup",
+      "activeWhen": true,
+      "visibleWhen": true
+    },
+    "dispositionDialogCmdHandler": {
+      "id": "dispositionDialogCmd",
+      "action": "dispositionDialogCmdAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": "conditionis.isSingleClearanceResultSelected"
+      }
+    },
+    "preferencesDialogCmdHandler": {
+      "id": "preferencesDialogCmd",
+      "action": "preferencesDialogCmdAction",
+      "activeWhen": true,
+      "visibleWhen": true
+    },
+    "searchCmdHandler": {
+      "id": "searchCmd",
+      "action": "searchCmdAction",
+      "activeWhen": true,
+      "visibleWhen": true
+    },
+    "filterIssuesVisiblePartsCmdHandler": {
+      "id": "filterIssuesVisiblePartsCmd",
+      "action": "filterIssuesVisiblePartsAction",
+      "activeWhen": true,
+      "visibleWhen": true
+    },
+    "filterIssuesSelectedPartsCmdHandler": {
+      "id": "filterIssuesSelectedPartsCmd",
+      "action": "filterIssuesSelectedPartsAction",
+      "activeWhen": true,
+      "visibleWhen": true
+    },
+    "filterPartsVisibleIssuesCmdHandler": {
+      "id": "filterPartsVisibleIssuesCmd",
+      "action": "filterPartsVisibleIssuesAction",
+      "activeWhen": true,
+      "visibleWhen": true
+    },
+    "filterPartsSelectedIssuesCmdHandler": {
+      "id": "filterPartsSelectedIssuesCmd",
+      "action": "filterPartsSelectedIssuesAction",
+      "activeWhen": true,
+      "visibleWhen": true
+    },
+    "awPvwArrangeCmdHandler": {
+      "id": "awPvwArrangeCmd",
+      "action": "awPvwArrangeDialogCmdAction",
+      "activeWhen": {
+        "condition": "condition.GridIdClearanceTable"
+      },
+      "visibleWhen": {
+        "condition": "condition.GridIdClearanceTable"
+      }
+    },
+    "awPvwArrangeCloseCmdHandler": {
+      "id": "awPvwArrangeCloseCmd",
+      "action": "closePopup",
+      "activeWhen": true,
+      "visibleWhen": true
+    },
+    "awPvwArrangeRestCmdHandler": {
+      "id": "awPvwArrangeResetCmd",
+      "action": "awPvwArrangeResetAction",
+      "activeWhen": true,
+      "visibleWhen": true
+    },
+    "awPvwArrangeMoveUpCmdHandler": {
+      "id": "awPvwArrangeMoveUpCmd",
+      "action": "awPvwArrangeMoveUpAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": "conditions.arrangeMoveEnableCond"
+      }
+    },
+    "awPvwArrangeMoveDownCmdHandler": {
+      "id": "awPvwArrangeMoveDownCmd",
+      "action": "awPvwArrangeMoveDownAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": "conditions.arrangeMoveEnableCond"
+      }
+    },
+    "awPvwRefreshTableCmdHandler": {
+      "id": "awPvwRefreshTableCmd",
+      "action": "reloadTable",
+      "activeWhen": true,
+      "visibleWhen": true
+    },
+    "analysisPairVisibilityBothCmdHandler": {
+      "id": "analysisPairVisibilityBothCmd",
+      "action": "analysisPairVisibilityBothCmdAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": "conditions.analysisVisibleEnableCond"
+      },
+      "selectWhen": {
+        "condition": "conditions.analysisVisibleBothCond"
+      }
+    },
+    "analysisPairVisibilityOneCmdHandler": {
+      "id": "analysisPairVisibilityOneCmd",
+      "action": "analysisPairVisibilityOneCmdAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": "conditions.analysisVisibleEnableCond"
+      },
+      "selectWhen": {
+        "condition": "conditions.analysisVisibleOneCond"
+      }
+    },
+    "analysisPairVisibilityTwoCmdHandler": {
+      "id": "analysisPairVisibilityTwoCmd",
+      "action": "analysisPairVisibilityTwoCmdAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": "conditions.analysisVisibleEnableCond"
+      },
+      "selectWhen": {
+        "condition": "conditions.analysisVisibleTwoCond"
+      }
+    },
+    "zoomToResultCmdHandler": {
+      "id": "zoomToResultCmd",
+      "action": "zoomToResultCmdAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": "conditions.analysisVisibleEnableCond"
+      }
+    },
+    "hidePMICmdHandler": {
+      "id": "hidePMICmd",
+      "action": "hidePMIAction",
+      "activeWhen": {
+        "condition": "conditions.isHidePMIActive"
+      }
+    },
+    "copyMeasCmdHandler": {
+      "id": "copyMeasCmd",
+      "action": "copyMeasurementAction",
+      "activeWhen": {
+        "condition": "conditions.isCopyMeasurementActive"
+      }
+    },
+    "deleteMeasCmdHandler": {
+      "id": "deleteMeasCmd",
+      "action": "deleteMeasurementAction",
+      "activeWhen": {
+        "condition": "conditions.isDeleteMeasurementActive"
+      }
+    },
+    "editMarkupCmdHandler": {
+      "id": "editMarkupCmd",
+      "action": "openMarkupDialog",
+      "activeWhen": {
+        "condition": "conditions.isEditMarkupActive"
+      }
+    },
+    "deleteMarkupsCmdHandler": {
+      "id": "deleteMarkupsCmd",
+      "action": "deleteMarkups",
+      "activeWhen": {
+        "condition": "conditions.isDeleteMarkupsActive"
+      }
+    },
+    "fitAllCmdHandler": {
+      "id": "fitAllCmd",
+      "action": "fitAll",
+      "activeWhen": {
+        "condition": "conditions.isFitAllActive"
+      }
+    },
+    "showAllCmdHandler": {
+      "id": "showAllCmd",
+      "action": "showAll",
+      "activeWhen": {
+        "condition": "conditions.isShowAllActive"
+      }
+    },
+    "hideAllCmdHandler": {
+      "id": "hideAllCmd",
+      "action": "hideAll",
+      "activeWhen": {
+        "condition": "conditions.isHideAllActive"
+      }
+    },
+    "showSelectedOnlyCmdHandler": {
+      "id": "showSelectedOnlyCmd",
+      "action": "showSelectedOnly",
+      "activeWhen": {
+        "condition": "conditions.isShowSelectedOnlyActive"
+      },
+      "enableWhen": {
+        "condition": "conditions.pvwIsPartSelected"
+      }
+    },
+    "showOverPartCmdHandler": {
+      "id": "showOverPartCmd",
+      "action": "showSelectedOnlyOverPart",
+      "activeWhen": {
+        "condition": "conditions.isShowSelectedPartActive"
+      }
+    },
+    "hideSelectedCmdHandler": {
+      "id": "hideSelectedCmd",
+      "action": "hideSelected",
+      "activeWhen": {
+        "condition": "conditions.isHideSelectedActive"
+      },
+      "enableWhen": {
+        "condition": "conditions.pvwIsPartSelected"
+      }
+    },
+    "hideOverPartCmdHandler": {
+      "id": "hideOverPartCmd",
+      "action": "hideSelectedOverPart",
+      "activeWhen": {
+        "condition": "conditions.isHideSelectedPartActive"
+      }
+    },
+    "toggleShadedWithEdgesCmdHandler": {
+      "id": "toggleShadedWithEdgesCmd",
+      "action": "toggleShadedWithEdges",
+      "activeWhen": {
+        "condition": "conditions.isShadedWithEdgesActive"
+      },
+      "selectWhen": {
+        "condition": "conditions.isShadedWithEdgesSelected"
+      }
+    },
+    "standardViewsGroupCmdHandler": {
+      "id": "standardViewsGroupCmd",
+      "activeWhen": {
+        "condition": "conditions.isStandardViewsActive"
+      }
+    },
+    "topViewCmdHandler": {
+      "id": "topViewCmd",
+      "action": "topView",
+      "activeWhen": {
+        "condition": "conditions.isTopViewActive"
+      }
+    },
+    "bottomViewCmdHandler": {
+      "id": "bottomViewCmd",
+      "action": "bottomView",
+      "activeWhen": {
+        "condition": "conditions.isBottomViewActive"
+      }
+    },
+    "leftViewCmdHandler": {
+      "id": "leftViewCmd",
+      "action": "leftView",
+      "activeWhen": {
+        "condition": "conditions.isLeftViewActive"
+      }
+    },
+    "rightViewCmdHandler": {
+      "id": "rightViewCmd",
+      "action": "rightView",
+      "activeWhen": {
+        "condition": "conditions.isRightViewActive"
+      }
+    },
+    "frontViewCmdHandler": {
+      "id": "frontViewCmd",
+      "action": "frontView",
+      "activeWhen": {
+        "condition": "conditions.isFrontViewActive"
+      }
+    },
+    "backViewCmdHandler": {
+      "id": "backViewCmd",
+      "action": "backView",
+      "activeWhen": {
+        "condition": "conditions.isBackViewActive"
+      }
+    },
+    "positiveIsometricViewCmdHandler": {
+      "id": "positiveIsometricViewCmd",
+      "action": "positiveIsometricView",
+      "activeWhen": {
+        "condition": "conditions.isPositiveIsometricViewActive"
+      }
+    },
+    "negativeIsometricViewCmdHandler": {
+      "id": "negativeIsometricViewCmd",
+      "action": "negativeIsometricView",
+      "activeWhen": {
+        "condition": "conditions.isNegativeIsometricViewActive"
+      }
+    },
+    "orientSectionGroupCmdHandler": {
+      "id": "orientSectionGroupCmd",
+      "activeWhen": {
+        "condition": "conditions.isOrientSectionActive"
+      },
+      "selectWhen": false
+    },
+    "xyOrientSectionCmdHandler": {
+      "id": "xyOrientSectionCmd",
+      "action": "xyOrientSectionAction",
+      "activeWhen": {
+        "condition": "conditions.isXyOrientSectionActive"
+      },
+      "selectWhen": {
+        "condition": "conditions.isXyOrientSectionSelected"
+      }
+    },
+    "yzOrientSectionCmdHandler": {
+      "id": "yzOrientSectionCmd",
+      "action": "yzOrientSectionAction",
+      "activeWhen": {
+        "condition": "conditions.isYzOrientSectionActive"
+      },
+      "selectWhen": {
+        "condition": "conditions.isYzOrientSectionSelected"
+      }
+    },
+    "xzOrientSectionCmdHandler": {
+      "id": "xzOrientSectionCmd",
+      "action": "xzOrientSectionAction",
+      "activeWhen": {
+        "condition": "conditions.isXzOrientSectionActive"
+      },
+      "selectWhen": {
+        "condition": "conditions.isXzOrientSectionSelected"
+      }
+    },
+    "customAngleOrientSectionCmdHandler": {
+      "id": "customAngleOrientSectionCmd",
+      "action": "customAngleOrientSectionAction",
+      "activeWhen": {
+        "condition": "conditions.isCustomAngleOrientSectionActive"
+      },
+      "selectWhen": {
+        "condition": "conditions.isCustomAngleOrientSectionSelected"
+      }
+    },
+    "clipSectionGroupCmdHandler": {
+      "id": "clipSectionGroupCmd",
+      "activeWhen": {
+        "condition": "conditions.isClipSectionActive"
+      },
+      "selectWhen": false
+    },
+    "neitherClipSectionCmdHandler": {
+      "id": "neitherClipSectionCmd",
+      "action": "neitherClipSectionAction",
+      "activeWhen": {
+        "condition": "conditions.isNeitherClipSectionActive"
+      },
+      "selectWhen": {
+        "condition": "conditions.isNeitherClipSectionSelected"
+      }
+    },
+    "nearClipSectionCmdHandler": {
+      "id": "nearClipSectionCmd",
+      "action": "nearClipSectionAction",
+      "activeWhen": {
+        "condition": "conditions.isNearClipSectionActive"
+      },
+      "selectWhen": {
+        "condition": "conditions.isNearClipSectionSelected"
+      }
+    },
+    "farClipSectionCmdHandler": {
+      "id": "farClipSectionCmd",
+      "action": "farClipSectionAction",
+      "activeWhen": {
+        "condition": "conditions.isFarClipSectionActive"
+      },
+      "selectWhen": {
+        "condition": "conditions.isFarClipSectionSelected"
+      }
+    },
+    "bothClipSectionCmdHandler": {
+      "id": "bothClipSectionCmd",
+      "action": "bothClipSectionAction",
+      "activeWhen": {
+        "condition": "conditions.isBothClipSectionActive"
+      },
+      "selectWhen": {
+        "condition": "conditions.isBothClipSectionSelected"
+      }
+    },
+    "deleteSectionCmdHandler": {
+      "id": "deleteSectionCmd",
+      "action": "deleteSectionAction",
+      "activeWhen": {
+        "condition": "conditions.isDeleteSectionActive"
+      }
+    },
+    "showSectionManipulatorCmdHandler": {
+      "id": "showSectionManipulatorCmd",
+      "action": "showSectionManipulatorAction",
+      "activeWhen": {
+        "condition": "conditions.isSectionManipulatorActive"
+      },
+      "selectWhen": {
+        "condition": "conditions.isSectionManipulatorSelected"
+      }
+    },
+    "selectPartsCmdHandler": {
+      "id": "selectPartsCmd",
+      "action": "selectPartsAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": true
+      },
+      "selectWhen": {
+        "condition": "conditions.pvwSelectParts"
+      }
+    },
+    "selectSurfacesCmdHandler": {
+      "id": "selectSurfacesCmd",
+      "action": "selectSurfacesAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": true
+      },
+      "selectWhen": {
+        "condition": "conditions.pvwSelectSurfaces"
+      }
+    },
+    "selectEdgesCmdHandler": {
+      "id": "selectEdgesCmd",
+      "action": "selectEdgesAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": true
+      },
+      "selectWhen": {
+        "condition": "conditions.pvwSelectEdges"
+      }
+    },
+    "selectPointsCmdHandler": {
+      "id": "selectPointsCmd",
+      "action": "selectPointsAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": true
+      },
+      "selectWhen": {
+        "condition": "conditions.pvwSelectPoints"
+      }
+    },
+    "selectVerticesCmdHandler": {
+      "id": "selectVerticesCmd",
+      "action": "selectVerticesAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": true
+      },
+      "selectWhen": {
+        "condition": "conditions.pvwSelectVertices"
+      }
+    },
+    "selectArcCentersCmdHandler": {
+      "id": "selectArcCentersCmd",
+      "action": "selectArcCentersAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": true
+      },
+      "selectWhen": {
+        "condition": "conditions.pvwSelectArcCenters"
+      }
+    },
+    "copyMeasurementCmdHandler": {
+      "id": "copyMeasurementCmd",
+      "action": "copyMeasurementAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": true
+      }
+    },
+    "deleteAllMeasurementCmdHandler": {
+      "id": "deleteAllMeasurementCmd",
+      "action": "deleteAllMeasurementAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": true
+      }
+    },
+    "disablemeasurementCmdHandler": {
+      "id": "disablemeasurementCmd",
+      "action": "disablemeasurementAction",
+      "activeWhen": true,
+      "visibleWhen": true,
+      "enableWhen": {
+        "condition": true
+      }
+    },
+    "showOnlyVisualReportCmdHandler": {
+      "id": "showOnlyVisualReportCmd",
+      "action": "showOnlyVisualReportAction",
+      "activeWhen": true
+    },
+    "selectVisualReportCmdHandler": {
+      "id": "selectVisualReportCmd",
+      "action": "selectVisualReportAction",
+      "activeWhen": true
+    }
+  },
+  "commandPlacements": {
+    "Awv0ShowObjectDiscussionCommandPlacement": {
+      "id": "Awp0ShowObject",
+      "uiAnchor": "aw_ProductSnapshotOnDiscussion",
+      "priority": 10
+    },
+    "snapshotSearchFilterToolsInfo": {
+      "id": "snapshotSearchFilter",
+      "uiAnchor": "aw_primaryWorkArea",
+      "priority": 1170
+    },
+    "Awv0AddSnapshotOnDiscussion": {
+      "id": "Awv0AddSnapshotOnDiscussionCommand",
+      "uiAnchor": "awv0_addSnapshotOnDiscussionCmds",
+      "priority": 100
+    },
+    "Awv0AddSnapshotOnDiscussionCommandPlacement": {
+      "id": "Awv0RemoveSnapshotOnDiscussionCommand",
+      "uiAnchor": "awv0_addSnapshotOnDiscussionCmds",
+      "priority": 102
+    },
+    "updateProductSnapshotThumbnailDIscPlacement": {
+      "id": "updateProductSnapshotThumbnailCommand",
+      "uiAnchor": "aw_ProductSnapshotOnDiscussion",
+      "priority": 20
+    },
+    "editProductSnapshotThumbnailDIscPlacement": {
+      "id": "editProductSnapshotThumbnailCommand",
+      "uiAnchor": "aw_ProductSnapshotOnDiscussion",
+      "priority": 25
+    },
+    "SnapshotGroupOneStepCmdPlacement": {
+      "id": "SnapshotGroupOneStepCmd",
+      "uiAnchor": "aw_3dViewer",
+      "priority": 6
+    },
+    "AddSnapshotOneStepCmdPlacement": {
+      "id": "AddSnapshotOneStepCmd",
+      "uiAnchor": "aw_toolsAndInfo",
+      "priority": 5,
+      "parentGroupId": "SnapshotGroupOneStepCmd",
+      "showGroupSelected": true
+    },
+    "AccessSnapshotOneStepCmdPlacement": {
+      "id": "AccessSnapshotOneStepCmd",
+      "uiAnchor": "aw_toolsAndInfo",
+      "priority": 5,
+      "parentGroupId": "SnapshotGroupOneStepCmd",
+      "showGroupSelected": true
+    },
+    "Awv0SnapshotThumbnailViewCmdPlacement": {
+      "id": "Awv0SnapshotThumbnailView",
+      "uiAnchor": "awv0_addNewRemoveAllSnapshotsCommands",
+      "priority": 200,
+      "parentGroupId": "Awv0SnapshotViewGroup"
+    },
+    "Awv0SnapshotListViewCmdPlacement": {
+      "id": "Awv0SnapshotListView",
+      "uiAnchor": "awv0_addNewRemoveAllSnapshotsCommands",
+      "priority": 100,
+      "parentGroupId": "Awv0SnapshotViewGroup"
+    },
+    "SnapshotViewGroupCommandPlacement": {
+      "id": "Awv0SnapshotViewGroup",
+      "uiAnchor": "awv0_addNewRemoveAllSnapshotsCommands",
+      "priority": 100
+    },
+    "Awv0ProductSnapshotThumbnailViewCmdPlacement": {
+      "id": "Awv0SnapshotThumbnailView",
+      "uiAnchor": "viewerProductSnapshotsCommands",
+      "priority": 200,
+      "parentGroupId": "Awv0SnapshotViewGroup"
+    },
+    "Awv0ProductSnapshotListViewCmdPlacement": {
+      "id": "Awv0SnapshotListView",
+      "uiAnchor": "viewerProductSnapshotsCommands",
+      "priority": 100,
+      "parentGroupId": "Awv0SnapshotViewGroup"
+    },
+    "ProductSnapshotViewGroupCommandPlacement": {
+      "id": "Awv0SnapshotViewGroup",
+      "uiAnchor": "viewerProductSnapshotsCommands",
+      "priority": 100
+    },
+    "deleteAllSnapshotsCommandPlacement": {
+      "id": "deleteAllSnapshots",
+      "uiAnchor": "awv0_addNewRemoveAllSnapshotsCommands",
+      "priority": 200
+    },
+    "addNewSnapshotCommandPlacement": {
+      "id": "addNewSnapshotCommand",
+      "uiAnchor": "awv0_addNewRemoveAllSnapshotsCommands",
+      "priority": 300
+    },
+    "addNewProductSnapshotCommandPlacement": {
+      "id": "addNewProductSnapshotCommand",
+      "uiAnchor": "viewerProductSnapshotsCommands",
+      "priority": 400
+    },
+    "addNewSnapshotTestCommandPlacement": {
+      "id": "addNewSnapshotCommand",
+      "uiAnchor": "aw_threedViewerSnapshorCommandAnchor",
+      "priority": 200
+    },
+    "Awp0OpenVVIProductSnapshotThumbnailPlacement": {
+      "id": "openVVIProductSnapshotThumbnailCommand",
+      "uiAnchor": "aw_3dSnapshotThumbnailViewCommands",
+      "priority": 7
+    },
+    "deleteProductSnapshotThumbnailPlacement": {
+      "id": "deleteProductSnapshotThumbnailCommand",
+      "uiAnchor": "aw_3dSnapshotThumbnailViewCommands",
+      "priority": 4
+    },
+    "editProductSnapshotThumbnailPlacement": {
+      "id": "editProductSnapshotThumbnailCommand",
+      "uiAnchor": "aw_3dSnapshotThumbnailViewCommands",
+      "priority": 2
+    },
+    "updateProductSnapshotThumbnailPlacement": {
+      "id": "updateProductSnapshotThumbnailCommand",
+      "uiAnchor": "aw_3dSnapshotThumbnailViewCommands",
+      "priority": 3
+    },
+    "deleteSnapshotThumbnailPlacement": {
+      "id": "deleteSnapshotThumbnailCommand",
+      "uiAnchor": "aw_3dSessionSnapshotThumbnailViewCommands",
+      "priority": 5
+    },
+    "editSnapshotThumbnailPlacement": {
+      "id": "editSnapshotThumbnailCommand",
+      "uiAnchor": "aw_3dSessionSnapshotThumbnailViewCommands",
+      "priority": 3
+    },
+    "updateSnapshotThumbnailPlacement": {
+      "id": "updateSnapshotThumbnailCommand",
+      "uiAnchor": "aw_3dSessionSnapshotThumbnailViewCommands",
+      "priority": 4
+    },
+    "applySnapshotThumbnailPlacement": {
+      "id": "applySnapshotThumbnailCommand",
+      "uiAnchor": "aw_3dSessionSnapshotThumbnailViewCommands",
+      "priority": 2
+    },
+    "deleteSnapshotCellCommandPlacement": {
+      "id": "deleteSnapshotCellCommand",
+      "parentGroupId": "Awv0SessionSnapshotListCommand",
+      "priority": 4
+    },
+    "editSnapshotCellCommandPlacement": {
+      "id": "editSnapshotCellCommand",
+      "parentGroupId": "Awv0SessionSnapshotListCommand",
+      "priority": 2
+    },
+    "updateSnapshotCellCommandPlacement": {
+      "id": "updateSnapshotCellCommand",
+      "parentGroupId": "Awv0SessionSnapshotListCommand",
+      "priority": 3
+    },
+    "applySnapshotCellCommandPlacement": {
+      "id": "applySnapshotCellCommand",
+      "parentGroupId": "Awv0SessionSnapshotListCommand",
+      "priority": 1
+    },
+    "updateProductSnapshotCellCommandPlacement": {
+      "id": "updateProductSnapshotCellCommand",
+      "parentGroupId": "Awv0ProductSnapshotListCommand",
+      "priority": 5
+    },
+    "editProductSnapshotCellCommandPlacement": {
+      "id": "editProductSnapshotCellCommand",
+      "parentGroupId": "Awv0ProductSnapshotListCommand",
+      "priority": 3
+    },
+    "deleteProductSnapshotPanelCellCommandPlacement": {
+      "id": "deleteProductSnapshotPanelCellCommand",
+      "parentGroupId": "Awv0ProductSnapshotListCommand",
+      "priority": 6
+    },
+    "openVVIProductSnapshotCellCommandPlacement": {
+      "id": "openVVIProductSnapshotCellCommand",
+      "uiAnchor": "Awv0ProductSnapshotListCommand",
+      "priority": 7
+    },
+    "3dOnScreenStartMarkupToolsAndInfo": {
+      "id": "3dOnScreenStartMarkup",
+      "uiAnchor": "aw_3dViewer",
+      "relativeTo": "SnapshotGroupOneStepCmd",
+      "priority": 1
+    },
+    "3dOnScreenEndMarkupToolsAndInfo": {
+      "id": "3dOnScreenEndMarkup",
+      "uiAnchor": "aw_3dMarkupRight",
+      "priority": 1
+    },
+    "3dOnScreenFreehandCommandPlacement": {
+      "id": "3dOnScreenFreehand",
+      "uiAnchor": "aw_3dMarkupViewer",
+      "priority": 3
+    },
+    "3dOnScreenRemoveAllToolsAndInfo": {
+      "id": "3dOnScreenRemoveAllAnnotationsToolbar",
+      "uiAnchor": "aw_3dMarkupViewer",
+      "priority": 11
+    },
+    "3dOnScreenMarkupRectangleOneStepToolsAndInfo": {
+      "id": "3dOnScreenMarkupRectangle",
+      "uiAnchor": "aw_3dMarkupViewer",
+      "priority": 5
+    },
+    "3dOnScreenMarkupEllipseOneStepToolsAndInfo": {
+      "id": "3dOnScreenMarkupEllipse",
+      "uiAnchor": "aw_3dMarkupViewer",
+      "priority": 7
+    },
+    "3dOnScreenMarkupArrowOneStepToolsAndInfo": {
+      "id": "3dOnScreenMarkupArrow",
+      "uiAnchor": "aw_3dMarkupViewer",
+      "priority": 9
+    },
+    "3dOnScreenStartMarkupPVWToolsAndInfo": {
+      "id": "3dOnScreenStartMarkupPVW",
+      "uiAnchor": "aw_3dViewer",
+      "relativeTo": "SnapshotGroupOneStepCmd",
+      "priority": 1
+    },
+    "deleteProductSnapshotCellCommandPlacement": {
+      "id": "deleteProductSnapshotCellCommand",
+      "uiAnchor": "productSnapshot_list_cell_commands",
+      "priority": 2,
+      "cellDisplay": {
+        "hover": true,
+        "position": "TOP_RIGHT",
+        "selected": true
+      }
+    },
+    "openProductSnapshotGroupCellCommandPlacement": {
+      "id": "Awp0OpenGroup",
+      "uiAnchor": "productSnapshot_list_cell_commands",
+      "priority": 3,
+      "cellDisplay": {
+        "hover": false,
+        "position": "TOP_RIGHT",
+        "selected": true
+      }
+    },
+    "Awv0SortOrderGroupCommandPlacement": {
+      "id": "Awv0SortOrderGroup",
+      "uiAnchor": "aw_primaryWorkArea",
+      "relativeTo": "snapshotSearchFilterToolsInfo",
+      "priority": 1171
+    },
+    "Awv0NewestFirstCommandPlacement": {
+      "id": "Awv0NewestFirst",
+      "uiAnchor": "aw_primaryWorkArea",
+      "priority": 152,
+      "parentGroupId": "Awv0SortOrderGroup"
+    },
+    "Awv0OldestFirstCommandPlacement": {
+      "id": "Awv0OldestFirst",
+      "uiAnchor": "aw_primaryWorkArea",
+      "priority": 153,
+      "parentGroupId": "Awv0SortOrderGroup"
+    },
+    "Awv0AscendingCommandPlacement": {
+      "id": "Awv0Ascending",
+      "uiAnchor": "aw_primaryWorkArea",
+      "priority": 154,
+      "parentGroupId": "Awv0SortOrderGroup"
+    },
+    "Awv0DescendingCommandPlacement": {
+      "id": "Awv0Descending",
+      "uiAnchor": "aw_primaryWorkArea",
+      "priority": 155,
+      "parentGroupId": "Awv0SortOrderGroup"
+    },
+    "Awv0deleteProductSnapshotThumbnailGalleryCommandPlacement": {
+      "id": "Awv0deleteProductSnapshotThumbnailGalleryCommand",
+      "uiAnchor": "aw_3dProductSnapshotThumbnailGalleryCommands",
+      "priority": 80
+    },
+    "Awv0ShowObjectGalleryCommandPlacement": {
+      "id": "Awp0ShowObject",
+      "uiAnchor": "aw_3dProductSnapshotThumbnailGalleryCommands",
+      "priority": 10
+    },
+    "Awv0OpenVVIGalleryCommandPlacement": {
+      "id": "Awp0OpenVVI",
+      "uiAnchor": "aw_3dProductSnapshotThumbnailGalleryCommands",
+      "priority": 40
+    },
+    "Awv0OpenInNewTabGalleryCommandPlacement": {
+      "id": "Awp0OpenInNewTab",
+      "uiAnchor": "aw_3dProductSnapshotThumbnailGalleryCommands",
+      "priority": 30
+    },
+    "Awv0OpenInNewWindowGalleryCommandPlacement": {
+      "id": "Awp0OpenInNewWindow",
+      "uiAnchor": "aw_3dProductSnapshotThumbnailGalleryCommands",
+      "priority": 20
+    },
+    "Awv0deleteProductSnapshotThumbnailGalleryCellCommandPlacement": {
+      "id": "Awv0deleteProductSnapshotThumbnailGalleryCellCommand",
+      "uiAnchor": "product_snapshot_table_cell_commands",
+      "priority": 80
+    },
+    "Awv0ShowObjectGalleryCellCommandPlacement": {
+      "id": "Awp0ShowObject",
+      "uiAnchor": "product_snapshot_table_cell_commands",
+      "priority": 10
+    },
+    "Awv0OpenVVIGalleryCellCommandPlacement": {
+      "id": "Awp0OpenVVI",
+      "uiAnchor": "product_snapshot_table_cell_commands",
+      "priority": 40
+    },
+    "Awv0OpenInNewTabGalleryCellCommandPlacement": {
+      "id": "Awp0OpenInNewTab",
+      "uiAnchor": "product_snapshot_table_cell_commands",
+      "priority": 30
+    },
+    "Awv0OpenInNewWindowGalleryCellCommandPlacement": {
+      "id": "Awp0OpenInNewWindow",
+      "uiAnchor": "product_snapshot_table_cell_commands",
+      "priority": 20
+    },
+    "Awv0CaptureSnapshotOneStepCmdPlacement": {
+      "id": "Awv0CaptureSnapshotOneStepCmd",
+      "uiAnchor": "aw_3dViewer",
+      "priority": 5
+    },
+    "Awv0CaptureProductSnapshotOneStepCmdPlacement": {
+      "id": "Awv0CaptureProductSnapshotOneStepCmd",
+      "uiAnchor": "aw_3dViewer",
+      "priority": 5
+    },
+    "Awv0ProductSnapshotListCommandPlacement": {
+      "id": "Awv0ProductSnapshotListCommand",
+      "uiAnchor": "product_snapshot_list_cell_commands",
+      "priority": 1,
+      "cellDisplay": {
+        "position": "TOP_RIGHT"
+      },
+      "displayOption": "ON_HOVER_AND_SELECTION"
+    },
+    "Awv0SessionSnapshotListCommandPlacement": {
+      "id": "Awv0SessionSnapshotListCommand",
+      "uiAnchor": "snapshot_list_cell_commands",
+      "priority": 1,
+      "cellDisplay": {
+        "position": "TOP_RIGHT"
+      },
+      "displayOption": "ON_HOVER_AND_SELECTION"
+    },
+    "Ac0DummySnapshotOnDiscussionCommandPlacement": {
+      "id": "Awv0DummyCommand",
+      "uiAnchor": "aw_ProductSnapshotOnDiscussion2",
+      "priority": 1
+    },
+    "Ac0OpenVVIDiscussionCommandPlacement": {
+      "id": "Ac0OpenVVIDiscussion",
+      "uiAnchor": "aw_ProductSnapshotOnDiscussion2",
+      "priority": 20
+    },
+    "placeholderCmdPlacement": {
+      "id": "placeholderCmd",
+      "uiAnchor": "placeholderBar",
+      "priority": 1,
+      "style": "base"
+    },
+    "caretDownCmdPlacement": {
+      "id": "caretDownCmd",
+      "uiAnchor": "caretToolbar",
+      "priority": 1
+    },
+    "caretUpCmdPlacement": {
+      "id": "caretUpCmd",
+      "uiAnchor": "caretToolbar",
+      "priority": 1
+    },
+    "selectMarkupCmdPlacement": {
+      "id": "selectMarkupCmd",
+      "uiAnchor": "pvwMarkupToolbar",
+      "priority": 1,
+      "style": "base",
+      "showTitle": "never"
+    },
+    "freehandMarkupCmdPlacement": {
+      "id": "freehandMarkupCmd",
+      "uiAnchor": "pvwMarkupToolbar",
+      "priority": 2,
+      "style": "base",
+      "showTitle": "never"
+    },
+    "rectangleMarkupCmdPlacement": {
+      "id": "rectangleMarkupCmd",
+      "uiAnchor": "pvwMarkupToolbar",
+      "priority": 3,
+      "style": "base",
+      "showTitle": "never"
+    },
+    "ellipseMarkupCmdPlacement": {
+      "id": "ellipseMarkupCmd",
+      "uiAnchor": "pvwMarkupToolbar",
+      "priority": 4,
+      "style": "base",
+      "showTitle": "never"
+    },
+    "arrowMarkupCmdPlacement": {
+      "id": "arrowMarkupCmd",
+      "uiAnchor": "pvwMarkupToolbar",
+      "priority": 5,
+      "style": "base",
+      "showTitle": "never"
+    },
+    "textMarkupCmdPlacement": {
+      "id": "textMarkupCmd",
+      "uiAnchor": "pvwMarkupToolbar",
+      "priority": 6,
+      "style": "base",
+      "showTitle": "never"
+    },
+    "hideMarkupCmdPlacement": {
+      "id": "hideMarkupCmd",
+      "uiAnchor": "pvwMarkupToolbar",
+      "priority": 7,
+      "style": "base",
+      "showTitle": "never"
+    },
+    "anchorMarkupCmdPlacement": {
+      "id": "anchorMarkupCmd",
+      "uiAnchor": "pvwMarkupToolbar",
+      "priority": 8,
+      "style": "base",
+      "showTitle": "never"
+    },
+    "markupDialogCmdPlacement": {
+      "id": "markupDialogCmd",
+      "uiAnchor": "pvwMarkupToolbar",
+      "priority": 9,
+      "style": "base",
+      "showTitle": "never"
+    },
+    "deleteAllMarkupsCmdPlacement": {
+      "id": "deleteAllMarkupsCmd",
+      "uiAnchor": "pvwMarkupToolbar",
+      "priority": 10,
+      "style": "base",
+      "showTitle": "never"
+    },
+    "clearFiltersCmdPlacement": {
+      "id": "clearFiltersCmd",
+      "uiAnchor": "pvwClearanceToolbar",
+      "priority": 11
+    },
+    "resetViewCmdPlacement": {
+      "id": "resetViewCmd",
+      "uiAnchor": "pvwClearanceToolbar",
+      "priority": 7
+    },
+    "analysisModeCmdPlacement": {
+      "id": "analysisModeCmd",
+      "uiAnchor": "pvwClearanceToolbar",
+      "priority": 1
+    },
+    "crossSectionCmdPlacement": {
+      "id": "crossSectionCmd",
+      "uiAnchor": "pvwClearanceToolbar",
+      "priority": 3
+    },
+    "imageGalleryDialogCmdPlacement": {
+      "id": "imageGalleryDialogCmd",
+      "uiAnchor": "pvwClearanceToolbar",
+      "priority": 4
+    },
+    "awPvwImageGalleryCloseCmdPlacement": {
+      "id": "awPvwArrangeCloseCmd",
+      "uiAnchor": "pvwClearanceImageGalleryPopup"
+    },
+    "dispositionDialogCmdPlacement": {
+      "id": "dispositionDialogCmd",
+      "uiAnchor": "pvwClearanceToolbar",
+      "priority": 5
+    },
+    "preferencesDialogCmdPlacement": {
+      "id": "preferencesDialogCmd",
+      "uiAnchor": "pvwClearanceToolbar",
+      "priority": 12
+    },
+    "searchCmdPlacement": {
+      "id": "searchCmd",
+      "uiAnchor": "pvwClearanceToolbar",
+      "priority": 9
+    },
+    "filterGroupCmdPlacement": {
+      "id": "filterGroupCmd",
+      "uiAnchor": "pvwClearanceToolbar",
+      "priority": 10
+    },
+    "filterIssuesVisiblePartsCmdPlacement": {
+      "id": "filterIssuesVisiblePartsCmd",
+      "parentGroupId": "filterGroupCmd",
+      "priority": 250
+    },
+    "filterIssuesSelectedPartsCmdPlacement": {
+      "id": "filterIssuesSelectedPartsCmd",
+      "parentGroupId": "filterGroupCmd",
+      "priority": 250
+    },
+    "filterPartsVisibleIssuesCmdPlacement": {
+      "id": "filterPartsVisibleIssuesCmd",
+      "parentGroupId": "filterGroupCmd",
+      "priority": 250
+    },
+    "filterPartsSelectedIssuesCmdPlacement": {
+      "id": "filterPartsSelectedIssuesCmd",
+      "parentGroupId": "filterGroupCmd",
+      "priority": 250
+    },
+    "awPvwArrangeCmdPlacement": {
+      "id": "awPvwArrangeCmd",
+      "uiAnchor": "aw_gridMenu"
+    },
+    "awPvwArrangeCloseCmdPlacement": {
+      "id": "awPvwArrangeCloseCmd",
+      "uiAnchor": "pvwClearanceArrangePopup"
+    },
+    "awPvwArrangeResetCmdPlacement": {
+      "id": "awPvwArrangeResetCmd",
+      "uiAnchor": "columnChooserAnchor"
+    },
+    "awPvwArrangeMoveUpCmdPlacement": {
+      "id": "awPvwArrangeMoveUpCmd",
+      "uiAnchor": "columnChooserAnchor"
+    },
+    "awPvwArrangeMoveDownCmdPlacement": {
+      "id": "awPvwArrangeMoveDownCmd",
+      "uiAnchor": "columnChooserAnchor"
+    },
+    "awPvwRefreshTableCmdPlacement": {
+      "id": "awPvwRefreshTableCmd",
+      "uiAnchor": "pvwClearanceToolbar",
+      "priority": 8
+    },
+    "analysisPairVisibilityGroupCmdPlacement": {
+      "id": "analysisPairVisibilityGroupCmd",
+      "uiAnchor": "pvwClearanceToolbar",
+      "priority": 6
+    },
+    "analysisPairVisibilityBothCmdPlacement": {
+      "id": "analysisPairVisibilityBothCmd",
+      "parentGroupId": "analysisPairVisibilityGroupCmd",
+      "priority": 250
+    },
+    "analysisPairVisibilityOneCmdPlacement": {
+      "id": "analysisPairVisibilityOneCmd",
+      "parentGroupId": "analysisPairVisibilityGroupCmd",
+      "priority": 250
+    },
+    "analysisPairVisibilityTwoCmdPlacement": {
+      "id": "analysisPairVisibilityTwoCmd",
+      "parentGroupId": "analysisPairVisibilityGroupCmd",
+      "priority": 250
+    },
+    "zoomToResultCmdPlacement": {
+      "id": "zoomToResultCmd",
+      "uiAnchor": "pvwClearanceToolbar",
+      "priority": 2
+    },
+    "hidePMICmdPlacement": {
+      "id": "hidePMICmd",
+      "uiAnchor": "pvw_contextMenuOverPmi",
+      "priority": 10
+    },
+    "copyMeasCmdPlacement": {
+      "id": "copyMeasCmd",
+      "uiAnchor": "pvw_contextMenuMeasurement",
+      "priority": 10
+    },
+    "deleteMeasCmdPlacement": {
+      "id": "deleteMeasCmd",
+      "uiAnchor": "pvw_contextMenuMeasurement",
+      "priority": 20
+    },
+    "editMarkupCmdPlacement": {
+      "id": "editMarkupCmd",
+      "uiAnchor": "pvw_contextMenuMarkup",
+      "priority": 10
+    },
+    "deleteMarkupsCmdPlacement": {
+      "id": "deleteMarkupsCmd",
+      "uiAnchor": "pvw_contextMenuMarkup",
+      "priority": 20
+    },
+    "fitAllCmdPlacement": {
+      "id": "fitAllCmd",
+      "uiAnchor": "pvw_contextMenuOpenSpace",
+      "priority": 10
+    },
+    "showAllCmdPlacement": {
+      "id": "showAllCmd",
+      "uiAnchor": "pvw_contextMenuOpenSpace",
+      "priority": 20
+    },
+    "hideAllCmdPlacement": {
+      "id": "hideAllCmd",
+      "uiAnchor": "pvw_contextMenuOpenSpace",
+      "priority": 30
+    },
+    "showSelectedOnlyCmdPlacement": {
+      "id": "showSelectedOnlyCmd",
+      "uiAnchor": "pvw_contextMenuOpenSpace",
+      "priority": 40
+    },
+    "showOverPartCmdPlacement": {
+      "id": "showOverPartCmd",
+      "uiAnchor": "pvw_contextMenuOverPart",
+      "priority": 10
+    },
+    "hideSelectedCmdPlacement": {
+      "id": "hideSelectedCmd",
+      "uiAnchor": "pvw_contextMenuOpenSpace",
+      "priority": 50
+    },
+    "hideOverPartCmdPlacement": {
+      "id": "hideOverPartCmd",
+      "uiAnchor": "pvw_contextMenuOverPart",
+      "priority": 20
+    },
+    "toggleShadedWithEdgesCmdPlacement": {
+      "id": "toggleShadedWithEdgesCmd",
+      "uiAnchor": "pvw_contextMenuOpenSpace",
+      "priority": 60
+    },
+    "standardViewsGroupCmdPlacement": {
+      "id": "standardViewsGroupCmd",
+      "uiAnchor": "pvw_contextMenuOpenSpace",
+      "priority": 70
+    },
+    "topViewCmdPlacement": {
+      "id": "topViewCmd",
+      "uiAnchor": "pvw_contextMenuOpenSpace",
+      "priority": 10,
+      "parentGroupId": "standardViewsGroupCmd"
+    },
+    "bottomViewCmdPlacement": {
+      "id": "bottomViewCmd",
+      "uiAnchor": "pvw_contextMenuOpenSpace",
+      "priority": 20,
+      "parentGroupId": "standardViewsGroupCmd"
+    },
+    "leftViewCmdPlacement": {
+      "id": "leftViewCmd",
+      "uiAnchor": "pvw_contextMenuOpenSpace",
+      "priority": 30,
+      "parentGroupId": "standardViewsGroupCmd"
+    },
+    "rightViewCmdPlacement": {
+      "id": "rightViewCmd",
+      "uiAnchor": "pvw_contextMenuOpenSpace",
+      "priority": 40,
+      "parentGroupId": "standardViewsGroupCmd"
+    },
+    "frontViewCmdPlacement": {
+      "id": "frontViewCmd",
+      "uiAnchor": "pvw_contextMenuOpenSpace",
+      "priority": 50,
+      "parentGroupId": "standardViewsGroupCmd"
+    },
+    "backViewCmdPlacement": {
+      "id": "backViewCmd",
+      "uiAnchor": "pvw_contextMenuOpenSpace",
+      "priority": 60,
+      "parentGroupId": "standardViewsGroupCmd"
+    },
+    "positiveIsometricViewCmdPlacement": {
+      "id": "positiveIsometricViewCmd",
+      "uiAnchor": "pvw_contextMenuOpenSpace",
+      "priority": 70,
+      "parentGroupId": "standardViewsGroupCmd"
+    },
+    "negativeIsometricViewCmdPlacement": {
+      "id": "negativeIsometricViewCmd",
+      "uiAnchor": "pvw_contextMenuOpenSpace",
+      "priority": 80,
+      "parentGroupId": "standardViewsGroupCmd"
+    },
+    "orientSectionGroupCmdPlacement": {
+      "id": "orientSectionGroupCmd",
+      "uiAnchor": "pvw_contextMenuOnSection",
+      "priority": 10
+    },
+    "clipSectionGroupCmdPlacement": {
+      "id": "clipSectionGroupCmd",
+      "uiAnchor": "pvw_contextMenuOnSection",
+      "priority": 20
+    },
+    "xyOrientSectionCmdPlacement": {
+      "id": "xyOrientSectionCmd",
+      "uiAnchor": "pvw_contextMenuOnSection",
+      "priority": 10,
+      "parentGroupId": "orientSectionGroupCmd"
+    },
+    "xzOrientSectionCmdPlacement": {
+      "id": "xzOrientSectionCmd",
+      "uiAnchor": "pvw_contextMenuOnSection",
+      "priority": 20,
+      "parentGroupId": "orientSectionGroupCmd"
+    },
+    "yzOrientSectionCmdPlacement": {
+      "id": "yzOrientSectionCmd",
+      "uiAnchor": "pvw_contextMenuOnSection",
+      "priority": 30,
+      "parentGroupId": "orientSectionGroupCmd"
+    },
+    "customAngleOrientSectionCmdPlacement": {
+      "id": "customAngleOrientSectionCmd",
+      "uiAnchor": "pvw_contextMenuOnSection",
+      "priority": 40,
+      "parentGroupId": "orientSectionGroupCmd"
+    },
+    "neitherClipSectionCmdPlacement": {
+      "id": "neitherClipSectionCmd",
+      "uiAnchor": "pvw_contextMenuOnSection",
+      "priority": 10,
+      "parentGroupId": "clipSectionGroupCmd"
+    },
+    "nearClipSectionCmdPlacement": {
+      "id": "nearClipSectionCmd",
+      "uiAnchor": "pvw_contextMenuOnSection",
+      "priority": 20,
+      "parentGroupId": "clipSectionGroupCmd"
+    },
+    "farClipSectionCmdPlacement": {
+      "id": "farClipSectionCmd",
+      "uiAnchor": "pvw_contextMenuOnSection",
+      "priority": 30,
+      "parentGroupId": "clipSectionGroupCmd"
+    },
+    "bothClipSectionCmdPlacement": {
+      "id": "bothClipSectionCmd",
+      "uiAnchor": "pvw_contextMenuOnSection",
+      "priority": 40,
+      "parentGroupId": "clipSectionGroupCmd"
+    },
+    "deleteSectionCmdPlacement": {
+      "id": "deleteSectionCmd",
+      "uiAnchor": "pvw_contextMenuOnSection",
+      "priority": 30
+    },
+    "showSectionManipulatorCmdPlacement": {
+      "id": "showSectionManipulatorCmd",
+      "uiAnchor": "pvw_contextMenuOnSection",
+      "priority": 40
+    },
+    "selectPartsCmdPlacement": {
+      "id": "selectPartsCmd",
+      "uiAnchor": "pvwMeasurementToolbar",
+      "priority": 1,
+      "style": "base",
+      "showTitle": "never"
+    },
+    "selectSurfacesCmdPlacement": {
+      "id": "selectSurfacesCmd",
+      "uiAnchor": "pvwMeasurementToolbar",
+      "priority": 1,
+      "style": "base",
+      "showTitle": "never"
+    },
+    "selectEdgesCmdPlacement": {
+      "id": "selectEdgesCmd",
+      "uiAnchor": "pvwMeasurementToolbar",
+      "priority": 1,
+      "style": "base",
+      "showTitle": "never"
+    },
+    "selectPointsCmdPlacement": {
+      "id": "selectPointsCmd",
+      "uiAnchor": "pvwMeasurementToolbar",
+      "priority": 1,
+      "style": "base",
+      "showTitle": "never"
+    },
+    "selectVerticesCmdPlacement": {
+      "id": "selectVerticesCmd",
+      "uiAnchor": "pvwMeasurementToolbar",
+      "priority": 1,
+      "style": "base",
+      "showTitle": "never"
+    },
+    "selectArcCentersCmdPlacement": {
+      "id": "selectArcCentersCmd",
+      "uiAnchor": "pvwMeasurementToolbar",
+      "priority": 1,
+      "style": "base",
+      "showTitle": "never"
+    },
+    "copyMeasurementCmdPlacement": {
+      "id": "copyMeasurementCmd",
+      "uiAnchor": "pvwMeasurementToolbar",
+      "priority": 1,
+      "style": "base",
+      "showTitle": "never"
+    },
+    "deletAllMeasurementCmdPlacement": {
+      "id": "deleteAllMeasurementCmd",
+      "uiAnchor": "pvwMeasurementToolbar",
+      "priority": 1,
+      "style": "base",
+      "showTitle": "never"
+    },
+    "disablemeasurementCmdPlacement": {
+      "id": "disablemeasurementCmd",
+      "uiAnchor": "pvwMeasurementToolbar",
+      "priority": 1,
+      "style": "base",
+      "showTitle": "never"
+    },
+    "showOnlyVisualReportCmdPlacement": {
+      "id": "showOnlyVisualReportCmd",
+      "uiAnchor": "pvw_contextMenuVisualReport",
+      "priority": 10
+    },
+    "selectVisualReportCmdPlacement": {
+      "id": "selectVisualReportCmd",
+      "uiAnchor": "pvw_contextMenuVisualReport",
+      "priority": 10
+    }
+  },
+  "actions": {
+    "removeProductSnapshotCommandOnDiscussionAction": {
+      "actionType": "JSFunction",
+      "method": "clearSnapshotDiscussionData",
+      "deps": "js/viewerProductSnapshotService",
+      "inputData": {
+        "sharedData": "{{commandContext.sharedData}}"
+      }
+    },
+    "showMySnapshotGallery": {
+      "actionType": "Navigate",
+      "navigateTo": "mySnapshots",
+      "navigationParams": {}
+    },
+    "snapshotSearchFilterPanel": {
+      "actionType": "dialog",
+      "inputData": {
+        "options": {
+          "view": "Awp0SearchFilter",
+          "placement": "left",
+          "push": true,
+          "parent": ".aw-layout-workarea",
+          "width": "SMALL",
+          "height": "FULL",
+          "isCloseVisible": false
+        }
+      }
+    },
+    "showViewerSnapshotPanel": {
+      "actionType": "JSFunction",
+      "method": "activateViewerCommandDialog",
+      "deps": "js/viewerContext.service",
+      "inputData": {
+        "commandId": "ViewerSnapshot",
+        "commandContext": "{{commandContext}}"
+      }
+    },
+    "addNewSnapshotCommandAction": {
+      "actionType": "JSFunction",
+      "method": "createSnapshotAndNotify",
+      "deps": "js/viewerSnapshotService",
+      "inputData": {
+        "data": "{{data}}",
+        "commandContext": "{{commandContext}}"
+      }
+    },
+    "addNewProductSnapshotCommandAction": {
+      "actionType": "JSFunction",
+      "method": "createProductSnapshotAndNotify",
+      "deps": "js/viewerProductSnapshotService",
+      "inputData": {
+        "data": "{{data}}",
+        "commandContext": "{{commandContext}}"
+      }
+    },
+    "addNewProductSnapshotOnDiscussionAction": {
+      "actionType": "JSFunction",
+      "method": "createProductSnapshotOnDiscussion",
+      "deps": "js/viewerProductSnapshotService",
+      "inputData": {
+        "data": "{{data}}",
+        "commandContext": "{{commandContext}}"
+      }
+    },
+    "deleteSnapshotCellCommandAction": {
+      "actionType": "JSFunction",
+      "method": "deleteSnapshot",
+      "inputData": {
+        "vmo": "{{commandContext.vmo}}",
+        "i18n": "{{commandContext.itemOptions.i18n}}",
+        "snapshotPanelData": "{{commandContext.itemOptions.snapshotPanelData}}"
+      },
+      "deps": "js/viewerSnapshotService"
+    },
+    "deleteProductSnapshotPanelCellCommandAction": {
+      "actionType": "JSFunction",
+      "method": "deleteProductSnapshot",
+      "inputData": {
+        "data": "{{commandContext.vmo}}",
+        "viewModel": "{{data}}"
+      },
+      "deps": "js/viewerProductSnapshotService"
+    },
+    "updateProductSnapshotCellCommandAction": {
+      "actionType": "JSFunction",
+      "method": "updateProductSnapshotAndNotify",
+      "inputData": {
+        "i18n": "{{i18n}}",
+        "commandContext": "{{commandContext.itemOptions}}",
+        "vmo": "{{commandContext.vmo}}"
+      },
+      "deps": "js/viewerProductSnapshotService"
+    },
+    "updateProductSnapshotOnDiscCommandAction": {
+      "actionType": "JSFunction",
+      "method": "updateProductSnapshotOnDiscussion",
+      "inputData": {
+        "commandContext": "{{commandContext}}",
+        "viewModel": "{{data}}"
+      },
+      "deps": "js/viewerProductSnapshotService"
+    },
+    "updateSnapshotCellCommandAction": {
+      "actionType": "JSFunction",
+      "method": "updateSnapshotAndNotify",
+      "inputData": {
+        "data": "{{commandContext.vmo}}",
+        "i18n": "{{commandContext.itemOptions.i18n}}",
+        "snapshotPanelData": "{{commandContext.itemOptions.snapshotPanelData}}"
+      },
+      "deps": "js/viewerSnapshotService"
+    },
+    "applySnapshotCellCommandAction": {
+      "actionType": "JSFunction",
+      "method": "applySnapshot",
+      "inputData": {
+        "vmo": "{{commandContext.vmo}}",
+        "viewerContextData": "{{commandContext.itemOptions.viewerContextData}}",
+        "i18n": "{{commandContext.itemOptions.i18n}}"
+      },
+      "deps": "js/viewerSnapshotService"
+    },
+    "editSnapshotCellCommandAction": {
+      "actionType": "JSFunction",
+      "method": "startEditSnapshot",
+      "inputData": {
+        "vmo": "{{commandContext.vmo}}",
+        "snapshotPanelData": "{{commandContext.itemOptions.snapshotPanelData}}"
+      },
+      "deps": "js/viewerSnapshotService"
+    },
+    "editProductSnapshotCellCommandAction": {
+      "actionType": "JSFunction",
+      "method": "startEditProductSnapshot",
+      "inputData": {
+        "commandContext": "{{commandContext}}",
+        "snapshotPanelData": "{{commandContext.itemOptions.snapshotPanelData}}"
+      },
+      "deps": "js/viewerProductSnapshotService"
+    },
+    "deleteProductSnapshotCellCommandAction": {
+      "actionType": "JSFunction",
+      "method": "deleteProductSnapshot",
+      "inputData": {
+        "data": "{{commandContext.vmo}}",
+        "viewModel": "{{data}}"
+      },
+      "deps": "js/viewerProductSnapshotService"
+    },
+    "deleteSnapshotThumbnailCommandAction": {
+      "actionType": "JSFunction",
+      "method": "deleteSnapshot",
+      "inputData": {
+        "vmo": "{{commandContext.vmo}}",
+        "i18n": "{{commandContext.i18n}}",
+        "snapshotPanelData": "{{commandContext.snapshotPanelData}}"
+      },
+      "deps": "js/viewerSnapshotService"
+    },
+    "deleteProductSnapshotThumbnailCommandAction": {
+      "actionType": "JSFunction",
+      "method": "deleteProductSnapshot",
+      "inputData": {
+        "data": "{{commandContext.vmo}}",
+        "viewModel": "{{data}}"
+      },
+      "deps": "js/viewerProductSnapshotService"
+    },
+    "editSnapshotThumbnailCommandAction": {
+      "actionType": "JSFunction",
+      "method": "startEditSnapshot",
+      "inputData": {
+        "vmo": "{{commandContext.vmo}}",
+        "snapshotPanelData": "{{commandContext.snapshotPanelData}}"
+      },
+      "deps": "js/viewerSnapshotService"
+    },
+    "applySnapshotThumbnailCommandAction": {
+      "actionType": "JSFunction",
+      "method": "applySnapshot",
+      "inputData": {
+        "vmo": "{{commandContext.vmo}}",
+        "viewerContextData": "{{commandContext.viewerContextData}}",
+        "i18n": "{{commandContext.i18n}}"
+      },
+      "deps": "js/viewerSnapshotService"
+    },
+    "editProductSnapshotThumbnailCommandAction": {
+      "actionType": "JSFunction",
+      "method": "startEditProductSnapshot",
+      "inputData": {
+        "commandContext": "{{commandContext}}",
+        "snapshotPanelData": "{{commandContext.snapshotPanelData}}"
+      },
+      "deps": "js/viewerProductSnapshotService"
+    },
+    "editProductSnapshotThumbnailOnDiscCommandAction": {
+      "actionType": "JSFunction",
+      "method": "startEditProductSnapshot",
+      "inputData": {
+        "commandContext": "{{commandContext}}",
+        "sharedData": "{{commandContext.sharedData}}"
+      },
+      "deps": "js/viewerProductSnapshotService"
+    },
+    "updateProductSnapshotThumbnailCommandAction": {
+      "actionType": "JSFunction",
+      "method": "updateProductSnapshotAndNotify",
+      "inputData": {
+        "i18n": "{{i18n}}",
+        "commandContext": "{{commandContext}}",
+        "vmo": "{{commandContext.vmo}}"
+      },
+      "deps": "js/viewerProductSnapshotService"
+    },
+    "updateSnapshotThumbnailCommandAction": {
+      "actionType": "JSFunction",
+      "method": "updateSnapshotAndNotify",
+      "inputData": {
+        "commandContext": "{{commandContext.vmo}}",
+        "i18n": "{{commandContext.i18n}}",
+        "snapshotPanelData": "{{commandContext.snapshotPanelData}}"
+      },
+      "deps": "js/viewerSnapshotService"
+    },
+    "deleteAllSnapshotsCommandAction": {
+      "actionType": "JSFunction",
+      "method": "deleteAllSnapshots",
+      "inputData": {
+        "i18n": "{{commandContext.i18n}}",
+        "viewerContextData": "{{commandContext.viewerContextData}}",
+        "snapshotPanelData": "{{commandContext.snapshotPanelData}}"
+      },
+      "deps": "js/viewerSnapshotService"
+    },
+    "setSnapshotImageView": {
+      "actionType": "JSFunction",
+      "method": "setSnapshotView",
+      "inputData": {
+        "snapshotPanelData": "{{commandContext.snapshotPanelData}}",
+        "snapshotView": "Image"
+      },
+      "deps": "js/viewerSnapshotService"
+    },
+    "setSnapshotListView": {
+      "actionType": "JSFunction",
+      "method": "setSnapshotView",
+      "inputData": {
+        "snapshotPanelData": "{{commandContext.snapshotPanelData}}",
+        "snapshotView": "List"
+      },
+      "deps": "js/viewerSnapshotService"
+    },
+    "setProductSnapshotImageView": {
+      "actionType": "JSFunction",
+      "method": "setProductSnapshotView",
+      "inputData": {
+        "commandContext": "{{commandContext}}",
+        "snapshotView": "Image"
+      },
+      "deps": "js/viewerProductSnapshotService"
+    },
+    "setProductSnapshotListView": {
+      "actionType": "JSFunction",
+      "method": "setProductSnapshotView",
+      "inputData": {
+        "commandContext": "{{commandContext}}",
+        "snapshotView": "List"
+      },
+      "deps": "js/viewerProductSnapshotService"
+    },
+    "setSnapshotViewToList": {
+      "actionType": "batchJob",
+      "steps": [
+        {
+          "action": "setProductSnapshotListView",
+          "condition": "conditions.isProductSnapshotVisibleCondition"
+        },
+        {
+          "action": "setSnapshotListView",
+          "condition": "conditions.isAwv0AppSessionOpenedThumbnailView"
+        }
+      ]
+    },
+    "setSnapshotViewToThumbnail": {
+      "actionType": "batchJob",
+      "steps": [
+        {
+          "action": "setProductSnapshotImageView",
+          "condition": "conditions.isProductSnapshotVisibleCondition"
+        },
+        {
+          "action": "setSnapshotImageView",
+          "condition": "conditions.isAwv0AppSessionOpenedThumbnailView"
+        }
+      ]
+    },
+    "3dOnScreenStartMarkupCmdAction": {
+      "actionType": "JSFunction",
+      "method": "onScreen3dStartMarkup",
+      "inputData": {
+        "vmo": "{{ctx.selected}}",
+        "viewerContextData": "{{commandContext.viewerContextData}}"
+      },
+      "deps": "js/viewer3dMarkupOnScreenService"
+    },
+    "3dOnScreenNewFreehandMarkupCmdAction": {
+      "actionType": "JSFunction",
+      "method": "onScreen3dSetTool",
+      "inputData": {
+        "vmo": "{{ctx.selected}}",
+        "viewerContextData": "{{commandContext.viewerContextData}}",
+        "tool": "freehand"
+      },
+      "deps": "js/viewer3dMarkupOnScreenService"
+    },
+    "3dOnScreenNewRectangleMarkup": {
+      "actionType": "JSFunction",
+      "method": "onScreen3dSetTool",
+      "inputData": {
+        "vmo": "{{ctx.selected}}",
+        "viewerContextData": "{{commandContext.viewerContextData}}",
+        "tool": "shape",
+        "subTool": "rectangle"
+      },
+      "deps": "js/viewer3dMarkupOnScreenService"
+    },
+    "3dOnScreenNewEllipseMarkup": {
+      "actionType": "JSFunction",
+      "method": "onScreen3dSetTool",
+      "inputData": {
+        "vmo": "{{ctx.selected}}",
+        "viewerContextData": "{{commandContext.viewerContextData}}",
+        "tool": "shape",
+        "subTool": "ellipse"
+      },
+      "deps": "js/viewer3dMarkupOnScreenService"
+    },
+    "3dOnScreenNewArrowMarkup": {
+      "actionType": "JSFunction",
+      "method": "onScreen3dSetTool",
+      "inputData": {
+        "vmo": "{{ctx.selected}}",
+        "viewerContextData": "{{commandContext.viewerContextData}}",
+        "tool": "shape",
+        "subTool": "arrow"
+      },
+      "deps": "js/viewer3dMarkupOnScreenService"
+    },
+    "3dOnScreenStartMarkupPVWCmdAction": {
+      "actionType": "JSFunction",
+      "method": "onScreen3dStartMarkupPVW",
+      "inputData": {
+        "vmo": "{{ctx.selected}}",
+        "viewerContextData": "{{commandContext.viewerContextData}}"
+      },
+      "deps": "js/viewer3dMarkupPLMToolkitService"
+    },
+    "3dOnScreenDeleteAllAnnotations": {
+      "actionType": "JSFunction",
+      "method": "onScreen3dRemoveAllAnnotations",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      },
+      "deps": "js/viewer3dMarkupOnScreenService"
+    },
+    "3dOnScreenConfirmAllAnnotationDeleteAction": {
+      "actionType": "Event",
+      "method": "Event",
+      "inputData": {
+        "events": [
+          {
+            "name": "viewerAnnotation.deleteAllAnnotationsPrompt"
+          }
+        ]
+      }
+    },
+    "setNewestFirstSortOrder": {
+      "actionType": "JSFunction",
+      "method": "setSelectedSortOrder",
+      "inputData": {
+        "fieldName": "POM_application_object.creation_date",
+        "sortOrder": "DESC"
+      },
+      "deps": "js/SnapshotSearchFilterService"
+    },
+    "setOldestFirstSortOrder": {
+      "actionType": "JSFunction",
+      "method": "setSelectedSortOrder",
+      "inputData": {
+        "fieldName": "POM_application_object.creation_date",
+        "sortOrder": "ASC"
+      },
+      "deps": "js/SnapshotSearchFilterService"
+    },
+    "setAscendingSortOrder": {
+      "actionType": "JSFunction",
+      "method": "setSelectedSortOrder",
+      "inputData": {
+        "fieldName": "WorkspaceObject.object_name",
+        "sortOrder": "ASC"
+      },
+      "deps": "js/SnapshotSearchFilterService"
+    },
+    "setDescendingSortOrder": {
+      "actionType": "JSFunction",
+      "method": "setSelectedSortOrder",
+      "inputData": {
+        "fieldName": "WorkspaceObject.object_name",
+        "sortOrder": "DESC"
+      },
+      "deps": "js/SnapshotSearchFilterService"
+    },
+    "launchProductSnapshotInVis": {
+      "actionType": "JSFunction",
+      "method": "launchProductSnapshotInVis",
+      "inputData": {
+        "data": "{{commandContext.vmo}}"
+      },
+      "deps": "js/Awv0VisualizationService"
+    },
+    "launchProductSnapshotCellInVis": {
+      "actionType": "JSFunction",
+      "method": "launchProductSnapshotInVis",
+      "inputData": {
+        "data": "{{ctx.selected}}"
+      },
+      "deps": "js/Awv0VisualizationService"
+    },
+    "launchProductSnapshotInVisFromCell": {
+      "actionType": "JSFunction",
+      "method": "launchProductSnapshotInVis",
+      "inputData": {
+        "data": "{{commandContext.vmo}}"
+      },
+      "deps": "js/Awv0VisualizationService"
+    },
+    "deleteProductSnapshotThumbnailCellCommandAction": {
+      "actionType": "JSFunction",
+      "method": "deleteProductSnapshot",
+      "inputData": {
+        "data": "{{ctx.selected}}",
+        "viewModel": "{{data}}"
+      },
+      "deps": "js/viewerProductSnapshotService"
+    },
+    "captureProductSnapshot": {
+      "actionType": "JSFunction",
+      "method": "createProductSnapshotAndNotify",
+      "deps": "js/viewerProductSnapshotService",
+      "inputData": {
+        "data": "{{data}}",
+        "commandContext": "{{commandContext}}"
+      }
+    },
+    "pinProductSnapshotToHomeAction": {
+      "actionType": "TcSoaService",
+      "serviceName": "Internal-AWS2-2018-05-DataManagement",
+      "method": "pinObjects",
+      "inputData": {
+        "input": [
+          {
+            "uid": "{{ctx.selected.uid}}",
+            "actionParams": "cmdArg={{ctx.selected.uid}}",
+            "templateId": "Awv0ProductSnapshotTileTemplate"
+          }
+        ]
+      }
+    },
+    "shareUrlCommandContext": {
+      "actionType": "JSFunction",
+      "method": "shareUrlCommandContext",
+      "inputData": {
+        "snapshotObjs": "{{ctx.mselected}}"
+      },
+      "outputData": {
+        "isCopied": ""
+      },
+      "actionMessages": {
+        "success": [
+          {
+            "condition": "data.isCopied && (ctx.mselected && ctx.mselected.length === 1)",
+            "message": "copySingleSuccessful"
+          },
+          {
+            "condition": "data.isCopied && (ctx.mselected && ctx.mselected.length > 1)",
+            "message": "copyMultipleSuccessful"
+          }
+        ]
+      },
+      "deps": "js/viewerProductSnapshotService"
+    },
+    "placeholderAction": {},
+    "caretAction": {
+      "actionType": "JSFunction",
+      "method": "toggleToolbar",
+      "deps": "js/AwPvwFloatingToolbarService"
+    },
+    "selectMarkupAction": {
+      "actionType": "JSFunction",
+      "method": "selectMarkup",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      },
+      "deps": "js/AwPvwMarkupToolbarService"
+    },
+    "freehandMarkupAction": {
+      "actionType": "JSFunction",
+      "method": "freehandMarkup",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      },
+      "deps": "js/AwPvwMarkupToolbarService"
+    },
+    "rectangleMarkupAction": {
+      "actionType": "JSFunction",
+      "method": "rectangleMarkup",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      },
+      "deps": "js/AwPvwMarkupToolbarService"
+    },
+    "ellipseMarkupAction": {
+      "actionType": "JSFunction",
+      "method": "ellipseMarkup",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      },
+      "deps": "js/AwPvwMarkupToolbarService"
+    },
+    "arrowMarkupAction": {
+      "actionType": "JSFunction",
+      "method": "arrowMarkup",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      },
+      "deps": "js/AwPvwMarkupToolbarService"
+    },
+    "textMarkupAction": {
+      "actionType": "JSFunction",
+      "method": "textMarkup",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      },
+      "deps": "js/AwPvwMarkupToolbarService"
+    },
+    "hideMarkupAction": {
+      "actionType": "JSFunction",
+      "method": "hideMarkup",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      },
+      "deps": "js/AwPvwMarkupToolbarService"
+    },
+    "anchorMarkupAction": {
+      "actionType": "JSFunction",
+      "method": "anchorMarkup",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      },
+      "deps": "js/AwPvwMarkupToolbarService"
+    },
+    "markupDialogAction": {
+      "actionType": "JSFunction",
+      "method": "openMarkupDialog",
+      "inputData": {
+        "commandContext": "{{commandContext}}",
+        "options": {
+          "view": "AwPvwMarkupDialog",
+          "caption": "{{i18n.markupPreferences}}",
+          "parent": "{{commandContext.parent}}",
+          "placement": "right",
+          "width": "STANDARD",
+          "height": "FULL",
+          "subPanelContext": "{{commandContext}}"
+        }
+      },
+      "deps": "js/AwPvwMarkupToolbarService"
+    },
+    "deleteAllMarkupsAction": {
+      "actionType": "JSFunction",
+      "method": "deleteAllMarkups",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      },
+      "deps": "js/AwPvwMarkupToolbarService"
+    },
+    "selectAreaAction": {
+      "actionType": "JSFunction",
+      "method": "selectArea",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      },
+      "deps": "js/AwPvwMarkupToolbarService"
+    },
+    "deleteAllMarkupsEvent": {
+      "actionType": "Event",
+      "method": "Event",
+      "inputData": {
+        "events": [
+          {
+            "name": "awPvwFloatingToolbarDeleteAll"
+          }
+        ]
+      }
+    },
+    "imageGalleryDialogCmdAction": {
+      "actionType": "popup",
+      "inputData": {
+        "options": {
+          "view": "AwPvwClearanceImageGallery",
+          "caption": "{{i18n.imageGalleryDialogCmdTitle}}",
+          "anchor": "pvwClearanceImageGalleryPopup",
+          "preset": "modal",
+          "subPanelContext": "{{commandContext}}"
+        }
+      },
+      "outputData": {
+        "popupId": "id"
+      }
+    },
+    "dispositionDialogCmdAction": {
+      "actionType": "dialog",
+      "inputData": {
+        "options": {
+          "view": "AwPvwDispositionDialog",
+          "caption": "{{i18n.dispositionDialogCmdTitle}}",
+          "parent": "{{commandContext.parent}}",
+          "placement": "right",
+          "width": "STANDARD",
+          "height": "FULL",
+          "subPanelContext": "{{commandContext}}"
+        }
+      }
+    },
+    "preferencesDialogCmdAction": {
+      "actionType": "dialog",
+      "inputData": {
+        "options": {
+          "view": "AwPvwPreferencesDialog",
+          "caption": "{{i18n.preferencesDialogCmdTitle}}",
+          "parent": "{{commandContext.parent}}",
+          "placement": "right",
+          "width": "STANDARD",
+          "height": "FULL",
+          "subPanelContext": "{{commandContext}}"
+        }
+      }
+    },
+    "awPvwArrangeDialogCmdAction": {
+      "actionType": "popup",
+      "inputData": {
+        "options": {
+          "view": "AwPvwColumnChooser",
+          "caption": "Arrange",
+          "anchor": "pvwClearanceArrangePopup",
+          "subPanelContext": "{{commandContext}}"
+        }
+      },
+      "outputData": {
+        "popupId": "id"
+      }
+    },
+    "searchCmdAction": {
+      "actionType": "popup",
+      "inputData": {
+        "options": {
+          "view": "AwPvwSearchResults",
+          "clickOutsideToClose": true,
+          "subPanelContext": "{{commandContext}}"
+        }
+      }
+    },
+    "filterIssuesVisiblePartsAction": {
+      "actionType": "JSFunction",
+      "method": "filterIssuesVisible",
+      "inputData": {
+        "NGIDList": "{{commandContext.NGIDList}}",
+        "viewer": "{{commandContext.viewer}}",
+        "clearanceTableFilter": "{{commandContext.clearanceTableFilter}}"
+      },
+      "events": {
+        "success": [
+          {
+            "name": "clearanceTable.plTable.reload"
+          }
+        ]
+      },
+      "deps": "js/AwPvwClearanceFiltersService"
+    },
+    "filterIssuesSelectedPartsAction": {
+      "actionType": "JSFunction",
+      "method": "filterIssuesSelected",
+      "inputData": {
+        "NGIDList": "{{commandContext.NGIDList}}",
+        "viewer": "{{commandContext.viewer}}",
+        "clearanceTableFilter": "{{commandContext.clearanceTableFilter}}"
+      },
+      "events": {
+        "success": [
+          {
+            "name": "clearanceTable.plTable.reload"
+          }
+        ]
+      },
+      "deps": "js/AwPvwClearanceFiltersService"
+    },
+    "filterPartsVisibleIssuesAction": {
+      "actionType": "JSFunction",
+      "method": "filterParts",
+      "inputData": {
+        "NGIDList": "{{commandContext.NGIDList}}",
+        "viewer": "{{commandContext.viewer}}",
+        "visiblieIssues": "{{commandContext.dataProviders.clearanceResultsDataProvider.vmCollectionObj.vmCollection.loadedVMObjects}}"
+      },
+      "deps": "js/AwPvwClearanceFiltersService"
+    },
+    "filterPartsSelectedIssuesAction": {
+      "actionType": "JSFunction",
+      "method": "filterParts",
+      "inputData": {
+        "NGIDList": "{{commandContext.NGIDList}}",
+        "viewer": "{{commandContext.viewer}}",
+        "selectedIssues": "{{commandContext.dataProviders.clearanceResultsDataProvider.selectedObjects}}"
+      },
+      "deps": "js/AwPvwClearanceFiltersService"
+    },
+    "closePopup": {
+      "actionType": "JSFunction",
+      "method": "hide",
+      "inputData": {
+        "popupId": "{{data.popupId}}"
+      },
+      "deps": "js/popupService"
+    },
+    "awPvwArrangeResetAction": {
+      "actionType": "batchJob",
+      "steps": [
+        {
+          "action": "awPvwArrangeResetTempColumns"
+        },
+        {
+          "action": "awPvwArrangeResetProviders"
+        }
+      ]
+    },
+    "awPvwArrangeResetTempColumns": {
+      "actionType": "JSFunction",
+      "method": "overwriteAtomicData",
+      "inputData": {
+        "sourceAtomicData": "{{commandContext.headerAtomicData}}",
+        "targetAtomicData": "{{commandContext.tempColumns}}"
+      },
+      "deps": "js/AwPvwUtils"
+    },
+    "awPvwArrangeResetProviders": {
+      "actionType": "JSFunction",
+      "method": "resetProviders",
+      "inputData": {
+        "dataProvider": "{{commandContext.dataProviders}}",
+        "atomicData": "{{commandContext.tempColumns}}"
+      },
+      "deps": "js/AwPvwColumnChooserService"
+    },
+    "awPvwArrangeMoveUpAction": {
+      "actionType": "JSFunction",
+      "method": "arrangeMove",
+      "inputData": {
+        "dataProvider": "{{commandContext.dataProviders.getDisplayedProvider}}",
+        "distance": -1,
+        "atomicData": "{{commandContext.tempColumns}}"
+      },
+      "deps": "js/AwPvwColumnChooserService"
+    },
+    "awPvwArrangeMoveDownAction": {
+      "actionType": "JSFunction",
+      "method": "arrangeMove",
+      "inputData": {
+        "dataProvider": "{{commandContext.dataProviders.getDisplayedProvider}}",
+        "distance": 1,
+        "atomicData": "{{commandContext.tempColumns}}"
+      },
+      "deps": "js/AwPvwColumnChooserService"
+    },
+    "analysisModeCmdAction": {
+      "actionType": "JSFunction",
+      "method": "toggleAnalysisMode",
+      "inputData": {
+        "analysisModeToggle": "{{commandContext.analysisModeToggle}}",
+        "summaryData": "{{commandContext.summaryData}}"
+      },
+      "deps": "js/AwPvwClearanceAnalysisService"
+    },
+    "crossSectionCmdAction": {
+      "actionType": "JSFunctionAsync",
+      "method": "crossSectionCmdAction",
+      "inputData": {
+        "pvw": "{{commandContext.pvw}}",
+        "viewer": "{{commandContext.viewer}}",
+        "locationData": "{{commandContext.locationData}}",
+        "sectionToggle": "{{commandContext.sectionToggle}}"
+      },
+      "deps": "js/AwPvwClearanceAnalysisService"
+    },
+    "clearFiltersCmdAction": {
+      "actionType": "JSFunction",
+      "method": "clearFilters",
+      "inputData": {
+        "dataProvider": "{{commandContext.dataProviders.clearanceResultsDataProvider}}",
+        "clearanceSearch": "{{commandContext.clearanceSearch}}",
+        "clearanceTableFilter": "{{commandContext.clearanceTableFilter}}"
+      },
+      "events": {
+        "success": [
+          {
+            "name": "clearanceTable.plTable.reload"
+          }
+        ]
+      },
+      "deps": "js/AwPvwClearanceFiltersService"
+    },
+    "resetViewCmdAction": {
+      "actionType": "JSFunction",
+      "method": "resetViewer",
+      "inputData": {
+        "viewer": "{{commandContext.viewer}}"
+      },
+      "deps": "js/AwPvwClearanceResultsService"
+    },
+    "reloadTable": {
+      "actionType": "JSFunction",
+      "method": "clearPartFilter",
+      "inputData": {
+        "clearanceTableFilter": "{{commandContext.clearanceTableFilter}}"
+      },
+      "events": {
+        "success": [
+          {
+            "name": "clearanceTable.plTable.reload"
+          }
+        ]
+      },
+      "deps": "js/AwPvwClearanceFiltersService"
+    },
+    "analysisPairVisibilityBothCmdAction": {
+      "actionType": "JSFunction",
+      "method": "analysisPairVisibility",
+      "inputData": {
+        "viewer": "{{commandContext.viewer}}",
+        "selected": "{{commandContext.dataProviders.clearanceResultsDataProvider.selectedObjects[0].props}}",
+        "NGIDList": "{{commandContext.NGIDList}}",
+        "mode": "both",
+        "visibleElementToggle": "{{commandContext.visibleElementToggle}}"
+      },
+      "deps": "js/AwPvwClearanceAnalysisService"
+    },
+    "analysisPairVisibilityOneCmdAction": {
+      "actionType": "JSFunction",
+      "method": "analysisPairVisibility",
+      "inputData": {
+        "viewer": "{{commandContext.viewer}}",
+        "selected": "{{commandContext.dataProviders.clearanceResultsDataProvider.selectedObjects[0].props}}",
+        "NGIDList": "{{commandContext.NGIDList}}",
+        "mode": "1",
+        "visibleElementToggle": "{{commandContext.visibleElementToggle}}"
+      },
+      "deps": "js/AwPvwClearanceAnalysisService"
+    },
+    "analysisPairVisibilityTwoCmdAction": {
+      "actionType": "JSFunction",
+      "method": "analysisPairVisibility",
+      "inputData": {
+        "viewer": "{{commandContext.viewer}}",
+        "selected": "{{commandContext.dataProviders.clearanceResultsDataProvider.selectedObjects[0].props}}",
+        "NGIDList": "{{commandContext.NGIDList}}",
+        "mode": "2",
+        "visibleElementToggle": "{{commandContext.visibleElementToggle}}"
+      },
+      "deps": "js/AwPvwClearanceAnalysisService"
+    },
+    "zoomToResultCmdAction": {
+      "actionType": "JSFunctionAsync",
+      "method": "zoomToResult",
+      "inputData": {
+        "viewer": "{{commandContext.viewer}}",
+        "selected": "{{commandContext.dataProviders.clearanceResultsDataProvider.selectedObjects[0].props}}",
+        "cppId": "{{commandContext.cppId}}",
+        "locationData": "{{commandContext.locationData}}"
+      },
+      "deps": "js/AwPvwClearanceAnalysisService"
+    },
+    "openMarkupDialog": {
+      "actionType": "JSFunction",
+      "method": "openMarkupDialog",
+      "deps": "js/AwPvwMarkupContextMenuService",
+      "inputData": {
+        "commandContext": "{{commandContext}}",
+        "options": {
+          "view": "AwPvwMarkupDialog",
+          "caption": "{{i18n.editMarkupCmdTitle}}",
+          "parent": "{{commandContext.parent}}",
+          "placement": "right",
+          "width": "STANDARD",
+          "height": "FULL",
+          "subPanelContext": {
+            "pvw": "{{commandContext.pvw}}",
+            "viewer": "{{commandContext.viewer}}",
+            "preferences": "{{commandContext.preferences}}",
+            "defaultPreferences": "{{commandContext.defaultPreferences}}"
+          }
+        }
+      }
+    },
+    "deleteMarkups": {
+      "actionType": "JSFunction",
+      "method": "deleteMarkups",
+      "deps": "js/AwPvwMarkupContextMenuService",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      }
+    },
+    "fitAll": {
+      "actionType": "JSFunction",
+      "method": "fitAll",
+      "deps": "js/AwPvwOpenSpaceContextMenuService",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      }
+    },
+    "showAll": {
+      "actionType": "JSFunction",
+      "method": "showAll",
+      "deps": "js/AwPvwOpenSpaceContextMenuService",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      }
+    },
+    "hideAll": {
+      "actionType": "JSFunction",
+      "method": "hideAll",
+      "deps": "js/AwPvwOpenSpaceContextMenuService",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      }
+    },
+    "showSelectedOnly": {
+      "actionType": "JSFunction",
+      "method": "showSelectedOnly",
+      "deps": "js/AwPvwOpenSpaceContextMenuService",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      }
+    },
+    "showSelectedOnlyOverPart": {
+      "actionType": "JSFunction",
+      "method": "showOnly",
+      "deps": "js/AwPvwPartContextMenuService",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      }
+    },
+    "hideSelected": {
+      "actionType": "JSFunction",
+      "method": "hideSelected",
+      "deps": "js/AwPvwOpenSpaceContextMenuService",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      }
+    },
+    "hideSelectedOverPart": {
+      "actionType": "JSFunction",
+      "method": "hidePart",
+      "deps": "js/AwPvwPartContextMenuService",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      }
+    },
+    "toggleShadedWithEdges": {
+      "actionType": "JSFunction",
+      "method": "toggleShadedWithEdges",
+      "deps": "js/AwPvwOpenSpaceContextMenuService",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      }
+    },
+    "topView": {
+      "actionType": "JSFunction",
+      "method": "setView",
+      "deps": "js/AwPvwOpenSpaceContextMenuService",
+      "inputData": {
+        "commandContext": "{{commandContext}}",
+        "viewType": "top"
+      }
+    },
+    "bottomView": {
+      "actionType": "JSFunction",
+      "method": "setView",
+      "deps": "js/AwPvwOpenSpaceContextMenuService",
+      "inputData": {
+        "commandContext": "{{commandContext}}",
+        "viewType": "bottom"
+      }
+    },
+    "leftView": {
+      "actionType": "JSFunction",
+      "method": "setView",
+      "deps": "js/AwPvwOpenSpaceContextMenuService",
+      "inputData": {
+        "commandContext": "{{commandContext}}",
+        "viewType": "left"
+      }
+    },
+    "rightView": {
+      "actionType": "JSFunction",
+      "method": "setView",
+      "deps": "js/AwPvwOpenSpaceContextMenuService",
+      "inputData": {
+        "commandContext": "{{commandContext}}",
+        "viewType": "right"
+      }
+    },
+    "frontView": {
+      "actionType": "JSFunction",
+      "method": "setView",
+      "deps": "js/AwPvwOpenSpaceContextMenuService",
+      "inputData": {
+        "commandContext": "{{commandContext}}",
+        "viewType": "front"
+      }
+    },
+    "backView": {
+      "actionType": "JSFunction",
+      "method": "setView",
+      "deps": "js/AwPvwOpenSpaceContextMenuService",
+      "inputData": {
+        "commandContext": "{{commandContext}}",
+        "viewType": "back"
+      }
+    },
+    "positiveIsometricView": {
+      "actionType": "JSFunction",
+      "method": "setView",
+      "deps": "js/AwPvwOpenSpaceContextMenuService",
+      "inputData": {
+        "commandContext": "{{commandContext}}",
+        "viewType": "positiveIsometric"
+      }
+    },
+    "negativeIsometricView": {
+      "actionType": "JSFunction",
+      "method": "setView",
+      "deps": "js/AwPvwOpenSpaceContextMenuService",
+      "inputData": {
+        "commandContext": "{{commandContext}}",
+        "viewType": "negativeIsometric"
+      }
+    },
+    "copyMeasurementAction": {
+      "actionType": "JSFunction",
+      "method": "copyMeasurement",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      },
+      "deps": "js/AwPvwMeasurementContextMenuService"
+    },
+    "deleteMeasurementAction": {
+      "actionType": "JSFunction",
+      "method": "deleteMeasurement",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      },
+      "deps": "js/AwPvwMeasurementContextMenuService"
+    },
+    "hidePMIAction": {
+      "actionType": "JSFunction",
+      "method": "hidePMI",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      },
+      "deps": "js/AwPvwPmiContextMenuService"
+    },
+    "xyOrientSectionAction": {
+      "actionType": "JSFunction",
+      "method": "setSectionOrientation",
+      "inputData": {
+        "commandContext": "{{commandContext}}",
+        "orientation": "xy"
+      },
+      "deps": "js/AwPvwSectionContextMenuService"
+    },
+    "yzOrientSectionAction": {
+      "actionType": "JSFunction",
+      "method": "setSectionOrientation",
+      "inputData": {
+        "commandContext": "{{commandContext}}",
+        "orientation": "yz"
+      },
+      "deps": "js/AwPvwSectionContextMenuService"
+    },
+    "xzOrientSectionAction": {
+      "actionType": "JSFunction",
+      "method": "setSectionOrientation",
+      "inputData": {
+        "commandContext": "{{commandContext}}",
+        "orientation": "xz"
+      },
+      "deps": "js/AwPvwSectionContextMenuService"
+    },
+    "customAngleOrientSectionAction": {
+      "actionType": "JSFunction",
+      "method": "setSectionOrientation",
+      "inputData": {
+        "commandContext": "{{commandContext}}",
+        "orientation": "custom"
+      },
+      "deps": "js/AwPvwSectionContextMenuService"
+    },
+    "neitherClipSectionAction": {
+      "actionType": "JSFunction",
+      "method": "setSectionSide",
+      "inputData": {
+        "commandContext": "{{commandContext}}",
+        "side": "{{commandContext.pvw.SectionSide.OFF}}",
+        "sideName": "neither"
+      },
+      "deps": "js/AwPvwSectionContextMenuService"
+    },
+    "nearClipSectionAction": {
+      "actionType": "JSFunction",
+      "method": "setSectionSide",
+      "inputData": {
+        "commandContext": "{{commandContext}}",
+        "side": "{{commandContext.pvw.SectionSide.NEGATIVE}}",
+        "sideName": "negative"
+      },
+      "deps": "js/AwPvwSectionContextMenuService"
+    },
+    "farClipSectionAction": {
+      "actionType": "JSFunction",
+      "method": "setSectionSide",
+      "inputData": {
+        "commandContext": "{{commandContext}}",
+        "side": "{{commandContext.pvw.SectionSide.POSITIVE}}",
+        "sideName": "positive"
+      },
+      "deps": "js/AwPvwSectionContextMenuService"
+    },
+    "bothClipSectionAction": {
+      "actionType": "JSFunction",
+      "method": "setSectionSide",
+      "inputData": {
+        "commandContext": "{{commandContext}}",
+        "side": "{{commandContext.pvw.SectionSide.BOTH}}",
+        "sideName": "both"
+      },
+      "deps": "js/AwPvwSectionContextMenuService"
+    },
+    "deleteSectionAction": {
+      "actionType": "JSFunction",
+      "method": "deleteSection",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      },
+      "deps": "js/AwPvwSectionContextMenuService"
+    },
+    "showSectionManipulatorAction": {
+      "actionType": "JSFunction",
+      "method": "showSectionManipulator",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      },
+      "deps": "js/AwPvwSectionContextMenuService"
+    },
+    "selectPartsAction": {
+      "actionType": "JSFunction",
+      "method": "selectParts",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      },
+      "deps": "js/AwPvwMeasurementToolbarService"
+    },
+    "selectSurfacesAction": {
+      "actionType": "JSFunction",
+      "method": "selectSurfaces",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      },
+      "deps": "js/AwPvwMeasurementToolbarService"
+    },
+    "selectEdgesAction": {
+      "actionType": "JSFunction",
+      "method": "selectEdges",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      },
+      "deps": "js/AwPvwMeasurementToolbarService"
+    },
+    "selectPointsAction": {
+      "actionType": "JSFunction",
+      "method": "selectPoints",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      },
+      "deps": "js/AwPvwMeasurementToolbarService"
+    },
+    "selectVerticesAction": {
+      "actionType": "JSFunction",
+      "method": "selectVertices",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      },
+      "deps": "js/AwPvwMeasurementToolbarService"
+    },
+    "selectArcCentersAction": {
+      "actionType": "JSFunction",
+      "method": "selectArcCenters",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      },
+      "deps": "js/AwPvwMeasurementToolbarService"
+    },
+    "deleteAllMeasurementAction": {
+      "actionType": "JSFunction",
+      "method": "deleteAllMeasurement",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      },
+      "deps": "js/AwPvwMeasurementToolbarService"
+    },
+    "showOnlyVisualReportAction": {
+      "actionType": "JSFunction",
+      "method": "showOnlyVisualReport",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      },
+      "deps": "js/AwPvwVisualReportContextMenuService"
+    },
+    "selectVisualReportAction": {
+      "actionType": "JSFunction",
+      "method": "selectVisualReport",
+      "inputData": {
+        "commandContext": "{{commandContext}}"
+      },
+      "deps": "js/AwPvwVisualReportContextMenuService"
+    }
+  },
+  "onEvent": [
+    {
+      "eventId": "viewerAnnotation.deleteAllAnnotationsPrompt",
+      "message": "3dOnScreenDeleteAllAnnotationsMessage"
+    },
+    {
+      "eventId": "awPvwFloatingToolbarDeleteAll",
+      "message": "deleteAllMarkupsMessage"
+    }
+  ],
+  "conditions": {
+    "ShowCreateSnapshotOnDiscussion": {
+      "expression": "( !commandContext.sharedData.currentSelectedSnapshot && !commandContext.snapshotDiscData.newProductSnapshot ) && conditions.isViewerRevealedAndIn3DModeDisc"
+    },
+    "isViewerRevealedAndIn3DModeDisc": {
+      "expression": "commandContext.snapshotDiscData.isViewerRevealed && commandContext.snapshotDiscData.viewerViewMode === 'VIEWER3D'"
+    },
+    "hasNoDiscProSnapshotGalleryAndisSnapshotIn3DModeDisc": {
+      "expression": "conditions.hasNoDiscussionProductSnapshotGallery && conditions.isViewerRevealedAndIn3DModeDisc"
+    },
+    "isUpdateVisibleDisc": {
+      "expression": "conditions.isOwningIdentifierNull && conditions.isOwnerProductSnasphot && conditions.isProductSnapshotVisibleCondition && conditions.isViewerRevealedAndIn3DModeDisc"
+    },
+    "ShowDeleteSnapshotOnDiscussion": {
+      "expression": "( commandContext.sharedData.currentSelectedSnapshot || commandContext.snapshotDiscData.newProductSnapshot ) && conditions.isViewerRevealedAndIn3DModeDisc"
+    },
+    "isCommandActiveOnDisc": {
+      "expression": "conditions.isViewerRevealedAndIn3DModeDisc &&  ( ctx.activeToolsAndInfoCommand.commandId === 'Ac0UniversalConversationPanel')"
+    },
+    "snapshotSearchFilterCmdCond": {
+      "expression": "commandContext.searchState.totalFound > 0 && commandContext.clientScopeURI === 'Awv0SnapshotSearchResults'"
+    },
+    "snapshotsAvailableIntheListCond": {
+      "expression": "commandContext.snapshotPanelData.snapshots.length > 0"
+    },
+    "snapshotsViewImage": {
+      "expression": "commandContext.snapshotPanelData.snapshotView === 'Image'"
+    },
+    "snapshotsViewList": {
+      "expression": "!commandContext.snapshotPanelData.snapshotView || commandContext.snapshotPanelData.snapshotView === 'List'"
+    },
+    "isViewerSessionOptionEnabled": {
+      "expression": "ctx.preferences.AWC_visExposedBetaFeatures.indexOf('SessionUI') >= 0"
+    },
+    "3dOnScreenMarkupStartMarkupActive": {
+      "expression": "commandContext.viewerAtomicData.onScreen3dMarkupContext.display3dMarkupToolbar === true"
+    },
+    "3dOnScreenMarkupFreehandSelected": {
+      "expression": "ctx.markup.selectedTool==='freehand' && ctx.markup.selectedTool !== 'shape'"
+    },
+    "3dOnScreenMarkupShapeSelected": {
+      "expression": "ctx.markup.selectedTool==='shape' && ctx.markup.selectedTool !=='freehand'"
+    },
+    "3dOnScreenMarkupRectToolSelected": {
+      "expression": "conditions.3dOnScreenMarkupStartMarkupActive && commandContext.viewerAtomicData.onScreen3dMarkupContext.subTool === 'rectangle'"
+    },
+    "3dOnScreenMarkupEllipseToolSelected": {
+      "expression": "conditions.3dOnScreenMarkupStartMarkupActive && commandContext.viewerAtomicData.onScreen3dMarkupContext.subTool === 'ellipse'"
+    },
+    "3dOnScreenMarkupArrowToolSelected": {
+      "expression": "conditions.3dOnScreenMarkupStartMarkupActive && commandContext.viewerAtomicData.onScreen3dMarkupContext.subTool === 'arrow'"
+    },
+    "3dOnScreenMarkupButtonsEnableAllowed": {
+      "expression": "conditions.3dOnScreenMarkupStartMarkupActive && commandContext.viewerAtomicData.onScreen3dMarkupContext.isMarkupPanelOpen === false"
+    },
+    "3dOnScreenMarkupToolIsSelected": {
+      "expression": "ctx.markup.selectedTool === 'shape' || ctx.markup.selectedTool ==='freehand'"
+    },
+    "3dOnScreenMarkupStartMarkupAvailable": {
+      "expression": "conditions.isViewerRevealedAndIn3DMode   && (!ctx.awDefaultViewer.viewerMeasurement || !ctx.awDefaultViewer.viewerMeasurement.isMeasurementPanelRevealed || ctx.awDefaultViewer.viewerMeasurement.isMeasurementPanelRevealed === 'false') && !conditions.isFnd0SnapshotOpened && conditions.isSingleMeasurementNotLaunched && conditions.isDoubleMeasurementNotLaunched && !commandContext.viewerAtomicData.isLogicalSelected && conditions.isExplodeViewCmdVisible"
+    },
+    "3dOnScreenMarkupStartMarkupAvailablePVW": {
+      "expression": "!conditions.isTheMovePartsToolbarActive && conditions.3dOnScreenMarkupStartMarkupAvailable && commandContext.viewerAtomicData.activeManagers.indexOf('viewMarkupMgr')>-1"
+    },
+    "3dOnScreenMarkupIsAceSubLocation": {
+      "expression": "conditions.3dOnScreenMarkupViewerLicenceOnOrAboveStandard && conditions.isViewerSnapshotViewerIn3D && ctx.sublocation.nameToken === 'com.siemens.splm.client.occmgmt:OccurrenceManagementSubLocation' && !conditions.3dOnScreenMarkupIsSplitView && !conditions.isCSRMode"
+    },
+    "isTheMovePartsToolbarActive": {
+      "expression": "commandContext.viewerAtomicData.viewerSubCommandsList && commandContext.viewerAtomicData.viewerSubCommandsList.Awv0MoveParts === true"
+    },
+    "isViewerSnapshotViewerIn3D": {
+      "expression": "commandContext.viewerAtomicData.viewerViewMode === 'VIEWER3D'"
+    },
+    "3dOnScreenMarkupIsSplitView": {
+      "expression": "ctx.splitView.mode"
+    },
+    "3dOnScreenMarkupViewerLicenceOnOrAboveStandard": {
+      "expression": "ctx.viewer && ctx.viewer.licLevel && ctx.viewer.licLevel>=1"
+    },
+    "3dOnScreenMarkupIsAceSubLocationPVW": {
+      "expression": "conditions.3dOnScreenMarkupViewerLicenceOnOrAboveStandard && conditions.isViewerSnapshotViewerIn3D && ctx.sublocation.nameToken === 'com.siemens.splm.client.occmgmt:OccurrenceManagementSubLocation' && !conditions.3dOnScreenMarkupIsSplitView && conditions.isCSRMode"
+    },
+    "isCSRMode": {
+      "expression": "commandContext.viewerAtomicData.renderLocation === 'CSR'"
+    },
+    "isFnd0SnapshotOpened": {
+      "expression": "commandContext.context.occContext.topElement.modelType.typeHierarchyArray.indexOf( 'Fnd0Snapshot' ) > -1"
+    },
+    "isProductSnapshotVisibleCondition": {
+      "expression": "(!conditions.isAwv0AppSessionOpenedThumbnailView || !conditions.isAwv0AppSessionOpenedListView) && !conditions.isType4GWorkset && !conditions.isSavedWorkingContextObj && !conditions.isFnd0WorksetAndSnapshotsNotSupported"
+    },
+    "isAwv0AppSessionOpenedThumbnailView": {
+      "expression": "commandContext.context.occContext.topElement.modelType.typeHierarchyArray.indexOf('Fnd0AppSession') !== -1"
+    },
+    "isAwv0AppSessionOpenedListView": {
+      "expression": "commandContext.itemOptions.context.occContext.topElement.modelType.typeHierarchyArray.indexOf('Fnd0AppSession') !== -1"
+    },
+    "isProductSnapshotOneStepVisibleCondition": {
+      "expression": "commandContext.viewerAtomicData.snapshotModuleInstalled && conditions.isViewerSnapshotViewerIn3D && conditions.isProductSnapshotVisibleCondition"
+    },
+    "isType4GWorkset": {
+      "expression": "commandContext.context.occContext.topElement.modelType.typeHierarchyArray.indexOf('Cae1ModelDesignElement') > -1"
+    },
+    "isSavedWorkingContextObj": {
+      "expression": "commandContext.context.occContext.workingContextObj && commandContext.context.occContext.workingContextObj.modelType.typeHierarchyArray.indexOf( 'Awb0SavedBookmark' ) > -1"
+    },
+    "isFnd0WorksetAndSnapshotsNotSupported": {
+      "expression": "( commandContext.occContext.openedObjectType && commandContext.occContext.openedObjectType === 'WorksetRevision' )"
+    },
+    "isSnapshotSelected": {
+      "expression": "ctx.selected.modelType.name === 'Fnd0Snapshot' "
+    },
+    "NewestFirstSelected": {
+      "expression": "ctx.state.params.fieldName ==='POM_application_object.creation_date' && ctx.state.params.sortOrder === 'DESC'"
+    },
+    "OldestFirstSelected": {
+      "expression": "ctx.state.params.fieldName ==='POM_application_object.creation_date' && ctx.state.params.sortOrder === 'ASC'"
+    },
+    "AscendingSelected": {
+      "expression": "ctx.state.params.fieldName ==='WorkspaceObject.object_name' && ctx.state.params.sortOrder === 'ASC'"
+    },
+    "DescendingSelected": {
+      "expression": "ctx.state.params.fieldName ==='WorkspaceObject.object_name' && ctx.state.params.sortOrder === 'DESC'"
+    },
+    "snapshotSortCmdCond": {
+      "expression": "commandContext.clientScopeURI === 'Awv0SnapshotSearchResults'"
+    },
+    "isSnapShotViewDataVisible": {
+      "expression": "ctx.selected && ctx.selected.type==='SnapShotViewData'"
+    },
+    "isAceSubLocation": {
+      "expression": "ctx.sublocation.nameToken === 'com.siemens.splm.client.occmgmt:OccurrenceManagementSubLocation'"
+    },
+    "isToshowSnapshotCommands": {
+      "expression": "conditions.isViewerRevealedAndIn3DMode && !commandContext.viewerAtomicData.isLogicalSelected"
+    },
+    "enableSnapshotCmd": {
+      "expression": "conditions.isToshowSnapshotCommands && !conditions.isSnapShotViewDataVisible && conditions.isAceSubLocation && !conditions.isFnd0SnapshotOpened && !conditions.3dOnScreenMarkupIsSplitView"
+    },
+    "isProductSnapshotVisibleGallery": {
+      "expression": "conditions.isSnapshotSelected && commandContext.vmo.modelType.name === 'Fnd0Snapshot'"
+    },
+    "isProductSnapshotShownTable": {
+      "expression": "ctx.selected && ctx.mselected && ctx.mselected.length === 1 && conditions.isProductSnapshotVisibleGallery"
+    },
+    "isOwningIdentifier": {
+      "expression": "commandContext.vmo.props.fnd0OwningIdentifier && commandContext.vmo.props.fnd0OwningIdentifier.dbValue"
+    },
+    "isOwningIdentifierNull": {
+      "expression": "!commandContext.vmo.props.fnd0OwningIdentifier || ( commandContext.vmo.props.fnd0OwningIdentifier && ( !commandContext.vmo.props.fnd0OwningIdentifier.dbValue ) )"
+    },
+    "isOwnerProductSnasphot": {
+      "expression": "commandContext.vmo.props.owning_user && commandContext.vmo.props.owning_user.dbValue === ctx.userSession.props.user.dbValue"
+    },
+    "hasNoDiscussionGallery": {
+      "expression": "conditions.isOwningIdentifierNull && conditions.isOwnerProductSnasphot && commandContext.vmo.modelType.name === 'Fnd0Snapshot'"
+    },
+    "hasNoDiscussionGalleryTableCell": {
+      "expression": "ctx.selected.props.fnd0OwningIdentifier && ctx.selected.props.fnd0OwningIdentifier.dbValue === null && ctx.selected.props.owning_user && ctx.selected.props.owning_user.propertyDisplayName === 'Owner' && conditions.isProductSnapshotVisibleGallery"
+    },
+    "hasNoDiscussionProductSnapshotGallery": {
+      "expression": "conditions.isOwningIdentifierNull && conditions.isOwnerProductSnasphot"
+    },
+    "isUpdateVisible": {
+      "expression": "conditions.isOwningIdentifierNull && conditions.isOwnerProductSnasphot && conditions.isProductSnapshotVisibleCondition && conditions.isSnapshotCmdRevealedAndIn3DMode"
+    },
+    "isDiscussionLocation": {
+      "expression": "ctx.sublocation.historyNameToken==='feed' || ctx.sublocation.historyNameToken==='actionableFeed'"
+    },
+    "isDiscussionLocationAndSnapshot": {
+      "expression": "conditions.isDiscussionLocation && commandContext.vmo.type === 'Fnd0Snapshot'"
+    },
+    "isProductSnapshotInDiscussionOrGallery": {
+      "expression": "conditions.isProductSnapshotVisibleGallery || conditions.isDiscussionLocationAndSnapshot || conditions.isOwningIdentifier"
+    },
+    "hasNoDiscProSnapshotGalleryAndisSnapshotIn3D": {
+      "expression": "conditions.hasNoDiscussionProductSnapshotGallery && conditions.isSnapshotCmdRevealedAndIn3DMode"
+    },
+    "isSnapshotCmdRevealedAndIn3DMode": {
+      "expression": "conditions.isSnapshotCmdRevealedAndIn3DModeThumbnail || conditions.isSnapshotCmdRevealedAndIn3DModeCell"
+    },
+    "isSnapshotCmdRevealedAndIn3DModeThumbnail": {
+      "expression": "commandContext.viewerAtomicData.isViewerRevealed && commandContext.viewerAtomicData.viewerViewMode === 'VIEWER3D'"
+    },
+    "isSnapshotCmdRevealedAndIn3DModeCell": {
+      "expression": "commandContext.itemOptions.viewerAtomicData.isViewerRevealed && commandContext.itemOptions.viewerAtomicData.viewerViewMode === 'VIEWER3D'"
+    },
+    "isDoubleMeasurementNotLaunched": {
+      "expression": "commandContext.viewerAtomicData.viewerSubCommandsList.Awv0GeometricAnalysisMeasure === false|| commandContext.viewerAtomicData.viewerSubCommandsList.Awv0GeometricAnalysisQuery === undefined"
+    },
+    "isSingleMeasurementNotLaunched": {
+      "expression": "commandContext.viewerAtomicData.viewerSubCommandsList.Awv0GeometricAnalysisQuery === false || commandContext.viewerAtomicData.viewerSubCommandsList.Awv0GeometricAnalysisQuery === undefined"
+    },
+    "canPinProductSnapshotToHome": {
+      "expression": {
+        "$and": [
+          {
+            "$source": "ctx.visibleServerCommands.Awp0PinObject",
+            "$query": {
+              "$eq": "true"
+            }
+          },
+          {
+            "$source": "ctx.selected.modelType.typeHierarchyArray",
+            "$query": {
+              "$in": [
+                "Fnd0Snapshot"
+              ]
+            }
+          },
+          {
+            "$source": "ctx.mselected.length",
+            "$query": {
+              "$eq": 1
+            }
+          }
+        ]
+      }
+    },
+    "isExplodeViewCmdVisible": {
+      "expression": "!commandContext.viewerAtomicData.isExplodeViewVisible"
+    },
+    "isToolbarOpen": {
+      "expression": "ctx.pvw.showFloatingToolbar === true"
+    },
+    "isToolbarClosed": {
+      "expression": "ctx.pvw.showFloatingToolbar === false"
+    },
+    "selectMarkup": {
+      "expression": "commandContext.preferences.markupMode === 'select' || (commandContext.preferences.markupMode === undefined && commandContext.defaultPreferences.markupMode === 'select')"
+    },
+    "freehandMarkup": {
+      "expression": "commandContext.preferences.markupMode === 'freehand' || (commandContext.preferences.markupMode === undefined && commandContext.defaultPreferences.markupMode === 'freehand')"
+    },
+    "rectangleMarkup": {
+      "expression": "commandContext.preferences.markupMode === 'rectangle' || (commandContext.preferences.markupMode === undefined && commandContext.defaultPreferences.markupMode === 'rectangle')"
+    },
+    "ellipseMarkup": {
+      "expression": "commandContext.preferences.markupMode === 'ellipse' || (commandContext.preferences.markupMode === undefined && commandContext.defaultPreferences.markupMode === 'ellipse')"
+    },
+    "arrowMarkup": {
+      "expression": "commandContext.preferences.markupMode === 'arrow' || (commandContext.preferences.markupMode === undefined && commandContext.defaultPreferences.markupMode === 'arrow')"
+    },
+    "textMarkup": {
+      "expression": "commandContext.preferences.markupMode === 'text' || (commandContext.preferences.markupMode === undefined && commandContext.defaultPreferences.markupMode === 'text')"
+    },
+    "showMarkup": {
+      "expression": "commandContext.preferences.markupMode !== 'hide' || (commandContext.preferences.markupMode === undefined && commandContext.defaultPreferences.markupMode !== 'hide')"
+    },
+    "hideMarkup": {
+      "expression": "commandContext.preferences.markupMode === 'hide' || (commandContext.preferences.markupMode === undefined && commandContext.defaultPreferences.markupMode === 'hide')"
+    },
+    "anchorMarkup": {
+      "expression": "commandContext.preferences.anchorMode === 'part' || (commandContext.preferences.anchorMode === undefined && commandContext.defaultPreferences.anchorMode === 'part')"
+    },
+    "noSelection": {
+      "expression": "ctx.mselected.length === 0"
+    },
+    "GridIdClearanceTable": {
+      "expression": "commandContext.gridId === 'clearanceTable'"
+    },
+    "isSingleClearanceResultSelected": {
+      "expression": "commandContext.dataProviders.clearanceResultsDataProvider.selectedObjects.length > 0 "
+    },
+    "analysisModeCond": {
+      "expression": "commandContext.analysisModeToggle.value === true"
+    },
+    "sectionModeCond": {
+      "expression": "commandContext.sectionToggle.value === true"
+    },
+    "analysisVisibleEnableCond": {
+      "expression": "conditions.analysisModeCond === true && conditions.isSingleClearanceResultSelected === true"
+    },
+    "analysisVisibleBothCond": {
+      "expression": "commandContext.visibleElementToggle.value === 'both'"
+    },
+    "analysisVisibleOneCond": {
+      "expression": "commandContext.visibleElementToggle.value === '1'"
+    },
+    "analysisVisibleTwoCond": {
+      "expression": "commandContext.visibleElementToggle.value === '2'"
+    },
+    "arrangeMoveEnableCond": {
+      "expression": "commandContext.displayedFilter.value === '' && commandContext.dataProviders.getDisplayedProvider.selectedObjects.length > 0"
+    },
+    "isEditMarkupActive": {
+      "expression": "commandContext.preferences.markup.editMarkup === true || commandContext.preferences.markup.editMarkup === undefined"
+    },
+    "isDeleteMarkupsActive": {
+      "expression": "commandContext.preferences.markup.deleteMarkups === true || commandContext.preferences.markup.deleteMarkups === undefined"
+    },
+    "isCopyMeasurementActive": {
+      "expression": "commandContext.preferences.measurement.copyMeasurement === true || commandContext.preferences.measurement.copyMeasurement === undefined"
+    },
+    "isDeleteMeasurementActive": {
+      "expression": "commandContext.preferences.measurement.deleteMeasurement === true || commandContext.preferences.measurement.deleteMeasurement === undefined"
+    },
+    "isHidePMIActive": {
+      "expression": "commandContext.preferences.overPmi.hidePMI === true || commandContext.preferences.overPmi.hidePMI === undefined"
+    },
+    "isFitAllActive": {
+      "expression": "commandContext.preferences.openSpacefitAll === true || commandContext.preferences.openSpace.fitAll === undefined"
+    },
+    "isShowAllActive": {
+      "expression": "commandContext.preferences.openSpace.showAll === true || commandContext.preferences.openSpace.showAll === undefined"
+    },
+    "isHideAllActive": {
+      "expression": "commandContext.preferences.openSpace.hideAll === true || commandContext.preferences.openSpace.hideAll === undefined"
+    },
+    "pvwIsPartSelected": {
+      "expression": "commandContext.preferences.partsSelected.length > 0 || commandContext.defaultPreferences.partsSelected.length > 0"
+    },
+    "isShowSelectedOnlyActive": {
+      "expression": "commandContext.preferences.openSpace.showSelectedOnly === true || commandContext.preferences.openSpace.showSelectedOnly === undefined"
+    },
+    "isHideSelectedActive": {
+      "expression": "commandContext.preferences.openSpace.hideSelected === true || commandContext.preferences.openSpace.hideSelected === undefined"
+    },
+    "isShowSelectedPartActive": {
+      "expression": "(commandContext.preferences.overPart.showSelectedOnly === true || commandContext.preferences.overPart.showSelectedOnly === undefined)"
+    },
+    "isHideSelectedPartActive": {
+      "expression": "(commandContext.preferences.overPart.hideSelected === true || commandContext.preferences.overPart.hideSelected === undefined)"
+    },
+    "isShadedWithEdgesActive": {
+      "expression": "commandContext.preferences.openSpace.shadedWithEdges === true || commandContext.preferences.openSpace.shadedWithEdges === undefined"
+    },
+    "isShadedWithEdgesSelected": {
+      "expression": "commandContext.preferences.shadedWithEdgesSelected === true || commandContext.defaultPreferences.shadedWithEdgesSelected === true"
+    },
+    "isStandardViewsActive": {
+      "expression": "commandContext.preferences.openSpace.standardViews === true || commandContext.preferences.openSpace.standardViews === undefined"
+    },
+    "isTopViewActive": {
+      "expression": "commandContext.preferences.openSpace.topView === true || commandContext.preferences.openSpace.topView === undefined"
+    },
+    "isBottomViewActive": {
+      "expression": "commandContext.preferences.openSpace.bottomView === true || commandContext.preferences.openSpace.bottomView === undefined"
+    },
+    "isLeftViewActive": {
+      "expression": "commandContext.preferences.openSpace.leftView === true || commandContext.preferences.openSpace.leftView === undefined"
+    },
+    "isRightViewActive": {
+      "expression": "commandContext.preferences.openSpace.rightView === true || commandContext.preferences.openSpace.rightView === undefined"
+    },
+    "isFrontViewActive": {
+      "expression": "commandContext.preferences.openSpace.frontView === true || commandContext.preferences.openSpace.frontView === undefined"
+    },
+    "isBackViewActive": {
+      "expression": "commandContext.preferences.openSpace.backView === true || commandContext.preferences.openSpace.backView === undefined"
+    },
+    "isPositiveIsometricViewActive": {
+      "expression": "commandContext.preferences.openSpace.positiveIsometricView === true || commandContext.preferences.openSpace.positiveIsometricView === undefined"
+    },
+    "isNegativeIsometricViewActive": {
+      "expression": "commandContext.preferences.openSpace.negativeIsometricView === true || commandContext.preferences.openSpace.negativeIsometricView === undefined"
+    },
+    "isOrientSectionActive": {
+      "expression": "commandContext.preferences.section.orientSection === true || commandContext.preferences.section.orientSection === undefined"
+    },
+    "isXyOrientSectionActive": {
+      "expression": "commandContext.preferences.section.xyOrientSection === true || commandContext.preferences.section.xyOrientSection === undefined"
+    },
+    "isYzOrientSectionActive": {
+      "expression": "commandContext.preferences.section.yzOrientSection === true || commandContext.preferences.section.yzOrientSection === undefined"
+    },
+    "isXzOrientSectionActive": {
+      "expression": "commandContext.preferences.section.xzOrientSection === true || commandContext.preferences.section.xzOrientSection === undefined"
+    },
+    "isCustomAngleOrientSectionActive": {
+      "expression": "(commandContext.preferences.section.customAngleOrientSection === true || commandContext.preferences.section.customAngleOrientSection === undefined) && (commandContext.preferences.planeSelected.customDirection === true || commandContext.defaultPreferences.planeSelected.customDirection === true)"
+    },
+    "isXyOrientSectionSelected": {
+      "expression": "commandContext.preferences.planeSelected.sectionDirection === 'xy' || commandContext.defaultPreferences.planeSelected.sectionDirection === 'xy'"
+    },
+    "isYzOrientSectionSelected": {
+      "expression": "commandContext.preferences.planeSelected.sectionDirection === 'yz' || commandContext.defaultPreferences.planeSelected.sectionDirection === 'yz'"
+    },
+    "isXzOrientSectionSelected": {
+      "expression": "commandContext.preferences.planeSelected.sectionDirection === 'xz' || commandContext.defaultPreferences.planeSelected.sectionDirection === 'xz'"
+    },
+    "isCustomAngleOrientSectionSelected": {
+      "expression": "commandContext.preferences.planeSelected.sectionDirection === 'custom' || commandContext.defaultPreferences.planeSelected.sectionDirection === 'custom'"
+    },
+    "isClipSectionActive": {
+      "expression": "commandContext.preferences.section.clipSection === true || commandContext.preferences.section.clipSection === undefined"
+    },
+    "isNeitherClipSectionActive": {
+      "expression": "commandContext.preferences.section.neitherClipSection === true || commandContext.preferences.section.neitherClipSection === undefined"
+    },
+    "isNearClipSectionActive": {
+      "expression": "commandContext.preferences.section.nearClipSection === true || commandContext.preferences.section.nearClipSection === undefined"
+    },
+    "isFarClipSectionActive": {
+      "expression": "commandContext.preferences.section.farClipSection === true || commandContext.preferences.section.farClipSection === undefined"
+    },
+    "isBothClipSectionActive": {
+      "expression": "commandContext.preferences.section.bothClipSection === true || commandContext.preferences.section.bothClipSection === undefined"
+    },
+    "isNeitherClipSectionSelected": {
+      "expression": "commandContext.preferences.planeSelected.sectionSide === commandContext.pvw.SectionSide.OFF  || commandContext.defaultPreferences.planeSelected.sectionSide === commandContext.pvw.SectionSide.OFF"
+    },
+    "isNearClipSectionSelected": {
+      "expression": "commandContext.preferences.planeSelected.sectionSide === commandContext.pvw.SectionSide.NEGATIVE  || commandContext.defaultPreferences.planeSelected.sectionSide === commandContext.pvw.SectionSide.NEGATIVE"
+    },
+    "isFarClipSectionSelected": {
+      "expression": "commandContext.preferences.planeSelected.sectionSide === commandContext.pvw.SectionSide.POSITIVE  || commandContext.defaultPreferences.planeSelected.sectionSide === commandContext.pvw.SectionSide.POSITIVE"
+    },
+    "isBothClipSectionSelected": {
+      "expression": "commandContext.preferences.planeSelected.sectionSide === commandContext.pvw.SectionSide.BOTH  || commandContext.defaultPreferences.planeSelected.sectionSide === commandContext.pvw.SectionSide.BOTH"
+    },
+    "isDeleteSectionActive": {
+      "expression": "commandContext.preferences.section.deleteSection === true || commandContext.preferences.section.deleteSection === undefined"
+    },
+    "isSectionManipulatorActive": {
+      "expression": "commandContext.preferences.section.showSectionManipulator === true"
+    },
+    "isSectionManipulatorSelected": {
+      "expression": "commandContext.preferences.showSectionManipulatorSelected === true || commandContext.defaultPreferences.showSectionManipulatorSelected === true"
+    },
+    "pvwSelectParts": {
+      "expression": "(commandContext.defaultPreferences.pickingMode & commandContext.pvw.PickingMode.PART) === commandContext.pvw.PickingMode.PART"
+    },
+    "pvwSelectSurfaces": {
+      "expression": "(commandContext.defaultPreferences.pickingMode & commandContext.pvw.PickingMode.FACE) === commandContext.pvw.PickingMode.FACE"
+    },
+    "pvwSelectEdges": {
+      "expression": "(commandContext.defaultPreferences.pickingMode & commandContext.pvw.PickingMode.EDGE) === commandContext.pvw.PickingMode.EDGE"
+    },
+    "pvwSelectPoints": {
+      "expression": "(commandContext.defaultPreferences.pickingMode & commandContext.pvw.PickingMode.IPOINT) === commandContext.pvw.PickingMode.IPOINT"
+    },
+    "pvwSelectVertices": {
+      "expression": "(commandContext.defaultPreferences.pickingMode & commandContext.pvw.PickingMode.VERTEX) === commandContext.pvw.PickingMode.VERTEX"
+    },
+    "pvwSelectArcCenters": {
+      "expression": "(commandContext.defaultPreferences.pickingMode & commandContext.pvw.PickingMode.ARC_CENTER) === commandContext.pvw.PickingMode.ARC_CENTER"
+    }
+  },
+  "messages": {
+    "3dOnScreenDeleteAllAnnotationsMessage": {
+      "messageType": "WARNING",
+      "messageText": "{{i18n.3dOnScreenAnnotationDeleteAllConfirmation}}",
+      "navigationOptions": [
+        {
+          "option": "Cancel",
+          "text": "{{i18n.cancelText}}",
+          "action": ""
+        },
+        {
+          "option": "Remove",
+          "text": "{{i18n.removeText}}",
+          "action": "3dOnScreenDeleteAllAnnotations"
+        }
+      ]
+    },
+    "copySingleSuccessful": {
+      "messageType": "INFO",
+      "messageText": "{{i18n.copySingleSuccessful}}",
+      "messageTextParams": [
+        "{{ctx.mselected[0].props.object_string.uiValues[0]}}"
+      ]
+    },
+    "copyMultipleSuccessful": {
+      "messageType": "INFO",
+      "messageText": "{{i18n.copyMultipleSuccessful}}",
+      "messageTextParams": [
+        "{{ctx.mselected.length}}"
+      ]
+    },
+    "deleteAllMarkupsMessage": {
+      "messageType": "WARNING",
+      "messageText": "{{i18n.deleteAllMessageText}}",
+      "navigationOptions": [
+        {
+          "option": "Cancel",
+          "text": "{{i18n.CancelText}}"
+        },
+        {
+          "option": "Delete All",
+          "action": "deleteAllMarkupsAction",
+          "text": "{{i18n.deleteAllMarkupsCmd}}"
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "mySnapshotGalleryTitle": [
+      "ViewerSnapshotMessages"
+    ],
+    "mySnapshotGalleryDesciption": [
+      "ViewerSnapshotMessages"
+    ],
+    "snapshotSearchFilterTitle": [
+      "ViewerSnapshotMessages"
+    ],
+    "snapshotSearchFilterDesc": [
+      "ViewerSnapshotMessages"
+    ],
+    "filter": [
+      "ViewerSnapshotMessages"
+    ],
+    "snapshotGroupCmdTitle": [
+      "ViewerSnapshotMessages"
+    ],
+    "accessSnapshotOneStepCmdTitle": [
+      "ViewerSnapshotMessages"
+    ],
+    "deleteSnapshot": [
+      "ViewerSnapshotMessages"
+    ],
+    "editSnapshot": [
+      "ViewerSnapshotMessages"
+    ],
+    "editProductSnapshot": [
+      "ViewerSnapshotMessages"
+    ],
+    "updateSnapshot": [
+      "ViewerSnapshotMessages"
+    ],
+    "addNewSnapshot": [
+      "ViewerSnapshotMessages"
+    ],
+    "addNewProductSnapshot": [
+      "ViewerSnapshotMessages"
+    ],
+    "deleteAll": [
+      "ViewerSnapshotMessages"
+    ],
+    "snapshotDeleteConfirmationText": [
+      "ViewerSnapshotMessages"
+    ],
+    "productSnapshotDeleteConfirmationText": [
+      "ViewerSnapshotMessages"
+    ],
+    "deleteText": [
+      "ViewerSnapshotMessages"
+    ],
+    "cancelText": [
+      "ViewerSnapshotMessages"
+    ],
+    "snapshotDeletedSuccussfully": [
+      "ViewerSnapshotMessages"
+    ],
+    "productSnapshotDeletedSuccussfully": [
+      "ViewerSnapshotMessages"
+    ],
+    "snapshotDeleteFailed": [
+      "ViewerSnapshotMessages"
+    ],
+    "productSnapshotDeleteFailed": [
+      "ViewerSnapshotMessages"
+    ],
+    "allSnapshotDeleteConfirmationText": [
+      "ViewerSnapshotMessages"
+    ],
+    "allSnapshotDeletedSuccussfully": [
+      "ViewerSnapshotMessages"
+    ],
+    "snapshotCreatedSuccessfully": [
+      "ViewerSnapshotMessages"
+    ],
+    "productSnapshotCreatedSuccessfully": [
+      "ViewerSnapshotMessages"
+    ],
+    "snapshotCreationFailed": [
+      "ViewerSnapshotMessages"
+    ],
+    "productSnapshotCreationFailed": [
+      "ViewerSnapshotMessages"
+    ],
+    "deleteSnapshotCellCommandDesc": [
+      "ViewerSnapshotMessages"
+    ],
+    "deleteProductSnapshotCellCommandDesc": [
+      "ViewerSnapshotMessages"
+    ],
+    "editSnapshotCellCommandDesc": [
+      "ViewerSnapshotMessages"
+    ],
+    "deleteProductSnapshotCellCommand": [
+      "ViewerSnapshotMessages"
+    ],
+    "updateProductSnapshotCellCommandDesc": [
+      "ViewerSnapshotMessages"
+    ],
+    "addNewSnapshotCommandDesc": [
+      "ViewerSnapshotMessages"
+    ],
+    "addNewProductSnapshotCommandDesc": [
+      "ViewerSnapshotMessages"
+    ],
+    "deleteAllSnapshotsDesc": [
+      "ViewerSnapshotMessages"
+    ],
+    "snapshotListView": [
+      "ViewerSnapshotMessages"
+    ],
+    "snapshotImageView": [
+      "ViewerSnapshotMessages"
+    ],
+    "snapshotView": [
+      "ViewerSnapshotMessages"
+    ],
+    "3dOnScreenStartMarkup": [
+      "ViewerSnapshotMessages"
+    ],
+    "3dOnScreenStartMarkupDesc": [
+      "ViewerSnapshotMessages"
+    ],
+    "3dOnScreenFreeHandMarkup": [
+      "ViewerSnapshotMessages"
+    ],
+    "3dOnScreenFreeHandMarkupDesc": [
+      "ViewerSnapshotMessages"
+    ],
+    "3dOnScreenAdd": [
+      "ViewerSnapshotMessages"
+    ],
+    "3dOnScreenAddDesc": [
+      "ViewerSnapshotMessages"
+    ],
+    "3dOnScreenRemove": [
+      "ViewerSnapshotMessages"
+    ],
+    "3dOnScreenRemoveDesc": [
+      "ViewerSnapshotMessages"
+    ],
+    "3dOnScreenClose": [
+      "ViewerSnapshotMessages"
+    ],
+    "3dOnScreenCloseDesc": [
+      "ViewerSnapshotMessages"
+    ],
+    "3dOnScreenAnnotationWasAdded": [
+      "ViewerSnapshotMessages"
+    ],
+    "3dOnScreenAnnotationDeleteAllConfirmation": [
+      "ViewerSnapshotMessages"
+    ],
+    "removeText": [
+      "ViewerSnapshotMessages"
+    ],
+    "3dOnScreenRectangle": [
+      "ViewerSnapshotMessages"
+    ],
+    "3dOnScreenRectangleDesc": [
+      "ViewerSnapshotMessages"
+    ],
+    "3dOnScreenEllipse": [
+      "ViewerSnapshotMessages"
+    ],
+    "3dOnScreenEllipseDesc": [
+      "ViewerSnapshotMessages"
+    ],
+    "3dOnScreenArrow": [
+      "ViewerSnapshotMessages"
+    ],
+    "3dOnScreenArrowDesc": [
+      "ViewerSnapshotMessages"
+    ],
+    "3dOnScreenCaptureGallery": [
+      "ViewerSnapshotMessages"
+    ],
+    "3dOnScreenCaptureGalleryDesc": [
+      "ViewerSnapshotMessages"
+    ],
+    "deleteSnapshotOperationSuccessful": [
+      "ViewerSnapshotMessages"
+    ],
+    "deleteSnapshotOperationUnSuccessful": [
+      "ViewerSnapshotMessages"
+    ],
+    "newestFirst": [
+      "ViewerSnapshotMessages"
+    ],
+    "oldestFirst": [
+      "ViewerSnapshotMessages"
+    ],
+    "ascending": [
+      "ViewerSnapshotMessages"
+    ],
+    "descending": [
+      "ViewerSnapshotMessages"
+    ],
+    "newestFirstDesc": [
+      "ViewerSnapshotMessages"
+    ],
+    "oldestFirstDesc": [
+      "ViewerSnapshotMessages"
+    ],
+    "ascendingDesc": [
+      "ViewerSnapshotMessages"
+    ],
+    "descendingDesc": [
+      "ViewerSnapshotMessages"
+    ],
+    "moreCmds": [
+      "ViewerSnapshotMessages"
+    ],
+    "moreCmdsDesc": [
+      "ViewerSnapshotMessages"
+    ],
+    "failedToUpdate": [
+      "ViewerSnapshotMessages"
+    ],
+    "applySnapshot": [
+      "ViewerSnapshotMessages"
+    ],
+    "applySnapshotCommandDesc": [
+      "ViewerSnapshotMessages"
+    ],
+    "removeSnapshotDesc": [
+      "ViewerSnapshotMessages"
+    ],
+    "removeSnapshot": [
+      "ViewerSnapshotMessages"
+    ],
+    "copySingleSuccessful": [
+      "ZeroCompileCommandMessages"
+    ],
+    "copyMultipleSuccessful": [
+      "ZeroCompileCommandMessages"
+    ],
+    "change": [
+      "baseMessages",
+      "markupMessages"
+    ],
+    "caretDownCmd": [
+      "baseMessages"
+    ],
+    "caretDownCmdDesc": [
+      "baseMessages"
+    ],
+    "caretUpCmd": [
+      "baseMessages"
+    ],
+    "caretUpCmdDesc": [
+      "baseMessages"
+    ],
+    "rectangleMarkupCmd": [
+      "markupMessages"
+    ],
+    "rectangleMarkupCmdDesc": [
+      "markupMessages"
+    ],
+    "ellipseMarkupCmd": [
+      "markupMessages"
+    ],
+    "ellipseMarkupCmdDesc": [
+      "markupMessages"
+    ],
+    "freehandMarkupCmd": [
+      "markupMessages"
+    ],
+    "freehandMarkupCmdDesc": [
+      "markupMessages"
+    ],
+    "arrowMarkupCmd": [
+      "markupMessages"
+    ],
+    "arrowMarkupCmdDesc": [
+      "markupMessages"
+    ],
+    "selectMarkupCmd": [
+      "markupMessages"
+    ],
+    "selectMarkupCmdDesc": [
+      "markupMessages"
+    ],
+    "anchorMarkupCmd": [
+      "markupMessages"
+    ],
+    "anchorMarkupCmdDesc": [
+      "markupMessages"
+    ],
+    "textMarkupCmd": [
+      "markupMessages"
+    ],
+    "textMarkupCmdDesc": [
+      "markupMessages"
+    ],
+    "markupDialogCmd": [
+      "markupMessages"
+    ],
+    "markupDialogCmdDesc": [
+      "markupMessages"
+    ],
+    "hideMarkupCmd": [
+      "markupMessages"
+    ],
+    "hideMarkupCmdDesc": [
+      "markupMessages"
+    ],
+    "deleteAllMarkupsCmd": [
+      "markupMessages"
+    ],
+    "deleteAllMarkupsCmdDesc": [
+      "markupMessages"
+    ],
+    "markupPreferences": [
+      "markupMessages"
+    ],
+    "CancelText": [
+      "markupMessages"
+    ],
+    "deleteAllMessageText": [
+      "markupMessages"
+    ],
+    "clearFiltersCmdTitle": [
+      "clearanceMessages"
+    ],
+    "resetViewCmdTitle": [
+      "clearanceMessages"
+    ],
+    "analysisModeCmdTitle": [
+      "clearanceMessages"
+    ],
+    "crossSectionCmdTitle": [
+      "clearanceMessages"
+    ],
+    "imageGalleryDialogCmdTitle": [
+      "clearanceMessages"
+    ],
+    "dispositionDialogCmdTitle": [
+      "clearanceMessages"
+    ],
+    "preferencesDialogCmdTitle": [
+      "clearanceMessages"
+    ],
+    "searchCmdTitle": [
+      "clearanceMessages"
+    ],
+    "filterGroupCmdTitle": [
+      "clearanceMessages"
+    ],
+    "filterGroupCmdDesc": [
+      "clearanceMessages"
+    ],
+    "filterIssuesVisiblePartsTitle": [
+      "clearanceMessages"
+    ],
+    "filterIssuesSelectedPartsTitle": [
+      "clearanceMessages"
+    ],
+    "filterPartsVisibleIssuesTitle": [
+      "clearanceMessages"
+    ],
+    "filterPartsSelectedIssuesTitle": [
+      "clearanceMessages"
+    ],
+    "arrangeCmdTitle": [
+      "clearanceMessages"
+    ],
+    "arrangeCmdDesc": [
+      "clearanceMessages"
+    ],
+    "close": [
+      "clearanceMessages"
+    ],
+    "reset": [
+      "clearanceMessages"
+    ],
+    "moveUp": [
+      "clearanceMessages"
+    ],
+    "moveDown": [
+      "clearanceMessages"
+    ],
+    "refreshTable": [
+      "clearanceMessages"
+    ],
+    "analysisPairGroupTitle": [
+      "clearanceMessages"
+    ],
+    "analysisPairGroupDescription": [
+      "clearanceMessages"
+    ],
+    "analysisPairBoth": [
+      "clearanceMessages"
+    ],
+    "analysisPair1": [
+      "clearanceMessages"
+    ],
+    "analysisPair2": [
+      "clearanceMessages"
+    ],
+    "zoomToResult": [
+      "clearanceMessages"
+    ],
+    "editMarkupCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "deleteMarkupCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "fitAllCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "showAllCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "hideAllCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "showSelectedOnlyCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "hideSelectedCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "hideOverPartCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "showOverPartCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "toggleShadedWithEdgesCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "standardViewsGroupCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "topViewCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "bottomViewCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "leftViewCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "rightViewCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "frontViewCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "backViewCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "positiveIsometricViewCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "negativeIsometricViewCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "copyMeasurementCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "deleteMeasurementCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "hidePMICmdTitle": [
+      "contextMenuMessages"
+    ],
+    "orientSectionGroupCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "xyOrientSectionCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "yzOrientSectionCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "xzOrientSectionCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "customAngleOrientSectionCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "clipSectionGroupCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "neitherClipSectionCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "nearClipSectionCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "farClipSectionCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "bothClipSectionCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "deleteSectionCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "showSectionManipulatorCmdTitle": [
+      "contextMenuMessages"
+    ],
+    "selectPartsCmd": [
+      "measurementMesssages"
+    ],
+    "selectSurfacesCmd": [
+      "measurementMesssages"
+    ],
+    "selectEdgesCmd": [
+      "measurementMesssages"
+    ],
+    "selectPointsCmd": [
+      "measurementMesssages"
+    ],
+    "selectVerticesCmd": [
+      "measurementMesssages"
+    ],
+    "selectArcCentersCmd": [
+      "measurementMesssages"
+    ],
+    "copyMeasurement": [
+      "measurementMesssages"
+    ],
+    "deleteAllMeasurement": [
+      "measurementMesssages"
+    ],
+    "disablemeasurementCmd": [
+      "measurementMesssages"
+    ],
+    "showOnlyVisualReportTitle": [
+      "visualReportMessages"
+    ],
+    "selectVisualReportTitle": [
+      "visualReportMessages"
+    ]
+  },
+  "schemaVersion": "1.0.0"
+}

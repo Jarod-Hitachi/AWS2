@@ -1,0 +1,16 @@
+{
+  "slots": {
+    "selectionSummaryHeaderPropertiesForProjectDesc": {
+      "name": "aw_summaryHeaderProperties",
+      "view": "ProjectSelectionSummaryHeader",
+      "activeWhen": {
+        "condition": "conditions.showSelectionSummaryHeadeProjectContents"
+      }
+    }
+  },
+  "conditions": {
+    "showSelectionSummaryHeadeProjectContents": {
+      "expression": "ctx.mselected && ctx.mselected.length === 1 && ctx.mselected[0].modelType.typeHierarchyArray.indexOf( 'Awp0ProjectDataFolder' ) > -1"
+    }
+  }
+}
